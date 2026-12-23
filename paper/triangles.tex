@@ -3,20 +3,19 @@
 \hypersetup{pdftitle={Every triangle twice},pdfsubject={Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...},
   pdfkeywords={equilateral triangles, tilings of the plane, squared squares, Lean}}
 \newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
-\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 1}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 2}\paperdate{23 December 2026}
 \footlinks{\hyperref[sec:2]{The construction}\slashsep\hyperref[sec:5]{What is verified}}
 \begin{document}
 \papertitle{Every triangle twice}{Research directed by Sinity. AI systems developed the proofs, code and exposition.}
 
 The plane can be tiled with exactly one square of each side $1,2,3,\dots$. Henle and Henle proved this in 2008~\cite{1}. For equilateral triangles the same is impossible: in every tiling of the plane by equilateral triangles with
-integer sides, some side occurs at least twice. This follows from theorems of Pach and Tardos~\cite{2} and of Richter and Wirth~\cite{3}. So how many copies are needed? We show that two of each side are enough, and that infinitely many sides need only one.
+integer sides, some side occurs at least twice. This follows from theorems of Pach and Tardos~\cite{2} and of Richter and Wirth~\cite{3}. So how many copies are needed? We show that two of each side are enough, and that many sides need only one.
 
 All our triangles are drawn in one triangular grid, so each of them points up or down.
 
 \thmbox{THEOREM 1}{The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs exactly twice, once pointing up and once pointing down.\leanend{every_side_twice}\par\vspace{7pt}\orient{THEOREM 2}\par\nobreak The plane can be tiled by equilateral triangles so that infinitely many of the sides $1,2,3,\dots$ occur exactly once and all others exactly twice.\leanend{infinitely_many_sides_once}}
 
-Both theorems have been checked in the proof assistant Lean. Theorem~1 takes one line once the squares are known: shear the tiling and cut every square in two (Figure~1). Theorem~2 needs a construction of its own, which places a single large triangle in each step (Figure~2).
-Two further results, in Section~3, have written proofs only: any one side can be made to occur once (Theorem~3), and the sides that occur once can have positive upper density (Theorem~4).
+Theorem~1 takes one line once the squares are known: shear the tiling and cut every square in two (Figure~1). Theorem~2 needs a construction of its own, which places a single large triangle in each step (Figure~2). Section~3 goes further. Any one side can be made to occur once and all others twice (Theorem~3), and the sides that occur once can have positive upper density (Theorem~4). All four theorems have been checked in the proof assistant Lean.
 
 \fig{1}{\input{fig-shear}}{From squares to triangles. Left: a square of side $112$ made of $21$ different squares~\cite{4}. Right: the same picture after a shear. Every square has become a rhombus, and its short diagonal cuts it into two equilateral triangles of the same side, one pointing up (dark) and one pointing down (light).}
 
@@ -62,42 +61,39 @@ The step extends $T$ beyond its left side. Turned by $120^\circ$ and by $240^\ci
 There are infinitely many of them, and every other side occurs exactly twice. \pmark
 
 \parttitle{3}{How many sides can occur once?}
-The sides that occur once in the proof above are very rare. The next two results go further. Their proofs are written proofs and have not been formalized.
+In Theorem~3 one side of our choice occurs once, and in Theorem~4 many sides do. Both proofs start from tilings by squares in which some sides are missing.
 
-\wthm{3} For every $m\ge1$ the plane can be tiled by equilateral triangles so that the side $m$ occurs once and every other side $1,2,3,\dots$ exactly twice.\upr
+\thm{3}{any_side_once} For every $m\ge1$ the plane can be tiled by equilateral triangles so that the side $m$ occurs once and every other side $1,2,3,\dots$ exactly twice.\upr
 
-\pf Take a triangle of side $m$ and prolong its sides beyond the corners, going around in one direction. The three rays divide the outside into three sectors of $120^\circ$ (Figure~4). Each sector is the image of a quarter-plane under a linear map that takes squares with parallel sides to rhombi with an angle of $120^\circ$, and the short diagonal cuts such a rhombus into two equilateral triangles of the same side.
+\pf Take a triangle of side $m$ and prolong each side beyond one of its ends, going around in one direction. The three rays divide the outside into three sectors of $120^\circ$ (Figure~4). Each sector is the image of a quarter-plane under a linear map that takes squares with parallel sides to rhombi with an angle of $120^\circ$, and the short diagonal cuts such a rhombus into two equilateral triangles of the same side.
 
-It remains to tile three quarter-planes at once with exactly one square of each side except~$m$. This is \cite[Theorem~1]{5} with $r=3$ and one change in its proof: the side $m$ is counted as used from the start. Then it is never chosen as the smallest unused side, and the filling lemma avoids it. One more forbidden side does no harm if the first boards are large enough. \pmark
+It remains to tile three quarter-planes at once with exactly one square of each side except~$m$. This is possible by our theorem on prescribed multiplicities \cite[Theorem~2(a)]{8}: finitely many quarter-planes can be tiled so that, in all of them together, the side $n$ is used exactly $f(n)$ times. The condition is that at most $\frac12N^{0.97}$ of the numbers $1,\dots,N$ have $f(n)=0$, for all large~$N$. Here $f(m)=0$ and $f(n)=1$ for all other~$n$. \pmark
 
 \fig{4}{\input{fig-sectors}}{Theorem 3. One triangle of side $m$ and three sectors of $120^\circ$, which continue beyond the picture. Each sector is a sheared quarter-plane, tiled by halved squares.}
 
-\wthm{4} The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs once or twice, and the set of sides that occur once has upper density greater than $1/70$.\upr
+\thm{4}{positive_upper_density} The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs once or twice, and for infinitely many $N$ at least $N/69$ of the sides $1,\dots,N$ occur once.\upr
 
-Theorem~4 contains Theorem~2, but the two proofs are different. Here the idea is a rhombus that is tiled by triangles in a thrifty way (Figure~5). We place many enlarged copies of it in one tiling of the plane by rhombi.
+So the sides that occur once have upper density at least $1/69$. Theorem~4 contains Theorem~2, but the two proofs are different. The idea here is a rhombus made of triangles in which three sides occur only once, and these three are the largest (Figure~5). We place many enlarged copies of it in one tiling of the plane by rhombi.
 
 \fig{5}{\input{fig-rhombus}}{A rhombus of side $65$ tiled by $21$ triangles, drawn to scale. The sides $32$, $33$ and $65$ occur once. The rest is a sheared copy of the well-known $32\times33$ rectangle made of nine different squares, with every square cut into two triangles. The two triangles of side~$1$ have no label.}
 
-We need tilings of the plane by different squares in which some sides are missing.
+The small triangles in these copies use up some sides. So the remaining squares must tile the plane without them.
 
-\stmt[clay]{LEMMA 6} Let $Z$ be a set of positive integers such that $|Z\cap[1,N]|\le\frac12N^{0.97}$ for infinitely many $N$. Then the plane can be tiled with exactly one square of each side not in $Z$.\upr
-\pf We use the filling lemma \cite[Lemma~1]{5}. It says that, for large $N$, any $k$ rectangles with integer sides in $[N/4,4N]$ can be tiled at once by different squares with sides at most $N/8$ and not in a given finite set $X$, provided that $|X|+16\,k\,N^{0.01}\le N^{0.97}$.
-
-Suppose that a square board of side $W\ge0$ is finished, and let $x$ be the smallest unused side that is not in $Z$. Choose $N\ge W$, with the bound on $Z$, so large that $x\le N/4$ and that the condition below holds. Surround the board by four rectangles $N\times(W+N)$ to a square of side $W+2N$. Put a square of side $x$ in the middle of one of the four rectangles and cut the rest of it into four rectangles by prolonging the sides of the
-square like a pinwheel. We now have seven rectangles with sides in $[N/4,2N]$. Tile them by the filling lemma, where $X$ consists of $x$, all sides used before, and $Z\cap[1,N]$. The condition is $|X|+112\,N^{0.01}\le N^{0.97}$. It holds for large $N$, because the number of sides used before does not depend on $N$. Start with $W=0$ and repeat this forever. The boards fill the plane, and every side outside $Z$ is used once. \pmark
+\lem{6}{squares_with_missing_sides}\cite[Theorem~2(b)]{8} Let $Z$ be a set of positive integers such that $|Z\cap[1,N]|\le\frac12N^{0.97}$ for infinitely many $N$. Then the plane can be tiled with exactly one square of each side not in $Z$.\upr
+This is the theorem on multiplicities for the plane, with $f(n)=0$ for $n\in Z$ and $f(n)=1$ otherwise. The proof lets a tiled square board grow. In each step one chooses a much larger $N$ for which the bound holds, surrounds the board by four rectangles of width $N$, puts the smallest unused side not in~$Z$ into one of them, and fills the rest with different squares whose sides are new and not in~$Z$.
 
 \textit{Proof of Theorem 4.}\ \emph{Many copies of the rhombus.} In Figure~5 the sides $32,33,65$ occur once, and the sides in $Q=\{1,4,7,8,9,10,14,15,18\}$ occur twice. Let $A=Q\cup\{32,33,65\}$. We shall use enlarged copies of this rhombus with factors $c$ from a set $C$ of integers prime to
 $30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$. The products $ca$ with $c\in C$ and $a\in A$ are all different, because $a$ is the largest divisor of $ca$ composed of these six primes.
 
-\emph{The factors.} Choose integers $x_1<x_2<\cdots$ with $x_1\ge2^{40}$ and $x_{j+1}\ge x_j^4$, and let $C$ consist of the integers prime to $30030$ in the intervals $[\sqrt{x_j},\,x_j/32]$. Let $Z$ be the set of all products $ca$ with $c\in C$, $a\in A$ and $a\ne65$. For $N=x_j^2-1$ the elements of $Z$ up to $N$ come from factors
-$c\le x_j/32$, because all other factors are at least $\sqrt{x_{j+1}}>N$. So $|Z\cap[1,N]|\le\frac{11}{32}x_j<\frac12N^{0.97}$. By Lemma~6 the plane can be tiled with exactly one square of each side not in $Z$.
+\emph{The factors.} Let $W=33\cdot65\cdot30030$, let $y_1=1$ and $y_{j+1}=(Wy_j)^2+1$, and let $C$ consist of the integers prime to $30030$ in the intervals $[y_j,Wy_j]$. The intervals are long, and the gaps between them are much longer. Let $Z$ be the set of all products $ca$ with $c\in C$, $a\in A$ and $a\ne65$. For $N=(Wy_j)^2$ the elements of $Z$ up to $N$ come from factors
+$c\le Wy_j$, because all other factors are at least $y_{j+1}>N$. So $|Z\cap[1,N]|\le11\,Wy_j=11N^{0.5}\le\frac12N^{0.97}$. By Lemma~6 the plane can be tiled with exactly one square of each side not in $Z$.
 
 \emph{The tiling.} Turn this tiling into a tiling by rhombi, as in Section~1. The sides $65c$ with $c\in C$ are not in $Z$, so each of them belongs to one rhombus. Divide it as in Figure~5, enlarged by the factor $c$. Cut every other rhombus into two triangles.
 
-\emph{The count.} A side that is not of the form $ca$ occurs twice. A side $ca$ occurs twice if $a\in Q$ and once if $a\in\{32,33,65\}$. In particular the factors $c\in C$ themselves (the case $a=1$) lie in $Z$ and occur twice, only inside divided rhombi. A share $\frac{5760}{30030}$ of all integers is prime to $30030$. Hence the number of sides up to $x_j$ that occur once is at least
-\[ (1-o(1))\,\frac{5760}{30030}\Bigl(\frac1{32}+\frac1{33}+\frac1{65}\Bigr)x_j\ >\ \frac{x_j}{68}\qquad(j\to\infty). \tag*{\textcolor{jade}{$\blacksquare$}}\]
+\emph{The count.} A side that is not of the form $ca$ occurs twice. A side $ca$ occurs twice if $a\in Q$ and once if $a\in\{32,33,65\}$. In particular the factors $c\in C$ themselves (the case $a=1$) lie in $Z$ and occur twice, only inside divided rhombi. Now let $y=y_j$ and $N=32\,Wy$. We count the products $32c$, $33c$ and $65c$ up to~$N$. Exactly $5760\,k$ of the integers below $30030\,k$ are prime to $30030$. For $32c$ we take $k=33\cdot65\,y$, for $33c$ we take $k=32\cdot65\,y$ and for $65c$ we take $k=32\cdot33\,y$. In each case fewer than $y$ of these integers are below $y$, and all others belong to $C$. Hence the number of sides up to $N$ that occur once is at least
+\[ 5760\,(33\cdot65+32\cdot65+32\cdot33)\,y-3y\ =\ 30\,418\,557\,y\ >\ \frac N{69}. \tag*{\textcolor{jade}{$\blacksquare$}}\]
 
-The constant $1/70$ is not optimized. The proof gives a positive \emph{upper} density only: at the scales $N=x_j^2$ the sides that occur once are rare, since Lemma~6 allows few missing squares there.
+The constant is not optimized. The proof gives a positive \emph{upper} density only: at the scales $N=(Wy_j)^2$ the sides that occur once are rare.
 
 \parttitle{4}{Open questions and earlier work}
 \textbf{Why once each is impossible.} Pach and Tardos \cite[Corollary~4]{2} proved that no tiling of the plane by equilateral triangles of pairwise different sizes has sides bounded from below by a positive constant. Integer sides are at least~$1$. Their Theorem~3 says more: if the sides are bounded from below and no two triangles share a side, then at most three different sides occur.
@@ -107,24 +103,29 @@ Richter and Wirth~\cite{3} found such results independently, probably slightly e
 
 \textbf{What we do not know.} Some side must occur twice. How many sides must? We have no lower bound beyond one, and no tiling in which only finitely many sides occur twice. We also do not know whether the sides that occur once can have positive lower density.
 
-In a few web searches we found no tiling of the plane that uses each integer side a prescribed number of times. Such a search cannot prove that there is none.
+In a few web searches we found no earlier tiling of the plane by equilateral triangles that uses each integer side a prescribed number of times. Such a search cannot prove that there is none.
 
 \parttitle{5}{What is verified}
-Lean~4 with Mathlib has checked Theorems 1 and~2 completely, including the tilings by squares that they use. In \lean{Check.lean} the plane is the plane of complex numbers and a triangle is the convex hull of its three corners. The statements say that the triangles cover the plane and that the interiors of any two of them are disjoint.
+Lean~4 with Mathlib has checked Theorems 1 to~4 and Lemma~6 completely, including the tilings by squares that they use. In \lean{TrianglesCheck.lean} the plane is the plane of complex numbers and a triangle is the convex hull of its three corners. The statements say that the triangles cover the plane and that the interiors of any two of them are disjoint. Lemma~6 is stated for unit squares of the grid: each of them lies in exactly one of the squares.
 \begin{leantable}
 \lean{every_side_twice}&Theorem 1\\
 \lean{infinitely_many_sides_once}&Theorem 2\\
+\lean{any_side_once}&Theorem 3\\
+\lean{positive_upper_density}&Theorem 4\\
+\lean{squares_with_missing_sides}&Lemma 6\\
 \lean{equilateral}&equilateral triangles\\
 \end{leantable}
-All three depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\textbf{Where the formal proof differs.} For Theorem~1 it starts from the tiling by squares in~\cite{5} and not from that of Henle and Henle. For Theorem~2 it is the construction of Section~2, with three steps taken together. The list $M,2M,6M,\dots$ of the sides that occur once is not part of the Lean statement, which only says that there are infinitely many.
+\textbf{Where the formal proof differs.} For Theorem~1 it starts from the tiling by squares in~\cite{5} and not from that of Henle and Henle. For Theorem~2 it is the construction of Section~2, but the induction runs over groups of three steps. The list $M,2M,6M,\dots$ of the sides that occur once is not part of the Lean statement, which only says that there are infinitely many. Theorems 3 and~4 follow the proofs printed here.
 
-\textbf{Not in Lean.} Theorems 3 and~4 and Lemma~6 have written proofs. They rest on two results that are checked in Lean, \cite[Theorem~1 and Lemma~1]{5}, but the changes and the constructions described here are not. The impossibility of using every side once is quoted from~\cite{2}.
+\textbf{Not in Lean.} That the sides $1,2,3,\dots$ cannot all occur exactly once is a theorem of~\cite{2} and~\cite{3}. We only quote it. The remark in Section~1 on triangles of other shapes is not in Lean either.
 
-\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/triangle-tilings}{github.com/Sinity/triangle-tilings}. \texttt{lake build} checks everything and prints the axioms. Comparator and independent proof checkers other than Lean's own kernel have not been run yet for this version. A short program, \lean{paper/figures.py}, draws the figures and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
+\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/triangle-tilings}{github.com/Sinity/triangle-tilings}. Four files on tilings by squares are copied from the repository of~\cite{8}. \texttt{lake build} checks everything and prints the axioms. The file \lean{TrianglesChallenge.lean} repeats the statements without proofs, for Comparator; its \texttt{sorry} warnings are expected. Comparator and independent proof checkers other than Lean's own kernel have not been run yet for this version. A short program, \lean{paper/figures.py}, draws the figures and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
 
 \textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2} and~\cite{3}.
+
+\textbf{Changes in version 2.} Theorems 3 and~4 and Lemma~6 are now verified in Lean; in version~1 they had written proofs only. Theorem~4 now has the bound $N/69$ for infinitely many~$N$, where version~1 had upper density greater than $1/70$. The proofs of Theorem~3 and Lemma~6 now rest on the theorem on multiplicities in~\cite{8}, and the factors in the proof of Theorem~4 are chosen explicitly.
 
 \references
 \bibentry{1}{Frederick V. Henle and James M. Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
@@ -134,5 +135,6 @@ All three depend only on the standard axioms \texttt{propext}, \texttt{Classical
 \bibentry{5}{Sinity. \href{https://github.com/Sinity/one-square-of-each-size}{\emph{One square of each size}}. \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026), with Lean proof.}
 \bibentry{6}{Karl Scherer. \emph{The impossibility of a tesselation of the plane into equilateral triangles whose sidelengths are mutually different, one of them being minimal}. Elem.\ Math.\ \textbf{38} (1983), 1--4.}
 \bibentry{7}{W.\,T.~Tutte. \emph{The dissection of equilateral triangles into equilateral triangles}. Proc.\ Cambridge Philos.\ Soc.\ \textbf{44} (1948), 463--482.}
+\bibentry{8}{Sinity. \href{https://github.com/Sinity/more-square-tilings}{\emph{More tilings by different squares}}. \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348} (2026), with Lean proof.}
 \provenance{Sinity selected and directed this research project. AI systems found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review is claimed.}
 \end{document}

@@ -1,42 +1,49 @@
 # Every triangle twice
 
-[Paper (PDF)](paper/triangles.pdf) · [Statements: `Check.lean`](Check.lean) · [Proof](Triangles/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/be95fbc2-4e22-43cc-99d6-2600e807887e)
+[Paper (PDF)](paper/triangles.pdf) · [Statements: `TrianglesCheck.lean`](TrianglesCheck.lean) · [Proof](Triangles/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/be95fbc2-4e22-43cc-99d6-2600e807887e)
 
-The plane can be tiled with exactly one square of each side 1, 2, 3, … For equilateral triangles this is impossible: some side must occur at least twice, by theorems of [Pach and Tardos](https://arxiv.org/abs/1805.08840) and of Richter and Wirth. Two copies are enough.
+The plane can be tiled with exactly one square of each side 1, 2, 3, … For equilateral triangles this is impossible: some side must occur at least twice, by theorems of [Pach and Tardos](https://arxiv.org/abs/1805.08840) and of Richter and Wirth. Two copies are enough, and many sides need only one.
 
-Two theorems about tilings with sides 1, 2, 3, …, verified in Lean 4 with Mathlib:
+Four theorems about tilings with sides 1, 2, 3, …, verified in Lean 4 with Mathlib:
 
-1. The plane can be tiled so that every side occurs exactly twice, once pointing up and once
-   pointing down.
-2. The plane can be tiled so that infinitely many sides occur exactly once and all others exactly
-   twice.
+1. The plane can be tiled so that every side occurs exactly twice, once pointing up and once pointing down.
+2. The plane can be tiled so that infinitely many sides occur exactly once and all others exactly twice.
+3. For every *m* ≥ 1 the plane can be tiled so that the side *m* occurs exactly once and all others exactly twice.
+4. The plane can be tiled so that every side occurs once or twice, and for infinitely many *N* at least *N*/69 of the sides 1, …, *N* occur once.
 
-`Check.lean` states both in plain terms: a triangle is the convex hull of its three corners in `ℂ`,
-the triangles cover the plane, and the interiors of any two of them are disjoint. It also prints the
-axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The fourth uses a theorem about squares, which is also verified (Lemma 6 of the paper): if for infinitely many *N* at most *N*^0.97 / 2 of the numbers 1, …, *N* lie in a set *Z*, then the plane can be tiled with one square of each side outside *Z*.
+
+`TrianglesCheck.lean` states them in plain terms: a triangle is the convex hull of its three corners in `ℂ`, the triangles cover the plane, and the interiors of any two of them are disjoint. It also prints the axioms (`propext`, `Classical.choice`, `Quot.sound`). That some side must occur at least twice is quoted from the literature and is not in Lean.
 
 ## Proof
 
 - `Triangles/Basic.lean`: in oblique coordinates the triangles are halves of squares.
-- `Triangles/Twice.lean`: shear a tiling of the plane by one square of each side and cut every square
-  along a diagonal. The tiling by squares comes from the project `SquareTilings`.
-- `Triangles/Grid.lean`: extend a triangle of side L to side 3L by one new triangle of side 2L, which
-  occurs once, and a parallelogram filled with halved squares of new sides. The three
-  rotations of this step alternate, so the triangles grow over the plane.
+- `Triangles/Twice.lean`: shear a tiling of the plane by one square of each side and cut every square along a diagonal. The tiling by squares comes from the project `SquareTilings`.
+- `Triangles/Cells.lean`: a family of triangles that contains every cell of the triangular grid exactly once tiles the plane.
+- `Triangles/Grid.lean`: extend a triangle of side L to side 3L by one new triangle of side 2L, which occurs once, and a parallelogram filled with halved squares of new sides. The three rotations of this step alternate, so the triangles grow over the plane.
 - `Triangles/Once.lean`: carries this tiling of the grid over to the plane.
-
-Theorems 3 and 4 of the paper have written proofs and are not in Lean: any one chosen side can be made to occur once and all others twice, and the sides that occur once can have upper density greater than 1/70.
+- `Triangles/Sectors.lean`: around a triangle of side m lie three sectors of 120°. Each is a sheared quarter-plane, and the three together are tiled by one square of each side except m, cut in halves.
+- `Triangles/Rhombus.lean`: a rhombus of side 65 made of 21 triangles, in which the sides 32, 33 and 65 occur once. The kernel checks its cells by computation. In a tiling by squares, the squares of sides 65c are cut like this rhombus and all others in halves.
+- `Triangles/Factors.lean`: a choice of the factors c, for which many sides occur once but few squares are missing at some scales.
+- `Triangles/Missing.lean`, `Triangles/Density.lean`: the squares with missing sides, and the fourth theorem.
+- `MoreTilings/`: tilings by squares with prescribed multiplicities, copied from [more-square-tilings](https://github.com/Sinity/more-square-tilings); see `NOTICE`.
 
 ## Checking it
 
 ```sh
 lake exe cache get
-lake build          # prints the axiom report from Check.lean
+lake build                                      # prints the axiom report from TrianglesCheck.lean
+export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
+lake comparator --config comparator.json        # TrianglesChallenge.lean against TrianglesCheck.lean
 ```
 
-Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](https://github.com/Sinity/one-square-of-each-size) supplies the tilings by squares; Lake downloads it. The build takes about 7 minutes and 2.5 GB of memory after Mathlib is available. We built the project from a fresh clone on our own machine. Comparator and independent proof checkers other than Lean's own kernel have not been run yet.
+Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](https://github.com/Sinity/one-square-of-each-size) supplies the tilings by squares; Lake downloads it. After Mathlib is available, the build takes about 3 minutes and 4 GB of memory on our machine. We built the project from a fresh clone there. Comparator and independent proof checkers other than Lean's own kernel have not been run yet for this version. `TrianglesChallenge.lean` contains the same statements without proofs, for Comparator; its six `sorry` warnings are expected.
 
 `python3 paper/figures.py` draws the figures and checks Figures 1 and 2 and the rectangle in Figure 5 in exact arithmetic. To build the paper, run `pdflatex triangles.tex` twice in `paper/`.
+
+## Changes
+
+Version 2 (23 December 2026): Theorems 3 and 4 and Lemma 6 are now verified in Lean; version 1 had written proofs only. Theorem 4 now has the bound *N*/69 for infinitely many *N*, where version 1 had upper density greater than 1/70.
 
 ## Related projects
 

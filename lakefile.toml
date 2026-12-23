@@ -1,6 +1,6 @@
 name = "Triangles"
 version = "0.1.0"
-defaultTargets = ["Triangles", "Check"]
+defaultTargets = ["TrianglesChallenge", "Triangles", "TrianglesCheck"]
 moreLeanArgs = ["-j2"]
 
 [[require]]
@@ -17,4 +17,13 @@ rev = "a3545660debb87d5a4e6f0725dc2ae502ced2e46"
 name = "Triangles"
 
 [[lean_lib]]
-name = "Check"
+name = "TrianglesCheck"
+
+# The same statements without proofs, for Comparator. The dependency has modules `Check` and
+# `Challenge` of its own, so the names here must be different.
+[[lean_lib]]
+name = "TrianglesChallenge"
+
+# Four files copied from github.com/Sinity/more-square-tilings, see NOTICE.
+[[lean_lib]]
+name = "MoreTilings"

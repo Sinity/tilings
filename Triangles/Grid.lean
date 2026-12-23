@@ -1,6 +1,7 @@
 module
 
 public import SquareTilings.Doubling
+public import Triangles.Cells
 import Mathlib.Tactic
 
 /-!
@@ -10,23 +11,12 @@ A triangle of side `L` that points up is extended to one of side `3 L`: add a ne
 `2 L`, and fill the remaining parallelogram with sides `2 L` and `L` by halved squares of new
 sides, among them the smallest unused one. The side `2 L` then occurs once. The three
 rotations of this step alternate, so the triangles grow over the whole plane.
-
-A cell `(e, i, j)` of the triangular grid is a half of the unit square with lower left corner
-`(i, j)` in oblique coordinates: the lower left half, which points up, if `e = 0`, and the
-upper right half, which points down, if `e = 1`.
 -/
 
 @[expose] public section
 
 namespace Triangles
 open Finset SquareTilings
-
-/-- The triangle of side `n` that points up, with lower left corner `(a, b)`, contains the cell. -/
-def UpHas (a b : ℤ) (n : ℕ) (e i j : ℤ) : Prop := a ≤ i ∧ b ≤ j ∧ i + j + 1 + e ≤ a + b + n
-
-/-- The triangle of side `n` that points down, with upper right corner `(a, b)`, contains the
-cell. -/
-def DownHas (a b : ℤ) (n : ℕ) (e i j : ℤ) : Prop := i < a ∧ j < b ∧ a + b ≤ i + j + e + n
 
 /-- Finitely many triangles: one that points up for each side in `U`, at `p`, and one that points
 down for each side in `U` but not in `O`, at `q`. -/

@@ -9,6 +9,10 @@ Creative Commons Attribution 4.0 International licence (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/. This is an additional permission;
 the Apache License applies to these files as well.
 
+The four files in MoreTilings/ (Glue, Labels, Plane, Quadrant) are byte-for-byte copies
+from https://github.com/Sinity/more-square-tilings, by the same author and under the
+same license.
+
 The Lean files build on Sinity/one-square-of-each-size
 (https://github.com/Sinity/one-square-of-each-size), Apache License, Version 2.0,
 which is a dependency and carries its own LICENSE and NOTICE.

@@ -37,7 +37,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin f
 lake comparator --config comparator.json        # TrianglesChallenge.lean against TrianglesCheck.lean
 ```
 
-Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](https://github.com/Sinity/one-square-of-each-size) supplies the tilings by squares; Lake downloads it. After Mathlib is available, the build takes about 3 minutes and 4 GB of memory on our machine. We built the project from a fresh clone there. Comparator and independent proof checkers other than Lean's own kernel have not been run yet for this version. `TrianglesChallenge.lean` contains the same statements without proofs, for Comparator; its six `sorry` warnings are expected.
+Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](https://github.com/Sinity/one-square-of-each-size) supplies the tilings by squares; Lake downloads it. After Mathlib is available, the build takes about 3 minutes and 4 GB of memory on our machine. We built the project from a fresh clone there. Three further checks accepted all six theorems of `TrianglesCheck.lean`. Comparator compared the statements with `TrianglesChallenge.lean` and checked the proofs with Lean's own kernel. The independent checkers NanoDa and con-ron checked the exported proofs. Only the three standard axioms occur. All of this ran on our own machine. That file contains the same statements without proofs; its six `sorry` warnings are expected.
 
 `python3 paper/figures.py` draws the figures and checks Figures 1 and 2 and the rectangle in Figure 5 in exact arithmetic. To build the paper, run `pdflatex triangles.tex` twice in `paper/`.
 

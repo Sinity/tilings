@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.RealPositions",
+  "solution_module": "Check.RealPositions",
+  "theorem_names": [
+    "RealCheck.theorem_D_real",
+    "RealCheck.theorem_4_lower_bound_real"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -36,11 +36,18 @@ The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u
 | `duijvestijn` | Duijvestijn's example: 21 different squares tile the square of side 112. |
 | `corollary` | The positive integers split into finite sets, each with at least two elements, such that the squares with sides in each set tile a square. |
 | `theorem_4` | A tiling of the plane in which the squares 1, …, *n* lie in a square of side *C n*^(37/24). It can be laid one square at a time, each touching an earlier one, with the largest side used at most *C s*^(25/24), where *s* is the smallest side not yet used. |
-| `theorem_4_lower_bound` | In every such tiling whose squares have integer corners, a rectangle with integer corners that contains the squares 1, …, *n* has perimeter at least 2*n*^(3/2). The paper proves it for all positions. |
+| `theorem_4_lower_bound` | In every such tiling whose squares have integer corners, a rectangle with integer corners that contains the squares 1, …, *n* has perimeter at least 2*n*^(3/2). For all real positions this is `theorem_4_lower_bound_real` below. |
 | `lemma_1` | Several rectangles of similar size are tiled at once by different squares that avoid a given finite set *X* of sides. |
 | `lemma_2` | Several equal squares are tiled at once by different squares that include every side of a given set *F*. Only the sides outside *F* must avoid *X*. |
 
-All names are in the namespace `OneSquareOfEachSize`. Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `sorry` and no `native_decide`.
+Two statements about every tiling are proved for squares at any real positions, in [`Check/RealPositions.lean`](../../Check/RealPositions.lean) (namespace `RealCheck`). There squares are closed sets in the plane whose interiors are disjoint:
+
+| Lean name | Statement |
+|---|---|
+| `theorem_D_real` | Theorem 5: for an infinite region of unit cells with finitely many edges are equivalent that no end is a half-strip, that every large scaled copy can be tiled by one square of each side 1, 2, 3, …, and that some scaled copy can be tiled by squares of different integer sides. |
+| `theorem_4_lower_bound_real` | The lower bound in Theorem 4: a rectangle with sides parallel to those of the squares that contains squares of sides 1, …, *n* without overlap has perimeter at least 2*n*^(3/2). |
+
+The other names are in the namespace `OneSquareOfEachSize`. Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `sorry` and no `native_decide`.
 
 `theorem_1` is proved by the construction in Section 3 of [version 7 of the paper](https://github.com/Sinity/one-square-of-each-size/blob/9090582/paper/one-square-of-each-size.pdf), which also gives the growth bound. The shorter doubling proof in Section 1 is formalized separately, as `SquareTilings.quarter_planes_by_doubling` in [`Doubling.lean`](../../SquareTilings/Doubling.lean).
 
@@ -68,6 +75,7 @@ lake exe cache get
 lake build Check.OneSquare   # prints the axiom report
 export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
 lake comparator --config papers/one-square-of-each-size/comparator.json
+lake comparator --config papers/one-square-of-each-size/comparator-real-positions.json
 ```
 
 Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. In the repository this paper had before, all project files were built from a fresh clone in an empty directory, with the prebuilt Mathlib cache, and Comparator accepted the fifteen statements with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild.

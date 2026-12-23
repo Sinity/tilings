@@ -31,6 +31,9 @@ name = "SquareTilings"
 name = "MoreTilings"
 
 [[lean_lib]]
+name = "RealPositions"
+
+[[lean_lib]]
 name = "ConnectedSquares"
 
 [[lean_lib]]

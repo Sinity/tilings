@@ -11,6 +11,8 @@ Four theorems about tilings with sides 1, 2, 3, …, verified in Lean 4 with Mat
 3. For every *m* ≥ 1 the plane can be tiled so that the side *m* occurs exactly once and all others exactly twice.
 4. The plane can be tiled so that every side occurs once or twice, and for infinitely many *N* at least *N*/69 of the sides 1, …, *N* occur once.
 
+A fifth result (Theorem 7 of the paper) has a written proof and is not in Lean: if every side is used, and none more than M times, then infinitely many pairs of triangles share a side, so infinitely many sides are repeated.
+
 The fourth uses a theorem about squares, which is also verified (Lemma 6 of the paper): if for infinitely many *N* at most *N*^0.97 / 2 of the numbers 1, …, *N* lie in a set *Z*, then the plane can be tiled with one square of each side outside *Z*.
 
 `TrianglesCheck.lean` states them in plain terms: a triangle is the convex hull of its three corners in `ℂ`, the triangles cover the plane, and the interiors of any two of them are disjoint. It also prints the axioms (`propext`, `Classical.choice`, `Quot.sound`). That some side must occur at least twice is quoted from the literature and is not in Lean.
@@ -39,11 +41,13 @@ lake comparator --config comparator.json        # TrianglesChallenge.lean agains
 
 Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](https://github.com/Sinity/one-square-of-each-size) supplies the tilings by squares; Lake downloads it. After Mathlib is available, the build takes about 3 minutes and 4 GB of memory on our machine. We built the project from a fresh clone there. Three further checks accepted all six theorems of `TrianglesCheck.lean`. Comparator compared the statements with `TrianglesChallenge.lean` and checked the proofs with Lean's own kernel. The independent checkers NanoDa and con-ron checked the exported proofs. Only the three standard axioms occur. All of this ran on our own machine. That file contains the same statements without proofs; its six `sorry` warnings are expected.
 
-`python3 paper/figures.py` draws the figures and checks Figures 1 and 2 and the rectangle in Figure 5 in exact arithmetic. To build the paper, run `pdflatex triangles.tex` twice in `paper/`.
+`python3 paper/figures.py` draws Figures 1 to 5 and checks Figures 1 and 2 and the rectangle in Figure 5 in exact arithmetic. To build the paper, run `pdflatex triangles.tex` twice in `paper/`.
 
 ## Changes
 
-Diderot has version 4 of the paper, Hexagon version 2 until version 4 appears there.
+Diderot has version 5 of the paper. On Hexagon version 4 appears first and version 5 after it.
+
+Version 5 (23 December 2026): new Section 4. One triangle of each side 1, 2, 3, … and finitely many further ones never tile the plane. More generally, if every side is used and none more than M times, infinitely many sides are repeated. Written proof, not in Lean.
 
 Version 4 (23 December 2026): the open question is corrected. One triangle of each side 2, 3, 4, … and infinitely many of side 1 tile the plane, so a single repeated side is enough if it may occur infinitely often. The question is now whether one triangle of each side 1, 2, 3, … and finitely many further ones can tile the plane.
 

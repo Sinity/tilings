@@ -3,7 +3,7 @@
 \hypersetup{pdftitle={Every triangle twice},pdfsubject={Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...},
   pdfkeywords={equilateral triangles, tilings of the plane, squared squares, Lean}}
 \newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
-\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 5}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 6}\paperdate{23 December 2026}
 \footlinks{\hyperref[sec:2]{The construction}\slashsep\hyperref[sec:4]{Finitely many repeats}\slashsep\hyperref[sec:6]{What is verified}}
 \begin{document}
 \papertitle{Every triangle twice}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
@@ -105,7 +105,7 @@ Richter and Wirth~\cite{3} found such results independently, probably slightly e
 
 \textbf{Finite tilings.} Tutte~\cite{7} studied dissections of an equilateral triangle into equilateral triangles. He proved that the parts cannot all have different sides.
 
-\textbf{Harmonic functions.} That the sides of the triangles are differences of a harmonic function was used in~\cite{2} and~\cite{3}. Kenyon~\cite{13} relates tilings by trapezoids to harmonic functions on planar Markov chains. We know this paper only from summaries; part of the structure described in Section~4 may already be in it. The segments of our tilings are far out like those of a T-graph of Kenyon and Sheffield~\cite{14}: each of them has its two ends inside other segments.
+\textbf{Harmonic functions.} That the sides of the triangles are differences of a harmonic function was used in~\cite{2} and~\cite{3}. Kenyon~\cite{13} showed in general how finite tilings by trapezoids correspond to harmonic functions on planar Markov chains, and he treats equilateral triangles as a special case. For these he refers to Brooks, Smith, Stone and Tutte~\cite{15}. The graph~$G$ of Section~4, the harmonic height and the relation between energy and area are in his paper. It does not treat infinite tilings or count repeated sides. For infinite planar Markov chains it announces a joint paper with Benjamini, Peres and Schramm, which we could not find. The segments of our tilings are far out like those of a T-graph of Kenyon and Sheffield~\cite{14}: each of them has its two ends inside other segments.
 
 \textbf{Questions.} How many of the sides $1,\dots,N$ must be repeated, if all sides are used and none more than $M$ times? Theorem~7 only says that their number tends to infinity. In Theorem~4 at least $N/69$ of them are not repeated, but only for infinitely many~$N$; we do not know whether the sides that occur once can have positive lower density. And what happens without the bound~$M$? Then we do not know whether a tiling by triangles with integer sides, finitely many shared sides and infinitely many different sides can have the structure of a cone in Section~4, for instance with $k=2$ or $k=4$.
 
@@ -129,11 +129,10 @@ All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.c
 
 \textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/triangle-tilings}{github.com/Sinity/triangle-tilings}. Four files on tilings by squares are copied from the repository of~\cite{8}. \texttt{lake build} checks everything and prints the axioms. The file \lean{TrianglesChallenge.lean} repeats the statements without proofs, for Comparator; its \texttt{sorry} warnings are expected. The README lists further checks. A short program, \lean{paper/figures.py}, draws Figures 1 to~5 and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
 
-\textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{13} only from summaries.
+\textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{15} only from~\cite{13}.
 
-\textbf{Changes in version 5.} Section~4 with Theorem~7 is new. It answers the question of version~4 whether one triangle of each side and finitely many further ones can tile the plane. The README lists the changes in earlier versions.
+\textbf{Changes in version 6.} We have now read Kenyon's paper~\cite{13}. Section~4 credits the graph, the harmonic height and the relation between energy and area to him. The results and proofs are the same as in version~5, which added Section~4 with Theorem~7. The README lists the changes in earlier versions.
 
-\enlargethispage{2\baselineskip}
 \setlength{\bibwidth}{2.1em}\references
 \bibentry{1}{Frederick V. Henle and James M. Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
 \bibentry{2}{J\'anos Pach and G\'abor Tardos. \href{https://arxiv.org/abs/1805.08840}{\emph{Tiling the plane with equilateral triangles}}. arXiv:1805.08840.}
@@ -149,5 +148,6 @@ All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.c
 \bibentry{12}{Clemens Fuchs and Sebastian Heintze. \href{https://arxiv.org/abs/2006.11074}{\emph{On the growth of linear recurrences in function fields}}. Bull.\ Aust.\ Math.\ Soc.\ \textbf{104} (2021), 11--20.}
 \bibentry{13}{Richard Kenyon. \href{https://doi.org/10.1007/BF02780322}{\emph{Tilings and discrete Dirichlet problems}}. Israel J.\ Math.\ \textbf{105} (1998), 61--84.}
 \bibentry{14}{Richard W.~Kenyon and Scott Sheffield. \href{https://arxiv.org/abs/math/0310195}{\emph{Dimers, tilings and trees}}. J.~Combin.\ Theory Ser.~B \textbf{92} (2004), 295--317.}
+\bibentry{15}{R.\,L.~Brooks, C.\,A.\,B.~Smith, A.\,H.~Stone and W.\,T.~Tutte. \emph{Leaky electricity and triangulated triangles}. Philips Research Reports \textbf{30} (1975), 205--219.}
 \provenance{Sinity selected and directed this research project. AI systems found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review is claimed.}
 \end{document}

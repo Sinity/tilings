@@ -40,6 +40,8 @@ A segment with $m+n\ge4$ is of the last kind or contains at least $m+n-4$ triang
 From now on we assume that only finitely many pairs share a side.
 
 \subsection*{Step 2. The lattice}
+The graph in this step and the harmonic height on it are not new. Kenyon~\cite[Section~4]{13} describes them for finite tilings of polygons by trapezoids with horizontal parallel sides, where a triangle counts as a trapezoid. What we add is the shape of the graph far out in our infinite tilings (Lemma~10) and the counts in Steps 3 and~4.
+
 Join horizontal segments that meet in a six-vertex, and contract each of the resulting horizontal lines to a point, a \emph{node}. Draw each triangle as an arc from the node of its horizontal side to the node that contains its opposite corner. This gives a planar graph~$G$ (Figure~7). A horizontal line with $m+n$ triangles on it also contains $m+n$ opposite corners, so its node has degree $2(m+n)$. The faces of $G$ correspond to the other segments; a segment with $m$ and $n$ triangles gives a face with $m+n$ arcs.
 
 \fig{7}{\input{fig-node}}{A horizontal segment with one triangle above it and two below. These three give the arcs that go out (green). Three further triangles have their opposite corners on the segment and give the arcs that come in (brown). Right: the node in~$G$.}
@@ -60,9 +62,9 @@ Let $y(p)$ be the height of the node $p$, and for an arc from $p$ to $p+\epsilon
 \[ a_j(p)=\tfrac{2}{\sqrt3}\,\bigl(y(p+\epsilon_j)-y(p)\bigr). \]
 So $|a_j(p)|$ is the side of the triangle, and $a_j(p)>0$ if it points up. A horizontal segment has one triangle on one side and two on the other. This says $a_0+a_1+a_2=0$, or
 \begin{equation}\label{harm}y(p)=\tfrac13\bigl(y(p+\epsilon_0)+y(p+\epsilon_1)+y(p+\epsilon_2)\bigr).\end{equation}
-We call such functions \emph{harmonic}. Pach and Tardos~\cite{2} and Richter and Wirth~\cite{3} use this property in the case without shared sides. Let $X(p,j)$ be the horizontal coordinate of the opposite corner of the triangle $(p,j)$, which is also that of the middle of its horizontal side. In Figure~7 one reads off, with indices modulo~$3$,
+We call such functions \emph{harmonic}. This is a case of~\cite[Lemma~2]{13}. Pach and Tardos~\cite{2} and Richter and Wirth~\cite{3} use the property in the case without shared sides. Let $X(p,j)$ be the horizontal coordinate of the opposite corner of the triangle $(p,j)$, which is also that of the middle of its horizontal side. In Figure~7 one reads off, with indices modulo~$3$,
 \begin{equation}\label{cr}X(p,j+1)-X(p,j)=\tfrac12a_{j+2}(p),\end{equation}
-and the arc that enters $p$ between the arcs $j$ and $j+1$ has the coordinate $X(p,j+1)+\frac12a_{j+1}(p)$. These are discrete Cauchy--Riemann equations.
+and the arc that enters $p$ between the arcs $j$ and $j+1$ has the coordinate $X(p,j+1)+\frac12a_{j+1}(p)$. These are discrete Cauchy--Riemann equations. They say that the triangles at a node lie side by side, which is also how Kenyon~\cite[Section~5]{13} builds a tiling from a harmonic function.
 
 \subsection*{Step 3. The cylinder}
 Let $k=0$. Then $y$ is a function on one half of $\Lambda/\mathbb Zu$, where $\Lambda$ is the triangular lattice and $u\ne0$ a vector in it. This group is $\mathbb Z\times T$ with $T$ finite. Let $v$ generate~$\mathbb Z$. We decompose $y$ into Fourier components along~$T$. By~\eqref{harm} each of them satisfies a linear recurrence in the direction~$v$, with characteristic equation
@@ -111,6 +113,7 @@ Now let $g(p)=h(p+\epsilon_j)-h(p)$, which is harmonic too, and let $d$ be the d
 \[ \xi(p+\epsilon_j)-\xi(p)=\delta_j+O(R/r^2),\qquad \delta_j=\bigl(\tfrac12(a_{j+1}-a_{j+2}),\ \tfrac{\sqrt3}2a_j\bigr). \]
 As $a_0+a_1+a_2=0$, the vectors $\delta_0,\delta_1,\delta_2$ have the same length and make angles of $120^\circ$. So for every unit vector $\nu$
 \[ \sum_j(\delta_j\cdot\nu)^2=\tfrac34\sum_ja_j^2=\sqrt3\,\cdot\text{(area of the three triangles $(p,j)$)}. \]
+For vertical~$\nu$ this is Kenyon's identity between the energy of the height and the area~\cite[Section~9]{13}, and it holds for each triangle separately.
 
 \emph{Energy.} Let $U(p)=\log|\xi(p)|$. Its derivative in the plane has length $1/|\xi|$. So for $p$ at distance $r$ the sum $\sum_j(U(p+\epsilon_j)-U(p))^2$ is $\sqrt3$ times the area of the three triangles divided by $|\xi(p)|^2$, up to an error $O(r^{-3})$. There are $O(r)$ nodes at distance about $r$, so the errors have a finite sum. Fix a large $r_1$, let $r_2>r_1$, and put $\ell=\log R^+(r_2)$. The triangles between $r_1$ and $r_2$ are disjoint, and they lie in a ring whose radii have a quotient of at most $Ce^\ell$. So the sum over all arcs between $r_1$ and $r_2$ is
 \[ \sum\,(\Delta U)^2\ \le\ \sqrt3\cdot2\pi\,\ell+C . \]

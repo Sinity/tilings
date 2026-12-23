@@ -45,7 +45,9 @@ Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](htt
 
 ## Changes
 
-Diderot has version 5 of the paper. On Hexagon version 4 appears first and version 5 after it.
+Diderot has version 6 of the paper. On Hexagon version 4 appears first and version 6 after it.
+
+Version 6 (23 December 2026): Section 4 credits the graph of a tiling, its harmonic height and the relation between energy and area to Kenyon, whose paper we had known only from summaries. The results and proofs are the same.
 
 Version 5 (23 December 2026): new Section 4. One triangle of each side 1, 2, 3, … and finitely many further ones never tile the plane. More generally, if every side is used and none more than M times, infinitely many sides are repeated. Written proof, not in Lean.
 

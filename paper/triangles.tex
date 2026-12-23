@@ -3,10 +3,10 @@
 \hypersetup{pdftitle={Every triangle twice},pdfsubject={Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...},
   pdfkeywords={equilateral triangles, tilings of the plane, squared squares, Lean}}
 \newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
-\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 2}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 3}\paperdate{23 December 2026}
 \footlinks{\hyperref[sec:2]{The construction}\slashsep\hyperref[sec:5]{What is verified}}
 \begin{document}
-\papertitle{Every triangle twice}{Research directed by Sinity. AI systems developed the proofs, code and exposition.}
+\papertitle{Every triangle twice}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
 
 The plane can be tiled with exactly one square of each side $1,2,3,\dots$. Henle and Henle proved this in 2008~\cite{1}. For equilateral triangles the same is impossible: in every tiling of the plane by equilateral triangles with
 integer sides, some side occurs at least twice. This follows from theorems of Pach and Tardos~\cite{2} and of Richter and Wirth~\cite{3}. So how many copies are needed? We show that two of each side are enough, and that many sides need only one.
@@ -101,7 +101,7 @@ Richter and Wirth~\cite{3} found such results independently, probably slightly e
 
 \textbf{Finite tilings.} Tutte~\cite{7} studied dissections of an equilateral triangle into equilateral triangles. He proved that the parts cannot all have different sides.
 
-\textbf{What we do not know.} Some side must occur twice. How many sides must? We have no lower bound beyond one, and no tiling in which only finitely many sides occur twice. We also do not know whether the sides that occur once can have positive lower density.
+\textbf{What we do not know.} Suppose that every side $1,2,3,\dots$ is used. Then some side must occur more than once. How many sides must? We have no lower bound beyond one, and no such tiling in which only finitely many sides occur more than once. If sides may be missing, there is one: the well-known spiral of triangles whose sides are the Padovan numbers $1,1,1,2,2,3,4,5,7,9,12,\dots$~\cite{9} covers the plane, and only the sides $1$ and $2$ are repeated. We also do not know whether the sides that occur once can have positive lower density.
 
 In a few web searches we found no earlier tiling of the plane by equilateral triangles that uses each integer side a prescribed number of times. Such a search cannot prove that there is none.
 
@@ -121,12 +121,15 @@ All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.c
 
 \textbf{Not in Lean.} That the sides $1,2,3,\dots$ cannot all occur exactly once is a theorem of~\cite{2} and~\cite{3}. We only quote it. The remark in Section~1 on triangles of other shapes is not in Lean either.
 
-\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/triangle-tilings}{github.com/Sinity/triangle-tilings}. Four files on tilings by squares are copied from the repository of~\cite{8}. \texttt{lake build} checks everything and prints the axioms. The file \lean{TrianglesChallenge.lean} repeats the statements without proofs, for Comparator; its \texttt{sorry} warnings are expected. Comparator and independent proof checkers other than Lean's own kernel have not been run yet for this version. A short program, \lean{paper/figures.py}, draws the figures and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
+\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/triangle-tilings}{github.com/Sinity/triangle-tilings}. Four files on tilings by squares are copied from the repository of~\cite{8}. \texttt{lake build} checks everything and prints the axioms. The file \lean{TrianglesChallenge.lean} repeats the statements without proofs, for Comparator; its \texttt{sorry} warnings are expected. The README lists further checks. A short program, \lean{paper/figures.py}, draws the figures and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
 
 \textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2} and~\cite{3}.
 
-\textbf{Changes in version 2.} Theorems 3 and~4 and Lemma~6 are now verified in Lean; in version~1 they had written proofs only. Theorem~4 now has the bound $N/69$ for infinitely many~$N$, where version~1 had upper density greater than $1/70$. The proofs of Theorem~3 and Lemma~6 now rest on the theorem on multiplicities in~\cite{8}, and the factors in the proof of Theorem~4 are chosen explicitly.
+\textbf{Changes in version 3.} The question above about finitely many repeated sides now has the condition that every side is used, and the spiral is mentioned.
 
+\textbf{Changes in version 2.} Theorems 3 and~4 and Lemma~6 are now verified in Lean, and Theorem~4 has the bound $N/69$ for infinitely many~$N$.
+
+\enlargethispage{2\baselineskip}
 \references
 \bibentry{1}{Frederick V. Henle and James M. Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
 \bibentry{2}{J\'anos Pach and G\'abor Tardos. \href{https://arxiv.org/abs/1805.08840}{\emph{Tiling the plane with equilateral triangles}}. arXiv:1805.08840.}
@@ -136,5 +139,6 @@ All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.c
 \bibentry{6}{Karl Scherer. \emph{The impossibility of a tesselation of the plane into equilateral triangles whose sidelengths are mutually different, one of them being minimal}. Elem.\ Math.\ \textbf{38} (1983), 1--4.}
 \bibentry{7}{W.\,T.~Tutte. \emph{The dissection of equilateral triangles into equilateral triangles}. Proc.\ Cambridge Philos.\ Soc.\ \textbf{44} (1948), 463--482.}
 \bibentry{8}{Sinity. \href{https://github.com/Sinity/more-square-tilings}{\emph{More tilings by different squares}}. \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348} (2026), with Lean proof.}
+\bibentry{9}{Ian Stewart. \href{https://doi.org/10.1038/scientificamerican0696-102}{\emph{Tales of a neglected number}}. Scientific American \textbf{274}, no.~6 (June 1996), 102--103.}
 \provenance{Sinity selected and directed this research project. AI systems found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review is claimed.}
 \end{document}

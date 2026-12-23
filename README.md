@@ -43,6 +43,8 @@ Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](htt
 
 ## Changes
 
+Version 3 (23 December 2026): the open question whether only finitely many sides need to be repeated now has the condition that every side is used. Without it the spiral of triangles with the Padovan numbers as sides is an example.
+
 Version 2 (23 December 2026): Theorems 3 and 4 and Lemma 6 are now verified in Lean; version 1 had written proofs only. Theorem 4 now has the bound *N*/69 for infinitely many *N*, where version 1 had upper density greater than 1/70.
 
 ## Related projects

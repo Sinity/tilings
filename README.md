@@ -43,7 +43,9 @@ Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](htt
 
 ## Changes
 
-Diderot has version 3 of the paper, Hexagon version 2 until version 3 appears there.
+Diderot has version 4 of the paper, Hexagon version 2 until version 4 appears there.
+
+Version 4 (23 December 2026): the open question is corrected. One triangle of each side 2, 3, 4, … and infinitely many of side 1 tile the plane, so a single repeated side is enough if it may occur infinitely often. The question is now whether one triangle of each side 1, 2, 3, … and finitely many further ones can tile the plane.
 
 Version 3 (23 December 2026): the open question whether only finitely many sides need to be repeated now has the condition that every side is used. Without it the spiral of triangles with the Padovan numbers as sides is an example.
 

@@ -3,7 +3,7 @@
 \hypersetup{pdftitle={Every triangle twice},pdfsubject={Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...},
   pdfkeywords={equilateral triangles, tilings of the plane, squared squares, Lean}}
 \newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
-\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 3}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 4}\paperdate{23 December 2026}
 \footlinks{\hyperref[sec:2]{The construction}\slashsep\hyperref[sec:5]{What is verified}}
 \begin{document}
 \papertitle{Every triangle twice}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
@@ -101,7 +101,7 @@ Richter and Wirth~\cite{3} found such results independently, probably slightly e
 
 \textbf{Finite tilings.} Tutte~\cite{7} studied dissections of an equilateral triangle into equilateral triangles. He proved that the parts cannot all have different sides.
 
-\textbf{What we do not know.} Suppose that every side $1,2,3,\dots$ is used. Then some side must occur more than once. How many sides must? We have no lower bound beyond one, and no such tiling in which only finitely many sides occur more than once. If sides may be missing, there is one: the well-known spiral of triangles whose sides are the Padovan numbers $1,1,1,2,2,3,4,5,7,9,12,\dots$~\cite{9} covers the plane, and only the sides $1$ and $2$ are repeated. We also do not know whether the sides that occur once can have positive lower density.
+\textbf{Questions.} Suppose that every side $1,2,3,\dots$ is used. Then some side must occur more than once. One repeated side is enough if it may occur infinitely often: put one triangle of each side $2,3,4,\dots$ into the triangular grid, without overlap, and fill the rest with triangles of side~$1$. So we ask: can one triangle of each side $1,2,3,\dots$, together with finitely many further ones of any integer sides, tile the plane? We know no such tiling. If sides may be missing, finitely many repeated triangles are enough: the well-known spiral of triangles whose sides are the Padovan numbers $1,1,1,2,2,3,4,5,7,9,12,\dots$~\cite{9} covers the plane, and only the sides $1$ and $2$ are repeated. We also do not know whether the sides that occur once can have positive lower density.
 
 In a few web searches we found no earlier tiling of the plane by equilateral triangles that uses each integer side a prescribed number of times. Such a search cannot prove that there is none.
 
@@ -125,9 +125,7 @@ All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.c
 
 \textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2} and~\cite{3}.
 
-\textbf{Changes in version 3.} The question above about finitely many repeated sides now has the condition that every side is used, and the spiral is mentioned.
-
-\textbf{Changes in version 2.} Theorems 3 and~4 and Lemma~6 are now verified in Lean, and Theorem~4 has the bound $N/69$ for infinitely many~$N$.
+\textbf{Changes in version 4.} The open question in Section~4 now asks about finitely many further triangles. Version~3 asked whether finitely many repeated sides are enough, and said that we know no example; the one with infinitely many triangles of side~$1$ is easy. The README lists the changes in earlier versions.
 
 \enlargethispage{2\baselineskip}
 \references

@@ -1,6 +1,6 @@
 # Every triangle twice
 
-[Paper (PDF)](paper/triangles.pdf) · [Statements: `TrianglesCheck.lean`](TrianglesCheck.lean) · [Proof](Triangles/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/119635da-1500-4c2f-8ab8-eff566b871fc)
+[Paper (PDF)](paper/triangles.pdf) · [Statements: `TrianglesCheck.lean`](TrianglesCheck.lean) · [Proof](Triangles/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/293cb4cb-16a7-4544-8ee2-a18e83e46808)
 
 The plane can be tiled with exactly one square of each side 1, 2, 3, … For equilateral triangles this is impossible: some side must occur at least twice, by theorems of [Pach and Tardos](https://arxiv.org/abs/1805.08840) and of Richter and Wirth. Two copies are enough, and many sides need only one.
 
@@ -42,6 +42,8 @@ Lean and Mathlib are pinned at 4.37.1. The project [One square of each size](htt
 `python3 paper/figures.py` draws the figures and checks Figures 1 and 2 and the rectangle in Figure 5 in exact arithmetic. To build the paper, run `pdflatex triangles.tex` twice in `paper/`.
 
 ## Changes
+
+Diderot has version 3 of the paper, Hexagon version 2 until version 3 appears there.
 
 Version 3 (23 December 2026): the open question whether only finitely many sides need to be repeated now has the condition that every side is used. Without it the spiral of triangles with the Padovan numbers as sides is an example.
 

@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Every triangle twice"
+  description: >-
+    Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...,
+    each pointing up or down. There is a tiling in which every side occurs
+    exactly twice, once pointing up and once pointing down. There is one in
+    which infinitely many sides occur exactly once and all others exactly
+    twice, and for every m one in which only the side m occurs exactly once.
+    There is also one in which every side occurs once or twice and, for
+    infinitely many N, at least N/69 of the sides 1, ..., N occur once. The
+    last uses a theorem on squares: if for infinitely many N at most
+    N^0.97/2 of the numbers 1, ..., N lie in a set Z, the plane can be tiled
+    with one square of each side outside Z. The tilings come from tilings by
+    squares, sheared and cut along diagonals.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+related_formalizations:
+  - id: "https://github.com/Sinity/triangle-tilings/tree/c86f57261ca3ac1f8da15c2239e13bd7ba8556e0"
+    relationship: supersedes
+    note: "The repository this formalization had before."
+  - id: "https://github.com/Sinity/one-square-of-each-size/tree/4ca69b31ede5c2c40e9b48232fd7faf64e66ef3f"
+    relationship: builds-on
+    note: "SquareTilings/, now in this repository: tilings of the plane by one square of each side, and the filling lemma."
+  - id: "https://github.com/Sinity/more-square-tilings/tree/256044389d5d651b97804f9e4d0a279200d6856a"
+    relationship: builds-on
+    note: "MoreTilings/, now in this repository: tilings by squares with prescribed multiplicities."
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C20", "05B45", "68V15"]
+sources:
+  - title: "Every triangle twice"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.06327"
+    note: "The paper of this project, also in this folder. comparator.json has its Theorems 1 to 4 and Lemma 6, comparator-repeats.json its Theorem 7."
+  - title: "Squaring the plane"
+    authors: ["Frederick V. Henle", "James M. Henle"]
+    type: paper
+    relationship: background
+    id: "https://www.squaring.net/sq/stp/stp.pdf"
+    note: "First tiling of the plane with one square of each side."
+  - title: "Tiling the plane with equilateral triangles"
+    authors: ["János Pach", "Gábor Tardos"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/1805.08840"
+    note: "Shows, as do Richter and Wirth, that the sides cannot all be different. Quoted, not formalized."
+  - title: "Tilings of convex sets by mutually incongruent equilateral triangles contain arbitrarily small tiles"
+    authors: ["Christian Richter", "Melchior Wirth"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/1711.08903"
+    note: "Shows, as do Pach and Tardos, that the sides cannot all be different. Quoted, not formalized."
+status:
+  scope: >-
+    The six statements in comparator.json: Theorems 1 to 4 and Lemma 6 of the
+    paper, and that the triangles are equilateral. Lean's kernel and NanoDa
+    accepted them through Comparator. Theorem 7 (if every side occurs and none
+    more than M times, infinitely many sides are repeated) has a list of its
+    own, comparator-repeats.json, with three statements. It is proved in Lean
+    with the same three axioms. Comparator found its statements identical, and
+    NanoDa accepted the exported proof. The replay in Lean's own kernel
+    through Comparator ran out of memory at over 16 GB and is not claimed. Not covered: the
+    theorems of Pach and Tardos and of Richter and Wirth.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Fable 5.2", "Anthropic Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents found the arguments, wrote the programs, the Lean proofs
+        and the paper, and checked each other's work. Fable 5.2 wrote the Lean
+        proof of Theorem 7.
+      prompting_notes: "Find out how often each side must occur in a tiling of the plane by equilateral triangles of all integer sides, and formalize the proofs."
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: "Sinity directed the project."
+fidelity:
+  divergences: >-
+    A triangle is the convex hull of its three corners in the complex plane.
+    Two families of triangles, pointing up and pointing down, are indexed by
+    their sides; they cover the plane and the interiors of any two triangles
+    are disjoint. In Lemma 6 a square is given by the unit cells in it.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "TrianglesCheck"
+  statements:
+    - source: "paper, definition of the triangles, equilateral with side n"
+      lean: "TrianglesCheck.equilateral"
+      module: "Check.Triangles"
+      status: proved
+    - source: "paper, Theorem 1"
+      lean: "TrianglesCheck.every_side_twice"
+      module: "Check.Triangles"
+      status: proved
+    - source: "paper, Theorem 2"
+      lean: "TrianglesCheck.infinitely_many_sides_once"
+      module: "Check.Triangles"
+      status: proved
+    - source: "paper, Theorem 3"
+      lean: "TrianglesCheck.any_side_once"
+      module: "Check.Triangles"
+      status: proved
+    - source: "paper, Theorem 4"
+      lean: "TrianglesCheck.positive_upper_density"
+      module: "Check.Triangles"
+      status: proved
+    - source: "paper, Lemma 6"
+      lean: "TrianglesCheck.squares_with_missing_sides"
+      module: "Check.Triangles"
+      status: proved
+acknowledgements: "Frederick and James Henle, Stuart Anderson's squaring.net, the Left to Solve contributors, and the Lean and Mathlib communities."

@@ -18,6 +18,12 @@ classification:
   arxiv: ["math.CO", "math.MG"]
   msc2020: ["52C20", "05B45"]
 sources:
+  - title: "Consecutive squares in disjoint rectangles"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.05604"
+    note: "The paper of this project; also papers/consecutive-squares/consecutive-squares.pdf."
   - title: "Tiling rectangles using all squares of sides 1, 2, 3, ..., n"
     authors: ["Bernardo Recamán Santos"]
     type: "web discussion"

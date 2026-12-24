@@ -56,6 +56,12 @@ classification:
   arxiv: ["math.CO", "math.MG"]
   msc2020: ["52C20", "05B45", "11A05", "68V15"]
 sources:
+  - title: "Odd tiles and the gcd of a perfect squared square"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.05700"
+    note: "Called \"paper\" in the alignment below; also papers/tile-gcd/tile-gcd.pdf. The theorem numbers are those of version 8. Two entries name a weaker bound of an earlier version: version 5 is https://hexagonmath.org/2612.05700v4, and version 6 appeared on Diderot only."
   - title: "The dissection of rectangles into squares"
     authors: ["R. L. Brooks", "C. A. B. Smith", "A. H. Stone", "W. T. Tutte"]
     type: paper

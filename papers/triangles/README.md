@@ -1,21 +1,23 @@
 # Every triangle twice
 
-[Paper (PDF)](triangles.pdf) · [Statements](../../Check/Triangles.lean) · [Proof](../../Triangles/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/02f22363-e239-4d5f-9160-03c5624df682)
+[Paper (PDF)](triangles.pdf) · Statements: [Theorems 1 to 4](../../Check/Triangles.lean), [Theorem 7](../../Check/TriangleRepeats.lean) · Proofs: [Theorems 1 to 4](../../Triangles/), [Theorem 7](../../Repeats/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/02f22363-e239-4d5f-9160-03c5624df682)
 
 The plane can be tiled with exactly one square of each side 1, 2, 3, … For equilateral triangles this is impossible: some side must occur at least twice, by theorems of [Pach and Tardos](https://arxiv.org/abs/1805.08840) and of Richter and Wirth. Two copies are enough, and many sides need only one.
 
-Four theorems about tilings with sides 1, 2, 3, …, verified in Lean 4 with Mathlib:
+Five theorems about tilings with sides 1, 2, 3, … are verified in Lean 4 with Mathlib. Four of them construct tilings:
 
 1. The plane can be tiled so that every side occurs exactly twice, once pointing up and once pointing down.
 2. The plane can be tiled so that infinitely many sides occur exactly once and all others exactly twice.
 3. For every *m* ≥ 1 the plane can be tiled so that the side *m* occurs exactly once and all others exactly twice.
 4. The plane can be tiled so that every side occurs once or twice, and for infinitely many *N* at least *N*/69 of the sides 1, …, *N* occur once.
 
-A fifth result (Theorem 7 of the paper) has a written proof and is not in Lean: if every side is used, and none more than M times, then infinitely many pairs of triangles share a side, so infinitely many sides are repeated.
+The fifth (Theorem 7 of the paper) says what no tiling can do. If every side is used, and none more than *M* times, then infinitely many pairs of triangles share a whole side, so infinitely many sides are repeated. In particular, one triangle of each side and finitely many further ones never tile the plane. More generally, if no side is used more than *M* times and only finitely many pairs share a side, then the sides that occur have density zero. (The PDF, version 6, was written before the Lean proof and still says that this theorem is not in Lean.)
 
-The fourth uses a theorem about squares, which is also verified (Lemma 6 of the paper): if for infinitely many *N* at most *N*^0.97 / 2 of the numbers 1, …, *N* lie in a set *Z*, then the plane can be tiled with one square of each side outside *Z*.
+Theorem 4 uses a theorem about squares, which is also verified (Lemma 6 of the paper): if for infinitely many *N* at most *N*^0.97 / 2 of the numbers 1, …, *N* lie in a set *Z*, then the plane can be tiled with one square of each side outside *Z*.
 
-[`Check/Triangles.lean`](../../Check/Triangles.lean) states them in plain terms: a triangle is the convex hull of its three corners in `ℂ`, the triangles cover the plane, and the interiors of any two of them are disjoint. It also prints the axioms (`propext`, `Classical.choice`, `Quot.sound`). That some side must occur at least twice is quoted from the literature and is not in Lean.
+[`Check/Triangles.lean`](../../Check/Triangles.lean) and, for Theorem 7, [`Check/TriangleRepeats.lean`](../../Check/TriangleRepeats.lean) state them in plain terms: a triangle is the convex hull of its three corners in `ℂ`, the triangles cover the plane, and the interiors of any two of them are disjoint. As in the paper, every triangle points up or down. Both files also print the axioms (`propext`, `Classical.choice`, `Quot.sound`). `Check/TriangleRepeats.lean` also contains Lemma 9 of the paper, stated with definitions from the proof.
+
+Theorem 7 with *M* = 1 shows that the sides 1, 2, 3, … cannot all occur exactly once. The theorems of Pach and Tardos and of Richter and Wirth say more, since they do not need every side to occur; these are quoted and are not in Lean.
 
 ## Proof
 
@@ -29,6 +31,7 @@ The fourth uses a theorem about squares, which is also verified (Lemma 6 of the 
 - `Triangles/Factors.lean`: a choice of the factors c, for which many sides occur once but few squares are missing at some scales.
 - `Triangles/Missing.lean`, `Triangles/Density.lean`: the squares with missing sides, and the fourth theorem.
 - `MoreTilings/`: tilings by squares with prescribed multiplicities, from [More tilings by different squares](../earlier/more-tilings/).
+- `Repeats/`: Theorem 7. If only finitely many pairs share a side, then almost all segments have one triangle on one side and two on the other (`Descent.lean`, `Segments.lean`). So far out the triangles are arranged like a triangular lattice on a cylinder or contain a half-plane of it (`Orbits.lean`). On a cylinder the sides satisfy a linear recurrence and have density zero (`Cylinder.lean`, `Sparse.lean`). The bound *M* excludes the half-plane (`NoHalf.lean`): there the sides would be given by polynomials. For degree at most 2 too many triangles have small sides, and for higher degree the triangles would overlap. This last part differs from the proof in the paper, which uses extremal length (Lemma 14); Lemma 10 is not needed.
 
 ## Checking it
 
@@ -36,16 +39,21 @@ In the main folder of the repository:
 
 ```sh
 lake exe cache get
-lake build Check.Triangles   # prints the axiom report
+lake build Check.Triangles Check.TriangleRepeats   # prints the axiom reports
 export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
 lake comparator --config papers/triangles/comparator.json
+lake comparator --config papers/triangles/comparator-repeats.json   # Theorem 7
 ```
 
-Lean and Mathlib are pinned at 4.37.1. The Lean files of [One square of each size](../one-square-of-each-size/) supply the tilings by squares. Comparator accepted the six theorems of `Check/Triangles.lean` here with Lean's kernel and NanoDa (8 minutes, 4.1 GiB). In the repository this paper had before, the build after Mathlib took about 3 minutes and 4 GB of memory on our machine. We built it from a fresh clone there, and three further checks accepted all six theorems. Comparator compared the statements with [`Challenge/Triangles.lean`](../../Challenge/Triangles.lean) and checked the proofs with Lean's own kernel. The independent checkers NanoDa and con-ron checked the exported proofs. Only the three standard axioms occur. All of this ran on our own machine. That file contains the same statements without proofs; its six `sorry` warnings are expected.
+Lean and Mathlib are pinned at 4.37.1. The Lean files of [One square of each size](../one-square-of-each-size/) supply the tilings by squares. Comparator accepted the six theorems of `Check/Triangles.lean` here with Lean's kernel and NanoDa (8 minutes, 4.1 GiB). In the repository this paper had before, the build after Mathlib took about 3 minutes and 4 GB of memory on our machine. We built it from a fresh clone there, and three further checks accepted the six theorems of `Check/Triangles.lean`. Comparator compared the statements with [`Challenge/Triangles.lean`](../../Challenge/Triangles.lean) and checked the proofs with Lean's own kernel. The independent checkers NanoDa and con-ron checked the exported proofs. Only the three standard axioms occur. All of this ran on our own machine. That file contains the same statements without proofs; its six `sorry` warnings are expected.
+
+Theorem 7 was added in this repository. [`Challenge/TriangleRepeats.lean`](../../Challenge/TriangleRepeats.lean) has its three statements without proofs, with three expected `sorry` warnings. @REPEATS-CHECKED@
 
 `python3 figures.py` draws Figures 1 to 5 and checks Figures 1 and 2 and the rectangle in Figure 5 in exact arithmetic. To build the paper, run `pdflatex triangles.tex` twice in this folder.
 
 ## Changes
+
+24 December 2026: Theorem 7 and Lemma 9 are now verified in Lean. The paper is still version 6.
 
 Version 6 (23 December 2026): Section 4 credits the graph of a tiling, its harmonic height and the relation between energy and area to Kenyon, whose paper we had known only from summaries. The results and proofs are the same.
 

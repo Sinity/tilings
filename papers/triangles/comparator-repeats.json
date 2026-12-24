@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.TriangleRepeats",
+  "solution_module": "Check.TriangleRepeats",
+  "theorem_names": [
+    "RepeatsCheck.density_zero",
+    "RepeatsCheck.infinitely_many_shared_sides",
+    "RepeatsCheck.infinitely_many_repeated_sides"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -43,6 +43,9 @@ name = "ConnectedSquares"
 name = "Triangles"
 
 [[lean_lib]]
+name = "Repeats"
+
+[[lean_lib]]
 name = "SquareParity"
 
 [[lean_lib]]

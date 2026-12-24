@@ -10,7 +10,7 @@ The numbers are side lengths. Left: Duijvestijn's square 110A of side 110 has gc
 
 The reason is a bound for each prime. In a *primitive* perfect squared square (sides with gcd 1), at least eight sides are odd, and at least nine if the side of the board is odd. For the prime 3, at least nine sides are not divisible by 3 if 3 divides the side of the board, and at least ten otherwise. These four bounds are sharp. For every prime from 5 on, at least **ten** sides are not divisible by it, and at least ten are not divisible by 4. So nine deletions never multiply the gcd by 4.
 
-Published at [Hexagon 2612.05700](https://hexagonmath.org/2612.05700) · [Diderot](https://projectdiderot.com/papers/440fd749-a427-4932-bca9-ed2a23ce13b7) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&version=2). New in version 8:
+Published at [Hexagon 2612.05700](https://hexagonmath.org/2612.05700) · [Diderot](https://projectdiderot.com/papers/7ed359ec-ebd9-4dba-894c-0181a8d3fdd5) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&version=2). New in version 8:
 
 - The least number of sides not divisible by 4 is eleven, and twelve if 4 divides the side of the board. For 5 it is twelve, and fourteen if 5 divides the side of the board. For 7 it is thirteen, and fourteen or fifteen if 7 divides the side.
 - For every prime from 11 on at least 13 sides are not divisible by it, from 13 on at least 14, from 17 on at least 15.

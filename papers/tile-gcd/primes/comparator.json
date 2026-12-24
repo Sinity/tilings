@@ -1,0 +1,27 @@
+{
+  "challenge_module": "TilePrimesChallenge",
+  "solution_module": "TilePrimesCheck",
+  "theorem_names": [
+    "TileGcd.corner_law",
+    "TileGcd.ten_nonmult_four_square",
+    "TileGcd.delete_nine_not_four",
+    "TileGcd.Packed.rigid",
+    "TileGcd.Repeated.modulus_bound_rect",
+    "TileGcd.Repeated.prime_le_rect",
+    "TileGcd.Repeated.delete_factor_le_rect",
+    "TileGcd.exists_square",
+    "TileGcd.squareCounts_eq",
+    "TileGcd.least_nonmult",
+    "TileGcd.least_nonmult_four",
+    "TileGcd.Witness.twelve_four_rect",
+    "TileGcd.Witness.twelve_four_square",
+    "TileGcd.Witness.nine_odd_order"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

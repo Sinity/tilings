@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Odd tiles and the gcd of a perfect squared square: additions of version 7"
+  description: >-
+    Squares with integer sides tile a rectangle. In a square tiled by at least
+    two different squares whose sides have gcd one, at least ten sides are not
+    divisible by 4, and deleting at most nine tiles never multiplies the gcd by
+    a multiple of 4. If equal tiles are allowed, m divides a side of the
+    rectangle or of a tile, and k tiles have a side not divisible by m, then m
+    divides D times the gcd for some positive D <= binom(k, k/2); so a prime m
+    that does not divide all sides is at most binom(k, k/2), and deleting d
+    tiles, not all, multiplies the gcd by at most binom(d, d/2). The proof uses
+    a rigidity lemma for real coordinates: if the lines of a tiling move so
+    that all tiles stay squares, the motion is a change of scale. For
+    tilings by at least two different squares with gcd one, the least number
+    of sides not divisible by m is the same for squares with side divisible by
+    m and for rectangles with both sides divisible by m; for m = 4 it is ten,
+    eleven or twelve, by an explicit 1040 x 1048 rectangle.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+related_formalizations:
+  - id: "https://github.com/Sinity/tile-gcd/tree/c057ae03dfe808552aff7c0f1e6785ae51e6efd3"
+    relationship: builds-on
+    note: "The main project of this repository, as of version 6: the definitions, the area bound for real squares, the bound ten for rectangles with both sides divisible by 4, and lemmas on determinants."
+  - id: "https://github.com/Sinity/one-square-of-each-size/tree/f3f7e6351e2f9066914ca2413ea370ba90a2138c"
+    relationship: builds-on
+    note: "The filling lemma SquareTilings.avoiding, used for least_nonmult."
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C20", "05B45", "11A05", "68V15"]
+sources:
+  - title: "Odd tiles and the gcd of a perfect squared square"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.05700"
+    note: "Version 7."
+status:
+  scope: >-
+    The 14 theorems listed in comparator.json, without hypotheses beyond those
+    stated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Fable 5.2", "Anthropic Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents found the arguments, checked the written proofs in a
+        separate session, and wrote the Lean proofs. The Lean kernel and NanoDa
+        accepted the 14 statements through Comparator.
+      prompting_notes: "Formalize the new theorems of version 7 with the definitions of the earlier versions."
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: >-
+    Sinity directed the project.
+fidelity:
+  divergences: >-
+    The determinant in Theorem 8.1 is bounded by splitting each row into its two
+    parts instead of Laplace expansion. In Theorem 7.4 the new tiles differ from
+    the old ones because the filling lemma avoids the old sides, not because
+    they are larger. Theorem 8.1 is stated for every m, not only m >= 2.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "TileGcd"
+  statements:
+    - source: "paper, Lemma 4.4"
+      lean: "TileGcd.corner_law"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 4.5 and Theorem 1.2(d)"
+      lean: "TileGcd.ten_nonmult_four_square"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 1.3(b)"
+      lean: "TileGcd.delete_nine_not_four"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Lemma 8.2"
+      lean: "TileGcd.Packed.rigid"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 8.1(a)"
+      lean: "TileGcd.Repeated.modulus_bound_rect"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 8.1(b)"
+      lean: "TileGcd.Repeated.prime_le_rect"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 8.1(c)"
+      lean: "TileGcd.Repeated.delete_factor_le_rect"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 7.4, proof"
+      lean: "TileGcd.exists_square"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 7.4, proof"
+      lean: "TileGcd.squareCounts_eq"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 7.4"
+      lean: "TileGcd.least_nonmult"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Section 7, example after Theorem 7.4"
+      lean: "TileGcd.least_nonmult_four"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Section 7, example after Theorem 7.4"
+      lean: "TileGcd.Witness.twelve_four_rect"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Section 7, example after Theorem 7.4"
+      lean: "TileGcd.Witness.twelve_four_square"
+      module: "TilePrimesCheck"
+      status: proved
+    - source: "paper, Theorem 1.4(b)"
+      lean: "TileGcd.Witness.nine_odd_order"
+      module: "TilePrimesCheck"
+      status: proved
+acknowledgements: "The Lean and Mathlib communities."

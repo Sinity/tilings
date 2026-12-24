@@ -1,8 +1,9 @@
 {
   "challenge_module": "Challenge.MoreTilings",
-  "solution_module": "Check.MoreTilings",
+  "solution_module": "Check.RealPositions",
   "theorem_names": [
     "MoreTilingsCheck.theorem_D",
+    "RealCheck.theorem_D_real",
     "MoreTilingsCheck.theorem_M_quarter_planes",
     "MoreTilingsCheck.theorem_M_finitely_many",
     "MoreTilingsCheck.theorem_M_plane",

@@ -91,7 +91,7 @@ status:
     for squares at any real positions. Lemmas 2 and 3 and
     Theorems 3 and 4 with the bounds of version 8 are in
     comparator-strong-filling.json, Theorems 5 to 8 in
-    comparator-more-tilings.json. Not covered: that the model of the two slit
+    comparator-more-tilings.json, Theorem 5 there also for real positions. Not covered: that the model of the two slit
     planes, w above w^2, is the surface obtained by cutting and gluing.
   sorry_count: 0
   sorry_in_definitions: 0

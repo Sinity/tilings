@@ -7,8 +7,10 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.ENat.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
 
-/-! The statements of `Check/MoreTilings.lean` without proofs, for Comparator. -/
+/-! The statements of `Check/MoreTilings.lean` without proofs, and `RealCheck.theorem_D_real` of
+`Check/RealPositions.lean`, for Comparator. -/
 
 /-! ### Definitions, the same as in `MoreTilings/SurfaceStatement.lean` -/
 
@@ -182,3 +184,38 @@ theorem theorem_E (ε : ℝ) (hε : 0 < ε) : ∃ n₀ : ℕ, ∀ n ≥ n₀, �
   sorry
 
 end MoreTilingsCheck
+
+namespace RealCheck
+
+open Set MoreTilingsCheck
+
+/-- The closed square of side `n` with lower left corner `(x n, y n)`. -/
+def square (x y : ℕ → ℝ) (n : ℕ) : Set (ℝ × ℝ) := Icc (x n) (x n + n) ×ˢ Icc (y n) (y n + n)
+
+/-- The union of the closed unit cells with lower left corner `(u, v)`, where `R u v` holds. -/
+def region (R : ℤ → ℤ → Prop) : Set (ℝ × ℝ) :=
+  {p | ∃ u v : ℤ, R u v ∧ p ∈ Icc (u : ℝ) (u + 1) ×ˢ Icc (v : ℝ) (v + 1)}
+
+/-- One closed square of each side in `S` tiles the set `A`: together they are `A`, and their
+interiors are disjoint. All sides are positive. -/
+def SquaresTile (A : Set (ℝ × ℝ)) (S : Set ℕ) : Prop :=
+  0 ∉ S ∧ ∃ x y : ℕ → ℝ, ⋃ n ∈ S, square x y n = A ∧
+    ∀ m ∈ S, ∀ n ∈ S, m ≠ n → Disjoint (interior (square x y m)) (interior (square x y n))
+
+/-- The set `A` enlarged by the factor `c`. -/
+def enlarge (c : ℕ) (A : Set (ℝ × ℝ)) : Set (ℝ × ℝ) :=
+  {p | ∃ q ∈ A, p = ((c : ℝ) * q.1, (c : ℝ) * q.2)}
+
+/-- **Theorem 5 of the paper** (Theorem D). For an infinite region with finitely many edges are
+equivalent: no end is a half-strip; every large scaled copy can be tiled by one square of each side
+`1, 2, 3, …`; some scaled copy can be tiled by squares whose sides are different positive integers.
+The squares may have any real positions. -/
+theorem theorem_D_real (R : ℤ → ℤ → Prop) (hR : FinitelyManyEdges R)
+    (hinf : {p : ℤ × ℤ | R p.1 p.2}.Infinite) :
+    List.TFAE [
+      ¬ HasHalfStripEnd R,
+      ∃ C : ℕ, ∀ c : ℕ, C ≤ c → SquaresTile (enlarge c (region R)) {n | 1 ≤ n},
+      ∃ (c : ℕ) (S : Set ℕ), 1 ≤ c ∧ SquaresTile (enlarge c (region R)) S] := by
+  sorry
+
+end RealCheck

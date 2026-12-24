@@ -170,7 +170,7 @@
 \newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf\#page=16}
 \DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
 \DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
-\field{TILINGS}\shorttitle{One square of each size}\version{Version 8}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{One square of each size}\version{Version 9}\paperdate{24 December 2026}
 \footlinks{\href{\hh}{A question of Henle and Henle}\slashsep\hyperref[sec:9]{What is verified}}
 \newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\cl}[1]{\lceil#1\rceil}
 \newcommand{\eps}{\varepsilon}
@@ -222,7 +222,7 @@ used once is gone. A lemma built on our earlier work does exactly this once the 
 \entry{c}{Can a torus, or the surface of a cube, be tiled by different squares so that the edges of tiles never line up to a line across it? Yes, for all large sizes and all surfaces glued from squares (Theorem~7).}
 \entry{d}{How small can a square be that is tiled by the squares $1,\dots,n$ and some larger ones? For large $n$ its area need only be slightly larger than $1^2+\dots+n^2$ (Theorem~8).}
 
-Lemma~1 and Theorems 1, 2, 5 and~8 have been checked by computer, in the proof assistant Lean. For Theorems 3, 4, 6 and~7 Lean has checked slightly weaker bounds; the bounds given here rest on Lemma~2, which has only a written proof. Labels and Section~9 say what is checked in which form.
+All eight theorems have been checked by computer, in the proof assistant Lean, with the bounds given here. Section~9 says how the formal statements read and what is not in Lean.
 
 \parttitle{1}{From one square to a quarter-plane}
 
@@ -374,18 +374,18 @@ Squared squares are usually found by search, and one takes the small tiles as th
 \subsection*{Filling with a logarithmic loss}
 The idea is a recursion. Cut a rectangle into nine cells. Each cell is divisible by a prime that divides few forbidden sides. Divide the cell by this prime, and fill the smaller rectangle in the same way, until the numbers are so small that Lemma~1 can be used.
 
-\stmt[clay]{LEMMA 2 (FILLING, STRONG FORM)}
+\stmt{LEMMA 2 (FILLING, STRONG FORM)}
 There are constants $N_*$ and $C$ with the following property. Let $N\ge N_*$, let $R_1,\dots,R_k$ be rectangles with integer sides between $N/4$ and $4N$, and let $X$ be a finite set of forbidden side lengths. If
 \begin{equation}\label{many}
  |X|+C\,k\,(\log N)^{8}\ \le\ \frac{N}{C(\log N)^{13}},
 \end{equation}
 then the rectangles can be tiled at once by different squares, with no side in $X$. All sides lie between $N/(C(\log N)^{4})$ and $N/2$, and each rectangle uses at most $C(\log N)^{8}$ squares.
-\handend{written proof, not formalized}
+\leanend{StrongCheck.lemma_2}
 
-\stmt[clay]{LEMMA 3 (ONE RECTANGLE)}
+\stmt{LEMMA 3 (ONE RECTANGLE)}
 There are constants $N_1,A,A'$ and $c>0$ such that, with $D(u)=A(\log u)^{13}$ and $t(u)=A'(\log u)^{8}$, the following holds for all $N\ge N_1$. Let $R$ be a rectangle with integer sides, the shorter equal to $N$
 and the longer at most $(3+\frac1{\log N})N$. Let $|X|\le N/D(N)$. Then $R$ can be tiled by at most $t(N)$ different squares with no side in $X$. All sides lie between $cN/(\log N)^4$ and $N/8$.
-\handend{written proof, not formalized}
+\leanend{StrongCheck.lemma_3}
 
 \pf \emph{Constants.} Let $N_1\ge N_0$ be so large that $\log N_1\ge 13$ and $N^{0.97}-16N^{0.01}\ge\frac12N^{0.97}$ for $N\ge N_1$. Then $u/D(u)$ increases for $u\ge N_1$.
 Choose $N_2$ with $N_2^{0.66}\ge N_1$ and so large that the finitely many statements marked ``large'' below hold for all $N\ge N_2$. Put $A=2N_2^{0.03}$, $A'=16N_2^{0.01}$ and $c=N_2^{-0.005}$.
@@ -420,7 +420,7 @@ In one step the share of forbidden sides grows by a constant factor, and $\log N
 
 \subsection*{Prescribed small tiles}
 \thmbox{THEOREM 3}{There is a constant $C$ with the following property. Let $n\ge1$, let $F$ be any set of integers from $1$ to $n$, and let $L\ge C\,n^{3/2}(\log2n)^{21}$ be an integer.
-Then the square of side $L$ can be tiled by two or more different squares, and the sides up to $n$ that occur are exactly those in $F$.\handend{written proof; in Lean for $L\ge C\,n^{37/24}$, \textup{\texttt{theorem\_3}}}}
+Then the square of side $L$ can be tiled by two or more different squares, and the sides up to $n$ that occur are exactly those in $F$.\leanend{StrongCheck.theorem_3}}
 
 So a square can have $1,2,4,7$ as its only tiles of side at most $7$, or the first million primes as its only tiles up to the millionth prime. Every large enough outer side
 $L$ works.
@@ -481,7 +481,7 @@ polynomially bounded in terms of the smallest tile not yet used \href{\hh}{[1, p
 \thmbox{THEOREM 4}{There is a tiling of the plane with exactly one square of each side $1,2,3,\dots$ such that, for every $n$, the squares $1,\dots,n$ lie in a square of side
 $O\bigl(n^{3/2}(\log2n)^{21}\bigr)$. Its squares can be laid one at a time, each after the first sharing a segment with an earlier one, so that after every step
 \[ \text{largest side used}\ =\ O\bigl(s\,(\log2s)^{21}\bigr),\qquad s=\text{smallest side not yet used}.\]
-In every tiling of this kind, a rectangle containing the squares $1,\dots,n$ has perimeter at least $2n^{3/2}$.\handend{written proof; in Lean with $n^{37/24}$ and $s^{25/24}$, \textup{\texttt{theorem\_4}}; lower bound for integer corners, \textup{\texttt{theorem\_4\_lower\_bound}}}}
+In every tiling of this kind, a rectangle containing the squares $1,\dots,n$ has perimeter at least $2n^{3/2}$.\leanend{StrongCheck.theorem_4, theorem_4_lower_bound_real}}
 
 So the exponent $3/2$ cannot be lowered. Neither can the exponent $1$ of $s$: after every step all of $1,\dots,s-1$ have been used, so the largest side used is at least $s-1$. We do not know whether the logarithms are needed.
 
@@ -515,8 +515,8 @@ outside of $B$ into four quadrants and four half-strips. No end point lies outsi
 \thmbox{THEOREM 5}{The following are equivalent.
 \entry{a}{No end of $R$ is a half-strip.}
 \entry{b}{For all large integers $c$, the region $cR$ can be tiled with exactly one square of each side $1,2,3,\dots$.}
-\entry{c}{For some integer $c\ge1$, the region $cR$ can be tiled by squares whose sides are different integers.\leanend{theorem_D}}}
-\pf (b) implies (c). For (c)$\Rightarrow$(a), suppose that $cR$ has an end that is a half-strip of width $w$. Every square that meets it at distance more than $w$ from its short side lies in the strip and has side at most $w$. There are at most $w$ such squares, and they cover only a bounded area. (The Lean proof assumes integer positions here. This is no loss: rounding all positions down turns a tiling of $cR$ into one at integer positions.)
+\entry{c}{For some integer $c\ge1$, the region $cR$ can be tiled by squares whose sides are different integers.\leanend{theorem_D_real}}}
+\pf (b) implies (c). For (c)$\Rightarrow$(a), suppose that $cR$ has an end that is a half-strip of width $w$. Every square that meets it at distance more than $w$ from its short side lies in the strip and has side at most $w$. There are at most $w$ such squares, and they cover only a bounded area.
 
 (a)$\Rightarrow$(b). Outside $B$, every half-strip of $R$ is next to a quadrant of $R$. Give it to one such quadrant. A quadrant $Q$ together with the at most two half-strips given to it is a larger quadrant $Q^+$ from which a rectangle at the corner is removed (possibly empty). So $R$ is the union of $R\cap B$ and finitely many
 such regions, without overlap. In each $Q^+$ choose a square $S_Q$ at the corner of $Q^+$, all of the same integer side $W$, so large that $S_Q$ contains the removed rectangle. All corners are integer points, so $R\cap B$ and the regions $S_Q\cap R$ consist of a fixed number of unit squares.
@@ -543,7 +543,7 @@ The factor $c$ is needed: a region with two notches of width and depth~1 needs t
 \thmbox{THEOREM 6}{Let $f(n)\in\{0,1,2,\dots,\infty\}$ for $n\ge1$, and let $Z=\{n:f(n)=0\}$.
 \entry{a}{If $|Z\cap[1,N]|\le N/(\log N)^{14}$ for all large $N$, then countably many quarter-planes can be tiled so that, in all of them together, the square of side $n$ is used exactly $f(n)$ times for every $n$. The same holds for any finite number $r\ge1$ of quarter-planes.}
 \entry{b}{If the bound holds for infinitely many $N$, then the plane can be tiled so that the square of side $n$ is used exactly $f(n)$ times for every $n$.}
-\handend{written proof; in Lean for $|Z\cap[1,N]|\le\frac12N^{0.97}$, \textup{\texttt{theorem\_M\_plane}} and two more}}
+\leanend{theorem_M_quarter_planes, theorem_M_finitely_many, theorem_M_plane}}
 \pf List all pairs $(n,i)$ with $1\le i\le f(n)$, $i<\infty$, in one sequence in which $(n,i)$ always comes before $(n,i+1)$. In each step we place one square as a \emph{centre} and all others as \emph{fillers}. A filler of side $n$ is used only if $n\notin Z$ and $n$ has not been used before; it counts as the first copy $(n,1)$. The $i$th copy of $n$ used is $(n,i)$.
 At each step the centre is the first unused pair $(n,i)$ in the list with $n\le N/4$, if there is one; by the order of the list it is the next copy of $n$.
 
@@ -567,7 +567,7 @@ surface made from squares of side~$L$. A tile may lie across a glued edge, becau
 One can simply tile the $k$ faces, by Lemma~1. Then every glued edge consists of sides of tiles. We now avoid such lines. Call a tiling \emph{free of fault lines} if every glued edge, and every segment that crosses a face from one side to the opposite side and is parallel to the other two, meets the interior of a tile. In such a tiling no straight line that runs through whole faces or along
 glued edges, closed or not, consists only of sides of tiles.
 
-\thmbox{THEOREM 7}{There is a constant $C$ such that for every surface $\Sigma$ glued from $k$ unit squares and every integer $L\ge C\,k(\log2k)^{21}$, the surface $L\Sigma$ can be tiled without fault lines by squares whose sides are different integers.\handend{written proof; in Lean for $L\ge C\,k^{25/24}$, \textup{\texttt{theorem\_S}}}}
+\thmbox{THEOREM 7}{There is a constant $C$ such that for every surface $\Sigma$ glued from $k$ unit squares and every integer $L\ge C\,k(\log2k)^{21}$, the surface $L\Sigma$ can be tiled without fault lines by squares whose sides are different integers.\leanend{theorem_S}}
 
 \fig{6}{\begin{tikzpicture}[x=.68mm,y=.68mm,line join=round]
 \draw[muted!70,line width=.25pt] (0,0) rectangle +(4,6);
@@ -978,7 +978,7 @@ $L\ge s$ if $s^2+(L-s)^2\ge A$; the shelf argument above is of this kind. They a
 
 \parttitle{8}{Further questions}
 \textbf{Can the first $n$ squares always be connected?} Theorem~4 puts the squares $1,\dots,n$ close together, but between them lie large tiles. Henle and Henle asked for more: is there a tiling with one square of each size in which the squares
-$1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'' they wrote \href{\hhb}{[2, p.~16]}. They were right. In every tiling of the plane by squares with parallel sides and different integer side lengths that contains the squares $1,\dots,25$, the set $1,\dots,n$ is disconnected for some $n\le25$, even if contact at a corner counts as connected. In the other direction, there is a tiling of the plane with one square of each side in which $1,\dots,n$ is connected for every $n\le17$. Both are proved in Lean in our paper~\cite{9}.
+$1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'' they wrote \href{\hhb}{[2, p.~16]}. They were right. In every tiling of the plane by squares with parallel sides and different integer side lengths that contains the squares $1,\dots,19$, the set $1,\dots,n$ is disconnected for some $n\le19$, even if contact at a corner counts as connected. In the other direction, there is a tiling of the plane with one square of each side in which $1,\dots,n$ is connected for every $n\le18$. Both are proved in Lean in our paper~\cite{9}.
 
 \textbf{Can the logarithm be removed?} The side in Theorem~4 is at least of order $n^{3/2}$ and at most of order $n^{3/2}(\log n)^{21}$. The design of the proof gives each small tile a cell of its own. This alone does not exclude $n^{3/2}$; the logarithms come only from Lemma~2. They would disappear if, for some $\delta>0$ and all large $N$, one could fill $\delta N$ rectangles with sides near~$N$, each with a bounded number of tiles, while avoiding any $\delta N$ given sides. We do not know whether this is true.
 
@@ -989,24 +989,9 @@ $1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'
 \textbf{Other questions} stand with the theorems: whether every set of density~1 tiles the plane (Section~5), and how many further squares Theorem~8 needs (Section~7).
 
 \parttitle{9}{What is verified}
-Lean~4 with Mathlib has checked Lemma~1, Theorems 1, 2, 5 and~8, the corollary, the lower bound in Theorem~4 for squares and rectangles with integer corners, and the further claims listed below.
+Lean~4 with Mathlib has checked Lemmas 1 to~3, Theorems 1 to~8, the corollary and the further claims listed below. The remarks in Sections 4 to~7 and results quoted from other papers are not in Lean.
 
-\textbf{What is not in Lean.} Lemmas 2 and~3 have only a written proof, found and written by an AI system. A separate AI agent that had not worked on them checked these proofs and the four theorems that use them. The bounds in Theorems 3, 4, 6 and~7 that contain logarithms use Lemma~2, so they are not in Lean either. What Lean has checked is version~7 of these four theorems:
-\begin{center}\footnotesize\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}lll@{}}
-\toprule
-&\textsf{\textbf{Written proof, this version}}&\textsf{\textbf{In Lean}}\\
-\midrule
-Theorem 3&$L\ge C\,n^{3/2}(\log 2n)^{21}$&$L\ge C\,n^{37/24}$\\
-Theorem 4&side $O(n^{3/2}(\log 2n)^{21})$, largest side $O(s(\log 2s)^{21})$&$O(n^{37/24})$, $O(s^{25/24})$\\
-Theorem 6&$|Z\cap[1,N]|\le N/(\log N)^{14}$&$|Z\cap[1,N]|\le\frac12N^{0.97}$\\
-Theorem 7&$L\ge C\,k(\log 2k)^{21}$&$L\ge C\,k^{25/24}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The proofs of the Lean versions are the same with Lemma~1 in place of Lemma~2 and other parameters; version~7 of this paper prints them.
-
-\textbf{The projects.} There are two projects, \href{https://github.com/Sinity/one-square-of-each-size}{one-square-of-each-size} for Sections 1 to~3 and \href{https://github.com/Sinity/more-square-tilings}{more-square-tilings}, which uses the first, for Sections 4 to~7. In each the file \texttt{Check.lean} states the results, almost always in plain inequalities between coordinates, so that they can be read without the
+\textbf{The project.} Everything is at \href{https://github.com/Sinity/tilings}{github.com/Sinity/tilings}, in one Lean project. In the folder \texttt{Check} the files \texttt{OneSquare.lean}, \texttt{StrongFilling.lean}, \texttt{RealPositions.lean} and \texttt{MoreTilings.lean} state the results, almost always in plain inequalities between coordinates, so that they can be read without the
 rest. For example, this is the quarter-plane:
 {\small
 \begin{verbatim}
@@ -1016,18 +1001,18 @@ theorem quarter_plane : ∃ x y : ℕ → ℕ, ∀ u v : ℕ,
 \vspace{-3pt}
 The square of side $n$ sits at the point $(x_n,y_n)$, and every unit cell $(u,v)$ lies in exactly one square. The half-plane (\lean{half_plane}) and the plane with one extra square of any real side $s>0$
 (\lean{plane_with_extra_square}) are stated in the same way. There is no \texttt{sorry}, and all statements depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The first project imports the Lean proof of~\cite{5}, whose cell lemma fills one rectangle and avoids given sides; Lemma~1 fills the rectangles one after another.
+The project uses the Lean proof of~\cite{5}, whose cell lemma fills one rectangle and avoids given sides; Lemma~1 fills the rectangles one after another.
 
-\textbf{Where the formal proof differs.} Theorem~1 is proved twice in Lean: by the doubling proof of Section~1, with slightly larger constants, and by the construction of Section~3 in version~7, which also gives the growth bound stated in \texttt{Check.lean}.
+\textbf{Where the formal proof differs.} Theorem~1 is proved twice in Lean: by the doubling proof of Section~1, with slightly larger constants, and by the construction of Section~3 in version~7, which also gives a growth bound that is part of \lean{theorem_1}. For Lemma~3 the sum over the primes in $(N^{0.25},N^{0.33}]$ is not taken from Mertens' theorem. Lean derives a lower bound from the prime factors of $n!$ and Chebyshev's bounds, which are in Mathlib.
 The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2 are placed in a slightly different order. In Lean, Theorem~2 also gives rational positions. In Theorem~7 the rest of a face is cut into $33$ rectangles, fewer than in Figure~6.
 
 \textbf{Further claims in Lean.} The half-plane with one square of each positive rational side (\lean{rational_half_plane}); that no exponent below $3/2$ works in Theorem~3 (\lean{theorem_3_exponent}); that the square of side $112$ can be tiled by $21$ different squares (\lean{duijvestijn}); and the tiling of Zwicker's surface (\lean{two_slit_planes}).
 
 \textbf{How the surface is modelled.} In Lean a point of the surface is a complex number $w$, and it lies above the point $w^2$ of the plane. Cut both planes along the negative real axis. The numbers $w$ with positive real part form one slit plane, and those with negative real part form the other. The two halves of the imaginary axis, without $0$, are the two seams where the cuts are glued, and $0$ is the common end of the cuts. So every point of the plane except $0$ has two points above it: one in each slit plane, or, on the cut, one on each seam. This paragraph explains why the model is the glued surface; Lean does not prove it.
 
-\textbf{Sections 4 to 7.} A region is a set of unit cells, and a square of side $n$ at $(x,y)$ consists of the cells $(u,v)$ with $x\le u<x+n$ and $y\le v<y+n$. So all squares have integer positions. In Theorem~5 this loses nothing, as the proof explains; that explanation is not in Lean. An end that is a half-strip is described there by strips of cells, not by components of the interior. For Theorem~7 the definitions are in \lean{SurfaceStatement.lean}: a gluing pairs the $4k$ sides of the faces, each pair with or without reversal, and a tile is a square in one face or two rectangles on both sides of a glued edge. The lines across a face are tested at integer positions. This loses nothing, because any other line runs through the interior of unit cells and so of tiles. The remarks in Sections 4 to~7 and results quoted from other papers are not in Lean.
+\textbf{Sections 4 to 7.} A region is a set of unit cells, and a square of side $n$ at $(x,y)$ consists of the cells $(u,v)$ with $x\le u<x+n$ and $y\le v<y+n$. So all squares have integer positions there. The exceptions are \lean{theorem_D_real} and \lean{theorem_4_lower_bound_real}. In these two the squares are closed sets in the plane with sides parallel to the axes, at any real positions, and their interiors are disjoint. An end that is a half-strip is described there by strips of cells, not by components of the interior. For Theorem~7 the definitions are in \lean{SurfaceStatement.lean}: a gluing pairs the $4k$ sides of the faces, each pair with or without reversal, and a tile is a square in one face or two rectangles on both sides of a glued edge. The lines across a face are tested at integer positions. This loses nothing, because any other line runs through the interior of unit cells and so of tiles.
 
-\textbf{Checks.} \texttt{lake build} checks a project and prints the axioms. We built both projects from fresh clones, on our own machine; the READMEs say which further checks have been run. Figure~2 and the left half of Figure~7 are exact and also checked by short programs. Figures 1, 3 and~4 and the right half of Figure~7 are plans. Figure~6 ignores small differences of size.
+\textbf{Checks.} \texttt{lake build} checks the project and prints the axioms. We ran it on our own machine; the README says which further checks have been run. Figure~2 and the left half of Figure~7 are exact and also checked by short programs. Figures 1, 3 and~4 and the right half of Figure~7 are plans. Figure~6 ignores small differences of size.
 
 \begin{center}\footnotesize\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}lll@{}}
@@ -1035,17 +1020,19 @@ The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2
 \textsf{\textbf{Here}}&\textsf{\textbf{Lean name}}&\textsf{\textbf{Before}}\\
 \midrule
 Lemma 1, Corollary&\lean{lemma_1}, \lean{corollary}&the same\\
-Theorems 1, 2, 3*&\lean{theorem_1}, \lean{theorem_2}, \lean{theorem_3}&the same\\
-Theorem 4*&\lean{theorem_4}, \lean{theorem_4_lower_bound}&the same\\
-Theorem 5&\lean{theorem_D}&M, Theorem 1\\
-Theorem 6(a)*&\lean{theorem_M_quarter_planes}, \lean{theorem_M_finitely_many}&M, Theorem 2(a)\\
-Theorem 6(b)*&\lean{theorem_M_plane}&M, Theorem 2(b)\\
-Theorem 7*&\lean{theorem_S}&M, Theorem 3\\
+Theorems 1, 2&\lean{theorem_1}, \lean{theorem_2}&the same\\
+Lemmas 2, 3&\lean{StrongCheck.lemma_2}, \lean{StrongCheck.lemma_3}&not there\\
+Theorem 3&\lean{StrongCheck.theorem_3}&the same*\\
+Theorem 4&\lean{StrongCheck.theorem_4}, \lean{theorem_4_lower_bound_real}&the same*\\
+Theorem 5&\lean{theorem_D_real}&M, Theorem 1\\
+Theorem 6(a)&\lean{theorem_M_quarter_planes}, \lean{theorem_M_finitely_many}&M, Theorem 2(a)*\\
+Theorem 6(b)&\lean{theorem_M_plane}&M, Theorem 2(b)*\\
+Theorem 7&\lean{theorem_S}&M, Theorem 3*\\
 Theorem 8&\lean{theorem_E}&M, Theorem 4\\
 \bottomrule
 \end{tabular}
 \end{center}
-A star marks the theorems that Lean has with the weaker bounds of the table above. Lemma~2 of version~7, \lean{lemma_2}, is no longer needed here. This is version~8 of \emph{One square of each size}, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070}. New are Lemmas 2 and~3 and the logarithmic bounds. It contains the paper \emph{More tilings by different squares}, \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348}; the last column gives the numbers there, marked M.
+The last column refers to version~7 of this paper; a star marks a weaker bound there. The names \lean{lemma_2}, \lean{theorem_3} and \lean{theorem_4} without \lean{StrongCheck} belong to that version. This is version~9 of \emph{One square of each size}, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070}. New in version~8 were Lemmas 2 and~3 and the logarithmic bounds; since version~9 they are proved in Lean. It contains the paper \emph{More tilings by different squares}, \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348}; its numbers are marked M.
 
 \textbf{Earlier work.} Emma Hartman's undergraduate thesis (Wheaton College, Massachusetts, 2014)~\cite{6} tiles the half-plane by squares of different integer sides in two ways. One is a sequence of growing squares, similar to the Fibonacci numbers. The other starts from two squares and repeats a pattern of four moves; her Theorem~2.4 says for which ratios of the first two sides all squares are different. These tilings do not use every integer. A tiling with exactly one square of each side was her aim too, but this ``proved difficult to extend to the half-plane'', and the thesis leaves it open. A paper from 2024
 cites the thesis and still lists the half-plane among the questions raised by the problem~\cite{7}.
@@ -1056,11 +1043,11 @@ The page on this problem at squaring.net states: ``No solution to tiling the hal
 \bibentry{2}{Frederick V. Henle and James M. Henle. \href{https://www.squaring.net/sq/stp/113.pdf}{\emph{Squaring and not squaring one or more planes}}. Online J.\ Anal.\ Comb.\ \textbf{10} (2015). Page numbers refer to the linked version.}
 \bibentry{3}{A.\,J.\,W.~Duijvestijn. \href{https://doi.org/10.1016/0095-8956(78)90041-2}{\emph{Simple perfect squared square of lowest order}}. J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243. See also Stuart Anderson, \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}, squaring.net.}
 \bibentry{4}{A.\,M.~Berkoff, J.\,M.~Henle, A.\,E.~McDonough and A.\,P.~Wesolowski. \href{http://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}. Internat.\ J.\ Comput.\ Geom.\ Appl.\ \textbf{21} (2011), 545--558.}
-\bibentry{5}{Sinity. \href{https://github.com/Sinity/consecutive-squares}{\emph{Consecutive squares in disjoint rectangles}}. \href{https://hexagonmath.org/2612.05604}{Hexagon 2612.05604} (2026), with Lean proof.}
+\bibentry{5}{Sinity. \href{https://github.com/Sinity/tilings}{\emph{Consecutive squares in disjoint rectangles}}. \href{https://hexagonmath.org/2612.05604}{Hexagon 2612.05604} (2026), with Lean proof.}
 \bibentry{6}{Emma Hartman. \href{https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889}{\emph{Tiling the half-plane with squares of integral sides}}. Honors thesis, Wheaton College (2014).}
 \bibentry{7}{B.~Sadeghi Bigham, M.~Davoodi Monfared, S.~Mazaheri and J.~Kheyrabadi. \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}. Mathematics \textbf{12} (2024), 1027.}
 \bibentry{8}{\href{https://www.squaring.net/sq/stp/stpI.html}{\emph{Squaring the plane I}}. squaring.net, undated. Read on 22 December 2026.}
-\bibentry{9}{Sinity. \href{https://github.com/Sinity/connected-squares}{\emph{The small squares cannot stay together}}. Version~2, on GitHub (2026), with Lean proof; \href{https://hexagonmath.org/2612.06334}{Hexagon 2612.06334}.}
+\bibentry{9}{Sinity. \href{https://github.com/Sinity/tilings}{\emph{The small squares cannot stay together}}. \href{https://hexagonmath.org/2612.06334}{Hexagon 2612.06334} (2026), with Lean proof.}
 \bibentry{10}{R.\,J.\,M.~Dawson. \href{https://doi.org/10.1016/0097-3165(84)90007-4}{\emph{On filling space with different integer cubes}}. J.~Combin.\ Theory Ser.~A \textbf{36} (1984), 221--229.}
 \bibentry{11}{Sinity. \href{https://github.com/Sinity/triangle-tilings}{\emph{Every triangle twice}}. \href{https://hexagonmath.org/2612.06327}{Hexagon 2612.06327} (2026), with Lean proof.}
 \bibentry{12}{J. Balogh, G. D\'osa, L. M. Hvattum, T. Olaj and Zs. Tuza. \href{https://doi.org/10.1007/s11590-022-01858-w}{\emph{Guillotine cutting is asymptotically optimal for packing consecutive squares}}. Optim.\ Lett.\ \textbf{16} (2022), 2775--2785.}

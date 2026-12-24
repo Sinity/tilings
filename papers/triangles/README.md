@@ -11,7 +11,7 @@ Five theorems about tilings with sides 1, 2, 3, … are verified in Lean 4 with 
 3. For every *m* ≥ 1 the plane can be tiled so that the side *m* occurs exactly once and all others exactly twice.
 4. The plane can be tiled so that every side occurs once or twice, and for infinitely many *N* at least *N*/69 of the sides 1, …, *N* occur once.
 
-The fifth (Theorem 7 of the paper) says what no tiling can do. If every side is used, and none more than *M* times, then infinitely many pairs of triangles share a whole side, so infinitely many sides are repeated. In particular, one triangle of each side and finitely many further ones never tile the plane. More generally, if no side is used more than *M* times and only finitely many pairs share a side, then the sides that occur have density zero. (The PDF, version 6, was written before the Lean proof and still says that this theorem is not in Lean.)
+The fifth (Theorem 7 of the paper) says what no tiling can do. If every side is used, and none more than *M* times, then infinitely many pairs of triangles share a whole side, so infinitely many sides are repeated. In particular, one triangle of each side and finitely many further ones never tile the plane. More generally, if no side is used more than *M* times and only finitely many pairs share a side, then the sides that occur have density zero.
 
 Theorem 4 uses a theorem about squares, which is also verified (Lemma 6 of the paper): if for infinitely many *N* at most *N*^0.97 / 2 of the numbers 1, …, *N* lie in a set *Z*, then the plane can be tiled with one square of each side outside *Z*.
 
@@ -31,7 +31,7 @@ Theorem 7 with *M* = 1 shows that the sides 1, 2, 3, … cannot all occur exactl
 - `Triangles/Factors.lean`: a choice of the factors c, for which many sides occur once but few squares are missing at some scales.
 - `Triangles/Missing.lean`, `Triangles/Density.lean`: the squares with missing sides, and the fourth theorem.
 - `MoreTilings/`: tilings by squares with prescribed multiplicities, from [More tilings by different squares](../earlier/more-tilings/).
-- `Repeats/`: Theorem 7. If only finitely many pairs share a side, then almost all segments have one triangle on one side and two on the other (`Descent.lean`, `Segments.lean`). So far out the triangles are arranged like a triangular lattice on a cylinder or contain a half-plane of it (`Orbits.lean`). On a cylinder the sides satisfy a linear recurrence and have density zero (`Cylinder.lean`, `Sparse.lean`). The bound *M* excludes the half-plane (`NoHalf.lean`): there the sides would be given by polynomials. For degree at most 2 too many triangles have small sides, and for higher degree the triangles would overlap. This last part differs from the proof in the paper, which uses extremal length (Lemma 14); Lemma 10 is not needed.
+- `Repeats/`: Theorem 7. If only finitely many pairs share a side, then almost all segments have one triangle on one side and two on the other (`Descent.lean`, `Segments.lean`). So far out the triangles are arranged like a triangular lattice on a cylinder or contain a half-plane of it (`Orbits.lean`). On a cylinder the sides satisfy a linear recurrence and have density zero (`Cylinder.lean`, `Sparse.lean`). The bound *M* excludes the half-plane (`NoHalf.lean`): there the sides would be given by polynomials. For degree at most 2 too many triangles have small sides, and for higher degree the triangles would overlap. The paper excludes the higher degrees by comparing areas (Lemma 14), and Lean by a barrier of low triangles. Lean does not need Lemma 10.
 
 ## Checking it
 
@@ -53,7 +53,7 @@ Theorem 7 was added in this repository. [`Challenge/TriangleRepeats.lean`](../..
 
 ## Changes
 
-24 December 2026: Theorem 7 and Lemma 9 are now verified in Lean. The paper is still version 6.
+Version 7 (24 December 2026): Theorem 7 and Lemma 9 are now verified in Lean. The written proof of Theorem 7 is shorter. Its new Lemma 14 also says which cones are possible without the bound *M*; this has a written proof and is not in Lean.
 
 Version 6 (23 December 2026): Section 4 credits the graph of a tiling, its harmonic height and the relation between energy and area to Kenyon, whose paper we had known only from summaries. The results and proofs are the same.
 

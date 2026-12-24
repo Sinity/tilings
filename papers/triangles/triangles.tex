@@ -1,9 +1,173 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{sinity-paper}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
 \hypersetup{pdftitle={Every triangle twice},pdfsubject={Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...},
   pdfkeywords={equilateral triangles, tilings of the plane, squared squares, Lean}}
 \newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
-\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 6}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 7}\paperdate{24 December 2026}
 \footlinks{\hyperref[sec:2]{The construction}\slashsep\hyperref[sec:4]{Finitely many repeats}\slashsep\hyperref[sec:6]{What is verified}}
 \begin{document}
 \papertitle{Every triangle twice}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
@@ -15,11 +179,110 @@ All our triangles are drawn in one triangular grid, so each of them points up or
 
 \thmbox{THEOREM 1}{The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs exactly twice, once pointing up and once pointing down.\leanend{every_side_twice}\par\vspace{7pt}\orient{THEOREM 2}\par\nobreak The plane can be tiled by equilateral triangles so that infinitely many of the sides $1,2,3,\dots$ occur exactly once and all others exactly twice.\leanend{infinitely_many_sides_once}}
 
-Theorem~1 takes one line once the squares are known: shear the tiling and cut every square in two (Figure~1). Theorem~2 needs a construction of its own, which places a single large triangle in each step (Figure~2). Section~3 goes further. Any one side can be made to occur once and all others twice (Theorem~3), and the sides that occur once can have positive upper density (Theorem~4). These four theorems have been checked in the proof assistant Lean.
+Theorem~1 takes one line once the squares are known: shear the tiling and cut every square in two (Figure~1). Theorem~2 needs a construction of its own, which places a single large triangle in each step (Figure~2). Section~3 goes further. Any one side can be made to occur once and all others twice (Theorem~3), and the sides that occur once can have positive upper density (Theorem~4). These four theorems have been checked in the proof assistant Lean, and so has Theorem~7 below.
 
-Section~4 answers a question from earlier versions of this paper. If every side $1,2,3,\dots$ is used and no side more than $M$ times, then infinitely many sides are repeated (Theorem~7). So one triangle of each side and finitely many further ones never tile the plane. This theorem has a written proof and is not in Lean.
+Section~4 answers a question from earlier versions of this paper. If every side $1,2,3,\dots$ is used and no side more than $M$ times, then infinitely many sides are repeated (Theorem~7). So one triangle of each side and finitely many further ones never tile the plane.
 
-\fig{1}{\input{fig-shear}}{From squares to triangles. Left: a square of side $112$ made of $21$ different squares~\cite{4}. Right: the same picture after a shear. Every square has become a rhombus, and its short diagonal cuts it into two equilateral triangles of the same side, one pointing up (dark) and one pointing down (light).}
+\fig{1}{\begin{tikzpicture}[x=0.42mm,y=0.42mm,line join=round]
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (0,62) rectangle ++(50,50);
+\node[font=\sffamily\bfseries\fontsize{9.0}{9}\selectfont,text=ink,inner sep=0pt] at (25.0,87.0) {50};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (50,77) rectangle ++(35,35);
+\node[font=\sffamily\bfseries\fontsize{9.0}{9}\selectfont,text=ink,inner sep=0pt] at (67.5,94.5) {35};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (85,85) rectangle ++(27,27);
+\node[font=\sffamily\bfseries\fontsize{8.1}{9}\selectfont,text=ink,inner sep=0pt] at (98.5,98.5) {27};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (85,77) rectangle ++(8,8);
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (93,66) rectangle ++(19,19);
+\node[font=\sffamily\bfseries\fontsize{5.7}{9}\selectfont,text=ink,inner sep=0pt] at (102.5,75.5) {19};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (50,62) rectangle ++(15,15);
+\node[font=\sffamily\bfseries\fontsize{4.5}{9}\selectfont,text=ink,inner sep=0pt] at (57.5,69.5) {15};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (65,60) rectangle ++(17,17);
+\node[font=\sffamily\bfseries\fontsize{5.1}{9}\selectfont,text=ink,inner sep=0pt] at (73.5,68.5) {17};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (82,66) rectangle ++(11,11);
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (82,60) rectangle ++(6,6);
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (88,42) rectangle ++(24,24);
+\node[font=\sffamily\bfseries\fontsize{7.2}{9}\selectfont,text=ink,inner sep=0pt] at (100.0,54.0) {24};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (0,33) rectangle ++(29,29);
+\node[font=\sffamily\bfseries\fontsize{8.7}{9}\selectfont,text=ink,inner sep=0pt] at (14.5,47.5) {29};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (29,37) rectangle ++(25,25);
+\node[font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont,text=ink,inner sep=0pt] at (41.5,49.5) {25};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (54,53) rectangle ++(9,9);
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (63,60) rectangle ++(2,2);
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (63,53) rectangle ++(7,7);
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (70,42) rectangle ++(18,18);
+\node[font=\sffamily\bfseries\fontsize{5.4}{9}\selectfont,text=ink,inner sep=0pt] at (79.0,51.0) {18};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (54,37) rectangle ++(16,16);
+\node[font=\sffamily\bfseries\fontsize{4.8}{9}\selectfont,text=ink,inner sep=0pt] at (62.0,45.0) {16};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (70,0) rectangle ++(42,42);
+\node[font=\sffamily\bfseries\fontsize{9.0}{9}\selectfont,text=ink,inner sep=0pt] at (91.0,21.0) {42};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (29,33) rectangle ++(4,4);
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (33,0) rectangle ++(37,37);
+\node[font=\sffamily\bfseries\fontsize{9.0}{9}\selectfont,text=ink,inner sep=0pt] at (51.5,18.5) {37};
+\filldraw[draw=white,fill=jade!38,line width=.5pt] (0,0) rectangle ++(33,33);
+\node[font=\sffamily\bfseries\fontsize{9.0}{9}\selectfont,text=ink,inner sep=0pt] at (16.5,16.5) {33};
+\draw[ink,line width=.8pt,-{Stealth[length=2.4mm]}] (122,56)--(142,56);
+\begin{scope}[xshift=64mm]
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (31.000,53.694)--(81.000,53.694)--(56.000,96.995)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{9.0}{9.0}\selectfont,inner sep=0pt] at (56.000,68.127) {50};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (106.000,96.995)--(56.000,96.995)--(81.000,53.694)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{9.0}{9.0}\selectfont,inner sep=0pt] at (81.000,82.561) {50};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (88.500,66.684)--(123.500,66.684)--(106.000,96.995)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{7.0}{7.0}\selectfont,inner sep=0pt] at (106.000,76.788) {35};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (141.000,96.995)--(106.000,96.995)--(123.500,66.684)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{7.0}{7.0}\selectfont,inner sep=0pt] at (123.500,86.891) {35};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (127.500,73.612)--(154.500,73.612)--(141.000,96.995)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.4}{5.4}\selectfont,inner sep=0pt] at (141.000,81.406) {27};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (168.000,96.995)--(141.000,96.995)--(154.500,73.612)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.4}{5.4}\selectfont,inner sep=0pt] at (154.500,89.201) {27};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (123.500,66.684)--(131.500,66.684)--(127.500,73.612)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (135.500,73.612)--(127.500,73.612)--(131.500,66.684)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (126.000,57.158)--(145.000,57.158)--(135.500,73.612)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (154.500,73.612)--(135.500,73.612)--(145.000,57.158)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (81.000,53.694)--(96.000,53.694)--(88.500,66.684)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (103.500,66.684)--(88.500,66.684)--(96.000,53.694)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (95.000,51.962)--(112.000,51.962)--(103.500,66.684)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (120.500,66.684)--(103.500,66.684)--(112.000,51.962)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (115.000,57.158)--(126.000,57.158)--(120.500,66.684)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (131.500,66.684)--(120.500,66.684)--(126.000,57.158)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (112.000,51.962)--(118.000,51.962)--(115.000,57.158)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (121.000,57.158)--(115.000,57.158)--(118.000,51.962)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (109.000,36.373)--(133.000,36.373)--(121.000,57.158)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.8}{4.8}\selectfont,inner sep=0pt] at (121.000,43.301) {24};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (145.000,57.158)--(121.000,57.158)--(133.000,36.373)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.8}{4.8}\selectfont,inner sep=0pt] at (133.000,50.229) {24};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (16.500,28.579)--(45.500,28.579)--(31.000,53.694)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.8}{5.8}\selectfont,inner sep=0pt] at (31.000,36.950) {29};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (60.000,53.694)--(31.000,53.694)--(45.500,28.579)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.8}{5.8}\selectfont,inner sep=0pt] at (45.500,45.322) {29};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (47.500,32.043)--(72.500,32.043)--(60.000,53.694)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.0}{5.0}\selectfont,inner sep=0pt] at (60.000,39.260) {25};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (85.000,53.694)--(60.000,53.694)--(72.500,32.043)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.0}{5.0}\selectfont,inner sep=0pt] at (72.500,46.477) {25};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (80.500,45.899)--(89.500,45.899)--(85.000,53.694)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (94.000,53.694)--(85.000,53.694)--(89.500,45.899)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (93.000,51.962)--(95.000,51.962)--(94.000,53.694)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (96.000,53.694)--(94.000,53.694)--(95.000,51.962)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (89.500,45.899)--(96.500,45.899)--(93.000,51.962)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (100.000,51.962)--(93.000,51.962)--(96.500,45.899)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (91.000,36.373)--(109.000,36.373)--(100.000,51.962)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (118.000,51.962)--(100.000,51.962)--(109.000,36.373)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (72.500,32.043)--(88.500,32.043)--(80.500,45.899)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (96.500,45.899)--(80.500,45.899)--(88.500,32.043)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (70.000,0.000)--(112.000,0.000)--(91.000,36.373)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{8.4}{8.4}\selectfont,inner sep=0pt] at (91.000,12.124) {42};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (133.000,36.373)--(91.000,36.373)--(112.000,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{8.4}{8.4}\selectfont,inner sep=0pt] at (112.000,24.249) {42};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (45.500,28.579)--(49.500,28.579)--(47.500,32.043)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (51.500,32.043)--(47.500,32.043)--(49.500,28.579)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (33.000,0.000)--(70.000,0.000)--(51.500,32.043)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{7.4}{7.4}\selectfont,inner sep=0pt] at (51.500,10.681) {37};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (88.500,32.043)--(51.500,32.043)--(70.000,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{7.4}{7.4}\selectfont,inner sep=0pt] at (70.000,21.362) {37};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (0.000,0.000)--(33.000,0.000)--(16.500,28.579)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{6.6}{6.6}\selectfont,inner sep=0pt] at (16.500,9.526) {33};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (49.500,28.579)--(16.500,28.579)--(33.000,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{6.6}{6.6}\selectfont,inner sep=0pt] at (33.000,19.053) {33};
+\end{scope}
+\end{tikzpicture}}{From squares to triangles. Left: a square of side $112$ made of $21$ different squares~\cite{4}. Right: the same picture after a shear. Every square has become a rhombus, and its short diagonal cuts it into two equilateral triangles of the same side, one pointing up (dark) and one pointing down (light).}
 
 \parttitle{1}{Shear and cut}
 We use oblique coordinates. Let $\omega$ be the unit vector at $60^\circ$ to the horizontal unit vector, and let $(u,v)$ stand for the point $u+v\omega$. The linear map that takes the usual square grid to these coordinates turns a square of side $n$ with parallel sides into a rhombus of side $n$ with an angle of $60^\circ$.
@@ -34,7 +297,7 @@ Now we save copies. The idea is to let a tiled triangle grow. In each step we ad
 
 The gap has to be filled with squares that are all different and have not been used before. This is what the following lemma from our paper on squares does.
 
-\stmt{LEMMA 5}\cite[Lemma 2]{5} There is a number $L_0$ such that the following holds for all integers $L\ge L_0$. Let $m\le L/4$ be a positive integer and $X$ a finite set of positive integers with $m\notin X$ and
+\stmt{LEMMA 5}\cite[Lemma~2 of version~7]{5} There is a number $L_0$ such that the following holds for all integers $L\ge L_0$. Let $m\le L/4$ be a positive integer and $X$ a finite set of positive integers with $m\notin X$ and
 \begin{equation}\label{room}|X|+130\,L^{0.01}\le L^{0.97}.\end{equation}
 Then two squares of side $L$ can be tiled at once by squares whose sides are all different, also between the two. One of these sides is $m$, no side is in $X$, and all sides are less than $L$. At most $130\,L^{0.01}$ squares are used.\upr
 
@@ -48,9 +311,114 @@ Now a triangle of side $3L$ is tiled. The side $2L$ occurs once. Each of the oth
 \subsection*{Growing in three directions}
 The step extends $T$ beyond its left side. Turned by $120^\circ$ and by $240^\circ$, it extends a triangle beyond its lower side and beyond its right side. We use the three forms in turn (Figure~3).
 
-\fig{2}{\input{fig-step}}{One step, drawn to scale. The grey triangle $T$ of side $L$ is already tiled. The single new triangle has side $2L$. The gap is filled with $43$ halved squares. This picture is exact for $L=6160$: the upper rhombus comes from the squared square of Figure~1, enlarged $55$ times, and the lower one from a squared square of side $110$, enlarged $56$ times~\cite{4}. All $43$ sides are different, because $55s=56t$ would need $s\ge56$, and the largest square of Figure~1 has side~$50$.}
+\fig{2}{\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+\filldraw[draw=white,fill=ink!16,line width=.6pt] (73.920,0.000)--(110.880,0.000)--(92.400,32.008)--cycle;
+\filldraw[draw=white,fill=clay!55,line width=.6pt] (0.000,0.000)--(73.920,0.000)--(36.960,64.017)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (47.190,81.735)--(63.690,81.735)--(55.440,96.025)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (63.690,81.735)--(47.190,81.735)--(55.440,67.446)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (57.915,71.733)--(69.465,71.733)--(63.690,81.735)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (69.465,71.733)--(57.915,71.733)--(63.690,61.730)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (65.010,64.017)--(73.920,64.017)--(69.465,71.733)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (73.920,64.017)--(65.010,64.017)--(69.465,56.300)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (63.690,61.730)--(66.330,61.730)--(65.010,64.017)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (66.330,61.730)--(63.690,61.730)--(65.010,59.444)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (63.195,56.300)--(69.465,56.300)--(66.330,61.730)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (69.465,56.300)--(63.195,56.300)--(66.330,50.870)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (55.440,67.446)--(60.390,67.446)--(57.915,71.733)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (60.390,67.446)--(55.440,67.446)--(57.915,63.159)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (57.585,62.588)--(63.195,62.588)--(60.390,67.446)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (63.195,62.588)--(57.585,62.588)--(60.390,57.729)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (61.380,59.444)--(65.010,59.444)--(63.195,62.588)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (65.010,59.444)--(61.380,59.444)--(63.195,56.300)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (60.390,57.729)--(62.370,57.729)--(61.380,59.444)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (62.370,57.729)--(60.390,57.729)--(61.380,56.015)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (58.410,50.870)--(66.330,50.870)--(62.370,57.729)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (66.330,50.870)--(58.410,50.870)--(62.370,44.011)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (42.405,73.448)--(51.975,73.448)--(47.190,81.735)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (51.975,73.448)--(42.405,73.448)--(47.190,65.160)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (47.850,66.303)--(56.100,66.303)--(51.975,73.448)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (56.100,66.303)--(47.850,66.303)--(51.975,59.158)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (54.615,63.731)--(57.585,63.731)--(56.100,66.303)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (57.585,63.731)--(54.615,63.731)--(56.100,61.159)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (57.255,63.159)--(57.915,63.159)--(57.585,63.731)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (57.915,63.159)--(57.255,63.159)--(57.585,62.588)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (56.100,61.159)--(58.410,61.159)--(57.255,63.159)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (58.410,61.159)--(56.100,61.159)--(57.255,59.158)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (55.440,56.015)--(61.380,56.015)--(58.410,61.159)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (61.380,56.015)--(55.440,56.015)--(58.410,50.870)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (51.975,59.158)--(57.255,59.158)--(54.615,63.731)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (57.255,59.158)--(51.975,59.158)--(54.615,54.586)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (48.510,44.011)--(62.370,44.011)--(55.440,56.015)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (62.370,44.011)--(48.510,44.011)--(55.440,32.008)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (47.190,65.160)--(48.510,65.160)--(47.850,66.303)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (48.510,65.160)--(47.190,65.160)--(47.850,64.017)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (42.405,54.586)--(54.615,54.586)--(48.510,65.160)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (54.615,54.586)--(42.405,54.586)--(48.510,44.011)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (36.960,64.017)--(47.850,64.017)--(42.405,73.448)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (47.850,64.017)--(36.960,64.017)--(42.405,54.586)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (55.440,32.008)--(75.600,32.008)--(65.520,49.467)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (75.600,32.008)--(55.440,32.008)--(65.520,14.549)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (65.520,14.549)--(82.320,14.549)--(73.920,29.098)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (82.320,14.549)--(65.520,14.549)--(73.920,0.000)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (73.920,29.098)--(81.648,29.098)--(77.784,35.791)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (81.648,29.098)--(73.920,29.098)--(77.784,22.406)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (77.784,22.406)--(86.856,22.406)--(82.320,30.262)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (86.856,22.406)--(77.784,22.406)--(82.320,14.549)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (65.520,49.467)--(73.584,49.467)--(69.552,56.451)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (73.584,49.467)--(65.520,49.467)--(69.552,42.484)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (69.552,42.484)--(76.944,42.484)--(73.248,48.885)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (76.944,42.484)--(69.552,42.484)--(73.248,36.082)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (73.248,36.082)--(77.952,36.082)--(75.600,40.156)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (77.952,36.082)--(73.248,36.082)--(75.600,32.008)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (77.784,35.791)--(80.136,35.791)--(78.960,37.828)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (80.136,35.791)--(77.784,35.791)--(78.960,33.754)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (78.960,33.754)--(84.336,33.754)--(81.648,38.410)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (84.336,33.754)--(78.960,33.754)--(81.648,29.098)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (75.600,40.156)--(78.288,40.156)--(76.944,42.484)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (78.288,40.156)--(75.600,40.156)--(76.944,37.828)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (76.944,37.828)--(78.960,37.828)--(77.952,39.574)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (78.960,37.828)--(76.944,37.828)--(77.952,36.082)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (82.320,30.262)--(86.352,30.262)--(84.336,33.754)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (86.352,30.262)--(82.320,30.262)--(84.336,26.771)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (84.336,26.771)--(89.376,26.771)--(86.856,31.135)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (89.376,26.771)--(84.336,26.771)--(86.856,22.406)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (77.952,39.574)--(82.320,39.574)--(80.136,43.357)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (82.320,39.574)--(77.952,39.574)--(80.136,35.791)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (73.248,48.885)--(73.920,48.885)--(73.584,49.467)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (73.920,48.885)--(73.248,48.885)--(73.584,48.303)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (73.584,48.303)--(82.992,48.303)--(78.288,56.451)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (82.992,48.303)--(73.584,48.303)--(78.288,40.156)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (69.552,56.451)--(78.288,56.451)--(73.920,64.017)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (78.288,56.451)--(69.552,56.451)--(73.920,48.885)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (81.648,38.410)--(82.992,38.410)--(82.320,39.574)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (82.992,38.410)--(81.648,38.410)--(82.320,37.246)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (82.320,37.246)--(89.376,37.246)--(85.848,43.357)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (89.376,37.246)--(82.320,37.246)--(85.848,31.135)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (85.848,31.135)--(86.856,31.135)--(86.352,32.008)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (86.856,31.135)--(85.848,31.135)--(86.352,30.262)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (86.352,32.008)--(92.400,32.008)--(89.376,37.246)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (92.400,32.008)--(86.352,32.008)--(89.376,26.771)--cycle;
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (80.136,43.357)--(85.848,43.357)--(82.992,48.303)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (85.848,43.357)--(80.136,43.357)--(82.992,38.410)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (92.400,10.669) {$L$};
+\node[text=ink,font=\sffamily\bfseries\fontsize{16.0}{16.0}\selectfont,inner sep=0pt] at (36.960,21.339) {$2L$};
+\end{tikzpicture}}{One step, drawn to scale. The grey triangle $T$ of side $L$ is already tiled. The single new triangle has side $2L$. The gap is filled with $43$ halved squares. This picture is exact for $L=6160$: the upper rhombus comes from the squared square of Figure~1, enlarged $55$ times, and the lower one from a squared square of side $110$, enlarged $56$ times~\cite{4}. All $43$ sides are different, because $55s=56t$ would need $s\ge56$, and the largest square of Figure~1 has side~$50$.}
 
-\fig{3}{\input{fig-growth}}{Three steps in a row, to scale. The small grey triangle at the start has side $L$, the whole triangle has side $27L$. The single triangles have sides $2L$, $6L$ and $18L$. Each pair of rhombi is filled as in Figure~2.}
+\fig{3}{\begin{tikzpicture}[x=3.6mm,y=3.6mm,line join=round]
+\filldraw[draw=white,fill=ink!16,line width=.6pt] (0.000,0.000)--(1.000,0.000)--(0.500,0.866)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.6pt] (-1.000,1.732)--(-0.500,0.866)--(0.000,1.732)--(-0.500,2.598)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.6pt] (-0.500,0.866)--(0.000,0.000)--(0.500,0.866)--(0.000,1.732)--cycle;
+\filldraw[draw=white,fill=clay!55,line width=.6pt] (-2.000,0.000)--(0.000,0.000)--(-1.000,1.732)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{6.5}{6.5}\selectfont,inner sep=0pt] at (-1.000,0.577) {$2L$};
+\filldraw[draw=white,fill=jade!28,line width=.6pt] (-2.000,-5.196)--(-0.500,-2.598)--(-3.500,-2.598)--(-5.000,-5.196)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.6pt] (-0.500,-2.598)--(1.000,0.000)--(-2.000,0.000)--(-3.500,-2.598)--cycle;
+\filldraw[draw=white,fill=clay!55,line width=.6pt] (-2.000,-5.196)--(4.000,-5.196)--(1.000,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{11.0}{11.0}\selectfont,inner sep=0pt] at (1.000,-3.464) {$6L$};
+\filldraw[draw=white,fill=jade!28,line width=.6pt] (17.500,2.598)--(8.500,2.598)--(13.000,-5.196)--(22.000,-5.196)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.6pt] (8.500,2.598)--(-0.500,2.598)--(4.000,-5.196)--(13.000,-5.196)--cycle;
+\filldraw[draw=white,fill=clay!55,line width=.6pt] (-0.500,2.598)--(17.500,2.598)--(8.500,18.187)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{16.0}{16.0}\selectfont,inner sep=0pt] at (8.500,7.794) {$18L$};
+\end{tikzpicture}}{Three steps in a row, to scale. The small grey triangle at the start has side $L$, the whole triangle has side $27L$. The single triangles have sides $2L$, $6L$ and $18L$. Each pair of rhombi is filled as in Figure~2.}
 
 \textit{Proof of Theorem 2.}\ Let $M$ be a large integer. Start with one triangle of side $M$, which will stay without a partner, and repeat the step in the three directions. Before step $j=0,1,2,\dots$ the tiled triangle has side $L=3^jM$.
 
@@ -71,13 +439,61 @@ In Theorem~3 one side of our choice occurs once, and in Theorem~4 many sides do.
 
 It remains to tile three quarter-planes at once with exactly one square of each side except~$m$. This is possible by our theorem on prescribed multiplicities \cite[Theorem~2(a)]{8}: finitely many quarter-planes can be tiled so that, in all of them together, the side $n$ is used exactly $f(n)$ times. The condition is that at most $\frac12N^{0.97}$ of the numbers $1,\dots,N$ have $f(n)=0$, for all large~$N$. Here $f(m)=0$ and $f(n)=1$ for all other~$n$. \pmark
 
-\fig{4}{\input{fig-sectors}}{Theorem 3. One triangle of side $m$ and three sectors of $120^\circ$, which continue beyond the picture. Each sector is a sheared quarter-plane, tiled by halved squares.}
+\fig{4}{\begin{tikzpicture}[x=1.5mm,y=1.5mm,line join=round]
+\clip (-15,-12) rectangle (25,20);
+\filldraw[draw=white,fill=jade!34,line width=1.4pt] (9.000,0.000)--(89.000,0.000)--(129.000,69.282)--(-35.500,77.076)--(4.500,7.794)--cycle;
+\filldraw[draw=white,fill=clay!30,line width=1.4pt] (4.500,7.794)--(-35.500,77.076)--(-80.000,0.000)--(-40.000,-69.282)--(0.000,0.000)--cycle;
+\filldraw[draw=white,fill=ink!16,line width=1.4pt] (0.000,0.000)--(-40.000,-69.282)--(40.000,-69.282)--(89.000,0.000)--(9.000,0.000)--cycle;
+\filldraw[draw=white,fill=jade,line width=1.4pt] (0.000,0.000)--(9.000,0.000)--(4.500,7.794)--cycle;
+\node[text=white,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (4.500,2.598) {$m$};
+\end{tikzpicture}}{Theorem 3. One triangle of side $m$ and three sectors of $120^\circ$, which continue beyond the picture. Each sector is a sheared quarter-plane, tiled by halved squares.}
 
 \thm{4}{positive_upper_density} The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs once or twice, and for infinitely many $N$ at least $N/69$ of the sides $1,\dots,N$ occur once.\upr
 
 So the sides that occur once have upper density at least $1/69$. Theorem~4 contains Theorem~2, but the two proofs are different. The idea here is a rhombus made of triangles in which three sides occur only once, and these three are the largest (Figure~5). We place many enlarged copies of it in one tiling of the plane by rhombi.
 
-\fig{5}{\input{fig-rhombus}}{A rhombus of side $65$ tiled by $21$ triangles, drawn to scale. The sides $32$, $33$ and $65$ occur once. The rest is a sheared copy of the well-known $32\times33$ rectangle made of nine different squares, with every square cut into two triangles. The two triangles of side~$1$ have no label.}
+\fig{5}{\begin{tikzpicture}[x=1.3mm,y=1.3mm,line join=round]
+\filldraw[draw=white,fill=clay!55,line width=.6pt] (32.000,0.000)--(65.000,0.000)--(48.500,28.579)--cycle;
+\filldraw[draw=white,fill=clay!55,line width=.6pt] (16.500,28.579)--(48.500,28.579)--(32.500,56.292)--cycle;
+\filldraw[draw=white,fill=clay!55,line width=.6pt] (97.500,56.292)--(32.500,56.292)--(65.000,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{12.0}{12.0}\selectfont,inner sep=0pt] at (48.500,9.526) {33};
+\node[text=ink,font=\sffamily\bfseries\fontsize{12.0}{12.0}\selectfont,inner sep=0pt] at (32.500,37.816) {32};
+\node[text=ink,font=\sffamily\bfseries\fontsize{14.0}{14.0}\selectfont,inner sep=0pt] at (65.000,37.528) {65};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (0.000,0.000)--(18.000,0.000)--(9.000,15.588)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{10.0}{10.0}\selectfont,inner sep=0pt] at (9.000,5.196) {18};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (27.000,15.588)--(9.000,15.588)--(18.000,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{10.0}{10.0}\selectfont,inner sep=0pt] at (18.000,10.392) {18};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (9.000,15.588)--(24.000,15.588)--(16.500,28.579)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{10.0}{10.0}\selectfont,inner sep=0pt] at (16.500,19.919) {15};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (31.500,28.579)--(16.500,28.579)--(24.000,15.588)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{10.0}{10.0}\selectfont,inner sep=0pt] at (24.000,24.249) {15};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (18.000,0.000)--(32.000,0.000)--(25.000,12.124)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{9.4}{9.4}\selectfont,inner sep=0pt] at (25.000,4.041) {14};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (39.000,12.124)--(25.000,12.124)--(32.000,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{9.4}{9.4}\selectfont,inner sep=0pt] at (32.000,8.083) {14};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (29.000,12.124)--(39.000,12.124)--(34.000,20.785)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{7.0}{7.0}\selectfont,inner sep=0pt] at (34.000,15.011) {10};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (44.000,20.785)--(34.000,20.785)--(39.000,12.124)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{7.0}{7.0}\selectfont,inner sep=0pt] at (39.000,17.898) {10};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (35.000,20.785)--(44.000,20.785)--(39.500,28.579)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{6.4}{6.4}\selectfont,inner sep=0pt] at (39.500,23.383) {9};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (48.500,28.579)--(39.500,28.579)--(44.000,20.785)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{6.4}{6.4}\selectfont,inner sep=0pt] at (44.000,25.981) {9};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (27.500,21.651)--(35.500,21.651)--(31.500,28.579)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.8}{5.8}\selectfont,inner sep=0pt] at (31.500,23.960) {8};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (39.500,28.579)--(31.500,28.579)--(35.500,21.651)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.8}{5.8}\selectfont,inner sep=0pt] at (35.500,26.269) {8};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (24.000,15.588)--(31.000,15.588)--(27.500,21.651)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.2}{5.2}\selectfont,inner sep=0pt] at (27.500,17.609) {7};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (34.500,21.651)--(27.500,21.651)--(31.000,15.588)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{5.2}{5.2}\selectfont,inner sep=0pt] at (31.000,19.630) {7};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (25.000,12.124)--(29.000,12.124)--(27.000,15.588)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{3.4}{3.4}\selectfont,inner sep=0pt] at (27.000,13.279) {4};
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (31.000,15.588)--(27.000,15.588)--(29.000,12.124)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{3.4}{3.4}\selectfont,inner sep=0pt] at (29.000,14.434) {4};
+\filldraw[draw=white,fill=jade!58,line width=.35pt] (34.000,20.785)--(35.000,20.785)--(34.500,21.651)--cycle;
+\filldraw[draw=white,fill=jade!20,line width=.35pt] (35.500,21.651)--(34.500,21.651)--(35.000,20.785)--cycle;
+\end{tikzpicture}}{A rhombus of side $65$ tiled by $21$ triangles, drawn to scale. The sides $32$, $33$ and $65$ occur once. The rest is a sheared copy of the well-known $32\times33$ rectangle made of nine different squares, with every square cut into two triangles. The two triangles of side~$1$ have no label.}
 
 The small triangles in these copies use up some sides. So the remaining squares must tile the plane without them.
 
@@ -97,7 +513,218 @@ $c\le Wy_j$, because all other factors are at least $y_{j+1}>N$. So $|Z\cap[1,N]
 
 The constant is not optimized. The proof gives a positive \emph{upper} density only: at the scales $N=(Wy_j)^2$ the sides that occur once are rare.
 
-\input{section-repeats}
+\parttitle{4}{Finitely many repeats are not enough}
+Theorems 1 to~4 repeat infinitely many sides. We now show that this cannot be avoided. As always, the triangles of a tiling cover the plane, and their interiors are disjoint. Two triangles \emph{share a side} if a whole side of one is also a whole side of the other. Such triangles have equal sides. A set of positive integers has \emph{density zero} if the number of its elements up to $N$, divided by $N$, tends to~$0$.
+
+\stmt{THEOREM 7} Let the plane be tiled by equilateral triangles with integer sides, and let $M$ be a number such that each side is used at most $M$ times, that is, at most $M$ of the triangles have the same side.\\
+(a) If only finitely many pairs of triangles share a side, then the sides that occur have density zero.\leanend{density_zero}
+\noindent (b) If every side $1,2,3,\dots$ occurs, then infinitely many pairs of triangles share a side. So infinitely many sides are repeated.\leanend{infinitely_many_shared_sides, infinitely_many_repeated_sides}
+
+In particular, one triangle of each side $1,2,3,\dots$ and finitely many further ones never tile the plane. Part~(b) follows from~(a). The last sentence of~(b) needs some bound~$M$: one triangle of each side $2,3,4,\dots$ can be placed in the triangular grid without overlap, and the rest filled with triangles of side~$1$.
+
+\fig{6}{\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+\filldraw[draw=ink!70,fill=jade!58,line width=.35pt] (33.825,-13.315)--(35.875,-13.315)--(34.850,-11.540)--cycle;
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (34.850,-11.540)--(35.875,-13.315)--(36.900,-11.540)--cycle;
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (36.900,-11.540)--(35.875,-13.315)--(37.925,-13.315)--cycle;
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (37.925,-13.315)--(33.825,-13.315)--(35.875,-16.866)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.5}{4.5}\selectfont,inner sep=0pt] at (35.875,-14.499) {2};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (35.875,-16.866)--(33.825,-13.315)--(31.775,-16.866)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.5}{4.5}\selectfont,inner sep=0pt] at (33.825,-15.682) {2};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (31.775,-16.866)--(34.850,-11.540)--(28.700,-11.540)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{6.8}{6.8}\selectfont,inner sep=0pt] at (31.775,-13.315) {3};
+\filldraw[draw=ink!70,fill=jade!58,line width=.35pt] (28.700,-11.540)--(36.900,-11.540)--(32.800,-4.438)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{9.0}{9.0}\selectfont,inner sep=0pt] at (32.800,-9.173) {4};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (32.800,-4.438)--(37.925,-13.315)--(43.050,-4.438)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{11.3}{11.3}\selectfont,inner sep=0pt] at (37.925,-7.397) {5};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (43.050,-4.438)--(35.875,-16.866)--(50.225,-16.866)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (43.050,-12.723) {7};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (50.225,-16.866)--(31.775,-16.866)--(41.000,-32.844)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (41.000,-22.192) {9};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (41.000,-32.844)--(28.700,-11.540)--(16.400,-32.844)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (28.700,-25.743) {12};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (16.400,-32.844)--(32.800,-4.438)--(0.000,-4.438)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (16.400,-13.907) {16};
+\filldraw[draw=ink!70,fill=jade!58,line width=.35pt] (0.000,-4.438)--(43.050,-4.438)--(21.525,32.844)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (21.525,7.989) {21};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (21.525,32.844)--(50.225,-16.866)--(78.925,32.844)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (50.225,16.274) {28};
+\draw[white,line width=1.1pt] (35.875,-13.315)--(34.850,-11.540);
+\draw[white,line width=1.1pt] (35.875,-13.315)--(36.900,-11.540);
+\draw[white,line width=1.1pt] (35.875,-16.866)--(33.825,-13.315);
+\filldraw[draw=ink!70,fill=jade!58,line width=.35pt] (116.925,-10.392)--(120.925,-10.392)--(118.925,-6.928)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.4}{4.4}\selectfont,inner sep=0pt] at (118.925,-9.238) {1};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (120.925,-10.392)--(116.925,-10.392)--(118.925,-13.856)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.4}{4.4}\selectfont,inner sep=0pt] at (118.925,-11.547) {1};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (118.925,-6.928)--(120.925,-10.392)--(122.925,-6.928)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.4}{4.4}\selectfont,inner sep=0pt] at (120.925,-8.083) {1};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (116.925,-10.392)--(118.925,-6.928)--(114.925,-6.928)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{4.4}{4.4}\selectfont,inner sep=0pt] at (116.925,-8.083) {1};
+\filldraw[draw=ink!70,fill=jade!58,line width=.35pt] (114.925,-6.928)--(122.925,-6.928)--(118.925,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{8.8}{8.8}\selectfont,inner sep=0pt] at (118.925,-4.619) {2};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (118.925,-13.856)--(114.925,-6.928)--(110.925,-13.856)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{8.8}{8.8}\selectfont,inner sep=0pt] at (114.925,-11.547) {2};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (122.925,-6.928)--(118.925,-13.856)--(126.925,-13.856)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{8.8}{8.8}\selectfont,inner sep=0pt] at (122.925,-11.547) {2};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (126.925,-13.856)--(110.925,-13.856)--(118.925,-27.713)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (118.925,-18.475) {4};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (118.925,0.000)--(126.925,-13.856)--(134.925,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (126.925,-4.619) {4};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (110.925,-13.856)--(118.925,0.000)--(102.925,0.000)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (110.925,-4.619) {4};
+\filldraw[draw=ink!70,fill=jade!58,line width=.35pt] (102.925,0.000)--(134.925,0.000)--(118.925,27.713)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (118.925,9.238) {8};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (118.925,-27.713)--(102.925,0.000)--(86.925,-27.713)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (102.925,-18.475) {8};
+\filldraw[draw=ink!70,fill=jade!20,line width=.35pt] (134.925,0.000)--(118.925,-27.713)--(150.925,-27.713)--cycle;
+\node[text=ink,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (134.925,-18.475) {8};
+\draw[white,line width=1.1pt] (116.925,-10.392)--(120.925,-10.392);
+\draw[white,line width=1.1pt] (120.925,-10.392)--(118.925,-6.928);
+\draw[white,line width=1.1pt] (116.925,-10.392)--(118.925,-6.928);
+\end{tikzpicture}}{Two tilings in which exactly three pairs of triangles share a side (white lines). Left: the spiral with the Padovan numbers $1,1,1,2,2,3,4,5,7,9,\dots$~\cite{9}. Right: a triangle of side~$1$, three of side~$1$ around it, then three of side~$2$, three of side~$4$, and so on.}
+
+Figure~6 shows that finitely many shared sides are possible if sides may be missing. In both pictures the sides grow exponentially, and a remark at the end of this section says that this is the general case. The proof has four steps: far out the tiling has the structure of a triangular lattice on a cone or a cylinder; the heights of the horizontal lines form a harmonic function on this lattice; on a cone the heights are values of a polynomial, and there are too many triangles for their sides; on a cylinder the sides lie in few residue classes.
+
+\subsection*{Step 1. A descent}
+A point that is a corner of some triangle is a corner of exactly six (a \emph{six-vertex}), or it lies inside a side of one triangle and is a corner of three others. In the second case we call the three triangles \emph{flank, middle, flank} in their order around the point, and say that the side of a flank that lies on the long side \emph{continues} there. At a given corner at most one side of a triangle continues.
+A \emph{segment} is a maximal connected union of sides on one line with no six-vertex inside. It has $m$ triangles on one side and $n$ on the other; $m=n=1$ means a shared side.
+
+Let $P$ be a triangle and $BC$ a side of it with a chosen direction from $B$ to~$C$. We call $(P,BC)$ a \emph{token} if no side of $P$ continues at $B$ and no corner of a triangle lies inside $BC$. The triangle across $BC$ then has a side that starts at $B$ and contains $BC$. Either the two are equal, a shared side, and we call the token \emph{final}; or $BC$ continues at~$C$.
+
+\stmt[clay]{LEMMA 8} From every token that is not final one can pass to a \emph{next} token, so that different tokens have different next tokens and every chain ends in a final token.\upr
+
+\pf Let $A$ be the third corner of $P$. If $CA$ does not continue at $A$, go to the triangle across $CA$ at the corner~$C$. If $CA$ continues at $A$, go to the triangle across $AB$ at the corner~$A$. The side $s$ of $P$ that we cross, $CA$ or $AB$, continues at neither end, and $P$ is a flank at the starting corner. So the new triangle is the middle one there, its side along $s$ lies in $s$, and with the direction away from the starting corner it gives a token. If this token is not final, its side is smaller than $s$, by at least~$1$. So the chain ends.
+
+Conversely, let $B'$ be the start of the new token. The triangle across is $P$, and $P$ is a flank at $B'$. Let $P_1$ be the other end of its side that continues at $B'$, and $P_2$ its third corner. The first rule was used on the token $(P,P_1B')$, where no side of $P$ continues at $P_1$. The second was used on $(P,P_2P_1)$, where $P_2P_1$ continues at~$P_1$. Only one of these can hold, so the old token is determined. \pmark
+
+A \emph{source} is a token that is not a next token. By the lemma there are at most as many sources as final tokens, and each shared side belongs to at most four final tokens. The end of the proof also shows when $(P',B'C')$ is a source. This is so if the triangle $P$ across is not a flank at $B'$, if the crossed side $B'P_2$ of $P$ continues at an end, or if neither of the two possible old tokens exists.
+
+\lem{9}{lemma_nine} If only finitely many pairs of triangles share a side, then there are finitely many six-vertices, every segment is finite, and all but finitely many segments have $m+n=3$.\upr
+
+\pf We find a source near every exception. A source is counted for a bounded number of exceptions, because its starting corner or the triangle across is named in the exception.
+
+\emph{A six-vertex $B'$.} On each of its six edges the shorter triangle has a token that starts at $B'$. No triangle is a flank at $B'$, so this is a source.
+
+\emph{A triangle $DEF$ with $D$ and $E$ inside one segment.} At most one of $DF$, $EF$ continues at $F$, say $DF$ does not. The triangle across $DF$ at $D$ is a middle one and has a token that starts at~$D$. Here $P=DEF$ and $P_1=E$. The side $DE$ continues at $E$, so $P$ is a flank there and $FE$ does not continue at~$E$. So neither old token exists.
+
+\emph{A segment $AB$ with $m=n=2$.} Let its inner corners be $D$ and $D'$, in the order $A,D,D',B$. They are different, because there is no six-vertex inside. Let $L$ be the triangle with side $DB$ and $L'$ the one with side $D'B$. If $L'$ is not a flank at $B$, then $(L',BD')$ is a token, and the crossed side $BD$ of $L$ continues at $D$, so it is a source. Otherwise $L$ is not a flank at~$B$. Let $Y$ be the third corner of~$L$. If $DY$ does not continue at $Y$, take the token across $DY$ at~$D$; otherwise $YB$ continues at neither end, and we take the token across $YB$ at~$Y$. In both cases one possible old token would need $DB$ without a corner inside, but $D'$ is there. In the first case the other would need $YB$ to continue at~$B$; in the second it would need that no side of $L$ continues at~$D$. So the token is a source.
+
+A segment with $m+n\ge4$ is of the last kind or contains at least $m+n-4$ triangles of the kind before, at least one. An infinite segment contains infinitely many. \pmark
+
+From now on we assume that only finitely many pairs share a side.
+
+\subsection*{Step 2. The lattice}
+The graph in this step and the harmonic height on it are not new. Kenyon~\cite[Section~4]{13} describes them for finite tilings of polygons by trapezoids with horizontal parallel sides, where a triangle counts as a trapezoid. What we add is the shape of the graph far out in our infinite tilings (Lemma~10) and the counts in Steps 3 and~4.
+
+Join horizontal segments that meet in a six-vertex, and contract each of the resulting horizontal lines to a point, a \emph{node}. Draw each triangle as an arc from the node of its horizontal side to the node that contains its opposite corner. This gives a planar graph~$G$ (Figure~7). A horizontal line with $m+n$ triangles on it also contains $m+n$ opposite corners, so its node has degree $2(m+n)$. The faces of $G$ correspond to the other segments; a segment with $m$ and $n$ triangles gives a face with $m+n$ arcs.
+
+\fig{7}{\begin{tikzpicture}[x=8.5mm,y=8.5mm,line join=round,>={Stealth[length=2mm]}]
+\filldraw[draw=white,fill=jade!28,line width=.8pt] (0,0)--(5,0)--(2.5,4.330)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.8pt] (0,0)--(3,0)--(1.5,-2.598)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.8pt] (3,0)--(5,0)--(4,-1.732)--cycle;
+\filldraw[draw=white,fill=clay!35,line width=.8pt] (0,0)--(-1,1.732)--(1,1.732)--cycle;
+\filldraw[draw=white,fill=clay!35,line width=.8pt] (3,0)--(2.2,-1.386)--(3.8,-1.386)--cycle;
+\filldraw[draw=white,fill=clay!35,line width=.8pt] (5,0)--(4.2,-1.386)--(5.8,-1.386)--cycle;
+\draw[ink,line width=1.3pt] (0,0)--(5,0);
+\draw[jade,->,line width=.9pt] (2.5,.08)--(2.5,4.2);
+\draw[jade,->,line width=.9pt] (1.5,-.08)--(1.5,-2.45);
+\draw[jade,->,line width=.9pt] (4,-.08)--(4,-1.6);
+\draw[clay,->,line width=.9pt] (0,1.7)--(0,.08);
+\draw[clay,->,line width=.9pt] (3,-1.35)--(3,-.08);
+\draw[clay,->,line width=.9pt] (5,-1.35)--(5,-.08);
+\begin{scope}[shift={(10,.6)}]
+\foreach \a in {0,120,240} {\draw[jade,->,line width=.9pt] (\a:.16)--(\a:2);\draw[clay,->,line width=.9pt] (\a+60:2)--(\a+60:.16);}
+\fill[ink] (0,0) circle[radius=1.1mm];
+\end{scope}
+\end{tikzpicture}}{A horizontal segment with one triangle above it and two below. These three give the arcs that go out (green). Three further triangles have their opposite corners on the segment and give the arcs that come in (brown). Right: the node in~$G$.}
+
+Give each triangular face the shape of an equilateral triangle of side~$1$. By Lemma~9, outside a bounded region all faces are triangles and six of them meet at each node, with arcs alternately going out and coming in. So $G$ is there a piece of the flat triangular lattice, with arcs in three directions at $120^\circ$ to each other. We call them $\epsilon_0,\epsilon_1,\epsilon_2$ and write points of the lattice as complex numbers, so that $\epsilon_j=e^{2\pi ij/3}$. We give an angle of $60^\circ$ to every corner of every face. Then Euler's formula shows that a large loop turns by $60k$ degrees, where
+\begin{equation}\label{curv}k=6-\sum 2\,(3-m-n),\end{equation}
+summed over all nodes and faces: a node is short of $360^\circ$ by $6-2(m+n)$ units of $60^\circ$, and a face with $m+n$ corners counts for $2(3-m-n)$ units. So $k$ is even. Only shared sides give positive terms, two each. (For a horizontal line with six-vertices $m$ and $n$ are the numbers on the whole line.) This is an infinite form of the count by Euler's formula in~\cite[Lemma ``necessary'']{10}, which goes back to Tutte~\cite{7}.
+
+\stmt[clay]{LEMMA 10} Outside a bounded region, $G$ is a cone with angle $60k$ degrees, $k\ge2$, or a half-cylinder, $k=0$. If $k$ is divisible by~$6$, the cone may be cut along a ray and glued with a shift.\upr
+
+\pf Let $E$ be the flat part, with compact boundary. Unroll its universal cover into the plane. Going once around $E$ becomes a motion $g$ of the plane.
+
+\emph{Let $g$ be a rotation about a point $c$ by an angle that is not~$0$.} The distance $\rho$ from $c$ is then a function on $E$. It is not bounded, because $E$ contains flat discs of every radius. For $R$ larger than $\rho$ on the boundary, each component of $\{\rho\ge R\}$ in the cover is a copy of the set of all $(r,\theta)$ with $r\ge R$, $\theta\in\mathbb R$. (It covers the set $\rho\ge R$ of the plane. If the angle $\theta$ closed up, the edge would be a circle in the simply connected cover and would bound a disc there. This is impossible, since the unbounded component lies on one side of it and the boundary of the cover, a line, on the other.) If no power of the covering motion preserved it, it would embed in $E$, and its edge $r=R$ would be a properly embedded line. But from each of its points a ray towards $c$ meets the boundary of $E$ within length~$R$, except for $\theta$ in intervals of length at most~$2\pi$, where it reaches a point over~$c$. (On a longer interval two points of the edge would coincide.) So the edge stays within a bounded distance of the boundary of~$E$ and is not properly embedded, a contradiction. So $E$ contains the far part of a cone, and the rest is bounded.
+
+\emph{Let $g$ be a translation or the identity.} Let $h$ be the coordinate perpendicular to the translation; it is a function on $E$. For large $R$, a component of $\{h\ge R\}$ or $\{h\le-R\}$ is a half-cylinder or an embedded half-plane. In the first case $E$ is a half-cylinder outside a bounded set. Otherwise all are half-planes, upper and lower ones. Let $K$ be the set of points within distance $2R+2$ of the boundary of $E$. A point with $|h|\le R$ outside $K$ lies on a vertical segment in $E$ from a lower half-plane to an upper one. So each of the two ends of the boundary line of a half-plane runs along an embedded half-strip to a half-plane of the other kind, and the half-strips pair these ends. A boundary line that misses $K$ would bound a whole strip and a second half-plane, together a complete plane that covers $E$; but $E$ has a boundary. So each half-plane contains a half-disc of radius $1$ about a point of $K$. These are disjoint, so there are finitely many half-planes. Half-planes and half-strips now form one ring around~$E$, with $j\ge1$ upper and $j$ lower half-planes and total angle $360j$ degrees. \pmark
+
+Let $y(p)$ be the height of the node $p$, and for an arc from $p$ to $p+\epsilon_j$ let
+\[ a_j(p)=\tfrac{2}{\sqrt3}\,\bigl(y(p+\epsilon_j)-y(p)\bigr). \]
+So $|a_j(p)|$ is the side of the triangle, and $a_j(p)>0$ if it points up. A horizontal segment has one triangle on one side and two on the other. This says $a_0+a_1+a_2=0$, or
+\begin{equation}\label{harm}y(p)=\tfrac13\bigl(y(p+\epsilon_0)+y(p+\epsilon_1)+y(p+\epsilon_2)\bigr).\end{equation}
+We call such functions \emph{harmonic}. This is a case of~\cite[Lemma~2]{13}. Pach and Tardos~\cite{2} and Richter and Wirth~\cite{3} use the property in the case without shared sides. Let $X(p,j)$ be the horizontal coordinate of the opposite corner of the triangle $(p,j)$, which is also that of the middle of its horizontal side. In Figure~7 one reads off, with indices modulo~$3$,
+\begin{equation}\label{cr}X(p,j+1)-X(p,j)=\tfrac12a_{j+2}(p),\end{equation}
+and the arc that enters $p$ between the arcs $j$ and $j+1$ has the coordinate $X(p,j+1)+\frac12a_{j+1}(p)$. These are discrete Cauchy--Riemann equations. They say that the triangles at a node lie side by side, which is also how Kenyon~\cite[Section~5]{13} builds a tiling from a harmonic function.
+
+\subsection*{Step 3. The cylinder}
+Let $k=0$. Then $y$ is a function on one half of $\Lambda/\mathbb Zu$, where $\Lambda$ is the triangular lattice and $u\ne0$ a vector in it. This group is $\mathbb Z\times T$ with $T$ finite. Let $v$ generate~$\mathbb Z$. We decompose $y$ into Fourier components along~$T$. By~\eqref{harm} each of them satisfies a linear recurrence in the direction~$v$, with characteristic equation
+\begin{equation}\label{char}\chi_0\lambda^\alpha+\chi_1\lambda^\beta+\chi_2\lambda^\gamma=3 .\end{equation}
+Here $\alpha,\beta,\gamma$ are the $\mathbb Z$-components of $\epsilon_0,\epsilon_1,\epsilon_2$, not all zero, with sum~$0$, and $\chi_0,\chi_1,\chi_2$ are roots of unity, the values of a character of $T$, with $\chi_0\chi_1\chi_2=1$. If $|\lambda|=1$, all three terms must be~$1$; then the character of $\Lambda$ given by $\lambda$ and $\chi_0,\chi_1,\chi_2$ is trivial, and $\lambda=1$. This root of the trivial component is double, since $\alpha+\beta+\gamma=0$ and $\alpha^2+\beta^2+\gamma^2>0$.
+
+\stmt[clay]{LEMMA 11} All other roots of the equations~\eqref{char} are simple.\upr
+
+\pf Let $X,Y,Z$ be the three terms at a multiple root. Then $X+Y+Z=3$, $\alpha X+\beta Y+\gamma Z=0$ and $XYZ=1$. With $d_1=\beta-\gamma$, $d_2=\gamma-\alpha$, $d_3=\alpha-\beta$ the first two give $(X,Y,Z)=(1,1,1)+s\,(d_1,d_2,d_3)$, and the third becomes
+\[ s^2\Bigl(s\,d_1d_2d_3-\tfrac12\bigl(d_1^2+d_2^2+d_3^2\bigr)\Bigr)=0. \]
+For $s=0$ we are at the root $\lambda=1$ of the trivial component. Otherwise
+$X=\frac{d_1^2}{d_2d_3}$, $Y=\frac{d_2^2}{d_1d_3}$, $Z=\frac{d_3^2}{d_1d_2}$. Moreover $|\lambda|\ne1$, so from $|X|=|\lambda|^\alpha$, $|Y|=|\lambda|^\beta$, $|Z|=|\lambda|^\gamma$ we get $|X|^\beta=|Y|^\alpha$ and $|X|^\gamma=|Z|^\alpha$. The formulas do not change if we divide $d_1,d_2,d_3$ by their common divisor. As their sum is $0$, they are then pairwise coprime, and one of them is not $\pm1$, say~$d_1$. Let a prime $q$ divide it exactly $r\ge1$ times. Then $q$ occurs in $X,Y,Z$ with the exponents $2r,-r,-r$. So $2\beta=-\alpha$ and $2\gamma=-\alpha$, hence $\beta-\gamma=0$, a contradiction. The other cases are the same. \pmark
+
+So along each line $p,p+v,p+2v,\dots$ the numbers $a_j$ are, from some place on, sums $\sum c_i\lambda_i^n$ with different $\lambda_i$; the double root $1$ contributes a constant. There are finitely many such sequences, say~$I$, and they contain all but finitely many triangles.
+
+Make each equation~\eqref{char} a polynomial with non-zero constant term. The product over all characters of $T$ has integer coefficients, by Galois theory. Let $F$ be the product of its different irreducible factors; $x-1$ is one of them. All $I$ sequences satisfy the recurrence of $F$. By Chebotarev's theorem there are infinitely many odd primes $q$ that do not divide the first and the last coefficient of $F$ and modulo which $F$ splits into different linear factors. Modulo such a prime every solution of the recurrence is a combination of sequences $\sigma^n$ with $\sigma\not\equiv0$, so it has a period that divides $q-1$.
+
+Take $t$ such primes, with product~$m$. Modulo $m$ the period divides the least common multiple of the even numbers $q_i-1$, which is at most $m/2^{t-1}$. So, up to finitely many, the sides lie in at most $2I\,m/2^{t-1}$ residue classes modulo~$m$; the factor $2$ is for the sign of $a_j$. Their density is at most $4I/2^t$ for every~$t$, so it is zero. This proves Theorem~7(a) for $k=0$, without the bound~$M$.
+
+\subsection*{Step 4. The cones}
+Let $k\ge2$. We show that this contradicts the bound $M$. Let $r$ be the distance from the apex in $G$, and let the origin of the plane be a point of the bounded part. $C$ and $c$ stand for positive constants that may change from line to line and do not depend on~$r$. Let $R^+(r)$ be the largest distance from the origin of a point in a triangle within distance $r$ in~$G$, and $R^-(r)$ the smallest one for triangles beyond~$r$. There are at least $cr^2$ and at most $Cr^2$ triangles between $r$ and $4r$.
+
+\stmt[clay]{LEMMA 12} $R^-(4r)\le C\,R^+(r)$ and $R^+(r)\le C\,R^-(2r)$ for all large~$r$.\upr
+
+\pf Consider a ring in the plane whose radii have the quotient $e^\ell$. For a triangle $\Delta$ let $w(\Delta)$ be the variation of the logarithm of the distance from the origin on the part of $\Delta$ in the ring. Let the points of this part have distances from $\rho_1$ to $\rho_2$. Then $\Delta$ has at least the side $\rho_2-\rho_1$. Shrink $\Delta$ to the side $\frac12(\rho_2-\rho_1)$ towards one of its points at distance $\frac12(\rho_1+\rho_2)$; this smaller triangle lies in $\Delta$ and in the ring. If $w<1$, then $\rho_2<e\rho_1$, and the integral of $|x|^{-2}$ over the smaller triangle is at least $cw^2$. As the triangles are disjoint, $\sum w^2\le C\ell+C$ for those with $w<1$. Now divide the ring from the inside into rings of quotient $\sqrt e$; a thinner last one is not counted. By the same argument at most $C$ disjoint triangles cross one of them. A triangle with $w\ge1$ crosses at least $w/2$ of them, so $\sum w\le C\ell+C$ for these triangles.
+
+For the first inequality let the radii be $R^+(r)$ and $R^-(4r)$. There are $cr$ paths in $G$ from distance $r$ to $4r$, each with at most $Cr$ arcs, such that no arc is used more than $C$ times. Add to a path at each of its nodes the largest triangle on the horizontal segment. It touches the other five triangles of the node, so the triangles of the path form a connected chain that crosses the ring, and $\sum w\ge\ell$ on it. We add over all paths and use the inequality of Cauchy and Schwarz: $cr\ell\le Cr\sqrt{\ell+1}+C\ell+C$. So $\ell\le C$.
+
+For the second let the radii be $R^-(2r)$ and $R^+(r)$. The triangles within distance $r$ form, with the bounded part, a connected set that contains the origin and a point outside the ring. Those beyond $2r$ form an unbounded connected set with a point inside the ring. So each circle in the ring meets both, and hence at least $cr$ triangles between them. Integrating over the circles we get $cr\ell\le\sum w\le Cr\sqrt{\ell+1}+C\ell+C$, and again $\ell\le C$. \pmark
+
+So $R^+(2r)\le C\,R^+(r)$. In particular $|y|$ grows at most like a power of~$r$.
+
+\stmt[clay]{LEMMA 13} Let $h$ be harmonic in a disc of radius $\rho$ in $\Lambda$ about $p$, with $|h|\le H$. Then $|h(p+\epsilon_j)-h(p)|\le CH/\rho$.\upr
+
+\pf Consider the random walk that in each step chooses $j\in\{0,1,2\}$ and then stays or moves by $\epsilon_j$, with probability $\frac12$ each. By~\eqref{harm}, $h$ is a martingale along it. Let $q_n$ be the distribution after $n$ steps from~$0$. If the direction $j$ was chosen $n_j$ times, the walk is at $\sum b_j\epsilon_j$, where $b_0,b_1,b_2$ are independent and $b_j$ is the number of heads in $n_j$ tosses of a coin. So $z$ is the image of $(b_0,b_1,b_2)$ under a linear map, and moving $z$ by $\epsilon_j$ corresponds to raising $b_j$ by~$1$. The sum of $|P(b_j=i)-P(b_j=i-1)|$ over all $i$ is twice the largest probability, so at most $2/\sqrt{n_j}$. Given $b_2$, the point $z$ determines $b_0$ and $b_1$, so its probability is at most $1/\sqrt{n_0n_1}$. Except with exponentially small probability all $n_j$ are at least $n/4$. So for every fixed $e\in\Lambda$
+\begin{equation}\label{shift}\sum_z|q_n(z+e)-q_n(z)|\le C|e|/\sqrt n,\qquad q_n(z)\le C/n .\end{equation}
+
+Let $V$ be the difference between the largest and the smallest value of $h$ in a disc of radius $\rho$. Let $n=\delta\rho^2$. The walk from a point near the centre leaves the disc within $n$ steps with probability at most $\frac18$, if $\delta$ is small. So by~\eqref{shift} the values of $h$ at two points with distance at most $\tau\rho$ from the centre differ by at most $\frac12V$, if $\tau$ is small and $\rho$ is large.
+Now let $g(p)=h(p+\epsilon_j)-h(p)$, which is harmonic too, and let $d$ be the distance from the edge of the disc. Let $d|g|$ be largest at $p_0$, and put $d_0=d(p_0)$, $g_0=|g(p_0)|$. In the disc of radius $d_0/2$ about $p_0$ we have $|g|\le2g_0$. If $d_0$ is bounded by a constant, then $d_0g_0\le CH$ is clear. Otherwise, after three steps of the previous argument, $g$ has a fixed sign and $|g|\ge g_0/2$ in the disc of radius $\tau^3d_0/2$. Adding $g$ along the direction $\epsilon_j$ in this disc gives $cd_0g_0\le2H$, and this is the claim. \pmark
+
+\stmt[clay]{LEMMA 14} Outside a bounded region $y$ is a polynomial: $y(z)=\operatorname{Re}(\kappa z^n)+O(|z|^{n-1})$ with $\kappa\ne0$, where $z$ is the position in the unrolled cone, with the apex at~$0$. Here $n=6/k$. So $k=2$ and $n=3$, or $k=6$ and $n=1$.\upr
+
+\pf \emph{A polynomial.} By Lemma~12 there is a number $D$ such that $|y|\le Cr^D$ at distance~$r$. We apply Lemma~13 $m$ times, in smaller and smaller discs about a node at distance $r$. It shows that every difference of order $m$ of $y$ is at most $Cr^{D-m}$ there. For $m>D$ this tends to~$0$. But the numbers $a_j$ are integers, so $2/\sqrt3$ times such a difference is an integer. So all differences of order $m$ vanish from some distance on. Hence $y$ is a polynomial of degree less than $m$ on every lattice parallelogram there with more than $m$ nodes on each side. Neighbouring parallelograms overlap in enough nodes to fix it, so $y$ is one polynomial in $z$ on the far part of the unrolled cone. It is not constant, because $a_j\ne0$. Let $n\ge1$ be its degree. By~\eqref{harm} its part of highest degree is harmonic in the usual sense, so it is $\operatorname{Re}(\kappa z^n)$ with $\kappa\ne0$. It does not change when we go once around the cone, that is, when $z$ turns by $60k$ degrees. (If the cone is glued with a shift, $z$ also moves by a bounded amount. This does not change the part of highest degree.) So $kn$ is divisible by~$6$.
+
+\emph{Positions.} Let $\bar X(p)$ be the mean of $X(p,0),X(p,1),X(p,2)$. The differences of $a_j$ between neighbouring nodes are $O(|p|^{n-2})$, so by~\eqref{cr}
+\[ \bar X(p+\epsilon_j)-\bar X(p)=\tfrac12\bigl(a_{j+1}(p)-a_{j+2}(p)\bigr)+O(|p|^{n-2}). \]
+Let $p$ also stand for its position as a complex number, and put $q=n\kappa p^{n-1}$. Then $a_j(p)=\frac2{\sqrt3}\operatorname{Re}(q\,\epsilon_j)+O(|p|^{n-2})$. As $\epsilon_{j+1}-\epsilon_{j+2}=i\sqrt3\,\epsilon_j$, the step of $\bar X+iy$ along $\epsilon_j$ is $i\,q\,\epsilon_j+O(|p|^{n-2})$. We add these steps along a path from a fixed node and get $\bar X+iy=i\kappa z^n+o(|z|^n)$. The sides are $O(|z|^{n-1})$. So all triangles within distance $r$ of the apex lie in a disc of radius $(1+o(1))\,|\kappa|\,r^n$.
+
+\emph{Area.} The three triangles $(p,j)$ have together the area
+\[ \tfrac{\sqrt3}4\sum_ja_j(p)^2=\tfrac1{\sqrt3}\sum_j\operatorname{Re}(q\,\epsilon_j)^2+O(|p|^{2n-3})=\tfrac{\sqrt3}2\,|q|^2+O(|p|^{2n-3}). \]
+(That this area is a constant times the energy $\sum_j(y(p+\epsilon_j)-y(p))^2$ is due to Kenyon~\cite[Section~9]{13}, and it holds for each triangle separately.) There is one node for every area $\frac{\sqrt3}2$ of the cone, and the angle of the cone is $k\pi/3$. So the triangles within distance $r$ have the total area
+\[ (1+o(1))\,\frac{k\pi}3\int_0^r n^2|\kappa|^2\varrho^{2n-1}\,d\varrho=(1+o(1))\,\frac{kn}6\,\pi|\kappa|^2r^{2n}. \]
+They are disjoint and lie in the disc above, so $kn\le6$. Hence $kn=6$. As $k$ is even and at least~$2$, only the two cases remain. \pmark
+
+\emph{The case $k=6$.} Here $y$ has degree~$1$, so the sides are bounded. But there are infinitely many triangles, and each side is used at most $M$ times. This is a contradiction.
+
+\emph{The case $k=2$.} The cone of $120^\circ$ is the plane modulo a rotation. So $y$ and the $a_j$ become functions on $\Lambda$ outside a bounded set, and by Lemma~14
+\[ a_0(z)=\operatorname{Re}(\kappa'z^2)+(\text{linear terms})+O(1),\qquad \kappa'\ne0. \]
+The arcs of direction $\epsilon_0$ in $\Lambda$ correspond to the arcs of all three directions on the cone, so to different triangles. For a small constant $\eta$ consider the $z$ with $\sqrt N/\eta\le|z|\le\eta N$ and $|\operatorname{Re}(\kappa'z^2)|\le N/2$. For large $N$ all of them satisfy $|a_0(z)|\le N$. They fill strips along two lines, and at distance $|z|$ these have a width of order $N/|z|\ge1/\eta$. So there are at least
+\[ c\int_{\sqrt N/\eta}^{\eta N}\frac N{\varrho}\,d\varrho\ \ge\ c\,N\log N \]
+such lattice points. But the integers $1,\dots,N$ can be sides of at most $MN$ triangles. This is a contradiction, and Theorem~7 is proved. \pmark
+
+\lead{Without the bound $M$.}Steps 1 and~2 and Lemmas 12 to~14 do not use~$M$. So if only finitely many pairs of triangles share a side, then $k=0$, or $k=6$ and at most three different sides occur outside a bounded region, or $k=2$ and the sides are given far out by polynomials of degree~$2$. We do not know whether the last case occurs. This remark has a written proof and is not in Lean.
+
+\lead{Remark: a sharper bound.}In case~(a) at most $C\log N$ of the sides $1,\dots,N$ occur, with a constant $C$ that depends on the tiling. This needs a deep theorem. Divide each of the $I$ sequences into finitely many subsequences, so that in each of them no quotient of two different $\lambda_i$ is a root of unity. If no $|\lambda_i|>1$ is left in a subsequence, then all $\lambda_i\ne1$ have $|\lambda_i|<1$, so its integers are finally constant, against the bound~$M$. Otherwise $|a_j|\ge\mu^n$ for some $\mu>1$ and all large $n$. This growth theorem follows from work of Evertse~\cite{11}, and of van der Poorten and Schlickewei; a complete proof is in the appendix of~\cite{12}. There the $\lambda_i$ have to be algebraic integers; by a lemma of Fatou this is always so for a sequence of integers, if only the $\lambda_i$ that really occur are counted. The growth theorem gives no way to compute~$C$.
+
+\lead{The two examples.}In Figure~6 the sum in~\eqref{curv} has three terms equal to $2$, and all others vanish. So $k=0$. For the spiral $u$ is $2\epsilon_1-\epsilon_0$, a vector of length $\sqrt7$, and for the second tiling it is $2\epsilon_1+\epsilon_0$, of length~$\sqrt3$. By~\eqref{curv} every tiling as in Theorem~7(a) has at least three pairs of triangles that share a side. We do not know which other vectors $u$ occur.
+
+\textbf{Status.} Theorem~7 and Lemma~9 are proved in Lean (Section~6). Lemmas 8 and 10 to~14 are printed as steps of the written proof. The Lean proof has its own versions of some of them and does not need Lemma~10. Lemma~14 is new in version~7 of this paper. It replaces a longer argument, and another AI system has checked it.
 
 \parttitle{5}{Open questions and earlier work}
 \textbf{Why once each is impossible.} Pach and Tardos \cite[Corollary~4]{2} proved that no tiling of the plane by equilateral triangles of pairwise different sizes has sides bounded from below by a positive constant. Integer sides are at least~$1$. Their Theorem~3 says more: if the sides are bounded from below and no two triangles share a side, then at most three different sides occur.
@@ -107,12 +734,12 @@ Richter and Wirth~\cite{3} found such results independently, probably slightly e
 
 \textbf{Harmonic functions.} That the sides of the triangles are differences of a harmonic function was used in~\cite{2} and~\cite{3}. Kenyon~\cite{13} showed in general how finite tilings by trapezoids correspond to harmonic functions on planar Markov chains, and he treats equilateral triangles as a special case. For these he refers to Brooks, Smith, Stone and Tutte~\cite{15}. The graph~$G$ of Section~4, the harmonic height and the relation between energy and area are in his paper. It does not treat infinite tilings or count repeated sides. For infinite planar Markov chains it announces a joint paper with Benjamini, Peres and Schramm, which we could not find. The segments of our tilings are far out like those of a T-graph of Kenyon and Sheffield~\cite{14}: each of them has its two ends inside other segments.
 
-\textbf{Questions.} How many of the sides $1,\dots,N$ must be repeated, if all sides are used and none more than $M$ times? Theorem~7 only says that their number tends to infinity. In Theorem~4 at least $N/69$ of them are not repeated, but only for infinitely many~$N$; we do not know whether the sides that occur once can have positive lower density. And what happens without the bound~$M$? Then we do not know whether a tiling by triangles with integer sides, finitely many shared sides and infinitely many different sides can have the structure of a cone in Section~4, for instance with $k=2$ or $k=4$.
+\textbf{Questions.} How many of the sides $1,\dots,N$ must be repeated, if all sides are used and none more than $M$ times? Theorem~7 only says that their number tends to infinity. In Theorem~4 at least $N/69$ of them are not repeated, but only for infinitely many~$N$; we do not know whether the sides that occur once can have positive lower density. And what happens without the bound~$M$? Is there a tiling by triangles with integer sides and finitely many shared sides that has the structure of a cone of $120^\circ$ in Section~4? By Lemma~14 this is the only cone on which infinitely many different sides are possible.
 
 In a few web searches we found no earlier tiling of the plane by equilateral triangles that uses each integer side a prescribed number of times. We also found no earlier result on tilings with finitely many shared sides. Such a search cannot prove that there is none.
 
 \parttitle{6}{What is verified}
-Lean~4 with Mathlib has checked Theorems 1 to~4 and Lemma~6 completely, but not Theorem~7. This includes the tilings by squares that they use. In \lean{TrianglesCheck.lean} the plane is the plane of complex numbers and a triangle is the convex hull of its three corners. The statements say that the triangles cover the plane and that the interiors of any two of them are disjoint. Lemma~6 is stated for unit squares of the grid: each of them lies in exactly one of the squares.
+Lean~4 with Mathlib has checked Theorems 1 to~4 and~7 and Lemmas 6 and~9 completely. This includes the tilings by squares that they use. In \lean{Check/Triangles.lean} and \lean{Check/TriangleRepeats.lean} the plane is the plane of complex numbers and a triangle is the convex hull of its three corners. The statements say that the triangles cover the plane and that the interiors of any two of them are disjoint. Lemma~6 is stated for unit squares of the grid: each of them lies in exactly one of the squares.
 \begin{leantable}
 \lean{every_side_twice}&Theorem 1\\
 \lean{infinitely_many_sides_once}&Theorem 2\\
@@ -120,28 +747,34 @@ Lean~4 with Mathlib has checked Theorems 1 to~4 and Lemma~6 completely, but not 
 \lean{positive_upper_density}&Theorem 4\\
 \lean{squares_with_missing_sides}&Lemma 6\\
 \lean{equilateral}&equilateral triangles\\
+\lean{density_zero}&Theorem 7(a)\\
+\lean{infinitely_many_shared_sides}&Theorem 7(b)\\
+\lean{infinitely_many_repeated_sides}&Theorem 7(b), end\\
+\lean{lemma_nine}&Lemma 9\\
 \end{leantable}
-All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+All ten depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \textbf{Where the formal proof differs.} For Theorem~1 it starts from the tiling by squares in~\cite{5} and not from that of Henle and Henle. For Theorem~2 it is the construction of Section~2, but the induction runs over groups of three steps. The list $M,2M,6M,\dots$ of the sides that occur once is not part of the Lean statement, which only says that there are infinitely many. Theorems 3 and~4 follow the proofs printed here.
 
-\textbf{Not in Lean.} That the sides $1,2,3,\dots$ cannot all occur exactly once is a theorem of~\cite{2} and~\cite{3}. We only quote it. Theorem~7 and Lemmas 8 to~14 have a written proof, printed in Section~4, but no formal one. The remark in Section~1 on triangles of other shapes is not in Lean either.
+The proof of Theorem~7 has the four steps of Section~4, with these differences. Lemma~9 is stated for triangles: apart from finitely many, all their sides lie in segments with $m+n=3$. In place of Lemma~10 Lean shows only that the tiling contains a cylinder or a half-plane of the lattice, and it excludes the half-plane. The logarithm in Lemma~12 is replaced by counting grid points in rings. As in Lemma~14 the heights are polynomials, because integers that tend to~$0$ vanish. For degree at least~$4$ Lean does not compare areas. It takes four directions in which the heights tend to $-\infty$, $+\infty$, $-\infty$, $+\infty$. Low triangles along the first and the third direction form a barrier, and the triangles between them would have to cross it or overlap others. For degree at most~$3$ it counts triangles with small sides, as we do.
 
-\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/triangle-tilings}{github.com/Sinity/triangle-tilings}. Four files on tilings by squares are copied from the repository of~\cite{8}. \texttt{lake build} checks everything and prints the axioms. The file \lean{TrianglesChallenge.lean} repeats the statements without proofs, for Comparator; its \texttt{sorry} warnings are expected. The README lists further checks. A short program, \lean{paper/figures.py}, draws Figures 1 to~5 and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
+\textbf{Not in Lean.} That the sides $1,2,3,\dots$ cannot all occur exactly once follows from Theorem~7(b) with $M=1$. The stronger theorems of~\cite{2} and~\cite{3}, where some sides may be missing, are only quoted. Lemmas 10 and~14 as they are stated, the last three remarks in Section~4 and the remark in Section~1 on triangles of other shapes are not in Lean either.
+
+\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/tilings}{github.com/Sinity/tilings}, together with those of~\cite{5}. The two files in \lean{Check} print the axioms. The files of the same names in \lean{Challenge} repeat the statements without proofs, for Comparator; their \texttt{sorry} warnings are expected. The README has the commands and lists further checks. A short program, \lean{papers/triangles/figures.py}, draws Figures 1 to~5 and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
 
 \textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{15} only from~\cite{13}.
 
-\textbf{Changes in version 6.} We have now read Kenyon's paper~\cite{13}. Section~4 credits the graph, the harmonic height and the relation between energy and area to him. The results and proofs are the same as in version~5, which added Section~4 with Theorem~7. The README lists the changes in earlier versions.
+\textbf{Changes in version 7.} Theorem~7 and Lemma~9 are now proved in Lean. Step~4 of the written proof is shorter: Lemma~14 now says that the heights on a cone are given by a polynomial, and which cones are possible. The README lists the changes in earlier versions.
 
 \setlength{\bibwidth}{2.1em}\references
 \bibentry{1}{Frederick V. Henle and James M. Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
 \bibentry{2}{J\'anos Pach and G\'abor Tardos. \href{https://arxiv.org/abs/1805.08840}{\emph{Tiling the plane with equilateral triangles}}. arXiv:1805.08840.}
 \bibentry{3}{Christian Richter and Melchior Wirth. \href{https://arxiv.org/abs/1711.08903}{\emph{Tilings of convex sets by mutually incongruent equilateral triangles contain arbitrarily small tiles}}. Discrete Comput.\ Geom.\ \textbf{63} (2020), 169--181.}
 \bibentry{4}{Stuart Anderson. \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}. squaring.net. A.\,J.\,W.~Duijvestijn found the square of side $112$: \emph{Simple perfect squared square of lowest order}, J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243.}
-\bibentry{5}{Sinity. \href{https://github.com/Sinity/one-square-of-each-size}{\emph{One square of each size}}. \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026), with Lean proof.}
+\bibentry{5}{Sinity. \href{https://github.com/Sinity/tilings}{\emph{One square of each size, and other tilings by different squares}}. \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026), with Lean proof.}
 \bibentry{6}{Karl Scherer. \emph{The impossibility of a tesselation of the plane into equilateral triangles whose sidelengths are mutually different, one of them being minimal}. Elem.\ Math.\ \textbf{38} (1983), 1--4.}
 \bibentry{7}{W.\,T.~Tutte. \emph{The dissection of equilateral triangles into equilateral triangles}. Proc.\ Cambridge Philos.\ Soc.\ \textbf{44} (1948), 463--482.}
-\bibentry{8}{Sinity. \href{https://github.com/Sinity/more-square-tilings}{\emph{More tilings by different squares}}. \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348} (2026), with Lean proof.}
+\bibentry{8}{Sinity. \href{https://github.com/Sinity/tilings}{\emph{More tilings by different squares}}. \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348} (2026), with Lean proof.}
 \bibentry{9}{Ian Stewart. \href{https://doi.org/10.1038/scientificamerican0696-102}{\emph{Tales of a neglected number}}. Scientific American \textbf{274}, no.~6 (June 1996), 102--103.}
 \bibentry{10}{Christian Richter. \href{https://arxiv.org/abs/1903.10431}{\emph{Tilings of convex polygons by equilateral triangles of many different sizes}}. Discrete Math.\ \textbf{343} (2020). arXiv:1903.10431.}
 \bibentry{11}{Jan-Hendrik Evertse. \emph{On sums of $S$-units and linear recurrences}. Compositio Math.\ \textbf{53} (1984), 225--244.}

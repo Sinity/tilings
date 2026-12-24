@@ -95,34 +95,34 @@ alignment:
   statements:
     - source: "paper, Section 1, parallel sides"
       lean: "TiltedPrefixes.parallel_sides"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
     - source: "paper, Theorem 1"
       lean: "TiltedPrefixes.not_connected"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
     - source: "paper, Theorem 1, contact along segments"
       lean: "TiltedPrefixes.not_connected_by_segments"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
     - source: "paper, Theorem 1, union of the squares as a set"
       lean: "TiltedPrefixes.union_not_connected"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
     - source: "paper, Theorem 1 (parallel sides)"
       lean: "ConnectedPrefixes.not_connected"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
     - source: "paper, Theorem 1 (parallel sides), contact along segments"
       lean: "ConnectedPrefixes.not_connected_by_segments"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
     - source: "paper, Theorem 1 (parallel sides), union of the squares as a set"
       lean: "ConnectedPrefixes.union_not_connected"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
     - source: "paper, Theorem 2"
       lean: "ConnectedPrefixes.eighteen_connected"
-      module: "Check"
+      module: "Check.ConnectedSquares"
       status: proved
 acknowledgements: "Frederick and James Henle, whose question started this work, Stuart Anderson's squaring.net, the Left to Solve contributors, and the Lean and Mathlib communities."

@@ -8,7 +8,7 @@ public import TileGcd.Deletion
 # Squares with few nonmultiples of 5, 7 and 11
 
 For each of these primes one square whose side is a multiple of `p` and one whose side is not.
-They have the fewest nonmultiples of `p` in the catalogues searched by `probes/catalogue.py`; the
+They have the fewest nonmultiples of `p` in the catalogues searched by `computations/tile-gcd/probes/catalogue.py`; the
 theorems say only that these numbers occur. The dissections are from Stuart Anderson's
 catalogues of perfect squared squares at squaring.net.
 -/

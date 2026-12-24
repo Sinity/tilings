@@ -81,15 +81,15 @@ alignment:
   statements:
     - source: "Parity minima conjectured from the catalogue"
       lean: "SquareParity.lowerBound"
-      module: "Solution"
+      module: "SquareParity"
       status: proved
       note: "The lower bound is eight plus the board side modulo two."
     - source: "Duijvestijn's order-22 square of side 110"
       lean: "SquareParity.example110"
-      module: "Solution"
+      module: "SquareParity"
       status: proved
     - source: "Order-23 square of side 139 beginning with 80, 59, 21, 38"
       lean: "SquareParity.example139"
-      module: "Solution"
+      module: "SquareParity"
       status: proved
 acknowledgements: "Stuart Anderson, Joe DeVincentis, the compilers of squared-square tables, and the Lean and Mathlib communities."

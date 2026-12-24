@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Check",
+  "challenge_module": "Challenge.ConnectedSquares",
+  "solution_module": "Check.ConnectedSquares",
   "theorem_names": [
     "ConnectedPrefixes.not_connected",
     "ConnectedPrefixes.not_connected_by_segments",

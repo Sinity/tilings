@@ -13,7 +13,7 @@ equilateral with side `n`. A family of triangles tiles the plane if it covers th
 interiors of any two of its triangles are disjoint.
 In `squares_with_missing_sides` a square is given by the unit cells in it.
 
-This file uses Mathlib only. `TrianglesCheck.lean` repeats the statements and proves them.
+This file uses Mathlib only. `Check/Triangles.lean` repeats the statements and proves them.
 Comparator requires the terms in both files to be identical. With all of Mathlib imported Lean
 finds other instances, so this file imports the parts of Mathlib that the proofs use.
 -/

@@ -7,7 +7,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # Connected prefixes: the verified statements
 
-The statements of `Check.lean` without proofs, for Comparator.
+The statements of `Check/ConnectedSquares.lean` without proofs, for Comparator.
 In `ConnectedPrefixes` all squares have sides parallel to the axes; in `TiltedPrefixes` they may be
 turned by any angles.
 Squares are named by their sides, so no side occurs twice. Positions are real numbers.

@@ -11,7 +11,7 @@ public import SquareTilings.Duijvestijn
 /-!
 # One square of each size
 
-Where each statement of the paper is proved, in the paper's order. `Check.lean`
+Where each statement of the paper is proved, in the paper's order. `Check/OneSquare.lean`
 restates them in plain coordinates.
 
 | Paper                               | File         | Theorem                          |

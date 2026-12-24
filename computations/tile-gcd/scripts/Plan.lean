@@ -4,7 +4,7 @@ public meta import TileGcdTen.Search
 
 /-!
 Writes the files `TileGcdTen/Zero*.lean` and `TileGcdTen/One*.lean`: the search is cut into runs of
-at most `lim` states. Usage: `scripts/plan.sh`.
+at most `lim` states. Usage: `computations/tile-gcd/scripts/plan.sh`.
 -/
 
 open TileGcdTen TileGcd.Search
@@ -82,7 +82,7 @@ def write (name : String) (K : Nat) (bat : Bool) (lim perFile : Nat) (prev : Str
   let files := (runs.size + perFile - 1) / perFile
   for f in [0:files] do
     let mut out := s!"module\n\npublic import {before}\n\n/-!\n# The search {what}, part {
-      f + 1} of {files}\n\nWritten by `scripts/plan.sh`.\n-/\n\n@[expose] public section\n\n" ++
+      f + 1} of {files}\n\nWritten by `computations/tile-gcd/scripts/plan.sh`.\n-/\n\n@[expose] public section\n\n" ++
       s!"namespace TileGcdTen.{name}\n\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n"
     for i in [f * perFile : min runs.size ((f + 1) * perFile)] do
       let (a, L, _) := runs[i]!

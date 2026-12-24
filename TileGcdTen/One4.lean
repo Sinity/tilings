@@ -5,7 +5,7 @@ public import TileGcdTen.One3
 /-!
 # The search that contains the board, part 4 of 10
 
-Written by `scripts/plan.sh`.
+Written by `computations/tile-gcd/scripts/plan.sh`.
 -/
 
 @[expose] public section

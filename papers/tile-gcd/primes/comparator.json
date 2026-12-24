@@ -1,6 +1,6 @@
 {
-  "challenge_module": "TilePrimesChallenge",
-  "solution_module": "TilePrimesCheck",
+  "challenge_module": "Challenge.TilePrimes",
+  "solution_module": "Check.TilePrimes",
   "theorem_names": [
     "TileGcd.corner_law",
     "TileGcd.ten_nonmult_four_square",

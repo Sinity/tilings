@@ -1,6 +1,6 @@
 {
-  "challenge_module": "TrianglesChallenge",
-  "solution_module": "TrianglesCheck",
+  "challenge_module": "Challenge.Triangles",
+  "solution_module": "Check.Triangles",
   "theorem_names": [
     "TrianglesCheck.equilateral",
     "TrianglesCheck.every_side_twice",

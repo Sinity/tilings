@@ -83,14 +83,14 @@ alignment:
   statements:
     - source: "MathOverflow 332294, every sufficiently large n"
       lean: "Consecutive.all_large"
-      module: "Solution"
+      module: "ConsecutiveSquares"
       status: proved
     - source: "MathOverflow 332294, existence for some n > 2"
       lean: "OMA.solution"
-      module: "Solution"
+      module: "ConsecutiveSquares"
       status: proved
     - source: "paper, Theorem, with integer vertices"
       lean: "ConsecutiveInteger.all_large"
-      module: "IntegerCheck"
+      module: "Check.ConsecutiveSquares"
       status: proved
 acknowledgements: "Bernardo Recamán Santos, max-otc and the Left to Solve contributors, Stuart Anderson, and the Lean and Mathlib communities."

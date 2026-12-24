@@ -1,0 +1,58 @@
+name = "Tilings"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Check", "TileGcd"]
+moreLeanArgs = ["-j2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+# The statements of each paper without proofs, for Comparator.
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge.+"]
+
+# The same statements with proofs, and the axiom reports. For the tile gcd both are in TileGcd.lean.
+[[lean_lib]]
+name = "Check"
+globs = ["Check.+"]
+
+[[lean_lib]]
+name = "ConsecutiveSquares"
+
+[[lean_lib]]
+name = "ConsecutiveInteger"
+
+[[lean_lib]]
+name = "SquareTilings"
+
+[[lean_lib]]
+name = "MoreTilings"
+
+[[lean_lib]]
+name = "ConnectedSquares"
+
+[[lean_lib]]
+name = "Triangles"
+
+[[lean_lib]]
+name = "SquareParity"
+
+[[lean_lib]]
+name = "TileGcd"
+
+[[lean_lib]]
+name = "TilePrimes"
+
+[[lean_lib]]
+name = "ConnectedPlane"
+globs = ["ConnectedPlane.+"]
+
+[[lean_lib]]
+name = "TileGcdTen"
+moreLeanArgs = ["-M3800"]
+
+[[lean_lib]]
+name = "ParallelSides"
+globs = ["ParallelSides.+"]

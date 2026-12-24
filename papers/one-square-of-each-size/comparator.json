@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Check",
+  "challenge_module": "Challenge.OneSquare",
+  "solution_module": "Check.OneSquare",
   "theorem_names": [
     "OneSquareOfEachSize.lemma_1",
     "OneSquareOfEachSize.lemma_2",

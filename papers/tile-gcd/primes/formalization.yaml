@@ -72,58 +72,58 @@ alignment:
   statements:
     - source: "paper, Lemma 4.4"
       lean: "TileGcd.corner_law"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 4.5 and Theorem 1.2(d)"
       lean: "TileGcd.ten_nonmult_four_square"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 1.3(b)"
       lean: "TileGcd.delete_nine_not_four"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Lemma 8.2"
       lean: "TileGcd.Packed.rigid"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 8.1(a)"
       lean: "TileGcd.Repeated.modulus_bound_rect"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 8.1(b)"
       lean: "TileGcd.Repeated.prime_le_rect"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 8.1(c)"
       lean: "TileGcd.Repeated.delete_factor_le_rect"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 7.4, proof"
       lean: "TileGcd.exists_square"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 7.4, proof"
       lean: "TileGcd.squareCounts_eq"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 7.4"
       lean: "TileGcd.least_nonmult"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Section 7, example after Theorem 7.4"
       lean: "TileGcd.least_nonmult_four"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Section 7, example after Theorem 7.4"
       lean: "TileGcd.Witness.twelve_four_rect"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Section 7, example after Theorem 7.4"
       lean: "TileGcd.Witness.twelve_four_square"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
     - source: "paper, Theorem 1.4(b)"
       lean: "TileGcd.Witness.nine_odd_order"
-      module: "TilePrimesCheck"
+      module: "Check.TilePrimes"
       status: proved
 acknowledgements: "The Lean and Mathlib communities."

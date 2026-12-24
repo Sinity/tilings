@@ -5,7 +5,7 @@ public import TilePrimes
 /-!
 # Axiom report
 
-The statements are listed without proofs in `TilePrimesChallenge.lean`.
+The statements are listed without proofs in `Challenge/TilePrimes.lean`.
 -/
 
 #print axioms TileGcd.corner_law

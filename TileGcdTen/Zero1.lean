@@ -5,7 +5,7 @@ public import TileGcdTen.Search
 /-!
 # The search without the board, part 1 of 4
 
-Written by `scripts/plan.sh`.
+Written by `computations/tile-gcd/scripts/plan.sh`.
 -/
 
 @[expose] public section

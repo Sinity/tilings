@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "Challenge.OddTiles",
+  "solution_module": "SquareParity",
   "theorem_names": [
     "SquareParity.lowerBound",
     "SquareParity.example110",

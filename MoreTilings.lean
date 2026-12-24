@@ -9,7 +9,7 @@ public import MoreTilings.Small
 /-!
 # More tilings by different squares
 
-`Check.lean` restates the theorems in plain coordinates.
+`Check/MoreTilings.lean` restates the theorems in plain coordinates.
 
 | Statement                                      | File       | Theorem                              |
 |------------------------------------------------|------------|--------------------------------------|

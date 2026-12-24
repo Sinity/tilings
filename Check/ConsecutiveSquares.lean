@@ -1,12 +1,12 @@
 module
 
-public import Solution
-import Integer
+public import ConsecutiveSquares
+import ConsecutiveInteger
 
 /-!
 # Consecutive squares in disjoint rectangles, with integer coordinates
 
-`Consecutive.all_large` in `Solution.lean` has real coordinates. Here all coordinates and the sides
+`Consecutive.all_large` in `ConsecutiveSquares.lean` has real coordinates. Here all coordinates and the sides
 of the rectangles are natural numbers.
 -/
 

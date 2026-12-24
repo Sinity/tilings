@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Challenge",
+  "challenge_module": "Challenge.TileGcd",
   "solution_module": "TileGcd",
   "theorem_names": [
     "TileGcd.exists_rect",

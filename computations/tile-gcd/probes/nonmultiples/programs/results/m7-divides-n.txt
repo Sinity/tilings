@@ -1,0 +1,15 @@
+# KA=12 KB=-1
+m=7 c2m3 edges 9 raw 0: 
+m=7 c2m3 edges 10 raw 0: 
+m=7 c2m3 edges 11 raw 0: 
+m=7 c2m3 edges 12 raw 0: 
+m=7 c2m3 edges 13 raw 0: 
+m=7 c2m3 edges 14 raw 0: 
+m=7 c2m3 edges 15 raw 0: 
+m=7 c2m3 edges 16 raw 0: 
+m=7 c2m3 edges 17 raw 0: 
+m=7 c2m3 edges 18 raw 0: 
+m=7 c2m3 edges 19 raw 0: 
+m=7 c2m3 edges 20 raw 0: 
+m=7 c2m3 edges 21 raw 0: 
+m=7 c2m3 edges 22 raw 0: 

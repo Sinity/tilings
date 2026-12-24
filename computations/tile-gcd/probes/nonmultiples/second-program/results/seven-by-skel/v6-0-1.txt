@@ -1,0 +1,2 @@
+m=7 graphs 8 A:  B:  largest solution space 7 capped 0
+raw 0 open 0

@@ -1,0 +1,109 @@
+OPEN p=5 B k=12 board=22 heights 3 4 1 4 3 3 3 2 2 4 1 0 0 edges 0-1 0-2 0-3 0-4 0-5 0-6 1-7 1-8 1-9 2-9 2-10 3-10 3-9 3-4 4-11 4-12 4-6 4-5 5-6 7-12 7-8 8-11 9-10 11-12
+OPEN p=5 B k=12 board=11 heights 3 0 1 2 2 0 2 0 3 0 0 0 0 edges 0-1 0-2 0-3 0-4 0-5 1-5 1-6 1-7 2-8 2-3 3-4 4-8 4-6 5-6 6-8 6-9 7-10 7-11 7-9 8-9 9-12 10-12 10-11 11-12
+OPEN p=5 B k=12 board=22 heights 0 2 0 1 1 1 2 4 0 0 4 0 0 edges 0-1 0-2 0-3 0-4 0-5 1-6 1-7 2-8 2-9 3-6 3-4 4-6 4-5 5-6 6-9 7-9 7-10 7-11 8-11 8-12 9-12 9-10 10-11 11-12
+OPEN p=5 B k=12 board=14 heights 4 1 4 4 2 3 1 4 4 3 2 0 0 edges 0-1 0-2 0-3 0-4 1-5 1-6 2-7 2-3 3-7 3-8 4-8 4-9 4-10 5-10 5-11 5-9 6-9 6-8 7-8 9-11 9-12 9-10 10-12 11-12
+OPEN p=5 B k=12 board=15 heights 4 1 4 4 4 2 3 1 4 3 2 0 0 edges 0-1 0-2 0-3 0-4 0-5 1-6 1-7 2-4 2-3 3-4 4-8 5-8 5-9 5-10 6-10 6-11 6-9 7-9 7-8 9-11 9-12 9-10 10-12 11-12
+OPEN p=5 B k=12 board=22 heights 1 3 4 1 1 1 2 3 2 4 1 0 0 edges 0-1 0-2 0-3 0-4 0-5 1-3 1-6 1-7 2-8 2-9 3-9 3-10 4-10 4-5 5-10 6-9 6-8 6-11 6-12 6-7 7-12 7-8 8-11 11-12
+OPEN p=5 B k=12 board=4 heights 0 3 0 0 0 2 4 4 0 2 2 2 0 edges 0-1 0-2 0-3 0-4 0-5 0-6 1-7 1-8 2-4 2-3 3-4 4-8 5-8 5-9 6-9 6-10 6-11 6-7 7-12 9-12 9-10 10-12 10-11 11-12
+OPEN p=5 B k=12 board=1 heights 0 0 3 1 2 0 0 0 3 3 3 1 0 edges 0-1 0-2 0-3 0-4 0-5 0-6 1-6 1-7 2-5 2-8 3-8 3-9 3-10 3-11 4-11 4-5 5-7 6-7 8-12 8-9 9-12 9-10 10-12 11-12
+OPEN p=5 B k=12 board=0 heights 0 2 0 2 0 0 0 3 2 1 1 1 0 edges 0-1 0-2 0-3 0-4 0-5 0-6 1-7 1-8 1-9 1-2 2-9 2-10 2-11 3-11 3-12 4-6 4-5 5-6 6-12 7-12 7-8 8-10 9-10 10-11
+OPEN p=5 B k=12 board=22 heights 1 2 1 0 1 1 1 2 3 2 0 3 0 edges 0-1 0-2 0-3 0-4 0-5 0-6 1-7 1-8 2-9 2-3 3-9 3-10 3-4 4-7 4-6 4-5 5-6 7-8 8-10 8-11 9-12 10-12 10-11 11-12
+OPEN p=5 B k=12 board=23 heights 2 2 1 2 3 1 1 1 0 1 0 3 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 2-6 2-7 2-8 2-9 3-9 3-8 3-10 4-11 4-12 5-8 5-7 5-6 6-7 8-10 8-9 10-12 10-11 11-12
+OPEN p=5 B k=12 board=23 heights 3 3 1 3 0 1 1 1 4 1 4 4 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 2-6 2-7 2-8 2-9 3-9 3-8 3-10 4-11 4-12 5-8 5-7 5-6 6-7 8-10 8-9 10-12 10-11 11-12
+OPEN p=5 B k=12 board=0 heights 2 0 2 0 2 0 3 1 1 1 0 0 0 edges 0-1 0-2 0-3 1-3 1-4 1-5 2-6 2-7 3-7 3-8 3-9 4-9 4-8 4-6 4-10 5-11 5-12 5-10 6-10 7-8 8-9 10-12 10-11 11-12
+OPEN p=5 B k=12 board=2 heights 1 2 1 2 0 0 3 3 2 3 0 0 0 edges 0-1 0-2 0-3 1-3 1-4 1-5 2-6 2-7 2-8 3-8 3-9 3-4 4-9 4-7 4-10 5-10 5-11 5-12 5-6 6-7 8-9 10-12 10-11 11-12
+OPEN p=5 B k=12 board=23 heights 1 1 3 1 4 3 3 3 0 3 0 4 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 2-6 2-7 2-8 2-9 3-9 3-8 3-10 4-11 4-12 5-8 5-7 5-6 6-7 8-12 8-10 8-9 10-11 11-12
+OPEN p=5 B k=12 board=23 heights 4 2 1 4 3 2 2 2 3 1 0 2 0 edges 0-1 0-2 0-3 1-3 1-4 1-5 1-6 1-7 2-8 2-9 3-9 4-8 4-10 4-7 5-7 5-6 6-7 7-11 7-12 7-8 8-9 10-12 10-11 11-12
+OPEN p=5 B k=12 board=23 heights 3 0 1 3 4 0 0 0 4 1 2 2 0 edges 0-1 0-2 0-3 1-3 1-4 1-5 1-6 1-7 2-8 2-9 3-9 4-8 4-10 4-7 5-7 5-6 6-7 7-11 7-12 7-8 8-9 10-12 10-11 11-12
+OPEN p=5 B k=12 board=6 heights 2 1 3 2 1 0 3 4 4 0 0 0 0 edges 0-1 0-2 0-3 1-4 1-5 2-6 2-7 2-8 2-9 2-3 3-4 4-5 5-10 5-11 5-6 6-9 6-7 7-8 8-9 9-11 9-12 9-10 10-12 11-12
+OPEN p=5 B k=12 board=20 heights 3 3 1 3 0 0 2 2 3 0 2 0 0 edges 0-1 0-2 0-3 0-4 1-5 1-2 2-6 3-6 3-7 3-8 3-9 4-9 4-10 4-11 4-12 5-12 5-11 5-10 6-10 6-7 7-8 8-10 9-10 11-12
+OPEN p=5 B k=12 board=12 heights 3 3 3 3 3 1 0 3 1 2 1 2 0 edges 0-1 0-2 0-3 1-3 1-4 2-5 2-6 2-3 4-6 4-7 4-8 5-8 5-9 5-10 5-6 6-10 6-11 6-12 7-12 7-8 8-9 9-11 10-11 11-12
+OPEN p=5 B k=12 board=7 heights 2 2 0 4 4 0 0 0 3 1 1 0 0 edges 0-1 0-2 0-3 1-4 1-5 2-6 2-7 2-8 2-9 3-10 3-4 4-10 5-11 5-8 5-7 5-12 6-12 6-7 7-12 8-11 8-9 9-11 9-10 10-11
+OPEN p=5 B k=12 board=13 heights 2 2 0 4 4 0 0 0 3 0 1 1 0 edges 0-1 0-2 0-3 1-4 1-5 2-6 2-7 2-8 2-9 3-10 3-4 4-10 5-11 5-8 5-7 5-12 6-12 6-7 7-12 8-11 8-9 9-11 9-10 10-11
+OPEN p=5 B k=12 board=7 heights 2 2 0 4 4 0 0 3 1 1 0 0 0 edges 0-1 0-2 0-3 1-4 1-5 2-5 2-6 2-7 2-8 3-9 3-4 4-9 5-10 5-7 5-11 5-12 6-12 6-11 7-10 7-8 8-10 8-9 9-10 11-12
+OPEN p=5 B k=12 board=13 heights 2 2 0 4 4 0 0 3 0 1 1 0 0 edges 0-1 0-2 0-3 1-4 1-5 2-5 2-6 2-7 2-8 3-9 3-4 4-9 5-10 5-7 5-11 5-12 6-12 6-11 7-10 7-8 8-10 8-9 9-10 11-12
+OPEN p=5 B k=12 board=6 heights 2 2 0 4 4 0 0 3 1 1 0 0 0 edges 0-1 0-2 0-3 1-4 1-5 2-6 2-7 2-8 3-9 3-4 4-9 5-10 5-7 5-6 5-11 5-12 6-12 6-11 7-10 7-8 8-10 8-9 9-10 11-12
+OPEN p=5 B k=12 board=12 heights 2 2 0 4 4 0 0 3 0 1 1 0 0 edges 0-1 0-2 0-3 1-4 1-5 2-6 2-7 2-8 3-9 3-4 4-9 5-10 5-7 5-6 5-11 5-12 6-12 6-11 7-10 7-8 8-10 8-9 9-10 11-12
+OPEN p=5 B k=12 board=1 heights 3 4 2 2 2 4 1 2 2 2 1 0 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 1-2 2-6 2-7 2-8 2-3 3-9 3-10 3-4 4-5 5-11 5-12 6-12 6-10 7-9 7-8 8-9 10-11 11-12
+OPEN p=5 B k=12 board=2 heights 3 2 2 2 4 4 1 2 2 2 1 0 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 1-2 2-6 2-7 2-8 2-3 3-9 3-10 3-4 4-5 5-11 5-12 6-12 6-10 7-9 7-8 8-9 10-11 11-12
+OPEN p=5 B k=12 board=1 heights 3 4 2 2 2 4 1 2 2 2 1 0 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 1-2 2-6 2-7 2-8 2-9 3-7 3-10 3-4 4-5 5-11 5-12 6-12 6-10 7-9 7-8 8-9 10-11 11-12
+OPEN p=5 B k=12 board=2 heights 3 2 2 2 4 4 1 2 2 2 1 0 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 1-2 2-6 2-7 2-8 2-9 3-7 3-10 3-4 4-5 5-11 5-12 6-12 6-10 7-9 7-8 8-9 10-11 11-12
+OPEN p=5 B k=12 board=1 heights 3 4 2 2 2 4 1 2 2 2 1 0 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 1-2 2-6 2-7 2-8 3-9 3-7 3-10 3-4 4-5 5-11 5-12 6-12 6-10 7-9 7-8 8-9 10-11 11-12
+OPEN p=5 B k=12 board=2 heights 3 2 2 2 4 4 1 2 2 2 1 0 0 edges 0-1 0-2 0-3 0-4 1-4 1-5 1-2 2-6 2-7 2-8 3-9 3-7 3-10 3-4 4-5 5-11 5-12 6-12 6-10 7-9 7-8 8-9 10-11 11-12
+OPEN p=5 B k=12 board=20 heights 2 0 4 2 1 0 1 4 2 1 0 0 0 edges 0-1 0-2 0-3 1-3 1-4 1-5 2-6 2-7 3-7 3-8 4-8 4-9 5-10 5-11 5-12 6-12 6-7 7-9 7-8 8-9 9-12 10-12 10-11 11-12
+OPEN p=5 B k=12 board=22 heights 2 4 2 0 1 4 2 1 0 0 1 0 0 edges 0-1 0-2 0-3 1-4 1-5 2-5 2-6 2-3 3-7 3-8 4-9 4-5 5-10 5-6 6-10 6-7 7-10 8-9 8-11 8-12 9-12 9-11 9-10 11-12
+OPEN p=5 B k=12 board=17 heights 3 0 1 3 4 0 0 4 1 3 4 0 0 edges 0-1 0-2 0-3 1-3 1-4 1-5 1-6 2-7 2-8 3-8 3-9 4-9 4-10 5-11 5-12 6-12 6-11 6-10 6-7 7-8 8-10 8-9 9-10 11-12
+p=0 KA=13 KB=12 graphs 82156 singular 151545 | e24:82156
+p5 e24 A k=7 solutions 2175 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 A k=8 solutions 1185 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 A k=10 solutions 413 different 19 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 A k=11 solutions 488 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 A k=12 solutions 332 different 285 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 A k=13 solutions 85 different 5 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 B k=4 solutions 47631 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 B k=7 solutions 2593 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 B k=8 solutions 3723 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 B k=9 solutions 2762 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 B k=10 solutions 1556 different 37 lift 37 | conductance >=1 always 37, <=1 always 0, open 0
+p5 e24 B k=11 solutions 13659 different 421 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e24 B k=12 solutions 17746 different 181 lift 35 | conductance >=1 always 0, <=1 always 0, open 35
+p7 e24 A k=9 solutions 33 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 A k=11 solutions 229 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 A k=12 solutions 58 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 A k=13 solutions 95 different 15 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 B k=4 solutions 47631 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 B k=7 solutions 2593 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 B k=9 solutions 144 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 B k=10 solutions 1722 different 37 lift 37 | conductance >=1 always 37, <=1 always 0, open 0
+p7 e24 B k=11 solutions 2336 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e24 B k=12 solutions 2262 different 1 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 A k=9 solutions 695 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 A k=12 solutions 271 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 A k=13 solutions 32 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 B k=4 solutions 4544 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 B k=7 solutions 224 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 B k=9 solutions 5 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 B k=10 solutions 1363 different 3 lift 3 | conductance >=1 always 3, <=1 always 0, open 0
+p11 e24 B k=11 solutions 181 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e24 B k=12 solutions 1370 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e24 A k=12 solutions 143 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e24 A k=13 solutions 38 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e24 B k=4 solutions 3579 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e24 B k=7 solutions 234 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e24 B k=9 solutions 194 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e24 B k=10 solutions 815 different 1 lift 1 | conductance >=1 always 1, <=1 always 0, open 0
+p13 e24 B k=11 solutions 111 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e24 B k=12 solutions 1562 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e24 A k=12 solutions 38 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e24 A k=13 solutions 37 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e24 B k=4 solutions 2870 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e24 B k=7 solutions 145 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e24 B k=9 solutions 351 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e24 B k=10 solutions 32 different 2 lift 2 | conductance >=1 always 2, <=1 always 0, open 0
+p17 e24 B k=11 solutions 193 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e24 B k=12 solutions 582 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 A k=10 solutions 177 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 A k=12 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 A k=13 solutions 178 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 B k=4 solutions 2740 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 B k=7 solutions 206 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 B k=9 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 B k=10 solutions 14 different 1 lift 1 | conductance >=1 always 1, <=1 always 0, open 0
+p19 e24 B k=11 solutions 941 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e24 B k=12 solutions 20 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p23 e24 A k=12 solutions 72 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p23 e24 B k=4 solutions 1984 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p23 e24 B k=7 solutions 121 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p23 e24 B k=9 solutions 7 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p23 e24 B k=10 solutions 184 different 3 lift 3 | conductance >=1 always 3, <=1 always 0, open 0
+p23 e24 B k=11 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p23 e24 B k=12 solutions 732 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e24 A k=12 solutions 14 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e24 A k=13 solutions 89 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e24 B k=4 solutions 45159 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e24 B k=7 solutions 1751 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e24 B k=9 solutions 29 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e24 B k=10 solutions 164 different 25 lift 25 | conductance >=1 always 25, <=1 always 0, open 0
+p>=29 e24 B k=11 solutions 164 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e24 B k=12 solutions 506 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+boards with D=0: 52436, of these with at most KB nonzero edges for almost all p (excluded by the order): 50906; largest prime tested 32941

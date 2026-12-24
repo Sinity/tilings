@@ -1,0 +1,18 @@
+k=4 mode=0 seconds .021547464   largest prime with residues 0; primes with a level graph: none
+k=5 mode=0 seconds .009470694   largest prime with residues 5; primes with a level graph: none
+k=6 mode=0 seconds .013263215   largest prime with residues 11; primes with a level graph: none
+k=7 mode=0 seconds .018525538   largest prime with residues 7; primes with a level graph: none
+k=8 mode=0 seconds .035428610   largest prime with residues 29; primes with a level graph: none
+k=9 mode=0 seconds .056085672   largest prime with residues 61; primes with a level graph: none
+k=10 mode=0 seconds .355693426   largest prime with residues 101; primes with a level graph: 5 (7 graphs, 168 splits)
+k=11 mode=0 seconds 1.497882900   largest prime with residues 199; primes with a level graph: none
+k=12 mode=0 seconds 3.581000758   largest prime with residues 353; primes with a level graph: 5 (6 graphs, 300 splits)
+k=13 mode=0 seconds 15.173413238   largest prime with residues 641; primes with a level graph: 5 (12 graphs, 1998 splits) 7 (6 graphs, 360 splits)
+k=14 mode=0 seconds 70.628005801   largest prime with residues 1193; primes with a level graph: 5 (21 graphs, 14090 splits) 7 (23 graphs, 1487 splits) 11 (6 graphs, 78 splits) 13 (1 graphs, 2 splits)
+k=8 mode=1 seconds .035960728   largest prime with residues 19; primes with a level graph: none
+k=9 mode=1 seconds .084439933   largest prime with residues 37; primes with a level graph: none
+k=10 mode=1 seconds .497794089   largest prime with residues 61; primes with a level graph: none
+k=11 mode=1 seconds 1.763984782   largest prime with residues 109; primes with a level graph: 5 (18 graphs, 3446 splits)
+k=12 mode=1 seconds 6.297784290   largest prime with residues 199; primes with a level graph: 5 (25 graphs, 3412 splits) 7 (4 graphs, 98 splits)
+k=13 mode=1 seconds 39.512479144   largest prime with residues 353; primes with a level graph: 5 (90 graphs, 71944 splits) 7 (62 graphs, 3714 splits) 11 (1 graphs, 4 splits)
+k=14 mode=1 seconds 236.795806726   largest prime with residues 641; primes with a level graph: 5 (218 graphs, 374425 splits) 7 (286 graphs, 74264 splits) 11 (32 graphs, 648 splits) 13 (7 graphs, 48 splits)

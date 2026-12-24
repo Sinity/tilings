@@ -1,0 +1,18 @@
+p=0 KA=13 KB=12 graphs 8 singular 7 | e10:3 e11:3 e12:2
+p5 e10 A k=8 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e10 B k=4 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e10 B k=7 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p5 e11 B k=4 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e10 B k=4 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e10 B k=7 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e11 B k=4 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e11 B k=10 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p7 e12 A k=11 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e10 A k=9 solutions 10 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p11 e11 A k=9 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p13 e11 B k=9 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e11 B k=9 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p17 e12 B k=11 solutions 4 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p19 e11 A k=10 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+p>=29 e12 B k=11 solutions 4 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+boards with D=0: 12, of these with at most KB nonzero edges for almost all p (excluded by the order): 12; largest prime tested 41

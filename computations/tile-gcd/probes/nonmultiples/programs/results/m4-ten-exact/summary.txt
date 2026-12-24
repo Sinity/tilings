@@ -1,0 +1,14 @@
+graph 1 edges 14 dim V modulo translations 4 {'no positive solution': 32}
+graph 2 edges 14 dim V modulo translations 4 {'no positive solution': 32}
+graph 3 edges 14 dim V modulo translations 4 {'no positive solution': 32}
+graph 4 edges 15 dim V modulo translations 5 {'no positive solution': 80}
+graph 5 edges 15 dim V modulo translations 5 {'no positive solution': 80}
+graph 6 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graph 7 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graph 8 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graph 9 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graph 10 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graph 11 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graph 12 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graph 13 edges 18 dim V modulo translations 8 {'no positive solution': 1024}
+graphs 13 {'no positive solution': 8448}

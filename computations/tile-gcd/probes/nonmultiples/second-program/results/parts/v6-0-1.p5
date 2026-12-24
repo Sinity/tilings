@@ -1,0 +1,5 @@
+p=5 KA=13 KB=11 graphs 8 singular 1 | e10:3 e11:3 e12:2
+e10 A k=8 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e10 B k=4 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e10 B k=7 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e11 B k=4 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0

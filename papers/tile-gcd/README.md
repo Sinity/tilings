@@ -1,6 +1,6 @@
 # Odd tiles and the gcd of a perfect squared square
 
-[Paper, version 7 (PDF)](tile-gcd.pdf) · Statements: [1](../../Challenge/TileGcd.lean), [2](../../Challenge/TilePrimes.lean) · Lean proofs: [`TileGcd`](../../TileGcd/), [`TilePrimes`](../../TilePrimes/) · Provenance: [1](formalization.yaml), [2](primes/formalization.yaml) · [Computations](../../computations/tile-gcd/probes/)
+[Paper, version 8 (PDF)](tile-gcd.pdf) · Statements: [1](../../Challenge/TileGcd.lean), [2](../../Challenge/TilePrimes.lean) · Lean proofs: [`TileGcd`](../../TileGcd/), [`TilePrimes`](../../TilePrimes/) · Provenance: [1](formalization.yaml), [2](primes/formalization.yaml) · [Computations](../../computations/tile-gcd/probes/)
 
 Dissect a square into at least two squares of distinct integer sides, and let *g* be the gcd of the sides. **Deleting any seven tiles never changes *g*.** Eight deletions can double it, so seven is best possible; they can do nothing worse.
 
@@ -10,7 +10,14 @@ The numbers are side lengths. Left: Duijvestijn's square 110A of side 110 has gc
 
 The reason is a bound for each prime. In a *primitive* perfect squared square (sides with gcd 1), at least eight sides are odd, and at least nine if the side of the board is odd. For the prime 3, at least nine sides are not divisible by 3 if 3 divides the side of the board, and at least ten otherwise. These four bounds are sharp. For every prime from 5 on, at least **ten** sides are not divisible by it, and at least ten are not divisible by 4. So nine deletions never multiply the gcd by 4.
 
-Published at [Hexagon 2612.05700](https://hexagonmath.org/2612.05700) · [Diderot](https://projectdiderot.com/papers/440fd749-a427-4932-bca9-ed2a23ce13b7) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&version=2). New in version 7:
+Published at [Hexagon 2612.05700](https://hexagonmath.org/2612.05700) · [Diderot](https://projectdiderot.com/papers/440fd749-a427-4932-bca9-ed2a23ce13b7) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&version=2). New in version 8:
+
+- The least number of sides not divisible by 4 is eleven, and twelve if 4 divides the side of the board. For 5 it is twelve, and fourteen if 5 divides the side of the board. For 7 it is thirteen, and fourteen or fifteen if 7 divides the side.
+- For every prime from 11 on at least 13 sides are not divisible by it, from 13 on at least 14, from 17 on at least 15.
+- Nine deletions multiply the gcd by 1, 2 or 3 only.
+- These results rest on a written proof and computer searches ([`nonmultiples`](../../computations/tile-gcd/probes/nonmultiples/)). They are not in Lean. For 4, the exclusion of ten if 4 divides the side of the board rests on one search over graphs, with a random test for equal sides.
+
+New in version 7:
 
 - At least ten sides are not divisible by 4; version 6 had nine.
 - If a prime divides a side of the board or of a tile, but not all sides, then it is at most C(*k*, ⌊*k*/2⌋), where *k* is the number of tiles whose side it does not divide. This now holds for every rectangle. The same holds for composite moduli, up to the gcd, and it bounds what deletions can do.
@@ -88,11 +95,11 @@ Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. In the r
 
 ## What is not proved
 
-- The exact minimum for primes *p* ≥ 5. Lean proves ten. The programs in [`computations/tile-gcd/probes/eleven-tiles`](../../computations/tile-gcd/probes/eleven-tiles/) give at least twelve; each of the two long searches was run once. The catalogues give upper bounds from 13 up (`computations/tile-gcd/probes/catalogue.py`).
-- Whether some primitive square has exactly ten sides not divisible by 4. The catalogues have one with eleven.
+- The minima of Section 9 are not in Lean. Lean proves ten for 4 and for every prime from 5 on.
+- Open: the exact minimum for 7 if 7 divides the side of the board, and for every prime from 11 on. Section 9 of the paper has the known bounds.
 - The exact minima for rectangles beyond *p* = 2 and 3. `computations/tile-gcd/probes/rect.py` indicates 6, 7, 8 for *p* = 5, 7, 11.
 
-These scripts are exact computations but not formal proofs, and no theorem depends on them. `computations/tile-gcd/probes/levels.py` is a separate Python version of the search in the proof. The files in `computations/tile-gcd/notes/` are older working notes.
+These scripts are exact computations but not formal proofs, and no theorem in Lean depends on them. `computations/tile-gcd/probes/levels.py` is a separate Python version of the search in the proof. The files in `computations/tile-gcd/notes/` are older working notes.
 
 ## Sources and contributions
 

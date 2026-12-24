@@ -1,0 +1,18 @@
+p=7 KA=12 KB=12 graphs 44 singular 7 | e12:11 e13:18 e14:10 e15:5
+e12 A k=9 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e12 A k=11 solutions 6 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e12 B k=4 solutions 4 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e12 B k=10 solutions 12 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e13 A k=11 solutions 3 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e13 B k=4 solutions 9 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e13 B k=10 solutions 16 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e13 B k=11 solutions 11 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e13 B k=12 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 A k=11 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=4 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=9 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=10 solutions 3 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=11 solutions 15 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=12 solutions 2 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 A k=11 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 B k=11 solutions 10 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0

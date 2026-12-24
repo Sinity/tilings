@@ -165,7 +165,7 @@
 \end{tikzpicture}}
 \makeatother
 \hypersetup{pdftitle={Odd tiles and the gcd of a perfect squared square},pdfsubject={How many tiles of a perfect squared square are not divisible by a prime},pdfkeywords={perfect squared squares, perfect squared rectangles, parity, gcd, Lean, Mathlib}}
-\field{TILINGS}\version{Version 7}\paperdate{23 December 2026}
+\field{TILINGS}\version{Version 8}\paperdate{24 December 2026}
 \shorttitle{Odd tiles and the gcd of a perfect squared square}
 \footlinks{\hyperref[lean]{Lean verification}\slashsep\hyperref[open]{Open questions}}
 \newcommand{\nm}{\operatorname{nm}}
@@ -180,9 +180,9 @@ of side $110$, deleting the eight odd tiles changes the gcd from $1$ to~$2$.
 The reason is a bound for each prime and for $4$. If the sides have gcd one, at least eight of them are odd, and
 at least nine if the side of the board is odd. At least nine are not divisible by $3$ if $3$ divides the side of the
 board, and at least ten otherwise. These four bounds are sharp. For every prime from $5$ on, at least ten sides are not
-divisible by it, and at least ten are not divisible by $4$. So nine deletions never multiply the gcd by~$4$. For rectangles, two deletions never change the
+divisible by it, and at least ten are not divisible by $4$. So nine deletions never multiply the gcd by~$4$. Computer searches, not verified in Lean, give the exact minimum for $4$ and for $5$: eleven and twelve sides, or twelve and fourteen if $4$ or $5$ divides the side of the board. They also show that nine deletions multiply the gcd by at most~$3$. For rectangles, two deletions never change the
 gcd and three can. We also bound every prime that divides a side of the board or of a tile, but not all sides, by the number $k$ of tiles whose side it does not divide: it is at most $\binom k{\lfloor k/2\rfloor}$, for every rectangle.
-All numbered theorems and lemmas are verified in Lean~4 with Mathlib; some further computations, marked as such, are not.\par}
+All numbered theorems and lemmas outside Section~9 are verified in Lean~4 with Mathlib.\par}
 
 \stitle{1}{Introduction}
 
@@ -346,8 +346,8 @@ For the modulus $4$ no search is needed. If $4$ divides the board, the balance o
 Sections 4 to~6 carry this out. Section~7 treats rectangles, where two deletions are the limit. Section~8
 shows by a determinant that large primes need more nonmultiples, and bounds the
 factor that any number of deletions can bring into the gcd.
-Section~\hyperref[open]{9} lists what is open, and Section~\hyperref[lean]{10} says what Lean checks. This paper joins two earlier ones;
-Section~\hyperref[lean]{10} has a table of the old numbers.
+Section~\hyperref[minima]{9} finds the exact minima for $4$ and $5$ by a written reduction and a computer search. Section~\hyperref[open]{10} lists what is open, and Section~\hyperref[lean]{11} says what Lean checks. This paper joins two earlier ones;
+Section~\hyperref[lean]{11} has a table of the old numbers.
 
 \subsection*{Prior work}
 
@@ -889,7 +889,7 @@ By Theorem~5.3 the number is at least nine. If $3\nmid n$ it is also $1$ modulo 
 So every prime has at least eight nonmultiples. A modulus $m\ge3$ is divisible by $4$ or by an odd prime, whose nonmultiples are also nonmultiples of~$m$, so it has at least nine; a multiple of $4$ has at least ten.
 With Theorem~2.1 this proves Theorems 1.1 and~1.3. The examples of Theorem~1.4 attain the bounds in (a) and (b).\pmark
 
-By Theorem~1.2(c), nine deletions cannot bring a prime $p\ge5$ into the gcd either. They can bring in $3$, by Theorem~1.4(c). So nine deletions multiply the gcd by a number $2^a3^b$ with $a\le1$. Whether $6$, $9$ or a larger number of this form occurs is open.
+By Theorem~1.2(c), nine deletions cannot bring a prime $p\ge5$ into the gcd either. They can bring in $3$, by Theorem~1.4(c). So nine deletions multiply the gcd by a number $2^a3^b$ with $a\le1$. By Theorem~9.2, which needs a computation outside Lean, it is $1$, $2$ or~$3$.
 
 \lead{The examples for $p=3$.} The square of side $316$ is in Figure~6. The square of side $1026$ is number
 1026a in the catalogue of compound squares \cite{1}: sixteen tiles, all multiples of $3$, surround
@@ -1077,7 +1077,7 @@ So the two sets of possible numbers are equal, not only their minima. They are n
 Its gcd is $1$, and exactly twelve sides are not divisible by $4$: $29$, $33$, $37$, $70$, $78$, $150$, $257$, $273$, $298$, $477$, $485$, $563$. With lower left corner after the side, the tiles are
 $563\,(0,0)$, $477\,(563,0)$, $92\,(563,477)$, $112\,(655,477)$, $273\,(767,477)$, $485\,(0,563)$, $78\,(485,563)$, $72\,(563,569)$, $20\,(635,569)$, $132\,(635,589)$, $150\,(485,641)$, $70\,(635,721)$, $33\,(705,721)$, $29\,(738,721)$, $4\,(738,750)$, $298\,(742,750)$, $37\,(705,754)$, $257\,(485,791)$.
 So some primitive perfect squared square with side divisible by $4$ has exactly twelve nonmultiples of $4$.
-By Theorem~4.3 the least number is therefore ten, eleven or twelve. All this is verified in Lean (\lean{least_nonmult_four}, \lean{Witness.twelve_four_rect}, \lean{Witness.twelve_four_square}).
+By Theorem~4.3 the least number is therefore ten, eleven or twelve. All this is verified in Lean (\lean{least_nonmult_four}, \lean{Witness.twelve_four_rect}, \lean{Witness.twelve_four_square}). By Theorem~9.1, which is not in Lean, it is twelve.
 
 \stitle{8}{Large primes}
 
@@ -1141,34 +1141,385 @@ area function of the second proof of Theorem~2.2, and derives from the total uni
 These results count all tiles. What is added here is that the lines move only as functions of their residues modulo~$m$. Then only the nonmultiples of $m$ count, and the deletion factor in (c) follows. We did not find these statements in the literature, but our
 search was limited, and we make no claim of priority. We do not know whether Fomin's constant can replace the $2$ in $2^k$.
 
-\stitle{9}{What is open}\label{open}
+\stitle{9}{Exact minima for four and five}\label{minima}
 
-\lead{Multiples of four.} Is ten attained in Theorem~1.2(d)? The smallest number in the catalogues is $11$, in a square of side $439$ and order~$27$. If $4\mid n$, the minimum is ten, eleven or twelve, by Theorems 4.3 and~7.4.
+Theorem~1.2 gives at least ten nonmultiples of $4$, and at least ten of every prime $p\ge5$. Here we determine the exact minimum for $4$ and $5$, and for $7$ if $7\nmid n$, and decide what nine deletions can do. \emph{Nothing in this section is verified in Lean.} Theorem~9.3 has a written proof; Theorems 9.1 and~9.2 also need computer searches. All squares are primitive and perfect, and $n$ is the side of the board.
 
-\lead{Nine deletions.} They can multiply the gcd by $3$ and never by $4$ or by a prime $p\ge5$. Can the factor be $6$ or~$9$?
+\cathm{9.1}
+The least number of sides not divisible by $m$ in a primitive perfect squared square of side $n$ is as follows; a range means that the exact value is open.
+\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\toprule
+$m$ & $4$ & $5$ & $7$ & $11$ & $13$ & prime $p\ge17$\\\midrule
+$m\mid n$ & $12$ & $14$ & $14$ or $15$ & $14$ to $16$ & $14$ or $15$ & at least $15$\\
+$m\nmid n$ & $11$ & $12$ & $13$ & $13$ to $17$ & at least $14$ & at least $15$\\\bottomrule
+\end{tabular}\end{center}
+The lower bounds for $m\mid n$ hold for all primitive perfect squared rectangles with both sides divisible by $m$.\upr
 
-\lead{Primes from five on.} Theorem~1.2 gives ten, and we do not know the exact minimum for any of these primes. For $p>252$ it is at least eleven, by Theorem~8.1 if $p$ divides the board or a tile; otherwise all tiles count, and there are at least $21$ \cite{4}.
-\emph{A computation, not verified in Lean, gives at least twelve for every prime $p\ge5$}, for squares and for rectangles with both sides divisible by~$p$. It continues the search of Section~6 to ten and eleven tiles. A few graphs are left, and they are excluded by the area, by Lemma~4.4 applied at single heights, and by lifting the residues to integers. Each of the two searches with eleven tiles was run once, by one program (\texttt{probes/eleven-tiles/}). In the $47{,}404$ squares of the catalogues \cite{1} of simple squares of orders $21$ to $29$ and compound squares of orders $24$ to $33$ (\texttt{probes/catalogue.py}) the
+For $m=2$ the values are $8$ and $9$, for $m=3$ they are $9$ and $10$ (Theorem~1.2, in Lean).
+
+\cathm{9.2}
+\textup{(a)} Deleting nine tiles from a perfect squared square multiplies the gcd by $1$, $2$ or $3$, and each of these occurs.\\
+\textup{(b)} Deleting at most ten tiles never multiplies the gcd by a multiple of $4$; eleven can multiply it by~$4$.\\
+\textup{(c)} Deleting at most eleven tiles never multiplies the gcd by a multiple of a prime $p\ge5$; twelve can multiply it by~$5$.\upr
+
+Parts (b) and (c) follow from Theorem~9.1, since a set of deleted tiles leaves only multiples of $m$ exactly when it contains all nonmultiples.
+
+\subsection*{Two new squares}
+
+In a tiling only the nonmultiples of $m$ matter. We keep them and unite the other tiles to rectangles whose sides are divisible by~$m$. Such a \emph{skeleton} can be much smaller than the square.
+
+\fig{8}{\begin{tikzpicture}[x=0.6666667mm,y=0.6666667mm]
+\filldraw[draw=white,fill=sea,line width=0.6pt] (71,41) rectangle ++(40,70);
+\filldraw[draw=white,fill=sea,line width=0.6pt] (0,76) rectangle ++(35,35);
+\filldraw[draw=white,fill=sea,line width=0.6pt] (34,50) rectangle ++(15,25);
+\filldraw[draw=white,fill=sea,line width=0.6pt] (42,28) rectangle ++(15,15);
+\filldraw[draw=white,fill=sea,line width=0.6pt] (49,43) rectangle ++(10,10);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (0,0) rectangle ++(42,42);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (0,42) rectangle ++(34,34);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (34,42) rectangle ++(8,8);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (34,75) rectangle ++(1,1);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (35,75) rectangle ++(36,36);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (42,0) rectangle ++(28,28);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (42,43) rectangle ++(7,7);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (49,53) rectangle ++(22,22);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (57,28) rectangle ++(13,13);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (57,41) rectangle ++(2,2);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (59,41) rectangle ++(12,12);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (70,0) rectangle ++(41,41);
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=muted] at (91.0,76.0) {40$\times$70};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=muted] at (17.5,93.5) {35$\times$35};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=muted] at (41.5,62.5) {15$\times$25};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=muted] at (49.5,35.5) {15$\times$15};
+\node[inner sep=0pt,font=\sffamily\tiny,text=muted] at (54.0,48.0) {10$\times$10};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (21.0,21.0) {42};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (17.0,59.0) {34};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (38.0,46.0) {8};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (53.0,93.0) {36};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (56.0,14.0) {28};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (45.5,46.5) {7};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (60.0,64.0) {22};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (63.5,34.5) {13};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (65.0,47.0) {12};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (90.5,20.5) {41};
+\draw[ink,line width=0.7pt] (0,0) rectangle (111,111);
+\end{tikzpicture}%
+\hfill%
+\begin{tikzpicture}[x=0.5522388mm,y=0.5522388mm]
+\filldraw[draw=white,fill=sea,line width=0.6pt] (91,97) rectangle ++(8,8);
+\filldraw[draw=white,fill=sea,line width=0.6pt] (51,105) rectangle ++(12,4);
+\filldraw[draw=white,fill=sea,line width=0.6pt] (114,74) rectangle ++(20,60);
+\filldraw[draw=white,fill=sea,line width=0.6pt] (0,0) rectangle ++(60,96);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (0,96) rectangle ++(38,38);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (38,96) rectangle ++(13,13);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (38,109) rectangle ++(25,25);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (51,96) rectangle ++(9,9);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (60,0) rectangle ++(74,74);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (60,74) rectangle ++(31,31);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (63,105) rectangle ++(29,29);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (91,74) rectangle ++(23,23);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (92,105) rectangle ++(7,7);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (92,112) rectangle ++(22,22);
+\filldraw[draw=white,fill=jade,line width=0.6pt] (99,97) rectangle ++(15,15);
+\node[inner sep=0pt,font=\sffamily\scriptsize,text=muted] at (95.0,101.0) {8$\times$8};
+\node[inner sep=0pt,font=\sffamily\tiny,text=muted] at (57.0,107.0) {12$\times$4};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=muted] at (124.0,104.0) {20$\times$60};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=muted] at (30.0,48.0) {60$\times$96};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (19.0,115.0) {38};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (44.5,102.5) {13};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (50.5,121.5) {25};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (55.5,100.5) {9};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (97.0,37.0) {74};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (75.5,89.5) {31};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (77.5,119.5) {29};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (102.5,85.5) {23};
+\node[inner sep=0pt,font=\sffamily\scriptsize,text=white] at (95.5,108.5) {7};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (103.0,123.0) {22};
+\node[inner sep=0pt,font=\sffamily\footnotesize,text=white] at (106.5,104.5) {15};
+\draw[ink,line width=0.7pt] (0,0) rectangle (134,134);
+\end{tikzpicture}%
+}{Two skeletons, with the nonmultiples in green. Left: a square of side $111$ cut into twelve different squares, none divisible by $5$, and five rectangles with sides divisible by~$5$. Right: a square of side $134$ cut into eleven different squares, none divisible by $4$, and four rectangles with sides divisible by~$4$. The two tiny unlabelled pieces on the left are the squares $1$ (above the square~$34$) and $2$ (above the square~$13$).}
+
+Enlarge the skeleton by a factor prime to $m$ and dissect every rectangle into different multiples of~$m$. The result is a perfect squared square with the same number of nonmultiples:
+
+\entry{$\bullet$}{factor $748$, side $83{,}028=111\cdot748$, $78$ tiles, exactly twelve not divisible by $5$; here $n\equiv3\pmod5$;}
+\entry{$\bullet$}{factor $531$, side $71{,}154=134\cdot531$, $97$ tiles, exactly eleven not divisible by $4$; here $n\equiv2\pmod4$.}
+
+\fig{9}{\begin{tikzpicture}[x=0.0008913mm,y=0.0008913mm]
+\filldraw[draw=white,fill=jade,line width=0.3pt] (0,0) rectangle ++(31416,31416);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (0,31416) rectangle ++(25432,25432);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (0,56848) rectangle ++(26180,26180);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (25432,31416) rectangle ++(5984,5984);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (25432,37400) rectangle ++(4080,4080);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (25432,41480) rectangle ++(5340,5340);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (25432,46820) rectangle ++(5280,5280);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (25432,52100) rectangle ++(4000,4000);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (25432,56100) rectangle ++(748,748);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (26180,56100) rectangle ++(26928,26928);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29432,52100) rectangle ++(1280,1280);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29432,53380) rectangle ++(2720,2720);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29512,37400) rectangle ++(1620,1620);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29512,39020) rectangle ++(840,840);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29512,39860) rectangle ++(900,900);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29512,40760) rectangle ++(720,720);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30232,40760) rectangle ++(180,180);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30232,40940) rectangle ++(540,540);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30352,39020) rectangle ++(780,780);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30352,39800) rectangle ++(60,60);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30412,39800) rectangle ++(1140,1140);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30712,46820) rectangle ++(2800,2800);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30712,49620) rectangle ++(2460,2460);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30712,52080) rectangle ++(1300,1300);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30772,40940) rectangle ++(5880,5880);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31132,37400) rectangle ++(1980,1980);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31132,39380) rectangle ++(420,420);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (31416,0) rectangle ++(20944,20944);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31416,20944) rectangle ++(11220,11220);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (31416,32164) rectangle ++(5236,5236);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31552,39380) rectangle ++(1560,1560);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (32012,52080) rectangle ++(1160,1160);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (32012,53240) rectangle ++(140,140);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (32152,53240) rectangle ++(1020,1020);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (32152,54260) rectangle ++(1840,1840);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (33112,37400) rectangle ++(3540,3540);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (33172,49620) rectangle ++(340,340);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (33172,49960) rectangle ++(3480,3480);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (33172,53440) rectangle ++(820,820);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (33512,46820) rectangle ++(3140,3140);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (33992,53440) rectangle ++(2660,2660);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (36652,32164) rectangle ++(7480,7480);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (36652,39644) rectangle ++(16456,16456);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (42636,20944) rectangle ++(9724,9724);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (42636,30668) rectangle ++(1496,1496);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (44132,30668) rectangle ++(8976,8976);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (52360,0) rectangle ++(30668,30668);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (53108,30668) rectangle ++(6215,6215);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (53108,36883) rectangle ++(5940,5940);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (53108,42823) rectangle ++(10120,10120);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (53108,52943) rectangle ++(14245,14245);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (53108,67188) rectangle ++(15840,15840);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (59048,36883) rectangle ++(1760,1760);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (59048,38643) rectangle ++(4180,4180);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (59323,30668) rectangle ++(4730,4730);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (59323,35398) rectangle ++(1485,1485);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (60808,35398) rectangle ++(3245,3245);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (63228,38643) rectangle ++(5775,5775);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (63228,44418) rectangle ++(8525,8525);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (64053,30668) rectangle ++(7975,7975);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67353,52943) rectangle ++(6930,6930);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67353,59873) rectangle ++(5115,5115);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67353,64988) rectangle ++(2200,2200);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (68948,67188) rectangle ++(605,605);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (68948,67793) rectangle ++(1155,1155);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (68948,68948) rectangle ++(14080,14080);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (69003,38643) rectangle ++(3025,3025);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (69003,41668) rectangle ++(2750,2750);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (69553,64988) rectangle ++(2255,2255);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (69553,67243) rectangle ++(550,550);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (70103,67243) rectangle ++(1705,1705);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (71753,41668) rectangle ++(11275,11275);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (71808,64988) rectangle ++(3960,3960);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (72028,30668) rectangle ++(11000,11000);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (72468,59873) rectangle ++(1815,1815);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (72468,61688) rectangle ++(3300,3300);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (74283,52943) rectangle ++(8745,8745);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (75768,61688) rectangle ++(7260,7260);
+\draw[ink,line width=0.7pt] (0,0) rectangle (83028,83028);
+\end{tikzpicture}%
+\hfill%
+\begin{tikzpicture}[x=0.0010400mm,y=0.0010400mm]
+\filldraw[draw=white,fill=sea,line width=0.3pt] (0,0) rectangle ++(12708,12708);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (0,12708) rectangle ++(15696,15696);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (0,28404) rectangle ++(12420,12420);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (0,40824) rectangle ++(10152,10152);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (0,50976) rectangle ++(20178,20178);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (10152,40824) rectangle ++(2268,2268);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (10152,43092) rectangle ++(7884,7884);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (12420,28404) rectangle ++(5400,5400);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (12420,33804) rectangle ++(3672,3672);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (12420,37476) rectangle ++(5616,5616);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (12708,0) rectangle ++(6912,6912);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (12708,6912) rectangle ++(3276,3276);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (12708,10188) rectangle ++(2520,2520);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (15228,10188) rectangle ++(2052,2052);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (15228,12240) rectangle ++(468,468);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (15696,12240) rectangle ++(16164,16164);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (15984,6912) rectangle ++(1980,1980);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (15984,8892) rectangle ++(1296,1296);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (16092,33804) rectangle ++(1728,1728);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (16092,35532) rectangle ++(1944,1944);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (17280,8892) rectangle ++(1008,1008);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (17280,9900) rectangle ++(2340,2340);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (17820,28404) rectangle ++(5292,5292);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (17820,33696) rectangle ++(1836,1836);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (17964,6912) rectangle ++(1656,1656);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (17964,8568) rectangle ++(324,324);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (18036,35532) rectangle ++(1620,1620);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (18036,37152) rectangle ++(13824,13824);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (18288,8568) rectangle ++(1332,1332);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (19620,0) rectangle ++(12240,12240);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (19656,33696) rectangle ++(3456,3456);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (20178,50976) rectangle ++(6903,6903);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (20178,57879) rectangle ++(13275,13275);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (23112,28404) rectangle ++(8748,8748);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (27081,50976) rectangle ++(4779,4779);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (27081,55755) rectangle ++(844,844);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (27081,56599) rectangle ++(1280,1280);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (27925,55755) rectangle ++(524,524);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (27925,56279) rectangle ++(320,320);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (28245,56279) rectangle ++(204,204);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (28245,56483) rectangle ++(116,116);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (28361,56483) rectangle ++(88,88);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (28361,56571) rectangle ++(1308,1308);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (28449,55755) rectangle ++(816,816);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29265,55755) rectangle ++(412,412);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29265,56167) rectangle ++(404,404);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29669,56167) rectangle ++(8,8);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29669,56175) rectangle ++(428,428);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29669,56603) rectangle ++(1276,1276);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (29677,55755) rectangle ++(420,420);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30097,55755) rectangle ++(848,848);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30945,55755) rectangle ++(744,744);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30945,56499) rectangle ++(696,696);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (30945,57195) rectangle ++(684,684);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31629,57195) rectangle ++(12,12);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31629,57207) rectangle ++(672,672);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31641,56499) rectangle ++(48,48);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31641,56547) rectangle ++(660,660);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (31689,55755) rectangle ++(792,792);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (31860,0) rectangle ++(39294,39294);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (31860,39294) rectangle ++(16461,16461);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (32301,56547) rectangle ++(180,180);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (32301,56727) rectangle ++(1152,1152);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (32481,55755) rectangle ++(972,972);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (33453,55755) rectangle ++(15399,15399);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (48321,39294) rectangle ++(12213,12213);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (48321,51507) rectangle ++(4248,4248);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (48852,55755) rectangle ++(3717,3717);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (48852,59472) rectangle ++(11682,11682);
+\filldraw[draw=white,fill=jade,line width=0.3pt] (52569,51507) rectangle ++(7965,7965);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (60534,39294) rectangle ++(6400,6400);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (60534,45694) rectangle ++(6540,6540);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (60534,52234) rectangle ++(6380,6380);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (60534,58614) rectangle ++(3420,3420);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (60534,62034) rectangle ++(3360,3360);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (60534,65394) rectangle ++(5760,5760);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (63894,62034) rectangle ++(60,60);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (63894,62094) rectangle ++(3300,3300);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (63954,58614) rectangle ++(3480,3480);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (66294,65394) rectangle ++(900,900);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (66294,66294) rectangle ++(4860,4860);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (66914,52234) rectangle ++(2140,2140);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (66914,54374) rectangle ++(4240,4240);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (66934,39294) rectangle ++(4220,4220);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (66934,43514) rectangle ++(1600,1600);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (66934,45114) rectangle ++(580,580);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67074,45694) rectangle ++(440,440);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67074,46134) rectangle ++(4080,4080);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67074,50214) rectangle ++(2020,2020);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67194,62094) rectangle ++(240,240);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67194,62334) rectangle ++(3960,3960);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67434,58614) rectangle ++(3720,3720);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (67514,45114) rectangle ++(1020,1020);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (68534,43514) rectangle ++(2620,2620);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (69054,52234) rectangle ++(40,40);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (69054,52274) rectangle ++(2100,2100);
+\filldraw[draw=white,fill=sea,line width=0.3pt] (69094,50214) rectangle ++(2060,2060);
+\draw[ink,line width=0.7pt] (0,0) rectangle (71154,71154);
+\end{tikzpicture}%
+}{The two perfect squared squares, of sides $83{,}028$ and $71{,}154$, made from the skeletons of Figure~8.}
+
+The tiles are listed in \texttt{p5-twelve.txt} and \texttt{m4-eleven.txt}. A separate short program (\texttt{verify.py}) checks from the lists alone that the tiles lie in the board, do not overlap and fill it, that all sides are different, that their gcd is $1$, and the number of nonmultiples. The catalogue has a smaller square with eleven nonmultiples of~$4$, of side~$439$; for $5$ the catalogues give only~$14$. The other upper bounds in Theorem~9.1 are from the catalogues and from rectangles (Theorem~7.4 and Section~\hyperref[open]{10}).
+
+\subsection*{Why the search is finite}
+
+Let $S$ be the set of nonmultiples of $m\ge2$ and $k=|S|$. A \emph{line} is a maximal horizontal or vertical segment made of sides of pieces; where four pieces meet in a point, we let the horizontal line pass and the vertical one end. The horizontal lines are the vertices of a plane graph $G$, and every piece is an edge between the lines that contain its lower and its upper side. The board is one more edge. The vertical lines are the faces of~$G$, or the vertices of its dual.
+
+\wthm{9.3 (SKELETONS)}
+Let a perfect squared square, or a perfect squared rectangle with both sides divisible by $m$, have exactly $k\ge1$ nonmultiples of $m$. Then there is a rectangle dissected into $k$ squares of the same sides and some rectangles with both sides divisible by $m$, such that $G$ and its dual are simple, $2$-connected and of minimum degree at least three, and $G$ has, with the board, at most
+\[ 2k-2\ \text{ edges if $m$ divides the sides of the board,}\qquad 2k\ \text{ edges if not.} \]
+In the second case the board is unchanged; in the first its sides stay divisible by~$m$.\upr
+
+\pf If $k=1$ and $m\nmid n$, the only nonmultiple would touch all four sides of the board, against the order being at least two; if $m\mid n$, one nonmultiple alone violates Theorem~4.2(a). So $k\ge2$. Start with the tiling itself, where the multiples of $m$ count as rectangles. We use two steps. Each keeps the squares of $S$, up to their position, and lowers the number of rectangles.
+
+\emph{Push.} Suppose that a line inside the board touches no square of $S$. Then only rectangles lie along it. Move it to one side until the first of the rectangles there has width~$0$. The distance is a side of a rectangle, so it is divisible by~$m$. All rectangles keep sides divisible by $m$, at least one disappears, and no square of $S$ moves. If $m$ divides the sides of the board, do the same with a side of the board that touches no square of $S$, moving it inwards. If $m\nmid n$, every side of the board touches a square of~$S$, because $n$ is the sum of the tiles along it.
+
+\emph{Merge.} Suppose that two rectangles lie between the same two lines. The part of the board between these lines consists of blocks that reach from one line to the other, and the two rectangles are among them. Permute the blocks until the two are neighbours, and unite them. If a rectangle reaches from one side of the board to the opposite side, then $m$ divides the sides of the board; cut the rectangle off.
+
+After finitely many steps neither is possible. Then every line touches a square of $S$. By Theorem~4.2(a), whose proof holds for rectangles divisible by $m$ in place of tiles, the signed sides at a line add up to $0$ modulo $m$, where the board counts too. So every line touches at least two squares of $S$, or one and the board, if $m\nmid n$. Every square, and the board, has two horizontal and two vertical lines. If $G$ has $V$ vertices, $F$ faces and $E$ edges, then by Euler's formula
+\[ 2(E+2)=2(V+F)\le 4k\quad(m\mid n),\qquad 2(E+2)\le4(k+1)\quad(m\nmid n). \]
+
+$G$ has no two parallel edges: two squares of $S$ between the same lines would be equal, two rectangles would have been united, and the distance of the lines is divisible by $m$ for a rectangle but not for a square of $S$. If $m\mid n$, the board is parallel to no square of $S$ for the same reason, and to no rectangle, since that would have been cut off. If $m\nmid n$, it is parallel to no rectangle, and a square of $S$ parallel to it would be the whole board. All this holds for vertical lines too, so the dual is also simple. Since the dual is simple, every vertex of $G$ has degree at least three; since $G$ is simple, the same holds for the dual. Finally, suppose that a part of $G$ hangs at a single vertex. Take the one without the board edge. At all its other vertices the widths of the pieces above and below balance, so its highest and its lowest line are both the common vertex, and all its pieces have height~$0$. This is impossible, so $G$ is $2$-connected. \pmark
+
+As a test, a separate program (\texttt{reduce.py}) carried out the two steps on $14{,}715$ perfect rectangles. All $302$ skeletons that came out are in the lists of the search below.
+
+\subsection*{The searches}
+
+\lead{Graphs.} By Theorem~9.3 a bound for one $m$ needs only finitely many graphs. The program \texttt{plantri}~\cite{18} lists them all; duality lets us assume $V\le F$. For each graph \texttt{skel.cc} and \texttt{check.py} go through all residues modulo $m$ of the heights that satisfy the law at every line and have exactly $k$ edges that are not $0$. They reject the graph if two squares are forced to be equal, if a rectangle is forced to have a side~$0$, or if the residues do not lift to integers on both axes. If $m\nmid n$, they also use that the board is a square: seen as an electrical network, $G$ without the board must conduct less than $1$ when the rectangles are deleted and more than $1$ when they are contracted. Without rectangles the $k$ squares would fill the board, against the order being at least $21$~\cite{4}; otherwise a rectangle carries current, and both inequalities are strict. The result:
+
+\begin{center}\small\begin{tabular}{@{}llccl@{}}\toprule
+$m$ & case & $k$ up to & edges & left after lifting\\\midrule
+$4$ & $4\mid n$ & $11$ & $20$ & $13$ graphs up to $18$ edges, all with $k=10$\\
+$5$ & $5\mid n$ & $13$ & $24$ & none\\
+$5$ & $5\nmid n$ & $11$ & $22$ & only $k=9,10$; the network test rejects them\\
+$7$ & $7\mid n$ & $13$ & $24$ & none\\
+$7$ & $7\nmid n$ & $12$ & $24$ & only $k=9,10$; the network test rejects them\\\bottomrule
+\end{tabular}\end{center}
+
+This proves the lower bounds for $5$ and~$7$. The searches took about an hour on one processor core of a busy machine, most of it for $23$ and $24$ edges. In these programs two squares count as forced to be equal if they agree at two random solutions modulo the prime $2^{31}-1$. This alone would not be a proof, since it could, with a very small probability, reject a graph wrongly.
+
+A second program (\texttt{graphtest.cc}), which shares only the lists of \texttt{plantri} with the first, repeated the searches for $5$ and~$7$ and found the same number of candidates at every step. It decides exactly whether two squares are forced to be equal: the ranks needed can be computed modulo $2^{31}-1$, because by Hadamard's inequality all minors are smaller. The numbers of graphs in the lists agree with a count that does not use \texttt{plantri} (\texttt{rooted.py}).
+
+\lead{Ten nonmultiples of four.} If $4\nmid n$, ten is impossible by hand. Let $t$ of the ten sides be $\equiv2\pmod4$. The area modulo $8$ gives $n^2\equiv(10-t)+4t=10+3t$. If $n$ is odd, then $t=5$ and only five sides are odd; if $n\equiv2\pmod4$, then $t=6$ and only four are. Both contradict Theorem~1.2(a). If $4\mid n$, then $t=2$, because $t=10$ would leave no odd side, and by Theorem~9.3 we need at most $18$ edges. The $13$ graphs that remain have $14$, $15$ or $18$ edges. For each, for each choice of the rectangle edge that is the board and for all choices of the directions of the other rectangles, there are $8448$ cases in all. In each of them the equations that make the ten pieces squares contradict the inequalities that make all widths and heights positive. \texttt{exact\_ten.py} finds for each case a nonnegative combination of the inequalities that vanishes, in rational arithmetic, and \texttt{verify\_ten.py}, which shares no code with it, checks all $8448$ combinations ($23$ and $5$ seconds). A third program (\texttt{ten4.py}) agrees.
+
+\emph{What rests on one program for $m=4$.} The search over graphs was run by one program, with the random test for equal sides. The exact certificates for ten cover only the $13$ graphs that this search leaves. So the exclusion of ten for $4\mid n$ depends on this one search. That eleven is impossible if $4\mid n$ is confirmed by a second program, see below.
+
+\lead{All primes at once.} \texttt{allprimes.cc} uses one axis only, as in Section~5. It lists the multigraphs whose vertices are the residue classes of the heights and whose edges are the $k$ nonmultiples. By Theorem~4.2(b) the sides balance at every class. It is enough to take connected multigraphs in which every class has at least three ends. The board counts as an end at the classes of $0$ and~$n$ if $p\nmid n$. A class with only two ends would force two equal sides, or a tile as large as the board. A component without the board balances by itself, so by the first row of the table below it has at least ten edges, and at least thirteen for $p\ge7$. If $p\mid n$, two such components have more than $14$ edges. If $p\nmid n$ and $p\ge7$, at most one edge is left for the component of the board, too few for three ends at both classes. For $p=5$ and $p\nmid n$ this argument is needed only for $k=10$, where no edge is left, since the table lists $5$ for every larger~$k$. Residues exist only if $p$ divides a determinant $D$ that depends only on the graph. If $p\nmid n$ and $D\le0$, the areas of the $k$ squares add up to at least $n^2$ by the Cauchy--Schwarz inequality. Then they fill the board, but a perfect squared square has at least $21$ tiles~\cite{4}. So $D>0$, and each graph leaves finitely many primes. For these the program lifts the residues, demands different sides (with the same random test as above), and splits the classes into heights. The primes for which something remains are:
+
+\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\toprule
+$k$ & $\le9$ & $10$ & $11$ & $12$ & $13$ & $14$\\\midrule
+$p\mid n$ & none & $5$ & none & $5$ & $5,7$ & $5,7,11,13$\\
+$p\nmid n$ & none & none & $5$ & $5,7$ & $5,7,11$ & $5,7,11,13$\\\bottomrule
+\end{tabular}\end{center}
+
+This gives the lower bounds for $p\ge11$. The search over graphs with at most $24$ edges, done for all primes at once (\texttt{allgraph.cc}), confirms without this program that at least $14$ sides are not divisible by $p$ if $p\mid n$, for every $p\ge5$, and at least $13$ if $p\nmid n$, for every $p\ge7$. The bound $14$ for $13\nmid n$ and the bound $15$ for $p\ge17$ rest on \texttt{allprimes.cc} alone. What remains for $5$ and $7$ below the values of Theorem~9.1 is excluded by the search over graphs. The two runs for $k=14$ take about five minutes, all others together less than two.
+
+\lead{A second program for twelve.} Version~7 had the bound twelve for every prime $p\ge5$ from one program, run once. It is now confirmed without any of its code: for $p\ge7$ by the table, and for $p=5$ by \texttt{twoaxis.cc}, which for one fixed $m$ uses the corner law of Lemma~4.4 at every height on both axes (seconds for each case). The same program confirms that eleven is impossible for $m=4$ if $4\mid n$, and twelve for $m=5$ if $5\mid n$.
+
+\subsection*{Nine deletions}
+
+\textit{Proof of Theorem 9.2(a).}\ We may assume that the gcd is $1$. Let nine deletions leave the gcd $f$. By Theorem~1.3(b), $4\nmid f$, and no prime $p\ge5$ divides $f$, because there are at least ten nonmultiples of~$p$. If $3\nmid f$, then $f\le2$. If $3\mid f$, there are at most nine nonmultiples of $3$, so by Theorem~1.2 there are exactly nine and $3\mid n$. The deleted tiles are these nine, and all other sides are divisible by $f$. It remains to exclude that the other sides are all divisible by $M=6$, or all by $M=9$.
+
+The search of Section~5 for $p=3$, $3\mid n$ and nine edges gives $524$ level graphs. \texttt{refine.py} gives the heights in these graphs all possible residues modulo $M$ and imposes Theorem~4.2 modulo $M$, a lift to integers and different sides. For $M\mid n$ nothing remains; otherwise $8$ labelled graphs remain for $M=6$ and $24$ for $M=9$. In each of them the class of $n$ has distance three from the class of~$0$, in the graph whose vertices are the residue classes modulo $M$ and whose edges are the nine tiles. Let $\varphi$ be the distance of a height's class from the class of~$0$. It changes by at most one along a nonmultiple of $M$ and not at all along a multiple, so Theorem~4.1 gives
+\[ 3n=\sum_i s_i\bigl(\varphi(y_i+s_i)-\varphi(y_i)\bigr)\le\sum_{i=1}^{9}s_i . \]
+By the Cauchy--Schwarz inequality $\sum s_i^2\ge(3n)^2/9=n^2$, with equality only if the nine sides are equal. They are not, so their area is larger than the board. This is a contradiction. The factors $1$, $2$ and $3$ occur: delete nine even tiles of the square of side $110$ in Theorem~1.4, or its eight odd tiles and one more, or the nine nonmultiples of $3$ in the square of side $1026$. \pmark
+
+The program takes less than half a minute. \texttt{twoaxis.cc} finds the same without the $524$ graphs: no square has exactly nine nonmultiples of $6$ or of $9$ if $3\mid n$.
+
+\stitle{10}{What is open}\label{open}
+
+\lead{Primes from seven on.} Theorem~9.1 leaves open the exact minimum for $7$ if $7\mid n$, where it is $14$ or $15$, and for every prime from $11$ on. For $p>252$ Theorem~8.1, which is in Lean, gives at least eleven if $p$ divides the board or a tile; otherwise all tiles count, and there are at least $21$ \cite{4}.
+In the $47{,}404$ squares of the catalogues \cite{1} of simple squares of orders $21$ to $29$ and compound squares of orders $24$ to $33$ (\texttt{probes/catalogue.py}) the
 smallest numbers of nonmultiples are, for squares with $p\mid n$ and with $p\nmid n$
 respectively, $14$ and $14$ for $p=5$, $15$ and $13$ for $p=7$, and $16$ and $17$ for $p=11$.
 Lean checks one square for each of these six numbers (\texttt{TileGcd/Catalogue.lean}), so they are upper bounds for the minima. That no square in the catalogues has fewer is not checked in Lean. By Theorem~7.4 rectangles give upper bounds too: for $p=13$ and $p\mid n$ at most $15$, from a $1547\times1677$ rectangle of order~$20$, and for $p=17$ and $p\mid n$ at most $17$, from a $323\times357$ rectangle of order~$18$ (both computed).
 
+\lead{A proof without a search.} Is there a proof without a computer that a primitive perfect squared square cannot have exactly ten sides not divisible by~$4$? Section~9 has one if $4\nmid n$.
+
 \lead{Rectangles.} The exact minimum over all primitive rectangles is proved here for $p=2$ and $p=3$.
 A computation that is not verified in Lean (\texttt{probes/rect.py}, \texttt{notes/rect.md}) indicates that the
-values in the table of Section~7 are also the minima for $p=5,7,11$. It is also open whether ten is attained in Theorem~7.3(a) for $m=4$. In Theorem~7.3(b) six is not attained: a computation on one axis, not verified in Lean, excludes six and seven if $p\nmid W$, and for $p\mid W$ there are at least ten by Theorem~6.2. A formal proof would need a version of the search in Section~6 for rectangles: with the shorter side of the board on the search axis, the width as a separate unknown, and a tile as wide as the shorter side treated apart from the board edge. Whether eight is attained is open.
+values in the table of Section~7 are also the minima for $p=5,7,11$. In Theorem~7.3(a) ten is not attained for $m=4$, by Theorem~9.1. In Theorem~7.3(b) six is not attained: a computation on one axis, not verified in Lean, excludes six and seven if $p\nmid W$, and for $p\mid W$ there are at least ten by Theorem~6.2. A formal proof would need a version of the search in Section~6 for rectangles: with the shorter side of the board on the search axis, the width as a separate unknown, and a tile as wide as the shorter side treated apart from the board edge. Whether eight is attained is open.
 
-\stitle{10}{Lean verification and old numbers}\label{lean}
+\stitle{11}{Lean verification and old numbers}\label{lean}
 
-The formalization, \href{https://github.com/Sinity/tile-gcd}{github.com/Sinity/tile-gcd}, uses Lean~4.37.1 and Mathlib~4.37.1 \cite{9}. The files
-\texttt{Challenge.lean} and \texttt{lean-tile-primes/TilePrimesChallenge.lean} contain the definitions and the statements, without proofs, and are short enough to read. The second has Theorems 1.2(d), 1.3(b), 4.5, 7.4 and~8.1, Lemmas 4.4 and~8.2 and the example with twelve nonmultiples of~$4$; Theorem~7.4 also uses the filling lemma from the Lean proof of~\cite{17}. The definitions are \lean{Rect} and \lean{nonmult}, and for Section~8, where equal
+The formalization, \href{https://github.com/Sinity/tilings}{github.com/Sinity/tilings}, uses Lean~4.37.1 and Mathlib~4.37.1 \cite{9}. The files
+\texttt{Challenge/TileGcd.lean} and \texttt{Challenge/TilePrimes.lean} contain the definitions and the statements, without proofs, and are short enough to read. The second has Theorems 1.2(d), 1.3(b), 4.5, 7.4 and~8.1, Lemmas 4.4 and~8.2 and the example with twelve nonmultiples of~$4$; Theorem~7.4 also uses the filling lemma from the Lean proof of~\cite{17}. The definitions are \lean{Rect} and \lean{nonmult}, and for Section~8, where equal
 sides are allowed, \lean{Repeated.SquareTiling} and \lean{Repeated.nonmult}. The statements about examples give the board, the
 order and, where this paper lists them, the sides that are not multiples of $m$; the
 coordinates are in the proof files. The examples are checked by kernel evaluation of containment, separation and area.
 
 Lemmas 5.1 and~6.1 and Theorem~5.2 are about the structure
 \lean{Net} in \texttt{TileGcd/Graph.lean} and are not restated in the challenge files. The
-hand argument for three and four edges in Section~6 is an illustration and not a separate Lean lemma. The six squares for $p=5,7,11$ in Section~\hyperref[open]{9} are in \texttt{TileGcd/Catalogue.lean} and, like \lean{Packed.rational}, not restated in the challenge files.
-The other computations in Section~\hyperref[open]{9} are not in Lean; their programs are in \texttt{probes/}.
+hand argument for three and four edges in Section~6 is an illustration and not a separate Lean lemma. The six squares for $p=5,7,11$ in Section~\hyperref[open]{10} are in \texttt{TileGcd/Catalogue.lean} and, like \lean{Packed.rational}, not restated in the challenge files.
+Theorems 9.1 to~9.3 and the other computations in Section~\hyperref[open]{10} are not in Lean. The programs are in \texttt{computations/tile-gcd/}, those for Section~\hyperref[minima]{9} in its folder \texttt{probes/nonmultiples/}.
 
 For every theorem with a Lean name in this paper Lean reports only the axioms
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. There is no \texttt{native\_decide}. The README of the repository says how to build the project.
@@ -1208,7 +1559,8 @@ Table, \S7 & \lean{Witness.witness_three}, and the same for \lean{five}, \lean{s
 8.2 & \lean{Packed.rigid} & new\\
 Before 8.1 & \lean{Repeated.modulus_bound}, \lean{Repeated.prime_le}, \lean{Repeated.prime_lt_two_pow}, \lean{Repeated.delete_factor_le} & 7.1\\
  & \lean{Repeated.prime_lt_sq}, \lean{Repeated.prime_lt_four_pow} & 7.2\\
-\S9 & \lean{Catalogue.five_dvd} and five more & \S8\\
+9.1 to 9.3 & not in Lean & new\\
+\S10 & \lean{Catalogue.five_dvd} and five more & \S8\\
 Figs.~5, 6, 7 & & Figs.~4, 1, 5\\
 \bottomrule
 \end{tabular}\end{center}
@@ -1231,10 +1583,11 @@ Figs.~5, 6, 7 & & Figs.~4, 1, 5\\
 \bibentry{15}{D.~Fomin, \href{https://arxiv.org/abs/2103.10523}{\emph{Elementary proof for the bounds of the complexity of a planar multigraph and the size of a prime rectangular squaring}}, arXiv:2103.10523, 2021.}
 \bibentry{16}{P.~Perrier, \href{https://arxiv.org/abs/2605.01944}{\emph{An algebraic approach to the arithmetic of square tilings}}, arXiv:2605.01944v2, 2026.}
 \bibentry{17}{Sinity, \href{https://hexagonmath.org/2612.06070}{\emph{One square of each size, and other tilings by different squares}}, version~8, Hexagon 2612.06070, 2026. Lemma~1 is proved in Lean.}
+\bibentry{18}{G.~Brinkmann and B.~D.~McKay, \href{https://users.cecs.anu.edu.au/~bdm/plantri/}{\emph{Fast generation of planar graphs}}, MATCH Commun.\ Math.\ Comput.\ Chem. \textbf{58} (2007), 323--357; program \texttt{plantri}, version~5.5.}
 \provenance{Sinity directed the project. The mathematics, the Lean formalization, the computations and
 this text were produced by AI systems: OpenAI Codex (GPT-6.3 Astra) and Anthropic Claude
 (Fable~5.2, Opus~5.5 and Opus~5.6). The correctness of the theorems marked with a Lean name rests on
-the Lean verification, whose scope Section~10 states; the computations marked as such are not part of it; no human mathematical review has taken place. Code is released under
+the Lean verification, whose scope Section~11 states; the computations marked as such are not part of it; no human mathematical review has taken place. Code is released under
 Apache-2.0 and this paper under CC~BY~4.0.}
 \vspace{6pt}
 {\small\sffamily\color{muted}\textbf{MSC 2020:} 52C20 (primary); 05B45, 11A05, 68V15.\quad

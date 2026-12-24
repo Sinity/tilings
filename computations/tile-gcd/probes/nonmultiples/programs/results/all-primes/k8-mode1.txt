@@ -1,0 +1,2 @@
+k=8 mode 1 (square, p not | n): connected multigraphs 181, with board pair 427, conductance<=1 108, (graph,prime) cases 111, residue vectors 54, lifted 54
+  largest prime with residues 19; primes with a level graph: none

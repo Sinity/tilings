@@ -1,0 +1,10 @@
+p=7 KA=12 KB=12 graphs 109803 singular 15811 | e24:109803
+e24 A k=9 solutions 236 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e24 A k=11 solutions 601 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e24 A k=12 solutions 157 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e24 B k=4 solutions 42706 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e24 B k=7 solutions 1572 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e24 B k=9 solutions 71 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e24 B k=10 solutions 2698 different 98 lift 98 | conductance >=1 always 98, <=1 always 0, open 0
+e24 B k=11 solutions 2590 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e24 B k=12 solutions 3086 different 18 lift 0 | conductance >=1 always 0, <=1 always 0, open 0

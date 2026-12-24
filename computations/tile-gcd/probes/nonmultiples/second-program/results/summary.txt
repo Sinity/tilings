@@ -1,0 +1,57 @@
+parts 91 | graphs 15472040 | pairs (v,e) 37 | rooted counts equal: True
+ e 6 graphs 1; e 7 graphs 0; e 8 graphs 1; e 9 graphs 1; e 10 graphs 3; e 11 graphs 3; e 12 graphs 13; e 13 graphs 18; e 14 graphs 87; e 15 graphs 139; e 16 graphs 726; e 17 graphs 1330; e 18 graphs 7464; e 19 graphs 14664; e 20 graphs 83184; e 21 graphs 173337; e 22 graphs 984330; e 23 graphs 2136871; e 24 graphs 12069868;
+p = 5
+  edges 9 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 10 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 11 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 12 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 13 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 14 different: 11 (case A only: 7)  lift: {'B10': 2, 'B9': 2}  open: 0
+  edges 15 different: 13 (case A only: 10)  lift: {'B10': 1}  open: 0
+  edges 16 different: 43 (case A only: 17)  lift: {}  open: 0
+  edges 17 different: 58 (case A only: 13)  lift: {}  open: 0
+  edges 18 different: 172 (case A only: 62)  lift: {'B10': 4, 'B9': 1}  open: 0
+  edges 19 different: 173 (case A only: 101)  lift: {'B10': 10, 'B9': 2}  open: 0
+  edges 20 different: 896 (case A only: 528)  lift: {'B10': 52, 'B9': 12}  open: 0
+  edges 21 different: 1862 (case A only: 1025)  lift: {'B10': 87, 'B9': 19}  open: 0
+  edges 22 different: 10357 (case A only: 5405)  lift: {'B10': 498, 'B9': 118}  open: 0
+  edges 23 different: 20281 (case A only: 10683)  lift: {'B10': 853, 'B9': 196}  open: 0
+  edges 24 different: 109170 (case A only: 57132)  lift: {'B10': 5022, 'B9': 1239}  open: 0
+p = 7
+  edges 9 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 10 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 11 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 12 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 13 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 14 different: 4 (case A only: 0)  lift: {'B10': 2, 'B9': 2}  open: 0
+  edges 15 different: 1 (case A only: 0)  lift: {'B10': 1}  open: 0
+  edges 16 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 17 different: 0 (case A only: 0)  lift: {}  open: 0
+  edges 18 different: 11 (case A only: 0)  lift: {'B10': 4, 'B9': 1}  open: 0
+  edges 19 different: 16 (case A only: 0)  lift: {'B10': 10, 'B9': 2}  open: 0
+  edges 20 different: 67 (case A only: 0)  lift: {'B10': 52, 'B9': 12}  open: 0
+  edges 21 different: 109 (case A only: 0)  lift: {'B10': 87, 'B9': 19}  open: 0
+  edges 22 different: 655 (case A only: 0)  lift: {'B10': 498, 'B9': 118}  open: 0
+  edges 23 different: 1147 (case A only: 0)  lift: {'B10': 853, 'B9': 196}  open: 0
+  edges 24 different: 6840 (case A only: 0)  lift: {'B10': 5022, 'B9': 1239}  open: 0
+all primes, parts 91
+  p 11 B 10 solutions 477931 different 705 lift 705 conductance>=1 705 <=1 0 open 0
+  p 11 B 9 solutions 3680 different 172 lift 172 conductance>=1 172 <=1 0 open 0
+  p 13 B 10 solutions 219235 different 301 lift 301 conductance>=1 301 <=1 0 open 0
+  p 13 B 9 solutions 107025 different 114 lift 114 conductance>=1 114 <=1 0 open 0
+  p 17 B 10 solutions 3554 different 246 lift 246 conductance>=1 246 <=1 0 open 0
+  p 17 B 9 solutions 174363 different 142 lift 142 conductance>=1 142 <=1 0 open 0
+  p 19 B 10 solutions 2581 different 339 lift 339 conductance>=1 339 <=1 0 open 0
+  p 19 B 9 solutions 1940 different 76 lift 76 conductance>=1 76 <=1 0 open 0
+  p 23 B 10 solutions 58023 different 341 lift 341 conductance>=1 341 <=1 0 open 0
+  p 23 B 9 solutions 1832 different 60 lift 60 conductance>=1 60 <=1 0 open 0
+  p 5 B 10 solutions 290230 different 6529 lift 6529 conductance>=1 6529 <=1 0 open 0
+  p 5 B 12 solutions 3344951 different 25840 lift 2956 conductance>=1 110 <=1 0 open 2846
+  p 5 B 9 solutions 952911 different 1589 lift 1589 conductance>=1 1589 <=1 0 open 0
+  p 7 B 10 solutions 491973 different 6529 lift 6529 conductance>=1 6529 <=1 0 open 0
+  p 7 B 9 solutions 26366 different 1589 lift 1589 conductance>=1 1589 <=1 0 open 0
+  p >=29 B 10 solutions 20618 different 4120 lift 4120 conductance>=1 4120 <=1 0 open 0
+  p >=29 B 9 solutions 19084 different 552 lift 552 conductance>=1 552 <=1 0 open 0
+  largest prime 32941
+  equal to the single run for 5 : True
+  equal to the single run for 7 : True

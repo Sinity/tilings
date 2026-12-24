@@ -1,0 +1,25 @@
+m=2 k=8 n=0: multigraphs 1, class laws+lift 1, with level graphs 1, splits 3032, level graphs 212, corner solutions 408, x multigraph ok 408, joint 408 on 212 level graphs, both axes split 152256 on 212 level graphs
+m=2 k=7 n=1: multigraphs 1, class laws+lift 1, with level graphs 1, splits 7580, level graphs 809, corner solutions 1769, x multigraph ok 1769, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=3 k=6 n=0: multigraphs 7, class laws+lift 3, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=3 k=9 n=0: multigraphs 12, class laws+lift 5, with level graphs 4, splits 3000, level graphs 208, corner solutions 1065, x multigraph ok 793, joint 289 on 106 level graphs, both axes split 34314 on 106 level graphs
+m=3 k=7 n=1: multigraphs 20, class laws+lift 6, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+timeout 3 10 1
+m=4 k=9 n=1: multigraphs 1036, class laws+lift 11, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=4 k=9 n=2: multigraphs 553, class laws+lift 9, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=4 k=10 n=0: multigraphs 433, class laws+lift 8, with level graphs 3, splits 688, level graphs 14, corner solutions 46, x multigraph ok 42, joint 40 on 13 level graphs, both axes split 192 on 13 level graphs
+m=4 k=11 n=0: multigraphs 616, class laws+lift 7, with level graphs 2, splits 1204, level graphs 35, corner solutions 192, x multigraph ok 188, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=4 k=10 n=1: multigraphs 1547, class laws+lift 15, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=4 k=10 n=2: multigraphs 819, class laws+lift 10, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=6 k=9 n=0: multigraphs 69068, class laws+lift 16, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=6 k=9 n=3: multigraphs 205535, class laws+lift 23, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=9 n=0: multigraphs 2494, class laws+lift 2, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=9 n=1: multigraphs 24436, class laws+lift 17, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=10 n=0: multigraphs 4717, class laws+lift 10, with level graphs 2, splits 104, level graphs 32, corner solutions 234, x multigraph ok 24, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=10 n=1: multigraphs 46378, class laws+lift 33, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=11 n=0: multigraphs 8524, class laws+lift 7, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=11 n=1: multigraphs 84232, class laws+lift 68, with level graphs 12, splits 12053, level graphs 1020, corner solutions 18562, x multigraph ok 7438, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=12 n=0: multigraphs 14880, class laws+lift 22, with level graphs 5, splits 5842, level graphs 197, corner solutions 2138, x multigraph ok 1462, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=5 k=13 n=0: multigraphs 25102, class laws+lift 31, with level graphs 10, splits 19302, level graphs 747, corner solutions 12562, x multigraph ok 5074, joint 1000 on 165 level graphs, both axes split 1632 on 83 level graphs
+m=7 k=10 n=0: multigraphs 716768, class laws+lift 7, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=7 k=10 n=1: multigraphs 15026739, class laws+lift 39, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=7 k=11 n=0: multigraphs 2018419, class laws+lift 11, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs

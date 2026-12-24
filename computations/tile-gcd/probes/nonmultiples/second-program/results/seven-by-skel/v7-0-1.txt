@@ -1,0 +1,2 @@
+m=7 graphs 44 A:  B:  largest solution space 49 capped 0
+raw 0 open 0

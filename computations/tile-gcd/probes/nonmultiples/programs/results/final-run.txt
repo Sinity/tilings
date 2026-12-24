@@ -1,0 +1,64 @@
+# Arguments KA (m | n) and KB (m not | n): largest number of nonmultiples for which candidates are printed and tested; -1 = case not run.
+# m=4, 9 to 20 edges: KA=11 KB=10.  m=5, 9 to 22 edges: KA=13 KB=11; 23 and 24 edges: KA=13 KB=-1.  m=7: KA=-1 KB=12.  Then twoaxis m k n.
+m=4 c2m3 edges 9 raw 0: 
+m=4 c2m3 edges 10 raw 5: 
+m=4 c2m3 edges 11 raw 10: 
+m=4 c2m3 edges 12 raw 114: 
+m=4 c2m3 edges 13 raw 158: 
+m=4 c2m3 edges 14 raw 738: ('A', 10, 'lift') 3 ('B', 9, 'lift') 3 
+m=4 c2m3 edges 15 raw 811: ('A', 10, 'lift') 2 
+m=4 c2m3 edges 16 raw 6092: 
+m=4 c2m3 edges 17 raw 10416: 
+m=4 c2m3 edges 18 raw 49046: ('A', 10, 'lift') 8 ('B', 9, 'lift') 1 
+m=4 c2m3 edges 19 raw 79386: ('A', 10, 'lift') 19 ('B', 9, 'lift') 2 
+m=4 c2m3 edges 20 raw 404269: ('A', 10, 'lift') 96 ('B', 9, 'lift') 13 
+m=5 c2m3 edges 9 raw 0: 
+m=5 c2m3 edges 10 raw 0: 
+m=5 c2m3 edges 11 raw 0: 
+m=5 c2m3 edges 12 raw 0: 
+m=5 c2m3 edges 13 raw 0: 
+m=5 c2m3 edges 14 raw 11: ('B', 9, 'lift') 2 ('B', 10, 'lift') 2 
+m=5 c2m3 edges 15 raw 13: ('B', 10, 'lift') 1 
+m=5 c2m3 edges 16 raw 43: 
+m=5 c2m3 edges 17 raw 58: 
+m=5 c2m3 edges 18 raw 172: ('B', 9, 'lift') 1 ('B', 10, 'lift') 4 
+m=5 c2m3 edges 19 raw 173: ('B', 9, 'lift') 2 ('B', 10, 'lift') 10 
+m=5 c2m3 edges 20 raw 896: ('B', 9, 'lift') 12 ('B', 10, 'lift') 52 
+m=5 c2m3 edges 21 raw 1862: ('B', 9, 'lift') 19 ('B', 10, 'lift') 87 
+m=5 c2m3 edges 22 raw 10357: ('B', 9, 'lift') 118 ('B', 10, 'lift') 498 
+m=5 c2m3 edges 23 raw 10683: 
+m=5 c2m3 edges 24 raw 57132: 
+m=7 c2m3 edges 9 raw 0: 
+m=7 c2m3 edges 10 raw 0: 
+m=7 c2m3 edges 11 raw 0: 
+m=7 c2m3 edges 12 raw 0: 
+m=7 c2m3 edges 13 raw 0: 
+m=7 c2m3 edges 14 raw 4: ('B', 9, 'lift') 2 ('B', 10, 'lift') 2 
+m=7 c2m3 edges 15 raw 1: ('B', 10, 'lift') 1 
+m=7 c2m3 edges 16 raw 0: 
+m=7 c2m3 edges 17 raw 0: 
+m=7 c2m3 edges 18 raw 11: ('B', 9, 'lift') 1 ('B', 10, 'lift') 4 
+m=7 c2m3 edges 19 raw 16: ('B', 9, 'lift') 2 ('B', 10, 'lift') 10 
+m=7 c2m3 edges 20 raw 67: ('B', 9, 'lift') 12 ('B', 10, 'lift') 52 
+m=7 c2m3 edges 21 raw 109: ('B', 9, 'lift') 19 ('B', 10, 'lift') 87 
+m=7 c2m3 edges 22 raw 655: ('B', 9, 'lift') 118 ('B', 10, 'lift') 498 
+m=7 c2m3 edges 23 raw 1147: ('B', 9, 'lift') 196 ('B', 10, 'lift') 853 
+m=7 c2m3 edges 24 raw 6840: ('B', 9, 'lift') 1239 ('B', 10, 'lift') 5022 
+      5 largest solution space 1024 capped 0
+     10 largest solution space 125 capped 0
+      1 largest solution space 128 capped 0
+      4 largest solution space 16 capped 0
+      3 largest solution space 1 capped 0
+      4 largest solution space 256 capped 0
+     12 largest solution space 25 capped 0
+      1 largest solution space 32 capped 0
+     17 largest solution space 343 capped 0
+     10 largest solution space 49 capped 0
+      1 largest solution space 4 capped 0
+      2 largest solution space 5 capped 0
+     10 largest solution space 625 capped 0
+      5 largest solution space 64 capped 0
+      7 largest solution space 7 capped 0
+m=9 k=9 n=3: multigraphs 118162460, class laws+lift 5, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=9 k=9 n=0: multigraphs 13135442, class laws+lift 5, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs
+m=7 k=11 n=1: multigraphs 42343392, class laws+lift 164, with level graphs 0, splits 0, level graphs 0, corner solutions 0, x multigraph ok 0, joint 0 on 0 level graphs, both axes split 0 on 0 level graphs

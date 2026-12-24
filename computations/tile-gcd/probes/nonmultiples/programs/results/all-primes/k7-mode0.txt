@@ -1,0 +1,2 @@
+k=7 mode 0 (p | W,H): connected multigraphs 12, with board pair 12, conductance<=1 0, (graph,prime) cases 6, residue vectors 5, lifted 5
+  largest prime with residues 7; primes with a level graph: none

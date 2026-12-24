@@ -1,0 +1,3 @@
+m=7 graphs 398 A: 13:1 14:70 15:1 16:4  B:  largest solution space 49 capped 0
+('A', 13, 'in') 1
+raw 1 open 0

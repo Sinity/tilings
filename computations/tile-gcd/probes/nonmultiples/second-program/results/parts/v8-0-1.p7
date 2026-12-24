@@ -1,0 +1,27 @@
+p=7 KA=12 KB=12 graphs 398 singular 87 | e14:77 e15:134 e16:123 e17:50 e18:14
+e14 A k=11 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 A k=12 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=4 solutions 38 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=7 solutions 10 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=9 solutions 2 different 2 lift 2 | conductance >=1 always 2, <=1 always 0, open 0
+e14 B k=10 solutions 34 different 2 lift 2 | conductance >=1 always 2, <=1 always 0, open 0
+e14 B k=11 solutions 76 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e14 B k=12 solutions 20 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 A k=11 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 A k=12 solutions 4 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 B k=4 solutions 59 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 B k=7 solutions 6 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 B k=10 solutions 15 different 1 lift 1 | conductance >=1 always 1, <=1 always 0, open 0
+e15 B k=11 solutions 83 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e15 B k=12 solutions 70 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e16 A k=11 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e16 A k=12 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e16 B k=4 solutions 42 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e16 B k=10 solutions 3 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e16 B k=11 solutions 29 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e16 B k=12 solutions 37 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e17 A k=11 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e17 B k=4 solutions 8 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e17 B k=11 solutions 4 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e17 B k=12 solutions 5 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0
+e18 B k=11 solutions 1 different 0 lift 0 | conductance >=1 always 0, <=1 always 0, open 0

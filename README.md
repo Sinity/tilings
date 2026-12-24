@@ -34,7 +34,7 @@ lake build                      # all of them
 - [`Challenge`](Challenge/) has the same statements without proofs, with Mathlib only. The tool Comparator checks that the proofs prove exactly these: `lake comparator --config papers/connected-squares/comparator.json`. It needs `nanoda_bin` from the Lean toolchain in the `PATH`; the paper folders have the full commands. (There is no such file for *More tilings*.)
 - All theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` in a proof and no `native_decide`.
 
-@BUILD@
+On 24 December 2026 we compiled the whole project on our own machine, with Mathlib already compiled. It took about two and a half hours and at most 8.1 GiB of memory while the machine was also doing other work. Almost all of the time goes into the search for ten odd tiles in [`TileGcdTen`](TileGcdTen/) and the computations in [`TileGcd`](TileGcd/); the other papers need a few minutes. Comparator then accepted all 100 statements in its eight configurations, each with Lean's own kernel and with the independent checker NanoDa. The longest run, for the 49 statements of the last paper, took 85 minutes and 8.4 GiB. Nobody else has repeated these checks yet, as far as we know.
 
 The papers share much of their Lean code. [`ConsecutiveSquares.lean`](ConsecutiveSquares.lean) shows how to fill a rectangle with different squares while avoiding given sides. [`SquareTilings`](SquareTilings/) builds the tilings of the first paper on it, and the papers on connected squares and on triangles use both.
 

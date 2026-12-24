@@ -66,7 +66,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin f
 lake comparator --config papers/connected-squares/comparator.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. In the repository this paper had before, on our own machine, all files of this project were compiled anew, with Mathlib already built. That took about 7 minutes and at most 3.3 GB of memory. Comparator compared the eight statements in `Challenge/ConnectedSquares.lean` with `Check/ConnectedSquares.lean` and accepted the proofs with Lean's own kernel (8 minutes, 4.6 GB). That run left out NanoDa, which `comparator.json` switches on; NanoDa and con-ron have not been run on this version.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. On our own machine, the files of this paper compile in about 7 minutes with at most 3.3 GB of memory, with Mathlib already built. Comparator compared the eight statements in `Challenge/ConnectedSquares.lean` with `Check/ConnectedSquares.lean` and accepted the proofs with Lean's own kernel and NanoDa (5 minutes, 4.6 GiB). A third kernel, con-ron, has not been run on this version.
 
 The certificates are included. They can be generated again:
 

@@ -105,8 +105,7 @@ automation:
       tool_setup: >-
         Coordinated agents developed the arguments, checked prior work, wrote
         the Lean proofs, the exact Python computations and the paper. Lean's
-        kernel and NanoDa accepted the 41 statements of version 5 through Comparator;
-        the eight new ones of version 6 have not been checked that way. A local
+        kernel and NanoDa accepted all 49 statements through Comparator. A local
         con-ron replay of version 4 ran out of memory and decided nothing.
       prompting_notes: "Investigate which deletions of tiles preserve the gcd of a perfect squared square, with Lean verification."
   spend_usd: "Subscription usage, cost not separately measured."

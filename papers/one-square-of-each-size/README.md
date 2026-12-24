@@ -78,7 +78,7 @@ lake comparator --config papers/one-square-of-each-size/comparator.json
 lake comparator --config papers/one-square-of-each-size/comparator-real-positions.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. In the repository this paper had before, all project files were built from a fresh clone in an empty directory, with the prebuilt Mathlib cache, and Comparator accepted the fifteen statements with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. Comparator accepted the fifteen statements of the first command and the two on real positions, with the Lean kernel and NanoDa (16 and 5 minutes, at most 8.7 GiB). In the repository this paper had before, a third kernel, con-ron, also accepted the fifteen. All this was done on our own machine, so it is not an independent rebuild.
 
 `python3 figure_square.py` checks the squared square in Figure 2 of the paper and prints its drawing commands.
 

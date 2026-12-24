@@ -91,7 +91,7 @@ lake build Check.TilePrimes                         # the theorems new in versio
 lake comparator --config papers/tile-gcd/primes/comparator.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. In the repository this paper had before, Comparator accepted the 41 statements of version 5 locally, with the Lean kernel and NanoDa; it has not been run on the eight that are new in version 6. It accepted the 14 new statements of version 7, with both kernels. A third kernel, con-ron, ran out of memory at 12 GiB here on version 4 and decided nothing. The two long computations take about 4 and 9 minutes and stay below 4 GiB. The search for ten in `TileGcdTen/` is cut into many short runs, in files that are built one after another, which takes about 75 minutes and at most 6 GB here; [`computations/tile-gcd/scripts/plan.sh`](../../computations/tile-gcd/scripts/plan.sh) writes these files again.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. Comparator accepted all 49 statements in [`Challenge/TileGcd.lean`](../../Challenge/TileGcd.lean) and the 14 in [`Challenge/TilePrimes.lean`](../../Challenge/TilePrimes.lean), locally, with the Lean kernel and NanoDa (85 minutes and 8.4 GiB; 9 minutes and 7.1 GiB). A third kernel, con-ron, ran out of memory at 12 GiB here on version 4 and decided nothing. The two long computations take about 4 and 9 minutes and stay below 4 GiB. The search for ten in `TileGcdTen/` is cut into many short runs, in files that are built one after another, which takes about 75 minutes and at most 6 GB here, and up to two hours when the machine is busy; [`computations/tile-gcd/scripts/plan.sh`](../../computations/tile-gcd/scripts/plan.sh) writes these files again.
 
 ## What is not proved
 

@@ -31,7 +31,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin f
 lake comparator --config papers/consecutive-squares/comparator.json
 ```
 
-On 23 December 2026 we checked all three theorems, `Consecutive.all_large`, `OMA.solution` and `ConsecutiveInteger.all_large`, on our own machine, in the repository this paper had before. Comparator compared them with the statement file and accepted the proofs with Lean's kernel, and the independent checkers NanoDa and con-ron accepted the exported proofs. They use only `propext`, `Classical.choice` and `Quot.sound`. The single-file version of the same proof also passed the [Left to Solve checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/50759479981).
+On 23 December 2026 we checked all three theorems, `Consecutive.all_large`, `OMA.solution` and `ConsecutiveInteger.all_large`, on our own machine, in the repository this paper had before. On 24 December Comparator accepted them again in this one, with Lean's kernel and NanoDa. In the first check Comparator compared them with the statement file and accepted the proofs with Lean's kernel, and the independent checkers NanoDa and con-ron accepted the exported proofs. They use only `propext`, `Classical.choice` and `Quot.sound`. The single-file version of the same proof also passed the [Left to Solve checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/50759479981).
 
 Sections 8 to 12 of the paper follow the Lean proof and use its constants. They need neither primes in arithmetic progressions nor primitive divisors. A remark at the end of Section 12 sketches what these two theorems would add; it is not in Lean.
 

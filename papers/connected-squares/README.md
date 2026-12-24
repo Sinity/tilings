@@ -1,6 +1,6 @@
 # The small squares cannot stay together
 
-[Paper (PDF)](connected-squares.pdf) · [Statements with proofs](../../Check/ConnectedSquares.lean) · [Statements only](../../Challenge/ConnectedSquares.lean) · [Provenance](formalization.yaml) · [Hexagon 2612.06334](https://hexagonmath.org/2612.06334) · [Diderot](https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8)
+[Paper (PDF)](connected-squares.pdf) · [Statements with proofs](../../Check/ConnectedSquares.lean) · [Statements only](../../Challenge/ConnectedSquares.lean) · [Provenance](formalization.yaml) · [Hexagon 2612.06334](https://hexagonmath.org/2612.06334) · [Diderot](https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8) · [Palomar registry entry of version 2](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&version=1)
 
 The paper here is version 4. Version 3 had the exact value 18 first, and versions 1 and 2 the bounds 17 and 24. New in version 4: Lean also proves that the sides of the squares are parallel.
 

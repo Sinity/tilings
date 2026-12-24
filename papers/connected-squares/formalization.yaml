@@ -25,7 +25,7 @@ project:
 related_formalizations:
   - id: "https://github.com/Sinity/connected-squares/tree/fc6f33fa11e14621677257e55a9188ee0ccc4cc6"
     relationship: supersedes
-    note: "The repository this formalization had before."
+    note: "The repository this formalization had before. Version 2 of the paper has the Palomar entry PALOMAR-2026-12-24-000081 (https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081), without the exact value 18."
   - id: "https://github.com/Sinity/one-square-of-each-size/tree/24ce481a72bafdf49aed6927d3f57009d8b42d0a"
     relationship: builds-on
     note: "SquareTilings/ contains copies of three of its files. They prove the filling lemma: large rectangles can be tiled at once by different squares that avoid a given finite set of sides."

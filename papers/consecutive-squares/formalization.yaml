@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Consecutive squares in disjoint rectangles"
+  description: >-
+    For every sufficiently large n, the squares of side lengths 1, 2, ..., n
+    can be partitioned into at least two groups, each containing at least two
+    squares and each tiling a rectangle with pairwise disjoint interiors.
+    This answers Bernardo Recamán Santos's MathOverflow question 332294 in a
+    strong form. The construction reserves rectangles with a removable square
+    attached along an edge, arranges large sizes in grids whose edge gaps are
+    filled from perfect squared rectangles, and borrows from the reserves for
+    the leftover sizes. No practical threshold is given.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C20", "05B45"]
+sources:
+  - title: "Tiling rectangles using all squares of sides 1, 2, 3, ..., n"
+    authors: ["Bernardo Recamán Santos"]
+    type: "web discussion"
+    relationship: formalizes
+    id: "https://mathoverflow.net/questions/332294"
+    note: "The question. It had no answer when this proof was written."
+  - title: "Left to Solve statement mo-332294"
+    authors: ["max-otc"]
+    type: other
+    relationship: formalizes
+    id: "https://github.com/Sinity/open-math-agents/blob/402aad08b2d43f25131dde5879e257a6815d5022/statements/mo-332294.lean"
+    note: "The definition of Tiles and the existential statement are taken from this formalization."
+  - title: "Simple perfect squared squares of orders 27, 28 and 29"
+    authors: ["Stuart Anderson"]
+    type: other
+    relationship: adapts
+    id: "https://www.squaring.net/sq/ss/spss/spss.html"
+    note: "Source of the square templates used in the finite certificates."
+related_formalizations:
+  - id: "https://github.com/Sinity/open-math-agents/blob/402aad08b2d43f25131dde5879e257a6815d5022/statements/mo-332294.lean"
+    relationship: builds-on
+    note: "max-otc's Left to Solve statement of mo-332294. The definition of Tiles and the existential statement are reused verbatim in Challenge.lean, with the import replaced by its text."
+  - id: "https://github.com/Sinity/open-math-agents/blob/402aad08b2d43f25131dde5879e257a6815d5022/proofs/mo-332294.lean"
+    relationship: adapts
+    note: "Sinity's earlier single-file proof, which passed the Left to Solve checker (PR lefttosolve2/open-math-agents#331009). This repository ports it to Lean and Mathlib 4.37.1, splits statement from proof and exposes PartitionAt."
+status:
+  scope: >-
+    The full eventual-existence theorem with real coordinates, as stated in
+    Challenge.lean, together with its specialization to the catalogue question,
+    and the same theorem with natural-number coordinates (IntegerCheck.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra", "Anthropic Claude Fable 5.2"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Coordinated agents developed the construction, checked prior work and
+        produced the Lean proof, an independent finite checker and the paper.
+        Lean, Mathlib, Comparator, con-ron and NanoDa checked the proof.
+      prompting_notes: "Solve the Left to Solve target mo-332294 with a complete Lean proof."
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: >-
+    Sinity directed the project. AI agents developed the mathematics, the Lean
+    proof and the exposition. Anthropic Claude Opus 5.6 rewrote Sections 8 to 12
+    of the paper after the Lean proof for version 2.
+fidelity:
+  divergences: >-
+    None in the formal statement relative to the Left to Solve formalization.
+    Version 2 of the paper follows the Lean proof in Sections 8 to 12, with the
+    same constants. Its argument for choosing moduli uses probability where
+    Lean uses weights, and Sections 2 to 5 differ from Lean in bookkeeping. A
+    remark at the end of Section 12, which cites a prime distribution theorem
+    and a primitive divisor theorem, is not in Lean and not used in the proof.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents", "Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "Consecutive"
+  statements:
+    - source: "MathOverflow 332294, every sufficiently large n"
+      lean: "Consecutive.all_large"
+      module: "Solution"
+      status: proved
+    - source: "MathOverflow 332294, existence for some n > 2"
+      lean: "OMA.solution"
+      module: "Solution"
+      status: proved
+    - source: "paper, Theorem, with integer vertices"
+      lean: "ConsecutiveInteger.all_large"
+      module: "IntegerCheck"
+      status: proved
+acknowledgements: "Bernardo Recamán Santos, max-otc and the Left to Solve contributors, Stuart Anderson, and the Lean and Mathlib communities."

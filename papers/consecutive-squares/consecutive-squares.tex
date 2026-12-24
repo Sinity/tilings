@@ -1,0 +1,979 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\@flinks\slashsep\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+\makeatother
+\hypersetup{pdftitle={Consecutive squares in disjoint rectangles},pdfsubject={A partition theorem for consecutive square sizes},pdfkeywords={squared rectangles, perfect dissections, Fibonacci numbers}}
+\field{TILINGS}\version{Version 4}\paperdate{23 December 2026}
+\shorttitle{Consecutive squares in disjoint rectangles}
+\footlinks{\hyperref[cert]{Finite certificates}\slashsep\hyperref[transfer]{Moving a square}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rentry}[2]{\par\noindent\hangindent=2.2em\hangafter=1\makebox[2.2em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+\newcommand{\sgnset}{\{1,-1\}}
+\newcommand{\F}{F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\C}{\mathcal C}
+\newcommand{\point}[1]{\lead{#1}}
+\begin{document}
+\papertitle{Consecutive squares\\in disjoint rectangles}{Directed by Sinity. Proofs, Lean code, computations and text by AI systems. No human mathematical review.}
+Take one square of each side length $1,2,\dots,n$. Can they be divided into
+two or more groups so that each group tiles a rectangle and no group is a
+singleton? Bernardo Recamán Santos asked this question in 2019~\cite{1}.
+
+\thmbox{THEOREM}{For every sufficiently large integer $n$, such a partition exists.
+The rectangles and all the squares can be placed with integer vertices and
+parallel axes.\leanend{ConsecutiveInteger.all_large}}
+
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+\filldraw[draw=white,fill=paper,line width=0.45pt] (0.00000,3.91011) rectangle ++(3.91011,16.12921);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (78.20225,12.21910) rectangle ++(8.79775,11.24157);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (0.00000,20.03933) rectangle ++(4.15449,15.88483);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (78.20225,23.46067) rectangle ++(8.79775,14.90730);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (0.00000,35.92416) rectangle ++(4.15449,16.61798);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (75.02528,38.36798) rectangle ++(11.97472,11.73034);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (0.00000,52.54213) rectangle ++(7.33146,13.44101);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (75.02528,50.09831) rectangle ++(11.97472,12.46348);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (0.00000,65.98315) rectangle ++(7.33146,17.10674);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (74.78090,62.56180) rectangle ++(12.21910,12.21910);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (3.91011,0.00000) rectangle ++(16.12921,3.91011);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (7.33146,83.08989) rectangle ++(17.10674,3.91011);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (20.03933,0.00000) rectangle ++(16.86236,3.91011);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (24.43820,77.95787) rectangle ++(11.97472,9.04213);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (36.90169,0.00000) rectangle ++(13.68539,7.08708);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (36.41292,77.95787) rectangle ++(14.66292,9.04213);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (50.58708,0.00000) rectangle ++(16.37360,7.08708);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (51.07584,74.78090) rectangle ++(11.48596,12.21910);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (66.96067,0.00000) rectangle ++(11.24157,12.21910);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (62.56180,74.78090) rectangle ++(12.21910,12.21910);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (0.00000,0.00000) rectangle ++(3.91011,3.91011);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (0.00000,83.08989) rectangle ++(7.33146,3.91011);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (78.20225,0.00000) rectangle ++(8.79775,12.21910);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (74.78090,74.78090) rectangle ++(12.21910,12.21910);
+\filldraw[draw=white,fill=jade,line width=0.68pt] (3.91011,3.91011) rectangle ++(16.12921,16.12921);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (11.9747,11.9747) {66};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (4.15449,20.03933) rectangle ++(15.88483,15.88483);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (12.0969,27.9817) {65};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (4.15449,35.92416) rectangle ++(16.61798,16.61798);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (12.4635,44.2331) {68};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (7.33146,52.54213) rectangle ++(13.44101,13.44101);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (14.0520,59.2626) {55};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (7.33146,65.98315) rectangle ++(17.10674,17.10674);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (15.8848,74.5365) {70};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (20.03933,3.91011) rectangle ++(16.86236,16.86236);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (28.4705,12.3413) {69};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (20.03933,20.77247) rectangle ++(15.15169,15.15169);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (27.6152,28.3483) {62};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (20.77247,35.92416) rectangle ++(14.41854,14.41854);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (27.9817,43.1334) {59};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (20.77247,50.34270) rectangle ++(15.64045,15.64045);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (28.5927,58.1629) {64};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (24.43820,65.98315) rectangle ++(11.97472,11.97472);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (30.4256,71.9705) {49};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (36.90169,7.08708) rectangle ++(13.68539,13.68539);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (43.7444,13.9298) {56};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (35.19101,20.77247) rectangle ++(15.39607,15.39607);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (42.8890,28.4705) {63};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (35.19101,36.16854) rectangle ++(14.17416,14.17416);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (42.2781,43.2556) {58};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (36.41292,50.34270) rectangle ++(12.95225,12.95225);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (42.8890,56.8188) {53};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (36.41292,63.29494) rectangle ++(14.66292,14.66292);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (43.7444,70.6264) {60};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (50.58708,7.08708) rectangle ++(16.37360,16.37360);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (58.7739,15.2739) {67};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (50.58708,23.46067) rectangle ++(12.70787,12.70787);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (56.9410,29.8146) {52};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (49.36517,36.16854) rectangle ++(13.92978,13.92978);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (56.3301,43.1334) {57};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (49.36517,50.09831) rectangle ++(13.19663,13.19663);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (55.9635,56.6966) {54};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (51.07584,63.29494) rectangle ++(11.48596,11.48596);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (56.8188,69.0379) {47};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (66.96067,12.21910) rectangle ++(11.24157,11.24157);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (72.5815,17.8399) {46};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (63.29494,23.46067) rectangle ++(14.90730,14.90730);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (70.7486,30.9143) {61};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (63.29494,38.36798) rectangle ++(11.73034,11.73034);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (69.1601,44.2331) {48};
+\filldraw[draw=white,fill=ink,line width=0.68pt] (62.56180,50.09831) rectangle ++(12.46348,12.46348);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (68.7935,56.3301) {51};
+\filldraw[draw=white,fill=jade,line width=0.68pt] (62.56180,62.56180) rectangle ++(12.21910,12.21910);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (68.6713,68.6713) {50};
+\end{tikzpicture}
+\par}\vspace{5pt}
+\figcaption{1}{A block of 25 sizes. The dark squares use every side from 46 to 70
+once. Pale rectangles show the boundary gaps. The two interior colours follow
+the ranking rules of Section~3. This small example illustrates the geometry only.}
+\end{minipage}\par\addvspace{4pt}
+
+We first use almost all sizes in blocks like this one. A supply of rectangles,
+each carrying one removable square, lets us finish the smaller sizes without
+duplicating any length. We prove that a supply with the required arithmetic
+properties exists. The \href{https://github.com/Sinity/consecutive-squares}{Lean proof} verifies the construction, including the two finite lists of dissections. It gives no practical estimate of the least possible $n$.
+
+\stitle{1}{A supply of removable squares}
+
+Call the side of a tile its \emph{label}. A dissection is \emph{perfect} if
+no two labels agree. All dimensions in what follows are positive integers
+unless a dissection is explicitly normalized. The outside dimensions of a
+board need not themselves be labels.
+
+The difficult point is that a small gap cannot be filled arbitrarily.
+A square of the right size may already be in use on a different board.
+We arrange in advance that a prescribed class of tiles can be moved, each
+independently of every other. After the move, the board from which the tile
+was taken shrinks by one square and is still a rectangle.
+
+\subsection*{Two ingredients}
+
+We use the following assertions together. The construction and proofs occupy
+Sections~6--13. In the second assertion $Q$ and $U$ are the
+modulus and set of the first.
+
+\stmt{DONORS} There are three perfectly tiled rectangles of pairwise coprime
+widths $W_1,W_2,W_3$. Each has 97 tiles, all of side strictly less than its
+width. Mark each tile side and also the width of each rectangle. There is
+a fixed modulus $Q$ and a nonempty set $U\subseteq\Z/Q\Z$ such that the
+294 sets
+\[
+                         sU=\{su\bmod Q:u\in U\}
+\]
+are pairwise disjoint as $s$ ranges over these marks, including those
+from different rectangles.
+
+\stmt{WEIGHTED TILING LEMMA} Fix $K\ge2$. For every sufficiently
+large $N$, take any family of at most $N^{0.95}$ integer rectangles with
+both dimensions in $[N/K,KN]$. Give each rectangle an integer weight in
+$[1,K]$. They admit simultaneous dissections into squares whose sides $x$
+satisfy
+\[
+        N^{0.97}\le x\le \frac N{2K},\qquad x\bmod Q\in U.                  \tag{1}
+\]
+All products of a side by its rectangle's weight are pairwise distinct,
+including products from the same rectangle.
+
+\point{How the two fit together.} The first assertion lets us reserve the
+label $W_i t$ for every available multiplier $t$ in the specified residue
+classes. The second lets us design new tilings using the kind of
+labels that the first assertion makes movable. The weights will be the
+three widths. They need not be equal, so distinctness must hold \emph{after}
+multiplying by the weights.
+
+\stitle{2}{Setting aside the donors}
+
+Fix the data of Section~1, then let $n$ be sufficiently large. Put
+\[
+                  T=\ceil{n^{0.92}}.
+\]
+We call a label \emph{high} if it belongs to $[T,n]$ and \emph{low} if it
+belongs to $[1,T-1]$. Intervals used for labels contain integers only.
+
+For each $i\in\{1,2,3\}$ and each integer $t$ with
+\[
+             T\le t\le \floor{n/W_i},\qquad t\bmod Q\in U,         \tag{2}
+\]
+take one copy of donor $i$ dilated by $t$. Attach one extra square of
+side $W_i t$ along the entire bottom edge. This makes a taller rectangle.
+Removing the attachment at any later time restores the original dilated
+rectangle, still with 97 tiles.
+
+Every label used so far is high. Indeed, all are of the form $st$, where
+$s$ is a mark of donor $i$ and $1\le s\le W_i$. No two are equal. Different
+marks give disjoint residues by the donor assertion, and multiplication
+by a fixed positive $s$ is injective on the integers.
+
+\subsection*{Why removal leaves arithmetic progressions}
+
+Let $\R$ be the set of all labels just used, \emph{including} the
+attachments. For a fixed mark $s$ on donor $i$, the labels contributed
+to $\R$ are exactly the integers in
+\[
+       [sT,s\floor{n/W_i}]
+       \quad\text{in the classes}\quad su\pmod{sQ},\qquad u\in U.
+\]
+The modulus here is $sQ$. A residue modulo $Q$ alone would in general
+lose the divisibility condition needed to recover $t$.
+
+Set $D=\operatorname{lcm}_{s}(sQ)$ over all marks. Cut $[T,n]$ at every
+lower endpoint above and one past each upper endpoint, ignoring empty
+intervals. Within each piece membership in $\R$ is determined by residue
+modulo $D$. For each allowed residue take the terms of that residue in
+the piece. This partitions
+\[
+                             [T,n]\setminus\R
+\]
+into a bounded number of arithmetic progressions of common difference
+$D$. The bound and $D$ can be extremely large. Both are fixed before $n$
+tends to infinity.
+
+\point{The next step.} We will tile boards using all the terms of these
+progressions and some low labels. No further high label will be needed
+until we begin moving the attachments.
+
+\stitle{3}{A square grid with unequal cells}
+
+Let $k$ be the largest odd integer at most $T^{1/3}$. Divide each
+progression into blocks of $k^2$ consecutive terms and a remainder of
+fewer than $k^2$ terms. Write a full block as
+\[
+               L,\,L+D,\ldots,L+(k^2-1)D.
+\]
+We place these squares in $k$ rows and $k$ columns. The rows are free to
+slide horizontally, and the columns vertically. Alternating identities
+determine how to align them.
+
+\subsection*{Placing the labels}
+
+For $0\le u,v<k$, counting columns from the left and rows from below, put
+$s_{uv}=L+D r_{uv}$, where
+\[
+ r_{uv}=
+ \begin{cases}
+ (k-1-u)k+v & u+v\ \text{even},\\
+ (k-1-v)k+(k-1-u) & u+v\ \text{odd}.
+ \end{cases}                                                     \tag{3}
+\]
+Each formula separately, used everywhere, permutes $0,\ldots,k^2-1$.
+Since $k$ is odd, each gives ranks of parity $u+v$. Thus the two formulas
+together still give a permutation. In each two-by-two subgrid with
+lower left index $(u,v)$, substitution gives one of the identities
+\begin{align*}
+ s_{uv}+s_{u+1,v} &=s_{u,v+1}+s_{u+1,v+1} &&(u+v\ \text{odd}),\\
+ s_{uv}+s_{u,v+1} &=s_{u+1,v}+s_{u+1,v+1} &&(u+v\ \text{even}).
+\end{align*}
+
+\subsection*{Aligning the seams}
+
+Write $X_{uv}$ for the $u$th vertical cut in row $v$, so that
+$X_{u+1,v}-X_{uv}=s_{uv}$. Set $X_{00}=8DT$. Translate each successive
+row so that its cut at $u=0$ or $u=1$ agrees with the preceding row,
+choosing the index with $u+v$ odd for rows $v,v+1$. The first identity
+propagates agreement two cuts at a time. We obtain
+\[
+                 X_{uv}=X_{u,v+1}\quad(u+v\ \text{odd}).
+\]
+Likewise use $Y_{uv}$ for the $v$th horizontal cut in column $u$, with
+$Y_{u,v+1}-Y_{uv}=s_{uv}$ and $Y_{00}=8DT$. Align successive columns
+at $v=0$ or $1$ with $u+v$ even. The second identity gives
+\[
+                 Y_{uv}=Y_{u+1,v}\quad(u+v\ \text{even}).
+\]
+Place the cell of side $s_{uv}$ with lower left corner $(X_{uv},Y_{uv})$.
+Every cut is integral. It remains to check that these placements can be
+completed without gaps or overlaps.
+
+\stitle{4}{Closing the boundary}
+
+Give a rectangle sign $+1$ at its lower left and upper right corners,
+and $-1$ at the other two. Equality of signed corner counts with those
+of a board implies an exact tiling. Indeed, sum the counts southwest
+of a point off the finitely many boundary lines. This counts the tile
+interiors containing that point. Finiteness and closedness give coverage
+at the boundaries as well, and an overlap of interiors would include
+a point off all boundary lines.
+
+At an internal grid vertex $(u,v)$ with $u+v$ even, the cuts
+$X_{u,v-1}$ and $X_{uv}$ agree. The two corners on the left cancel,
+one above and one below, since their heights also agree within their
+column. The same holds on the right. With $u+v$ odd the horizontal
+cuts agree, so the cancellations take place within the rows above and
+below instead. The four corners need never coincide.
+
+\subsection*{A collar of rectangles}
+
+Use an outer square of side $kL+16DT$. Each row starts at a distance at
+most $v k^2D$ from $8DT$, since aligning at cut one changes the
+offset by the difference of two sides. Thus
+\[
+ |X_{uv}-(8DT+uL)|\le(u+v)k^2D\le2DT .
+\]
+The analogous vertical bound holds too. Every outer margin therefore
+lies between $6DT$ and $10DT$.
+
+Extend each exposed edge of a boundary cell straight to its corresponding
+wall, making $4k$ rectangles. Add four more rectangles joining the extreme
+cell corners to the corners of the board. At an internal interface on an
+exposed side the two edge rectangles cancel the exposed corners of the
+cells. On the walls their runs are consecutive. At the extremes each
+corner rectangle completes the two wall runs and cancels the remaining
+corner contribution. The four outer signs are all that remain. This proves
+the dissection, even when consecutive boundary cells end at different
+heights.
+
+\subsection*{Filling every gap in one application}
+
+For a remainder label $x$ put its square in a corner of a separate board
+of side $3n$. The two gaps have dimensions $x$ by $3n-x$ and $3n$ by
+$3n-x$. All gaps have both sides at least $T$. The total gap area is
+\[
+ O_D\big((n/k^2)k nT+k^2n^2\big)=O_D(n^2T^{2/3}).
+\]
+Split each gap axis of length $b$ into $\floor{b/T}$ nearly equal integer
+lengths. The resulting $[T,2T]$-sided rectangles number
+$O_D(n^2/T^{4/3})=o(T^{0.95})$. Indeed both sides of a gap are at least $T$, so a gap of area $A$ gives at most $A/T^2$ rectangles, and $0.92(4/3+0.95)>2$.
+Use (1) with $N=T$, unit weights and $K=2$.
+Every new label is low, and they are all distinct.
+
+\stitle{5}{Moving the last squares}\label{transfer}
+
+All high labels have been used. For each low label $x$ still unused take a
+square board of side $b=n$ or $n+1$, whichever makes $b-x$ even. Centre
+the square of side $x$ in it. Write $h=(b-x)/2$ and $\ell=(b+x)/2$. Four
+rectangles of dimensions $h$ by $\ell$ surround it in a pinwheel. One is
+$[0,\ell]\times[0,h]$, and the others are its successive quarter-turns
+about the centre. Their sides are comparable to $n$ since $x<T=o(n)$.
+
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+\filldraw[draw=white,fill=jade,line width=0.2pt] (4.67441,55.44297) rectangle ++(5.95938,5.95938);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (4.66578,33.00000) rectangle ++(5.42519,5.42519);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (10.63379,56.43999) rectangle ++(4.96236,4.96236);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (10.63379,55.44297) rectangle ++(0.99702,0.99702);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (10.09097,33.00000) rectangle ++(5.79437,5.79437);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (15.59614,55.61540) rectangle ++(5.78695,5.78695);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (15.88534,33.00000) rectangle ++(6.43158,6.43158);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (21.38310,54.84866) rectangle ++(6.55368,6.55368);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (22.31691,38.12112) rectangle ++(1.31045,1.31045);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (22.31691,33.00000) rectangle ++(5.12112,5.12112);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (27.93678,56.33913) rectangle ++(5.06322,5.06322);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (27.93678,54.84866) rectangle ++(1.49047,1.49047);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (27.43803,33.00000) rectangle ++(5.56197,5.56197);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.38943,55.44297) rectangle ++(1.28497,1.28497);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.38943,53.33851) rectangle ++(2.10446,2.10446);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (5.49389,51.44978) rectangle ++(3.99319,3.99319);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (11.63081,53.29925) rectangle ++(3.14074,3.14074);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (9.48708,53.29925) rectangle ++(2.14372,2.14372);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (9.48708,51.44978) rectangle ++(1.84947,1.84947);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (14.77155,55.61540) rectangle ++(0.82459,0.82459);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (14.77155,53.29925) rectangle ++(2.31615,2.31615);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (17.08770,52.08673) rectangle ++(3.52866,3.52866);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (20.61636,54.84866) rectangle ++(0.76673,0.76673);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (20.61636,52.08673) rectangle ++(2.76193,2.76193);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (23.37829,50.88200) rectangle ++(3.96667,3.96667);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (29.42725,52.76638) rectangle ++(3.57275,3.57275);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (27.34496,52.76638) rectangle ++(2.08229,2.08229);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (27.34496,50.88200) rectangle ++(1.88438,1.88438);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.60516,51.44978) rectangle ++(1.88873,1.88873);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.60516,49.73335) rectangle ++(1.71643,1.71643);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (5.32158,48.12398) rectangle ++(3.32579,3.32579);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (11.33655,48.76061) rectangle ++(4.53864,4.53864);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (8.64738,48.76061) rectangle ++(2.68917,2.68917);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (8.64738,48.12398) rectangle ++(0.63662,0.63662);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (15.87519,52.08673) rectangle ++(1.21251,1.21251);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (15.87519,48.76061) rectangle ++(3.32613,3.32613);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (19.20132,49.11450) rectangle ++(2.97223,2.97223);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (19.20132,48.76061) rectangle ++(0.35390,0.35390);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (22.17355,50.88200) rectangle ++(1.20474,1.20474);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (22.17355,49.11450) rectangle ++(1.76749,1.76749);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (23.94105,47.47999) rectangle ++(3.40201,3.40201);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (29.22934,48.99571) rectangle ++(3.77066,3.77066);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (27.34306,48.99571) rectangle ++(1.88628,1.88628);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (27.34306,47.47999) rectangle ++(1.51573,1.51573);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.71222,48.12398) rectangle ++(1.60937,1.60937);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.71222,46.02113) rectangle ++(2.10285,2.10285);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (5.81506,44.65505) rectangle ++(3.46894,3.46894);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (9.28400,44.65505) rectangle ++(4.10556,4.10556);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (13.38956,44.99237) rectangle ++(3.76823,3.76823);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (13.38956,44.65505) rectangle ++(0.33733,0.33733);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (19.55522,46.36318) rectangle ++(2.75132,2.75132);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (17.15780,46.36318) rectangle ++(2.39742,2.39742);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (17.15780,44.99237) rectangle ++(1.37081,1.37081);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (22.30654,47.47999) rectangle ++(1.63451,1.63451);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (22.30654,46.36318) rectangle ++(1.11681,1.11681);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (23.42334,44.67004) rectangle ++(2.80995,2.80995);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (28.85878,44.85450) rectangle ++(4.14122,4.14122);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (26.23329,44.85450) rectangle ++(2.62549,2.62549);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (26.23329,44.67004) rectangle ++(0.18446,0.18446);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (4.44898,44.65505) rectangle ++(1.36609,1.36609);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (4.44898,41.57216) rectangle ++(3.08289,3.08289);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (7.53186,41.09364) rectangle ++(3.56141,3.56141);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (13.72689,42.02143) rectangle ++(2.97094,2.97094);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (11.09327,42.02143) rectangle ++(2.63361,2.63361);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (11.09327,41.09364) rectangle ++(0.92779,0.92779);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (18.52861,43.16159) rectangle ++(3.20159,3.20159);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (16.69783,43.16159) rectangle ++(1.83078,1.83078);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (16.69783,42.02143) rectangle ++(1.14016,1.14016);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (21.73020,44.67004) rectangle ++(1.69314,1.69314);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (21.73020,43.16159) rectangle ++(1.50845,1.50845);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (23.23865,41.49094) rectangle ++(3.17910,3.17910);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (26.41775,41.49094) rectangle ++(3.36356,3.36356);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (29.78130,41.63580) rectangle ++(3.21870,3.21870);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (29.78130,41.49094) rectangle ++(0.14486,0.14486);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (7.05334,41.09364) rectangle ++(0.47852,0.47852);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (7.05334,38.42519) rectangle ++(2.66845,2.66845);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.90638,38.42519) rectangle ++(3.14697,3.14697);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (3.90638,37.66578) rectangle ++(0.75941,0.75941);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (12.02107,38.79437) rectangle ++(3.22706,3.22706);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (9.72179,38.79437) rectangle ++(2.29927,2.29927);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (9.72179,38.42519) rectangle ++(0.36918,0.36918);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (17.83799,39.43158) rectangle ++(3.73002,3.73002);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (15.24813,39.43158) rectangle ++(2.58986,2.58986);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (15.24813,38.79437) rectangle ++(0.63721,0.63721);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (21.56800,41.49094) rectangle ++(1.67065,1.67065);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (21.56800,39.43158) rectangle ++(2.05937,2.05937);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (23.62737,38.12112) rectangle ++(3.36982,3.36982);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (29.92616,38.56197) rectangle ++(3.07384,3.07384);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (26.99719,38.56197) rectangle ++(2.92898,2.92898);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (26.99719,38.12112) rectangle ++(0.44085,0.44085);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (0.00000,56.72794) rectangle ++(4.67441,4.67441);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (0.00000,53.33851) rectangle ++(3.38943,3.38943);
+\filldraw[draw=white,fill=ink,line width=0.2pt] (0.00000,49.73335) rectangle ++(3.60516,3.60516);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (0.00000,46.02113) rectangle ++(3.71222,3.71222);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (0.00000,41.57216) rectangle ++(4.44898,4.44898);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (0.00000,37.66578) rectangle ++(3.90638,3.90638);
+\filldraw[draw=white,fill=jade,line width=0.2pt] (0.00000,33.00000) rectangle ++(4.66578,4.66578);
+\filldraw[draw=white,fill=lacquer,line width=0.45pt] (0.00000,0.00000) rectangle ++(33.00000,33.00000);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{11}{12}\selectfont] at (16.5000,16.5000) {$W_i\,t$};
+\draw[thinrule,line width=.6pt,densely dashed] (0,33) -- (33,33);
+\node[anchor=center,inner sep=0pt,text=ink,font=\sffamily\fontsize{9}{10}\selectfont] at (16.500,-4.500) {A donor rectangle};
+\draw[->,>=stealth,line width=.9pt,lacquer] (38,16.5) .. controls (57,16.5) and (54,43) .. (73,43);
+\node[anchor=center,inner sep=0pt,text=lacquer,font=\sffamily\fontsize{8}{9}\selectfont] at (55.000,7.000) {one square};
+\filldraw[draw=white,fill=sea,line width=0.45pt] (78.00000,0.00000) rectangle ++(38.06946,23.33289);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (116.06946,0.00000) rectangle ++(23.33289,38.06946);
+\filldraw[draw=white,fill=sea,line width=0.45pt] (101.33289,38.06946) rectangle ++(38.06946,23.33289);
+\filldraw[draw=white,fill=paper,line width=0.45pt] (78.00000,23.33289) rectangle ++(23.33289,38.06946);
+\filldraw[draw=white,fill=jade,line width=0.45pt] (101.33289,23.33289) rectangle ++(14.73656,14.73656);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{11}{12}\selectfont] at (108.7012,30.7012) {$x$};
+\node[anchor=center,inner sep=0pt,text=ink,font=\sffamily\fontsize{9}{10}\selectfont] at (108.701,-4.500) {A board for a missing size};
+\end{tikzpicture}
+\par}\vspace{5pt}
+\figcaption{2}{A transfer. The upper part at left is the first certified donor,
+drawn to scale. Its bottom square can move into a gap on another board.
+The pinwheel at right is schematic. Only the central tile uses a new label.}
+\end{minipage}\par\addvspace{4pt}
+
+Split each axis of length $a$ of each pinwheel rectangle into three
+lengths $a_j=a/3+O(1)$ such that
+\[
+ a_j\equiv a\pmod{W_j},\qquad a_j\equiv0\pmod{W_i}\quad(i\ne j).
+\]
+The Chinese remainder theorem gives the first two lengths within
+$W_1W_2W_3$ of $a/3$. Take the third by subtraction. The cell in column
+$j$ and row $j'$ has both dimensions divisible by $W_i$ for any $i$
+outside $\{j,j'\}$. Choose one such $i$, divide both dimensions by $W_i$
+and give the resulting rectangle weight $W_i$.
+
+There are at most $36T=o(n^{0.95})$ rectangles. A fixed $K$ bounds all
+weights and puts the reduced dimensions in $[n/K,Kn]$. Use (1) at $N=n$. Upon scaling back, the fill requires distinct
+labels $W_i t$ with
+\[
+               t\ge n^{0.97}\ge T,\quad t\bmod Q\in U,\quad W_i t\le n/2.
+\]
+Each is available by (2). Move exactly these attachments. No donor gives
+twice. Every high label remains in use once, and the low labels have now
+all been used once. Each board has at least two tiles. There are arbitrarily
+many donors as $n$ grows, since $U$ is fixed and nonempty. This proves
+the theorem subject to the two assertions of Section~1.\pmark
+
+\stitle{6}{Separating the donor labels}
+
+Let $F_0=0$, $F_1=1$ and $F_{i+2}=F_{i+1}+F_i$. The following numerical
+property of the three donor rectangles is verified in Section~13.
+For every pair of different marks $s,t$, every $i,j\ge1$, and all positive
+rational $c,d$ with numerator and denominator at most 2010,
+\[
+                            scF_i\ne tdF_j.                         \tag{4}
+\]
+We turn these ordinary inequalities into disjoint residue classes.
+
+Let $p$ be a large prime, to be fixed below, and set $r=3p$ and $Q=F_r$. Let $U$ be the set of residues $x$ modulo $Q$ with
+\begin{equation}
+   bx\equiv\pm aF_i\pmod Q\quad\text{for some }1\le a,b\le2010,\ \gcd(b,Q)=1,\ 1\le i<r,\ 3\nmid i. \tag{5}
+\end{equation}
+It contains $F_1=1$. Recall $\gcd(F_i,F_j)=F_{\gcd(i,j)}$, by the addition formula and Euclid's
+algorithm.
+
+Put $u=F_{r-1}\bmod Q$. The Fibonacci step matrix
+$\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ raised to $r$
+equals $uI$ modulo $Q$, and $u^2=-1$ there by determinants. Hence
+\begin{equation}
+ F_{i+r}\equiv uF_i,\qquad F_{r-i}\equiv(-1)^{i+1}uF_i\pmod Q. \tag{5a}
+\end{equation}
+In particular $U$ is stable under multiplication by $u$.
+
+\subsection*{A short separation argument}
+
+Clear denominators in any collision between $sU$ and $tU$. It gives
+$AF_i\equiv\pm BF_j\pmod Q$, where $A$ and $B$ are positive and bounded in terms of the marks.
+If both indices are at most $2p$, the sum is smaller than $F_{3p}$ for
+large $p$, so positivity and (4) rule out a collision. If both are at
+least $p$, reflect both and cancel the unit $u$ to get the first case.
+
+Otherwise one index, say $i$, is below $p$ and the other exceeds $2p$.
+Reflect the latter and square. Then $F_{3p}$ divides
+$A^2F_i^2+B^2F_{3p-j}^2$. This is positive and smaller than $F_{3p}$ for
+large $p$, since $F_p^2/F_{3p}\to0$. This contradiction proves separation. In Lean it is \lean{residue_sep}.
+
+\subsection*{Fixing the prime}
+
+Let $\Delta$ be the product of the widths of all 227 templates of Section~7. The Fibonacci recurrence modulo $\Delta$ can be run backwards, so the initial pair returns and $\Delta\mid F_{d_0}$ for some $d_0\ge1$. If $p>d_0$, then $\gcd(\Delta,F_{3p})$ divides $F_{\gcd(d_0,3p)}$, which divides $F_3=2$. As $\Delta$ is odd, it is coprime to $Q$. (Lean: \lean{fib_period}, \lean{odd_period_coprime}.)
+We now fix a prime $p>\max(d_0,8\cdot10^6)$ that is large enough for the separation argument.\pmark
+
+\stitle{7}{A finite collection of square tilings}\label{cert}
+
+A dissection of a square can contain many copies of one size. To remove
+these repetitions, we will put a different perfect square dissection into
+each copy. The possible copies in the last step of our construction come
+in groups of at most 33, indexed by $j\ge0$. Their side lengths, before a
+common scaling, are $F_{3j+1}$. This special sequence lets us handle all
+the groups with a finite calculation.
+
+From the supplied coordinates, keep the 227 perfectly dissected squares
+with prime outer side $w$ strictly between 200 and 2010. Their widths are
+distinct. Deal them in file order, cyclically, into three lists, called
+\emph{palettes}. Within a template take $c=s/w$ for each tile side $s$.
+For each palette separately, we need 33 templates at every $j$ such that
+all the resulting numbers
+\[
+                                  cF_{3j+1}
+\]
+are distinct across both tiles and groups.
+
+\subsection*{The choice checked in Lean}
+
+From each palette we use only 66 templates: 33 for the group $j=0$, and 33 others that serve every group $j\ge1$. The Lean file lists them (\lean{Templates.pick}), and so does \lean{verify.py}, which checks independently that all numbers $cF_{3j+1}$ with $j<40$ are different. Suppose that
+\[ cF_{3i+1}=c'F_{3j+1},\qquad c=\frac sw,\quad c'=\frac{s'}{w'},\quad i\le j . \]
+Within one group the fractions $c$ are distinct, since their reduced denominators identify the template. So let $i<j$.
+
+\emph{Case $j<40$.} All widths $w$ in use are coprime to $F_1,F_4,\ldots,F_{118}$, by a finite check. So $w=w'$, and the two tiles belong to the same template. The template for $j=0$ is not used again, so $i\ge1$. Now $sF_{3i+1}=s'F_{3j+1}$ with $s,s'\le2010$. For $j\le5$ Lean checks directly that this does not happen. For $j\ge6$ the left side would make $F_{3j+1}$ a divisor of $sF_g$ with $g=\gcd(3i+1,3j+1)$, but $2010F_g<F_{3j+1}$. To see this, put $a=3j+1$ and recall $F_a\ge F_gF_{a-g+1}$. For $j\ge10$ either $g=a/2$, and then $a\ge34$ and $a-g+1\ge18$, or $g\le a/3$, and then $a-g+1\ge21$. In both cases $F_{a-g+1}\ge F_{18}=2584$. For $j=6,7,8,9$ the largest possible $g$ is $1,2,5,7$, and $F_{19},F_{22},F_{25},F_{28}$ are large enough.
+
+\emph{Case $j\ge40$.} For $a=3j+1$ and $1\le b<a$, the reduced numerator of $F_a/F_b$
+is at least
+\[
+        \frac{F_a}{F_{\floor{a/2}}}
+        \ \ge\ F_{\floor{a/2}}\ \ge\ F_{60}>2010^2.
+\]
+Here we used strong divisibility and the Fibonacci addition formula. A
+ratio of two template fractions has reduced numerator at most $2010^2$. In Lean the result is \lean{terminalPalette}.\pmark
+
+\subsection*{A second choice, checked by a program}
+
+One can also choose the templates greedily. \emph{This is a computation by} \lean{verify.py}, \emph{not by Lean, and the proof does not need it.}
+Start with the empty set of used numbers. For $j=0,\ldots,39$, scan the
+palette from the beginning, taking a template whenever its numbers for
+this $j$ avoid all used numbers, until 33 templates have been taken. This always succeeds, so the proof does not depend on a special choice of the 66 templates:
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Palette & 0 & 1 & 2\\
+\midrule
+Templates available & 76 & 76 & 75\\
+Templates taken per group & 33 & 33 & 33\\
+Distinct numbers after 40 groups & 36\,077 & 36\,085 & 36\,121\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $j\ge40$ any 33 different templates will do, by the last case above.
+
+\stitle{8}{Building a coarse tiling}
+
+We first allow repeated sizes. Write $\log$ for the logarithm to base 2, rounded down.
+
+\lem{1}{coarse_tiling}
+Fix $Q$ and $K$. There is a constant $C$ such that every integer rectangle $w\times h$ with $w\le Kh$ and $h\le Kw$
+can be tiled by at most $C(1+\log(w+h))^8$ integer squares, all of side $1$ modulo $Q$.\upr
+
+\subsection*{An interval split}
+
+Let $M_1,\ldots,M_m$ be pairwise coprime with product $M$, and let $W\ge4m^2M$. Then $W$ is a sum of $m$ positive integers $w_i$ with
+\[
+ M_j\mid w_i\quad(j\ne i),\qquad \Bigl|w_i-\frac Wm\Bigr|\le 2mM .                               \tag{6}
+\]
+Indeed, by the Chinese remainder theorem we can choose $w_2,\ldots,w_m$ within $M$ of $W/m$ with
+$w_i\equiv W\pmod{M_i}$ and $w_i\equiv0\pmod{M_j}$ for $j\ne i$. Then $w_1=W-w_2-\cdots-w_m$ is divisible by $M_2,\ldots,M_m$ as well.
+By the assumption on $W$, all $w_i$ lie between $W/(2m)$ and $3W/(2m)$. In Lean this is \lean{crt_split}.
+
+\subsection*{Proof of Lemma 1}
+
+Let $X$ be the shorter side. Below a large fixed bound $B$ use unit squares. Otherwise put $\rho=2^{\lfloor(\log X)/5\rfloor}$ and take the four numbers
+\[
+        1+(\rho+i)\cdot 6Q\qquad(i=0,1,2,3).
+\]
+They are $1$ modulo $Q$. They are pairwise coprime, since a common divisor of two of them is coprime to $6Q$ and divides $(i-j)\cdot6Q$, where $i-j$ divides 6.
+Their product is $M=O(\rho^4)=O(X^{4/5})$, so for large $B$ we can split both sides of the rectangle by (6) with $m=4$. The error $8M$ is then at most $\frac1{16}$ of either side, so each part lies between $\frac3{16}$ and $\frac5{16}$ of its side.
+
+The two dimensions of cell $(i,j)$ have at least two of the four numbers as common divisors. Let $g$ be the product of two such numbers. Divide the cell by $g$, tile it recursively, and multiply the squares by $g$. Since $g\equiv1\pmod Q$, the residue stays $1$.
+The new shorter side $Y$ satisfies $Y\le X/g\le X/\rho^2$, and this gives $8(1+\log Y)\le5(1+\log X)$. The aspect bound $K$ grows by a factor of at most $\frac53<2$.
+
+Count the squares by $B^2K(1+\log X)^8$. This is correct for the unit squares. In a recursive step there are 16 cells and $K$ at most doubles, while $8^8>32\cdot5^8$, so the bounds for the 16 cells add up to at most the bound for the rectangle. \pmark
+
+\stitle{9}{Refining a square forty times}
+
+Now we remove the repetitions. Each coarse square will be subdivided in forty successive steps, and at each step there are many ways to do it. A word of forty digits records the choices. The whole construction serves one purpose:
+\emph{the side of a final tile, as a number, tells which choices led to it.} So few choices can lead to a given repeated side, and we can avoid them all.
+
+\subsection*{Fibonacci grids}
+
+\lem{2}{fib_ordinary, fib_terminal}
+Let $a$ be odd, $n>2a$ and $a\nmid n$. The square of side $F_n$ can be tiled by squares of sides $F_i$, where $0<i<n$ and either $i=1$ or $i\equiv n\pmod a$. Each index $i$ is used at most $R$ times, where $R$ depends only on $a$. For $a=3$ and $n\equiv1\pmod3$ we can take $R=33$.\upr
+\pf Put $H=F_{a-1}+F_{a+1}$. As $a$ is odd, $F_{j+2a}=H F_{j+a}+F_j$ for all $j\ge0$. Divide each side of the square into $H$ lengths $F_{n-a}$ and one length $F_{n-2a}$.
+This gives $H^2+1$ squares and $2H$ rectangles $F_{n-a}\times F_{n-2a}$. From a rectangle $F_{j+a}\times F_j$ with $j>a$ cut off $H$ squares of side $F_j$. What remains is $F_j\times F_{j-a}$, and we go on until we reach $F_{a+b}\times F_b$ with $0<b<a$. This last piece is cut into unit squares, of index 1.
+One rectangle uses each index at most $R_0=\max(H,F_{2a}F_a)$ times, so $R=2HR_0+1$ is enough. For $a=3$ we have $H=4$ and $b=1$, the last piece has $F_4F_1=3$ units, and $R=2\cdot4\cdot4+1=33$. \pmark
+
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
+\begin{tikzpicture}[x=1.12mm,y=1.12mm,line join=miter]
+\foreach \i in {0,...,3}\foreach \j in {0,...,3}
+  \filldraw[draw=white,fill=sea,line width=.8pt] (13*\i,13*\j) rectangle ++(13,13);
+\foreach \k in {0,...,3}{
+  \foreach \c in {0,...,3}{
+    \filldraw[draw=white,fill=jade,line width=.4pt] (52,13*\k+3*\c) rectangle ++(3,3);
+    \filldraw[draw=white,fill=jade,line width=.4pt] (13*\k+3*\c,52) rectangle ++(3,3);}
+  \foreach \c in {0,1,2}{
+    \filldraw[draw=white,fill=lacquer,line width=.25pt] (52+\c,13*\k+12) rectangle ++(1,1);
+    \filldraw[draw=white,fill=lacquer,line width=.25pt] (13*\k+12,52+\c) rectangle ++(1,1);}}
+\filldraw[draw=white,fill=jade,line width=.4pt] (52,52) rectangle ++(3,3);
+\node[text=ink,font=\sffamily\small] at (26,26) [fill=sea,inner sep=2pt] {$F_7=13$};
+\node[anchor=west,text=ink,font=\sffamily\small] at (62,46) {side $55=F_{10}$, stride 3};
+\filldraw[fill=sea,draw=white] (62,36) rectangle ++(4,4); \node[anchor=west,font=\sffamily\small] at (68,38) {$F_7=13$: 16 squares};
+\filldraw[fill=jade,draw=white] (62,28) rectangle ++(4,4); \node[anchor=west,font=\sffamily\small] at (68,30) {$F_4=3$: 33 squares};
+\filldraw[fill=lacquer,draw=white] (62,20) rectangle ++(4,4); \node[anchor=west,font=\sffamily\small] at (68,22) {$F_1=1$: 24 squares};
+\end{tikzpicture}
+\par}\vspace{5pt}
+\figcaption{3}{Lemma~2 for $a=3$ and $n=10$, drawn to scale. Only the sizes $F_7,F_4,F_1$ occur, and none more than 33 times.}
+\end{minipage}\par\addvspace{4pt}
+
+\subsection*{Roots, flags and words}
+
+Let $r=3p$ and $Q=F_r$ as in Section~6, and let $R$ be the bound of Lemma~2 for the stride $a=81r$. Number the forty layers $39,38,\ldots,1,0$ in the order of use. A \emph{word} $w$ has one digit $w_\ell\in\{1,\ldots,L\}$ for each layer.
+Each new square passes a \emph{flag} on to the next layer. It records the copy number and the index, if the index is small, and it helps to select the next root. In this way the next root remembers them.
+A flag is a pair $(c,e)$ with $1\le c\le R$ and $0\le e\le100001$.
+For each palette $k$, layer $\ell$, digit $d$ and flag $f$ we need an index $n=n(k,\ell,d,f)$, called a \emph{root}, such that:
+
+\rentry{R1}{All roots are different, any two have ratio less than 2, and $n\ge500$, $n>162r$.}
+\rentry{R2}{No root has a prime factor below 2000.}
+\rentry{R3}{Roots of layer 0 are $1$ modulo $r$. Roots of layer $\ell\ge1$ are $2+\ell r$ modulo $81r$.}
+\rentry{R4}{Roots of different palettes are coprime. All roots are coprime to $r$ and to the number $d_0$ of Section~6.}
+
+Section~11 supplies them. Let $D_k$ be the product of the template widths of palette $k$ and of the numbers $F_n$ for all roots $n$ of palette $k$. By R4, the identity $\gcd(F_i,F_j)=F_{\gcd(i,j)}$ and Section~6, the three $D_k$ are pairwise coprime and coprime to $Q$.
+
+\subsection*{The refinement}
+
+Let $t$ be the side of a square with $D_k\mid t$ and $t\equiv1\pmod Q$, and let $w$ be a word. Start with a fixed flag. In layer $\ell\ge1$, a square that arrives with flag $f$ is tiled as in Lemma~2, scaled, with stride $81r$ and $n=n(k,\ell,w_\ell,f)$.
+Number the copies of each index. A new square with index $i$ and copy number $c$ goes on to layer $\ell-1$ with the flag $(c,\min(i,100001))$. In layer 0 use stride 3 instead. Then all indices have the form $3j+1$, and the at most 33 squares of index $3j+1$ are filled with the 33 different templates of group $j$ from Section~7. The side of a final tile is
+\begin{equation}
+   x=t\cdot\frac ab\cdot\prod_{\ell=0}^{39}\frac{F_{i_\ell}}{F_{n_\ell}}, \tag{7}
+\end{equation}
+where $a/b$ is a side ratio of a template, $n_\ell$ are the roots on the path to the tile and $i_\ell<n_\ell$ the chosen indices. By R3, $i_\ell=1$ or $i_\ell\equiv2+\ell r\pmod{81r}$ for $\ell\ge1$, and $i_0\equiv1\pmod3$.
+Since $b\prod F_{n_\ell}$ divides $D_k$, the side $x$ is an integer and a multiple of $t/D_k$.
+
+\lem{3}{weighted_residue}
+Every side $x$ in (7) lies in $U$ modulo $Q$.\upr
+\pf By (5a), $F_i\equiv\pm u^s$ for some $s$ whenever $i\equiv1$ or $2\pmod r$, since $F_1=F_2=1$. This applies to all $n_\ell$ and to $i_1,\ldots,i_{39}$. Also $t\equiv1$. So $bx\equiv\pm u^s aF_{i_0}$ for some $s$. Here $b$ is coprime to $Q$ and $3\nmid i_0$. By (5a) again, $u^sF_{i_0}\equiv\pm F_i$ for some $0<i<r$ with $3\nmid i$. \pmark
+
+\stitle{10}{Reading the path from the side}
+
+A prime that divides $F_n$ but no smaller Fibonacci number would mark the root $n$ at once. Such primes exist~\cite{3}, but we do not need them. It is enough that a root has no small prime factor.
+
+\lem{4}{root_must_occur}
+Let $i\ge500$ have no prime factor below $2000$ and let $1\le c<F_{200}$. Let $j_1,\ldots,j_s$ be positive and less than $2i$, with $s\le200$. If $F_i$ divides $c\,F_{j_1}\cdots F_{j_s}$, then $i$ is one of the $j_\nu$.\upr
+\pf Suppose not. Put $g_\nu=\gcd(i,j_\nu)$. The divisor $i/g_\nu$ of $i$ is $1$ or at least $2000$. It is not $1$, since then $i\mid j_\nu<2i$ and $j_\nu=i$. So $g_\nu\le i/2000$ and $\sum g_\nu\le i/10$. As $\gcd(F_i,F_j)=F_{\gcd(i,j)}$, the number $F_i$ divides $c\,F_{g_1}\cdots F_{g_s}$.
+But $F_iF_j\le F_{i+j}$, so this product is less than $F_{200}F_{1+\sum g_\nu}\le F_{201+i/10}\le F_i$. \pmark
+
+\lem{5}{gap, fib_not_dvd_of_gap}
+Let $r>8\cdot10^6$, $i>100000$ and $1\le c<F_{200}$. Let $J$ be a set of at most $41$ positive integers less than $i$, all but at most one of them $\equiv2\pmod r$. Then $F_i$ does not divide $c\prod_{j\in J}F_j$.\upr
+\pf We claim that at most one $j\equiv2\pmod r$ in $J$ has $\gcd(i,j)>i/2000$. Let $j,k$ be two such numbers. Then $j/i=x/x'$ and $k/i=y/y'$ with $x<x'<2000$ and $y<y'<2000$, so $j\,x'y=k\,y'x$. Modulo $r$ this says $2x'y\equiv2y'x$. Both sides are less than $8\cdot10^6<r$, so $x'y=y'x$ and $j=k$. In Lean this is \lean{large_gcd_unique}.
+
+So at most two elements of $J$ have a gcd with $i$ above $i/2000$. These gcds are proper divisors of $i$, and only $j=i/2$ gives $i/2$. The others are at most $i/3$. Hence the sum of all gcds is at most $\frac i2+\frac i3+\frac{41i}{2000}<i-201$, and we finish as in Lemma~4. \pmark
+
+\subsection*{Inside one refinement}
+
+\lem{6}{weighted_numerators, Packet.injective}
+The final tiles of one refined square have different sides.\upr
+\pf Let two tiles have the same side, with data $a,b,n_\ell,i_\ell$ and $a',b',n'_\ell,i'_\ell$ in (7). Then
+\begin{equation}
+  ab'\prod_\ell F_{i_\ell}\prod_\ell F_{n'_\ell}\;=\;a'b\prod_\ell F_{i'_\ell}\prod_\ell F_{n_\ell}. \tag{8}
+\end{equation}
+\emph{The roots agree.} Let $n$ be one of the $n_\ell$. Then $F_n$ divides the left side. All indices there are less than $2n$, because each $i_\ell$ is less than a root. The coefficient is at most $2010^2<F_{200}$. By Lemma~4, $n$ is some $i_m$ or some $n'_m$. The first is impossible: by the residues in R3, $n_\ell=i_m$ would force $m=\ell$, but $i_\ell<n_\ell$. So every $n_\ell$ is among the $n'_m$. A root determines its layer, so $n_\ell=n'_\ell$ for all $\ell$.
+
+\emph{The indices agree.} A root also determines the flag that selected it. So the two paths have the same copy numbers and the same values $\min(i_\ell,100001)$ for $\ell\ge1$. In (8) cancel the roots and the equal indices up to $100000$ among $i_1,\ldots,i_{39}$. Then cancel all further factors $F_i$ with $i>100000$ that occur on both sides. If an index above $100000$ is left, let $i$ be the largest. It stands on one side only, and all indices on the other side are smaller or at most $100000$. They are distinct, and all but the one from layer 0 are $2$ modulo $r$. This contradicts Lemma~5.
+So the two sets of large indices are equal, and since the residue of $i_\ell$ shows its layer, $i_\ell=i'_\ell$ for all $\ell\ge1$.
+
+Both tiles therefore lie in the same square at the start of layer 0. There their sides are a common factor times $\frac ab F_{i_0}$ and $\frac{a'}{b'}F_{i'_0}$, and by Section~7 they are the same tile. \pmark
+
+\subsection*{Between two refinements}
+
+\lem{7}{Label.conflict, conflict_digits}
+Let a square of side $t'$ be refined by a fixed word $v$, and let $t$ be another square, with any palettes. There is a set $T$ of at most $120$ digits such that, whenever the refinement of $t$ by a word $w$ has a side in common with that of $t'$, all forty digits of $w$ lie in $T$.\upr
+\pf If there is a common side for some word, fix one such word $w^*$ and one such side $y$. Now let $x$ be a common side for a word $w$. Each of $x$ and $y$ has two expressions (7), one with $t$ and one with $t'$. Both pairs give the ratio $t/t'$. Equating them, we get an identity like (8): $t$ and $t'$ disappear, the coefficients are at most $2010^4<F_{200}$, and there are 160 indices on each side.
+Let $n$ be a root on the path of $x$ in $t$. By Lemma~4 and the residues, as before, $n$ is
+
+\entry{a}{a root on the path of $x$ in $t'$, so its digit is a digit of $v$,}
+\entry{b}{or one of the 40 indices $i_\ell$ on the path of $y$ in $t'$,}
+\entry{c}{or one of the 40 roots on the path of $y$ in $t$.}
+
+A root determines its digit. So the digits of $w$ are among the 40 digits of $v$ and at most 80 digits given by $y$. \pmark
+
+The bound does not depend on the number of tiles. A refined square with a huge number of tiles still excludes at most $120^{40}$ words.
+
+\stitle{11}{Choosing the roots}
+
+We need many indices in given residue classes without small common factors. A simple sieve gives them. Let $\tau(B)$ be the number of divisors of $B$.
+
+\lem{8}{coprime_count}
+Let $\gcd(b,Q)=1$ and $B\ge1$. Among any $\lambda$ consecutive integers let $\mathcal N$ be the number of $x\equiv b\pmod Q$ that are coprime to $B$. Then $\lambda\le Q\,\tau(B)\,(\mathcal N+\tau(B))$.\upr
+\pf Primes dividing $Q$ do not divide any $x\equiv b$. Let $q_1,\ldots,q_s$ be the other primes dividing $B$. Inclusion and exclusion over their products gives
+\[ \mathcal N\ \ge\ \frac\lambda Q\prod_{\nu=1}^s\Bigl(1-\frac1{q_\nu}\Bigr)-2^s\ \ge\ \frac{\lambda}{2^sQ}-2^s, \]
+because each of the $2^s$ counts has an error of at most 1. Now use $2^s\le\tau(B)$. \pmark
+
+For every $\kappa>0$ we have $\tau(B)=O_\kappa(B^\kappa)$. So Lemma~8 has two consequences, for fixed $Q$ and $e$ (Lean: \lean{eventually_exists_coprime}, \lean{eventually_coprime_count}):
+
+\entry{A}{If $\lambda$ is large and $B\le\lambda^e$, then $\mathcal N\ge1$.}
+\entry{B}{If $z$ is large, $B\le z^e$ and $\lambda\ge z^{998}$, then $\mathcal N\ge z^{997}$.}
+
+\lem{9}{eventually_roots}
+Fix $a$ and $M_0$, and for each $\ell<40$ a residue $b_\ell$ coprime to $a$. For every large $m$ there are different numbers $n(k,\ell,\nu)\in[m,m^2]$ for $k<3$, $\ell<40$ and $\nu\le m$, such that $n(k,\ell,\nu)\equiv b_\ell\pmod a$, all are coprime to $M_0$, numbers with different $k$ are coprime, and any two have ratio at most $\frac32$.\upr
+\pf Each number will be a product $cq$ of a bounded multiplier and a prime.
+
+\emph{The primes.} Put $s=\lfloor m^{1/8}\rfloor$. Sort the primes $q\in(m,s^{12}]$ by $\lfloor q^{1/8}\rfloor\le s^2$ and by the residue of $q$ modulo $a$. There are $O(s^2)$ classes. By Chebyshev's lower bound there are at least $s^{11}$ such primes for large $m$, while $m=O(s^8)$. So one class has more than $120m$ primes. Let $u$ be their residue. It is coprime to $a$. The primes of one class have ratios arbitrarily close to 1 for large $m$.
+
+\emph{The multipliers.} For each of the 120 pairs $(k,\ell)$ choose $c_{k\ell}$ with $c_{k\ell}u\equiv b_\ell\pmod a$, coprime to $M_0$ and to all multipliers chosen before, from one interval whose ends have ratio close to 1. This is possible by consequence A. There are finitely many residues $u$, so the multipliers are bounded independently of $m$.
+
+Give each pair $(k,\ell)$ its own $m$ primes and multiply them by $c_{k\ell}$. Then $m<cq\le m^2$ for large $m$. All primes exceed all multipliers, so the prime $q$ can be read from $cq$, and the coprimality conditions hold. \pmark
+
+\lem{10}{eventually_plan, choose_words, eventually_refinements}
+Fix $C$. For every large $z$ there are pairwise coprime numbers $D_1,D_2,D_3\le z$, coprime to $Q$, with the following property. Take at most $C(1+\log z)^8$ squares of sides $t_\iota$, and for each a palette $k_\iota$ with $D_{k_\iota}\mid t_\iota$ and $t_\iota\equiv1\pmod Q$. Then all these squares can be tiled by integer squares so that no side occurs twice, in the same or in different squares. Each side in $t_\iota$ is a multiple of $t_\iota/D_{k_\iota}$ and lies in $U$ modulo $Q$.\upr
+\pf Let $L$ be the integer part of the fourth root of $\log z$. For each palette and layer we need $m=L\cdot100002R$ roots. Take them from Lemma~9 with $a=81r$, $M_0=2000!\,d_0$, $b_0=1$ and $b_\ell=2+\ell r$. These residues are coprime to $81r$, because $r$ is odd and divisible by 3. Conditions R1 to R4 hold for large $z$.
+Since $F_n\le2^n$ and all roots are at most $m^2$,
+\[ \log_2 D_k\ \le\ O(1)+40\,m\cdot m^2\ =\ O(L^3)\ \le\ L^4\ \le\ \log z . \]
+Choose the words of the squares one after another. By Lemma~7 each earlier square excludes at most $120^{40}$ words. Together they exclude at most $120^{40}C(1+\log z)^8=O(L^{32})$ of the $L^{40}$ words, so a word is left. Lemmas~3 and~6 give the rest. \pmark
+
+\stitle{12}{Simultaneous weighted tilings}
+
+We can now prove the weighted tiling lemma of Section~1. Fix $K\ge2$ and put $m=1000+4K^2$. For given large $N$ let $z$ be the integer with $z^{1001m}\le N<(z+1)^{1001m}$. Then $N\le z^{1001m+1}$ for large $N$. We tile the rectangles one after another. The plan is this. Each rectangle is cut into $m^2$ cells whose dimensions have a large common divisor $G$, and every side in the cell will be a multiple of $G/D_k$ for some palette $k$. If $G$ is chosen so that $G/D_k$ divides no earlier weighted label, then no new label can repeat an old one.
+
+Let $S$ be the set of all weighted labels used so far. We shall make sure that every side is at least $N^{0.995}$. A rectangle has area at most $K^2N^2$, so it then has at most $K^2N^{0.01}$ tiles, and for large $N$
+\[ |S|\ \le\ N^{0.95}\cdot K^2N^{0.01}\ \le\ N^{0.97},\qquad \max S\le K^2N . \]
+
+\subsection*{Moduli that avoid the earlier labels}
+
+Take $D_1,D_2,D_3$ from Lemma~10, with a constant $C$ fixed below, and put $D_i=1$ for $3<i\le m$.
+
+\lem{11}{Masks.choose_all, Masks.avoid, eventually_masks}
+There are numbers $q_1,\ldots,q_m$ such that the $M_i=q_iD_i$ are pairwise coprime, $1$ modulo $Q$ and in $[z^{1000},4z^{1000}]$, each $q_i$ is coprime to every $D_j$, and no element of $S$ is divisible by $m-2$ of the $q_i$.\upr
+\pf Choose $q_1,\ldots,q_m$ in turn, each at random. The candidates for $q_i$ are the numbers in $[Y,2Y]$, $Y=\lfloor z^{1000}/D_i\rfloor+1$, that are inverse to $D_i$ modulo $Q$ and coprime to all $D_j$ and all earlier $q_j$. The product of these numbers is at most $z^{1002m}$ and $Y\ge z^{998}$, so by consequence B there are at least $z^{997}$ candidates.
+
+An element $x\in S$ has at most $z$ divisors for large $z$. So whatever was chosen before, $q_i$ divides $x$ with probability at most $z/z^{997}=z^{-996}$. For $m-2$ given positions, all these $q_i$ divide $x$ with probability at most $z^{-996(m-2)}$. There are at most $m^2\le z$ choices of the positions and $|S|\le z^{975m}$. As $975m+1<996(m-2)$, some choice of the $q_i$ avoids all these events. \pmark
+
+Lean does not use probability. It gives $x$ a weight, multiplied by $z^{996}$ for each $q_i$ that divides $x$, and chooses each $q_i$ so that the total weight at most doubles. This is the same argument.
+
+\subsection*{Finishing one rectangle}
+
+The product of the $M_i$ is at most $4^mz^{1000m}$, so (6) applies to both axes for large $z$. All cells have dimensions between $N/(2Km)$ and $2KN/m$. In cell $(i,j)$ let $G$ be the product of $M_l$ over all $l\ne i,j$. It divides both dimensions, and $G\equiv1\pmod Q$. One of the indices $1,2,3$ is different from $i$ and $j$, so $D_k\mid G$ for some palette $k$.
+Every $q_l$ with $l\ne i,j$ divides $G/D_k$, because it is coprime to $D_k$. By Lemma~11, no element of $S$ is a multiple of $G/D_k$. Also
+\[ G/D_k\ \ge\ z^{1000(m-2)-1}\ \ge\ N^{0.995}. \]
+
+Divide the cell by $G$, tile it by Lemma~1 with aspect bound $4K^2$, and multiply by $G$. We get squares with sides $t\equiv1\pmod Q$ and $G\mid t$. There are $m^2$ cells and $\log N=O(\log z)$, so for a suitable constant $C$ the whole rectangle has at most $C(1+\log z)^8$ of them. By Lemma~10 we can refine them all together, without repeating a side.
+
+Each final side $x$ is a multiple of $t/D_k$, hence of $G/D_k$. So $x\ge N^{0.995}$, and no multiple of $x$ is in $S$: the weighted label is new. Moreover $x\le t\le 2KN/m\le N/(2K)$, and $x$ lies in $U$ modulo $Q$. This proves the weighted tiling lemma. In Lean it is \lean{weighted_of_refinements}, and \lean{eventually_weighted} adds the templates of Section~7. \pmark
+
+\emph{Integer coordinates.} In every tiling of a rectangle $[0,a]\times[0,b]$ by finitely many squares with integer sides, all coordinates are integers. A horizontal line that crosses the rectangle and avoids all vertices meets tiles that fill it from $0$ to $a$. So $a$, and the left coordinate of every tile it meets, are sums of integer sides. Every tile is met by such a line. Vertical lines give $b$ and the bottom coordinates. Lean rounds all coordinates down instead. As the sides are integers, the rounded squares still do not overlap, and comparing areas shows that they tile the same rectangle (\lean{exists_nat_tiling}).
+
+\subsection*{What two stronger theorems would give}
+
+\emph{This remark is only sketched, it is not in Lean, and the proof does not use it.} Two cited theorems allow fewer layers. Take as roots primes between $P$ and $2P$ with $P=(\log N)^{2/5}$, supplied by the prime number theorem in arithmetic progressions~\cite{4}. The theorem on primitive divisors~\cite{3} gives each $F_n$ with $n>12$ a prime that divides no smaller Fibonacci number. It marks the root $n$ in the side of a tile, while small indices are again recorded in flags. Then 24 layers are enough, and each rectangle is tiled by $O\bigl((\log N)^{8+48/5}\bigr)$ squares.
+
+The proof above needs neither theorem. It gives a larger power of $\log N$: a layer cuts a square into $O(m^2)$ squares, where $m=O((\log z)^{1/4})$ is the number of roots in Lemma~10. Forty layers give $O((\log N)^{20})$, and with Lemma~1 each rectangle has $O((\log N)^{28})$ squares. This count is a hand argument too.
+
+\stitle{13}{The donor certificate}
+
+The three donor rectangles were found by solving electrical networks
+on triangulated grids with unit conductances. Their construction history
+is dispensable. The file \lean{picture-unit-tiles.txt} gives each
+width, height and tile count, followed by triples of left coordinate,
+bottom coordinate and side. The checker verifies containment, disjoint
+interiors, equality of areas, distinct sides, the strict width bounds
+and pairwise coprimality of the widths.
+
+\subsection*{Why a finite check proves (4)}
+
+Put $H_0=\operatorname{lcm}(2010!,F_1,\ldots,F_{400})$. From each of the
+294 positive marks $s$, remove every prime factor of $H_0$ to its full
+multiplicity in $s$. This requires no factorization. Repeatedly divide by
+the gcd with $H_0$ until the gcd is one. The 294 resulting integers are
+distinct. Thus $scF_i=tdF_j$ is impossible if both indices are at most
+400, or if $i=j$, by comparing prime factors outside $H_0$.
+
+Otherwise suppose $i>j$ and $i>400$. As in Section~7 the reduced numerator
+of $F_i/F_j$ is at least $F_{200}$. The checker confirms that
+$F_{200}>2010^2\max_s s$. This exceeds the reduced numerator of $td/(sc)$.
+The remaining case follows by symmetry. This proves (4).\pmark
+
+\subsection*{Reproduction}
+
+Run \lean{python3 verify.py} beside the two coordinate files.
+The square templates in \lean{astra-pattern-tiles.txt} include their
+source orders and pages~\cite{2}. Only the prime widths specified in
+Section~7 are used. All finite checks use exact integers.
+
+The Lean theorem \href{https://github.com/Sinity/consecutive-squares/blob/main/IntegerCheck.lean}{\texttt{ConsecutiveInteger.all\_large}} is the theorem of this paper. It follows from \lean{Consecutive.all_large}, which has real coordinates, by the rounding described in Section~12.
+Sections~8--12 follow its argument and use its constants. The names in brackets after the lemmas are Lean theorems in the namespace \lean{Consecutive} or in a namespace inside it, mostly \lean{WeightedArith}.
+The definition \lean{Tiles} for real coordinates and the Lean statement of the original question were supplied by max-otc's formalization for Left to Solve~\cite{5}.
+The coordinate checker alone
+verifies only the finite data.
+
+\newpage
+\references
+\bibentry{1}{B.~Recamán Santos, \href{https://mathoverflow.net/questions/332294}{\emph{Tiling rectangles using all squares of sides
+1, 2, 3, \ldots, $n$}}, MathOverflow, 2019.}
+\bibentry{2}{S.~E.~Anderson, \emph{Simple perfect squared squares}, orders
+\href{https://www.squaring.net/sq/ss/spss/o27/spsso27.pdf}{27},
+\href{https://www.squaring.net/sq/ss/spss/o28/spsso28.pdf}{28} and
+\href{https://www.squaring.net/sq/ss/spss/o29/spsso29.pdf}{29}.}
+\bibentry{3}{M.~Yabuta, \href{https://www.fq.math.ca/Scanned/39-5/yabuta.pdf}{\emph{A simple proof of Carmichael's theorem on primitive divisors}},
+Fibonacci Quart. \textbf{39}(5) (2001), 439--443, \href{https://doi.org/10.1080/00150517.2001.12428701}{doi:10.1080/00150517.2001.12428701}.}
+\bibentry{4}{K.~S.~Kedlaya, \href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{\emph{Primes in arithmetic progressions}},
+in: Notes on analytic number theory.}
+\bibentry{5}{max-otc, \href{https://github.com/lefttosolve2/open-math-agents/blob/e7c041c3837fa48c16290ff668b76e320cfe313b/statements/mo-332294.lean}{\emph{Lean statement of mo-332294}},
+Left to Solve, 29 November 2026.}
+
+\provenance{Sinity directed the project. OpenAI Codex and Anthropic Claude developed the
+construction and arguments. Codex produced the Lean formalization,
+the checker, Figures 1 and 2 and the first manuscript. Claude rewrote Sections 8 to 12 after the Lean proof, with changes in Sections 1 and 4 to 7, drew Figure 3 and proved the step to integer coordinates in Lean. No human mathematical review is claimed.}
+\end{document}

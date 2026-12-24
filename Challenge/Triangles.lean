@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.NumberTheory.Chebyshev
 
 /-!
 # Tilings of the plane by equilateral triangles: the verified statements

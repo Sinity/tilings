@@ -2,6 +2,7 @@ module
 
 public import MoreTilings.Labels
 public import SquareTilings.Tools
+public import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic
 
 /-!
@@ -106,31 +107,6 @@ theorem glue_blocks {P β : Type} [Countable P] [Nonempty P] {S : P → Finset �
   · intro q hq hk h
     exact ⟨_, hk, sub q hq u v h⟩
 
-theorem fourth_power_le (j : ℕ) : (j + 1) ^ 4 ≤ 100 * 2 ^ j := by
-  rcases Nat.lt_or_ge j 6 with h | h
-  · interval_cases j <;> norm_num
-  · induction j, h using Nat.le_induction with
-    | base => norm_num
-    | succ j hj ih =>
-      have h1 : (j + 1 + 1) ^ 4 ≤ 2 * (j + 1) ^ 4 := by
-        obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le hj
-        ring_nf
-        nlinarith [Nat.zero_le i, Nat.zero_le (i ^ 2), Nat.zero_le (i ^ 3), Nat.zero_le (i ^ 4)]
-      rw [pow_succ 2 j]
-      linarith
-
-/-- The doubling of the sides leaves room for all squares used before. -/
-theorem room (A c j : ℕ) (hA : 1 ≤ A) (hc : 100 * A ^ 2 ≤ c) :
-    (A * (j + 1) ^ 2) ^ 25 ≤ (2 ^ j * c) ^ 24 := by
-  calc
-    (A * (j + 1) ^ 2) ^ 25 ≤ (A * (j + 1) ^ 2) ^ (2 * 24) :=
-      Nat.pow_le_pow_right (Nat.mul_pos hA (by positivity)) (by norm_num)
-    _ = (A ^ 2 * (j + 1) ^ 4) ^ 24 := by rw [pow_mul]; congr 1; ring
-    _ ≤ (A ^ 2 * (100 * 2 ^ j)) ^ 24 :=
-      Nat.pow_le_pow_left (Nat.mul_le_mul_left _ (fourth_power_le j)) _
-    _ = (2 ^ j * (100 * A ^ 2)) ^ 24 := by congr 1; ring
-    _ ≤ _ := Nat.pow_le_pow_left (Nat.mul_le_mul_left _ hc) _
-
 theorem scaled_iff {c : ℕ} (hc : 1 ≤ c) (X u : ℤ) (l : ℕ) :
     ((c : ℤ) * X ≤ u ∧ u < c * X + (l * c : ℕ)) ↔ (X ≤ u / c ∧ u / c < X + l) := by
   have h0 : (0 : ℤ) < c := by exact_mod_cast hc
@@ -143,7 +119,7 @@ on the board `b p`, disjoint, and at most `K (j + 1)` in number. The sizes `n` w
 `f n = 0` are few. Then, for every large `c`, the union of the blocks scaled by `c` is tiled
 by the copies `(n, i)`, `i < f n`. -/
 theorem build (K : ℕ) (f : ℕ → ℕ∞) (N₁ : ℕ)
-    (hf : ∀ N ≥ N₁, (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+    (hf : ∀ N ≥ N₁, (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ N / Real.log N ^ 14) :
     ∃ C : ℕ, ∀ c ≥ C, ∀ {β : Type} (κ : ℕ → Type) [∀ j, Fintype (κ j)]
       (X Y : (Σ j, κ j) → ℤ) (b : (Σ j, κ j) → β) (j₀ : ℕ),
       (∀ j, Fintype.card (κ j) ≤ K * (j + 1)) → (∀ j ≥ j₀, Nonempty (κ j)) →
@@ -154,9 +130,9 @@ theorem build (K : ℕ) (f : ℕ → ℕ∞) (N₁ : ℕ)
           ∃! q, IsCopy f q ∧ k q = d ∧ Contains (x q) (y q) q.1 u v) ∧
         ∀ q, IsCopy f q → k q = d → Contains (x q) (y q) q.1 u v →
           ∃ p, b p = d ∧ Contains (X p) (Y p) (2 ^ p.1) (u / c) (v / c) := by
-  obtain ⟨N₀, H⟩ := levels
-  let A : ℕ := 130 * K + 1
-  refine ⟨100 * A ^ 2 + N₀ + N₁ + 1, ?_⟩
+  obtain ⟨N₀, D, hD, H⟩ := levels
+  obtain ⟨N₂, hN₂⟩ := room_of_zeros hD (9 * K * D)
+  refine ⟨N₂ + N₀ + N₁ + 1, ?_⟩
   intro c hc β κ _ X Y b j₀ hcard hne hdisj
   have hc1 : 1 ≤ c := by omega
   let N (j : ℕ) : ℕ := 2 ^ j * c
@@ -165,27 +141,38 @@ theorem build (K : ℕ) (f : ℕ → ℕ∞) (N₁ : ℕ)
   have hmono {i j : ℕ} (hij : i ≤ j) : N i ≤ N j :=
     Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by norm_num) hij)
   have hroom (j : ℕ) : (((Icc 1 (N j)).filter (f · = 0)).card : ℝ) +
-      ∑ l ∈ range (j + 1), Fintype.card (κ l) * cost (N l) ≤ (N j : ℝ) ^ ((97 : ℝ) / 100) := by
-    have hN1 : 1 ≤ N j := hc1.trans (hcN j)
-    have h1 := hf (N j) (by have := hcN j; omega)
-    have h2 := budget hN1 (room A c j (by omega) (by omega))
-    let e : ℝ := (N j : ℝ) ^ ((1 : ℝ) / 100)
-    have he : 1 ≤ e := one_le_root hN1
+      ∑ l ∈ range (j + 1), Fintype.card (κ l) * cost D (N l) ≤ room D (N j) := by
+    have hcj := hcN j
+    have hN1 : 1 ≤ N j := hc1.trans hcj
+    obtain ⟨hL, h1⟩ := hN₂ (N j) (by omega)
+    have h2 := hf (N j) (by omega)
+    set L := Real.log (N j : ℝ) with hLdef
+    have hj : (j : ℝ) + 1 ≤ 3 * L := by
+      have h3 : (2 : ℝ) ^ j ≤ N j := by
+        exact_mod_cast (Nat.le_mul_of_pos_right (2 ^ j) hc1 : 2 ^ j ≤ 2 ^ j * c)
+      have h4 := Real.log_le_log (by positivity) h3
+      rw [Real.log_pow] at h4
+      have h5 : (j : ℝ) * (1 / 2) ≤ j * Real.log 2 :=
+        mul_le_mul_of_nonneg_left (by linarith [Real.log_two_gt_d9]) (Nat.cast_nonneg j)
+      linarith
     have h3 : ∀ l ∈ range (j + 1),
-        (Fintype.card (κ l) : ℝ) * cost (N l) ≤ K * (j + 1) * (65 * e) := by
+        (Fintype.card (κ l) : ℝ) * cost D (N l) ≤ K * (j + 1) * (D * L ^ 8) := by
       intro l hl
       have hl : l ≤ j := Nat.lt_succ_iff.mp (mem_range.mp hl)
       have h4 : (Fintype.card (κ l) : ℝ) ≤ K * (j + 1) := by
         exact_mod_cast (hcard l).trans (Nat.mul_le_mul_left _ (by omega))
-      have h5 : (N l : ℝ) ^ ((1 : ℝ) / 100) ≤ e :=
-        Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast hmono hl) (by norm_num)
-      exact mul_le_mul h4 (by unfold cost; linarith) (cost_nonneg _) (by positivity)
+      have h5 : Real.log (N l : ℝ) ≤ L := Real.log_le_log
+        (by exact_mod_cast hc1.trans (hcN l)) (by exact_mod_cast hmono hl)
+      have h6 : 0 ≤ Real.log (N l : ℝ) := Real.log_natCast_nonneg _
+      unfold cost
+      gcongr
     have h6 := sum_le_sum h3
     rw [sum_const, card_range, nsmul_eq_mul] at h6
-    change (A * (j + 1) ^ 2 : ℕ) * e ≤ _ at h2
-    simp only [A] at h2
-    push_cast at h2 h6
-    have h7 : 0 ≤ ((j : ℝ) + 1) ^ 2 * e := by positivity
+    push_cast at h6
+    have h7 : ((j : ℝ) + 1) * (K * (j + 1) * (D * L ^ 8)) ≤ 9 * K * D * L ^ 10 := by
+      calc _ = K * D * L ^ 8 * ((j : ℝ) + 1) ^ 2 := by ring
+        _ ≤ K * D * L ^ 8 * (3 * L) ^ 2 := by gcongr
+        _ = _ := by ring
     linarith
   obtain ⟨S, h1, h2, h3⟩ := H κ N (fun j _ => N j) (fun j _ => N j) f j₀
     (fun j => by have := hcN j; omega) hne (fun n => ⟨n, fun j hj => hj.trans (hjN j)⟩)

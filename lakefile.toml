@@ -28,6 +28,9 @@ name = "ConsecutiveInteger"
 name = "SquareTilings"
 
 [[lean_lib]]
+name = "StrongFilling"
+
+[[lean_lib]]
 name = "MoreTilings"
 
 [[lean_lib]]

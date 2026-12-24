@@ -53,7 +53,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06070"
-    note: "The paper of this project, also in this folder. The selected theorems formalize version 7. Version 8 has stronger bounds in Theorems 3 and 4, by a written proof that is not formalized."
+    note: "The paper of this project, also in this folder. The theorems in comparator.json formalize version 7, and those in comparator-strong-filling.json and comparator-more-tilings.json the stronger bounds of version 8."
   - title: "Simple perfect squared square of lowest order"
     authors: ["A. J. W. Duijvestijn"]
     type: paper
@@ -88,10 +88,11 @@ status:
   scope: >-
     The fifteen statements in comparator.json, and in
     comparator-real-positions.json Theorem 5 and the lower bound in Theorem 4
-    for squares at any real positions. Not covered: Lemmas 2 and 3 of
-    version 8 of the paper and the bounds with logarithms in its Theorems 3
-    and 4; and that the model of the two slit planes, w above w^2, is the
-    surface obtained by cutting and gluing.
+    for squares at any real positions. Lemmas 2 and 3 and
+    Theorems 3 and 4 with the bounds of version 8 are in
+    comparator-strong-filling.json, Theorems 5 to 8 in
+    comparator-more-tilings.json. Not covered: that the model of the two slit
+    planes, w above w^2, is the surface obtained by cutting and gluing.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -177,6 +178,42 @@ alignment:
     - source: "paper, Theorem 5, squares at any real positions"
       lean: "RealCheck.theorem_D_real"
       module: "Check.RealPositions"
+      status: proved
+    - source: "paper, Lemma 2"
+      lean: "StrongCheck.lemma_2"
+      module: "Check.StrongFilling"
+      status: proved
+    - source: "paper, Lemma 3"
+      lean: "StrongCheck.lemma_3"
+      module: "Check.StrongFilling"
+      status: proved
+    - source: "paper, Theorem 3"
+      lean: "StrongCheck.theorem_3"
+      module: "Check.StrongFilling"
+      status: proved
+    - source: "paper, Theorem 4, both upper bounds"
+      lean: "StrongCheck.theorem_4"
+      module: "Check.StrongFilling"
+      status: proved
+    - source: "paper, Theorem 6 (a), countably many quarter-planes"
+      lean: "MoreTilingsCheck.theorem_M_quarter_planes"
+      module: "Check.MoreTilings"
+      status: proved
+    - source: "paper, Theorem 6 (a), finitely many quarter-planes"
+      lean: "MoreTilingsCheck.theorem_M_finitely_many"
+      module: "Check.MoreTilings"
+      status: proved
+    - source: "paper, Theorem 6 (b)"
+      lean: "MoreTilingsCheck.theorem_M_plane"
+      module: "Check.MoreTilings"
+      status: proved
+    - source: "paper, Theorem 7"
+      lean: "MoreTilingsCheck.theorem_S"
+      module: "Check.MoreTilings"
+      status: proved
+    - source: "paper, Theorem 8"
+      lean: "MoreTilingsCheck.theorem_E"
+      module: "Check.MoreTilings"
       status: proved
     - source: "paper, Section 1, two slit planes"
       lean: "OneSquareOfEachSize.two_slit_planes"

@@ -27,7 +27,7 @@ public import MoreTilings.Small
 | Theorem E, without estimates                   | `Board`    | `exists_board`                       |
 | Theorem E                                      | `Small`    | `exists_small`                       |
 
-`Labels` uses the filling lemma `SquareTilings.stage`. `Region` uses the quadrants of
+`Labels` uses the strong filling lemma, in the form `StrongFilling.stage_log`. `Region` uses the quadrants of
 `Quadrant`, and `Strip` is elementary. `SurfaceStatement` defines surfaces glued from squares, and
 `Partition` contains general facts on rectangles cut into rectangles.
 -/

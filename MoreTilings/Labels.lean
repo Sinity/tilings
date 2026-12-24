@@ -1,6 +1,6 @@
 module
 
-public import SquareTilings.Avoiding
+public import StrongFilling.Stage
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Nat.Pairing
 import Mathlib.Tactic
@@ -24,26 +24,72 @@ namespace MoreTilings
 open Finset SquareTilings
 
 /-- The largest number of squares that one rectangle of size about `N` needs. -/
-noncomputable def cost (N : ℕ) : ℝ := 1 + 64 * (N : ℝ) ^ ((1 : ℝ) / 100)
+noncomputable def cost (C : ℝ) (N : ℕ) : ℝ := C * Real.log N ^ 8
 
-theorem cost_nonneg (N : ℕ) : 0 ≤ cost N := by unfold cost; positivity
+/-- The largest number of sides that may be used or forbidden. -/
+noncomputable def room (C : ℝ) (N : ℕ) : ℝ := N / (C * Real.log N ^ 13)
+
+/-- A bound `N / (log N)^14` for the sides with `f n = 0` leaves space for further squares. -/
+theorem room_of_zeros {C : ℝ} (hC : 1 ≤ C) (A : ℝ) : ∃ N₁ : ℕ, ∀ N ≥ N₁,
+    1 ≤ Real.log N ∧ N / Real.log N ^ 14 + A * Real.log N ^ 10 ≤ room C N := by
+  have ht : Filter.Tendsto (fun N : ℕ => Real.log (N : ℝ)) Filter.atTop Filter.atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  obtain ⟨N₁, h⟩ := Filter.eventually_atTop.mp ((ht.eventually_ge_atTop (2 * C)).and
+    (StrongFilling.eventually_log_pow (2 * C * A) 23 one_pos))
+  refine ⟨N₁, fun N hN => ?_⟩
+  obtain ⟨h1, h2⟩ := h N hN
+  rw [Real.rpow_one] at h2
+  have hL : 0 < Real.log (N : ℝ) := by linarith
+  refine ⟨by linarith, ?_⟩
+  have h3 : (N : ℝ) / Real.log N ^ 14 ≤ N / (2 * C * Real.log N ^ 13) := by
+    refine div_le_div_of_nonneg_left (Nat.cast_nonneg N) (by positivity) ?_
+    rw [pow_succ' (Real.log (N : ℝ)) 13]
+    exact mul_le_mul_of_nonneg_right h1 (by positivity)
+  have h4 : A * Real.log (N : ℝ) ^ 10 ≤ N / (2 * C * Real.log N ^ 13) := by
+    rw [le_div_iff₀ (by positivity)]
+    calc _ = 2 * C * A * Real.log (N : ℝ) ^ 23 := by ring
+      _ ≤ N := h2
+  have h5 : room C N = N / (2 * C * Real.log N ^ 13) + N / (2 * C * Real.log N ^ 13) := by
+    unfold room
+    field_simp
+    norm_num
+  rw [h5]
+  exact add_le_add h3 h4
+
+/-- A bound `N ^ (97 / 100) / 2` for the sides with `f n = 0` is enough too. -/
+theorem half_power_le : ∃ N₂ : ℕ, ∀ N ≥ N₂,
+    (N : ℝ) ^ ((97 : ℝ) / 100) / 2 ≤ N / Real.log N ^ 14 := by
+  obtain ⟨N₂, h⟩ := Filter.eventually_atTop.mp
+    (StrongFilling.eventually_log_pow 1 14 (show (0 : ℝ) < 3 / 100 by norm_num))
+  refine ⟨max N₂ 2, fun N hN => ?_⟩
+  have h2 : 2 ≤ N := (le_max_right _ _).trans hN
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hL : 0 < Real.log N := Real.log_pos (by exact_mod_cast h2)
+  have h3 := h N ((le_max_left _ _).trans hN)
+  rw [one_mul] at h3
+  rw [le_div_iff₀ (by positivity)]
+  have h4 : 0 ≤ (N : ℝ) ^ ((97 : ℝ) / 100) := by positivity
+  calc (N : ℝ) ^ ((97 : ℝ) / 100) / 2 * Real.log N ^ 14
+      ≤ (N : ℝ) ^ ((97 : ℝ) / 100) * (N : ℝ) ^ ((3 : ℝ) / 100) :=
+        mul_le_mul (by linarith) h3 (by positivity) h4
+    _ = N := by rw [← Real.rpow_add hN0]; norm_num
 
 /-- One level. `U` contains the used sides and `t n` counts the uses of side `n`. The side
 `m` is used on this level if a copy of it is owed and it is small enough. -/
-theorem level_step : ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ {ι : Type} [Fintype ι] (w h : ι → ℕ)
+theorem level_step : ∃ (N₀ : ℕ) (C : ℝ), 1 ≤ C ∧ ∀ N ≥ N₀, ∀ {ι : Type} [Fintype ι] (w h : ι → ℕ)
     (f : ℕ → ℕ∞) (U : Finset ℕ) (t : ℕ → ℕ) (m : ℕ),
     (∀ i, N ≤ w i ∧ w i ≤ 2 * N ∧ N ≤ h i ∧ h i ≤ 2 * N) →
     (∀ n, n ∉ U → t n = 0) →
-    (U.card : ℝ) + ((Icc 1 N).filter (f · = 0)).card + Fintype.card ι * cost N
-      ≤ (N : ℝ) ^ ((97 : ℝ) / 100) →
+    (U.card : ℝ) + ((Icc 1 N).filter (f · = 0)).card + Fintype.card ι * cost C N
+      ≤ room C N →
     ∃ S : ι → Finset ℕ, (∀ i, TilesRect (w i) (h i) (S i)) ∧
       (∀ i j x, x ∈ S i → x ∈ S j → i = j) ∧
       (∀ i, ∀ x ∈ S i, (t x : ℕ∞) < f x) ∧
       (Nonempty ι → 1 ≤ m → 4 * m ≤ N → (t m : ℕ∞) < f m → ∃ i, m ∈ S i) ∧
-      ((univ.biUnion S).card : ℝ) ≤ Fintype.card ι * cost N := by
+      ((univ.biUnion S).card : ℝ) ≤ Fintype.card ι * cost C N := by
   classical
-  obtain ⟨N₀, H⟩ := stage
-  refine ⟨N₀, ?_⟩
+  obtain ⟨N₀, C, hC, H⟩ := StrongFilling.stage_log
+  refine ⟨N₀, C, hC, ?_⟩
   intro N hN ι _ w h f U t m hw ht hroom
   let ok : Prop := 1 ≤ m ∧ 4 * m ≤ N ∧ (t m : ℕ∞) < f m
   let c (i : ι) : ℕ := if ok ∧ ∀ i', Fintype.equivFin ι i ≤ Fintype.equivFin ι i' then m else 0
@@ -52,7 +98,7 @@ theorem level_step : ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ {ι : Type} [Fintype ι
     by_cases h : ok ∧ ∀ i', Fintype.equivFin ι i ≤ Fintype.equivFin ι i'
     · exact ⟨ite_eq_left h, h⟩
     · exact absurd (ite_eq_right h) h0
-  obtain ⟨S, h1, h2, h3, h4, h5⟩ := H N hN w h c (U ∪ (Icc 1 N).filter (f · = 0)) hw
+  obtain ⟨S, h1, h2, h3, h4, h5⟩ := (H N hN).2 w h c (U ∪ (Icc 1 N).filter (f · = 0)) hw
     (fun i => by
       by_cases h0 : c i = 0
       · simp [h0]
@@ -62,7 +108,7 @@ theorem level_step : ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ {ι : Type} [Fintype ι
     (by
       have : ((U ∪ (Icc 1 N).filter (f · = 0)).card : ℝ) ≤
           U.card + ((Icc 1 N).filter (f · = 0)).card := by exact_mod_cast card_union_le _ _
-      unfold cost at hroom
+      unfold cost room at hroom
       linarith)
   refine ⟨S, h1, h5, ?_, ?_, ?_⟩
   · intro i x hx
@@ -86,28 +132,28 @@ theorem level_step : ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ {ι : Type} [Fintype ι
     rfl
 
 /-- **All levels.** Side `n` is used on exactly `f n` levels, at most once on each. -/
-theorem levels : ∃ N₀ : ℕ, ∀ (κ : ℕ → Type) [∀ j, Fintype (κ j)] (N : ℕ → ℕ)
+theorem levels : ∃ (N₀ : ℕ) (C : ℝ), 1 ≤ C ∧ ∀ (κ : ℕ → Type) [∀ j, Fintype (κ j)] (N : ℕ → ℕ)
     (w h : ∀ j, κ j → ℕ) (f : ℕ → ℕ∞) (j₀ : ℕ),
     (∀ j, N₀ ≤ N j) → (∀ j ≥ j₀, Nonempty (κ j)) → (∀ n, ∃ j₁, ∀ j ≥ j₁, n ≤ N j) →
     (∀ j i, N j ≤ w j i ∧ w j i ≤ 2 * N j ∧ N j ≤ h j i ∧ h j i ≤ 2 * N j) →
     (∀ j, (((Icc 1 (N j)).filter (f · = 0)).card : ℝ) +
-      ∑ l ∈ range (j + 1), Fintype.card (κ l) * cost (N l) ≤ (N j : ℝ) ^ ((97 : ℝ) / 100)) →
+      ∑ l ∈ range (j + 1), Fintype.card (κ l) * cost C (N l) ≤ room C (N j)) →
     ∃ S : ∀ j, κ j → Finset ℕ, (∀ j i, TilesRect (w j i) (h j i) (S j i)) ∧
       (∀ j i i' x, x ∈ S j i → x ∈ S j i' → i = i') ∧
       ∀ n, 1 ≤ n → {j | ∃ i, n ∈ S j i}.encard = f n := by
   classical
-  obtain ⟨N₀, H⟩ := level_step
-  refine ⟨N₀, ?_⟩
+  obtain ⟨N₀, C, hC, H⟩ := level_step
+  refine ⟨N₀, C, hC, ?_⟩
   intro κ _ N w h f j₀ hN hne hlim hw hroom
   -- the state before level `j`: used sides and number of uses
   let I (j : ℕ) (s : Finset ℕ × (ℕ → ℕ)) : Prop := (∀ n, n ∉ s.1 → s.2 n = 0) ∧
-    (s.1.card : ℝ) ≤ ∑ l ∈ range j, Fintype.card (κ l) * cost (N l)
+    (s.1.card : ℝ) ≤ ∑ l ∈ range j, Fintype.card (κ l) * cost C (N l)
   let P (j : ℕ) (s : Finset ℕ × (ℕ → ℕ)) (S : κ j → Finset ℕ) : Prop :=
     (∀ i, TilesRect (w j i) (h j i) (S i)) ∧ (∀ i i' x, x ∈ S i → x ∈ S i' → i = i') ∧
     (∀ i, ∀ x ∈ S i, (s.2 x : ℕ∞) < f x) ∧
     (Nonempty (κ j) → 1 ≤ (Nat.unpair j).1 → 4 * (Nat.unpair j).1 ≤ N j →
       (s.2 (Nat.unpair j).1 : ℕ∞) < f (Nat.unpair j).1 → ∃ i, (Nat.unpair j).1 ∈ S i) ∧
-    ((univ.biUnion S).card : ℝ) ≤ Fintype.card (κ j) * cost (N j)
+    ((univ.biUnion S).card : ℝ) ≤ Fintype.card (κ j) * cost C (N j)
   have ex : ∀ j s, ∃ S : κ j → Finset ℕ, I j s → P j s S := by
     intro j s
     by_cases hs : I j s

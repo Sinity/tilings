@@ -78,11 +78,11 @@ theorem theorem_D (R : ℤ → ℤ → Prop) (hR : FinitelyManyEdges R)
 /-- **Theorem M (a).** Let `f n` be the wanted number of squares of side `n`, possibly infinite.
 The squares are the pairs `(n, i)` with `n ≥ 1` and `i < f n`; square `(n, i)` has side `n`
 and lies on quarter-plane `k (n, i)` at `(x (n, i), y (n, i))`. If for every large `N` at most
-`N^(97/100) / 2` of the numbers `1, …, N` have `f n = 0`, they tile infinitely many
+`N / (log N)^14` of the numbers `1, …, N` have `f n = 0`, they tile infinitely many
 quarter-planes `d = 0, 1, 2, …` at once. -/
 theorem theorem_M_quarter_planes (f : ℕ → ℕ∞)
     (hf : ∃ N₁ : ℕ, ∀ N ≥ N₁, (((Finset.Icc 1 N).filter (fun n => f n = 0)).card : ℝ) ≤
-      (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+      N / Real.log N ^ 14) :
     ∃ (k : ℕ × ℕ → ℕ) (x y : ℕ × ℕ → ℕ), ∀ d u v : ℕ,
       ∃! q : ℕ × ℕ, (1 ≤ q.1 ∧ (q.2 : ℕ∞) < f q.1) ∧ k q = d ∧
         x q ≤ u ∧ u < x q + q.1 ∧ y q ≤ v ∧ v < y q + q.1 :=
@@ -91,7 +91,7 @@ theorem theorem_M_quarter_planes (f : ℕ → ℕ∞)
 /-- **Theorem M (a), finitely many quarter-planes.** The same for `r ≥ 1` of them. -/
 theorem theorem_M_finitely_many (r : ℕ) (hr : 1 ≤ r) (f : ℕ → ℕ∞)
     (hf : ∃ N₁ : ℕ, ∀ N ≥ N₁, (((Finset.Icc 1 N).filter (fun n => f n = 0)).card : ℝ) ≤
-      (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+      N / Real.log N ^ 14) :
     ∃ (k : ℕ × ℕ → Fin r) (x y : ℕ × ℕ → ℕ), ∀ (d : Fin r) (u v : ℕ),
       ∃! q : ℕ × ℕ, (1 ≤ q.1 ∧ (q.2 : ℕ∞) < f q.1) ∧ k q = d ∧
         x q ≤ u ∧ u < x q + q.1 ∧ y q ≤ v ∧ v < y q + q.1 :=
@@ -100,16 +100,16 @@ theorem theorem_M_finitely_many (r : ℕ) (hr : 1 ≤ r) (f : ℕ → ℕ∞)
 /-- **Theorem M (b).** For the plane it is enough that the bound holds for infinitely many `N`. -/
 theorem theorem_M_plane (f : ℕ → ℕ∞)
     (hf : ∀ N₁ : ℕ, ∃ N ≥ N₁, (((Finset.Icc 1 N).filter (fun n => f n = 0)).card : ℝ) ≤
-      (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+      N / Real.log N ^ 14) :
     ∃ x y : ℕ × ℕ → ℤ, ∀ u v : ℤ,
       ∃! q : ℕ × ℕ, (1 ≤ q.1 ∧ (q.2 : ℕ∞) < f q.1) ∧
         (x q ≤ u ∧ u < x q + q.1) ∧ (y q ≤ v ∧ v < y q + q.1) :=
   MoreTilings.plane_multiplicity f hf
 
 /-- **Theorem S.** There is a constant `C` such that every closed surface glued from `k ≥ 1` square
-faces of side `L ≥ C k^(25/24)` can be tiled by squares of different sides without a fault line. -/
+faces of side `L ≥ C k (log 2k)^21` can be tiled by squares of different sides without a fault line. -/
 theorem theorem_S : ∃ C : ℝ, 0 < C ∧ ∀ {F : Type} [Fintype F] [Nonempty F]
-    (G : MoreTilings.Gluing F) (L : ℕ), C * (Fintype.card F : ℝ) ^ ((25 : ℝ) / 24) ≤ L →
+    (G : MoreTilings.Gluing F) (L : ℕ), C * (Fintype.card F * Real.log (2 * Fintype.card F) ^ 21) ≤ L →
     ∃ (S : Finset ℕ) (place : ℕ → MoreTilings.Place F),
       G.IsTiling L S place ∧ G.NoFaultLine L S place :=
   MoreTilings.exists_tiling

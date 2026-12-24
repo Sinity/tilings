@@ -24,9 +24,11 @@ theorem exists_square_tiling (Z : Set ℕ) (hZ : ∀ N₁ : ℕ, ∃ N ≥ N₁,
   have copy : ∀ q : ℕ × ℕ, MoreTilings.IsCopy f q ↔ (1 ≤ q.1 ∧ q.1 ∉ Z) ∧ q.2 = 0 := by
     intro q
     by_cases h : q.1 ∈ Z <;> simp [MoreTilings.IsCopy, f, h]
+  obtain ⟨N₂, hN₂⟩ := MoreTilings.half_power_le
   obtain ⟨x, y, h⟩ := MoreTilings.plane_multiplicity f fun N₁ => by
-    obtain ⟨N, hN, h⟩ := hZ N₁
-    refine ⟨N, hN, le_of_eq_of_le ?_ h⟩
+    obtain ⟨N, hN, h⟩ := hZ (max N₁ N₂)
+    refine ⟨N, (le_max_left _ _).trans hN,
+      le_of_eq_of_le ?_ (h.trans (hN₂ N ((le_max_right _ _).trans hN)))⟩
     congr 2
     exact filter_congr fun n _ => by by_cases hn : n ∈ Z <;> simp [f, hn]
   refine ⟨fun n => x (n, 0), fun n => y (n, 0), fun u v => ?_⟩

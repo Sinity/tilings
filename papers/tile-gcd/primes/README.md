@@ -41,7 +41,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"      # Comparator needs nanoda_bi
 lake comparator --config papers/tile-gcd/primes/comparator.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. The modules of this folder were compiled from scratch; the main project, one-square-of-each-size and Mathlib came from earlier builds of the same commits. This took about six minutes and 2.6 GB on a busy machine. Comparator accepted the 14 statements, with the Lean kernel and NanoDa.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. We compiled them with the whole project on 24 December 2026, on our own machine (see the [main page](../../../README.md#checking-the-proofs)). Comparator accepted the 14 statements, with the Lean kernel and NanoDa (9 minutes, 7.1 GiB).
 
 ## Contributions
 

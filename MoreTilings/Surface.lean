@@ -2,12 +2,14 @@ module
 
 public import MoreTilings.Pattern
 public import SquareTilings.Tools
+public import StrongFilling.Stage
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic
 
 /-!
 # Surfaces without fault lines
 
-`exists_tiling` tiles every surface glued from `k` squares of side `L ≥ C k^(25/24)` by different
+`exists_tiling` tiles every surface glued from `k` squares of side `L ≥ C k (log 2k)^21` by different
 squares without a fault line. `Sizes` chooses different sides for the placed squares,
 `Sizes.piece` puts the pattern of `Pattern.lean` on every face, and `Sizes.tiling` combines it
 with fillings of the remaining rectangles.
@@ -408,79 +410,57 @@ theorem Sizes.tiling [Fintype F] [Nonempty F] {G : Gluing F} {L : ℕ} (s : Size
     · simp only [box]; omega
     · simp only [box]; omega
 
-/-- The lower bound on `L` leaves room for all squares of the filling lemma. -/
-theorem surface_room {k L : ℕ} {C : ℝ} (hk : 1 ≤ k) (M : ℕ)
-    (hC : (40000 + 16 * (M + 1) ^ 2 : ℝ) ≤ C)
-    (h : C * (k : ℝ) ^ ((25 : ℝ) / 24) ≤ L) :
-    20000 * k + 20000 ≤ L ∧ (M * k) ^ 25 ≤ (L / 15) ^ 24 := by
-  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
-  let t : ℝ := (k : ℝ) ^ ((25 : ℝ) / 24)
-  have ht : (k : ℝ) ≤ t := by
-    simpa using Real.rpow_le_rpow_of_exponent_le hk1 (by norm_num : (1 : ℝ) ≤ 25 / 24)
-  have ht24 : t ^ 24 = (k : ℝ) ^ 25 := by
-    simp only [t]
-    rw [← Real.rpow_natCast ((k : ℝ) ^ ((25 : ℝ) / 24)), ← Real.rpow_mul (by positivity),
-      show (25 : ℝ) / 24 * ((24 : ℕ) : ℝ) = ((25 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-  have h1 : (40000 + 16 * (M + 1) ^ 2 : ℝ) * t ≤ L :=
-    (mul_le_mul_of_nonneg_right hC (by positivity)).trans h
-  have hM : (0 : ℝ) ≤ M := Nat.cast_nonneg M
-  have h2 : 0 ≤ (16 * (M + 1) ^ 2 : ℝ) * t := by positivity
-  have h3 : 20000 * k + 20000 ≤ L := by
-    have : (20000 * k + 20000 : ℝ) ≤ L := by linarith
-    exact_mod_cast this
-  refine ⟨h3, ?_⟩
-  have h4 : ((M : ℝ) + 1) ^ 2 * t ≤ ((L / 15 : ℕ) : ℝ) := by
-    have h5 : (L : ℝ) ≤ 16 * ((L / 15 : ℕ) : ℝ) := by
-      exact_mod_cast (by omega : L ≤ 16 * (L / 15))
-    linarith
-  have h6 : ((M * k : ℕ) : ℝ) ^ 25 ≤ ((L / 15 : ℕ) : ℝ) ^ 24 := by
-    calc
-      ((M * k : ℕ) : ℝ) ^ 25 = (M : ℝ) ^ 25 * (k : ℝ) ^ 25 := by push_cast; ring
-      _ ≤ ((M : ℝ) + 1) ^ 48 * (k : ℝ) ^ 25 := by
-        refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-        exact (pow_le_pow_left₀ hM (by linarith) 25).trans
-          (pow_le_pow_right₀ (by linarith) (by norm_num))
-      _ = (((M : ℝ) + 1) ^ 2 * t) ^ 24 := by rw [mul_pow, ht24, ← pow_mul]
-      _ ≤ _ := pow_le_pow_left₀ (by positivity) h4 24
-  exact_mod_cast h6
-
 /-- **Theorem S.** There is one constant `C` for all surfaces: a surface glued from `k` squares
-of side `L ≥ C k^(25/24)` can be tiled by different squares without a fault line. -/
+of side `L ≥ C k (log 2k)^21` can be tiled by different squares without a fault line. -/
 theorem exists_tiling : ∃ C : ℝ, 0 < C ∧ ∀ {F : Type} [Fintype F] [Nonempty F] (G : Gluing F)
-    (L : ℕ), C * (Fintype.card F : ℝ) ^ ((25 : ℝ) / 24) ≤ L →
+    (L : ℕ), C * (Fintype.card F * Real.log (2 * Fintype.card F) ^ 21) ≤ L →
     ∃ (S : Finset ℕ) (place : ℕ → Place F), G.IsTiling L S place ∧ G.NoFaultLine L S place := by
   classical
-  obtain ⟨N₀, H⟩ := avoiding
-  let M : ℕ := 16 * restLines.length
-  let C : ℝ := 40000 + 16 * (M + 1) ^ 2 + 16 * N₀
-  refine ⟨C, by positivity, ?_⟩
+  obtain ⟨N₀, B, hB, H⟩ := StrongFilling.strong_filling_small
+  obtain ⟨D, hD, hroom⟩ := StrongFilling.log_room (B ^ 2 * restLines.length) (by positivity)
+  refine ⟨16 * D + 2 ^ 21 * (40000 + 16 * N₀), by positivity, ?_⟩
   intro F _ _ G L h
   have hk : 1 ≤ Fintype.card F := Fintype.card_pos
-  obtain ⟨h1, h2⟩ := surface_room hk M (C := C)
-    (by simp only [C]; linarith [show (0 : ℝ) ≤ N₀ from Nat.cast_nonneg _]) h
-  have hN₀ : 16 * N₀ ≤ L := by
-    have h3 : (1 : ℝ) ≤ (Fintype.card F : ℝ) ^ ((25 : ℝ) / 24) :=
-      Real.one_le_rpow (by exact_mod_cast hk) (by norm_num)
-    have h4 : C ≤ L := (le_mul_of_one_le_right (by positivity) h3).trans h
-    have h5 : (16 * N₀ : ℝ) ≤ L := by
-      have : (0 : ℝ) ≤ 40000 + 16 * ((M : ℝ) + 1) ^ 2 := by positivity
-      simp only [C] at h4
-      linarith
-    exact_mod_cast h5
-  obtain ⟨s⟩ := exists_sizes G h1
-  obtain ⟨T, t1, t2, -, t3⟩ := H (L / 15) (by omega)
+  set k := Fintype.card F with hkdef
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hl : 1 / 2 ≤ Real.log (2 * (k : ℝ)) :=
+    le_trans (by linarith [Real.log_two_gt_d9])
+      (Real.log_le_log (by norm_num) (by linarith : (2 : ℝ) ≤ 2 * k))
+  set m := (k : ℝ) * Real.log (2 * k) ^ 21 with hm
+  have hkm : (k : ℝ) ≤ 2 ^ 21 * m := by
+    have h1 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) hl 21)
+      (by linarith : (0 : ℝ) ≤ k)
+    calc (k : ℝ) = 2 ^ 21 * (k * (1 / 2) ^ 21) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left h1 (by positivity)
+  have hm0 : 0 < m := by linarith
+  have h1 : (40000 + 16 * N₀) * k ≤ L := by
+    have h2 : ((40000 : ℝ) + 16 * N₀) * k ≤ L := by
+      calc _ ≤ (40000 + 16 * N₀) * (2 ^ 21 * m) := mul_le_mul_of_nonneg_left hkm (by positivity)
+        _ ≤ (16 * D + 2 ^ 21 * (40000 + 16 * N₀)) * m := by linarith [mul_pos hD hm0]
+        _ ≤ L := h
+    exact_mod_cast h2
+  have h2 : 20000 * k + 20000 ≤ L := by nlinarith
+  have h3 : 16 * N₀ ≤ L := by nlinarith
+  have hN : D * m ≤ (L / 15 : ℕ) := by
+    have h4 : (L : ℝ) ≤ 16 * ((L / 15 : ℕ) : ℝ) := by
+      exact_mod_cast (by omega : L ≤ 16 * (L / 15))
+    have h5 : 0 ≤ 2 ^ 21 * (40000 + 16 * (N₀ : ℝ)) * m := by positivity
+    linarith
+  have hlog : 0 < Real.log ((L / 15 : ℕ) : ℝ) :=
+    Real.log_pos (by exact_mod_cast (by omega : 1 < L / 15))
+  obtain ⟨s⟩ := exists_sizes G h2
+  obtain ⟨T, t1, t2, t3⟩ := H (L / 15) (by omega)
     (fun i : F × Fin restLines.length => (s.piece i.1 (.inr (.inr i.2))).w)
     (fun i => (s.piece i.1 (.inr (.inr i.2))).h) ∅ (by
       intro i
       have := box_size (s.near_X i.1) (s.near_Y i.1) (.inr (.inr i.2))
       dsimp only [Sizes.piece]
       omega) (by
-      have h3 := budget (by omega) h2
-      rw [card_empty, Nat.cast_zero, zero_add, Fintype.card_prod, Fintype.card_fin]
-      refine le_trans (le_of_eq ?_) h3
-      simp only [M]
+      rw [card_empty, Nat.cast_zero, zero_add, Fintype.card_prod, Fintype.card_fin, ← hkdef,
+        le_div_iff₀ (by positivity)]
+      refine le_trans (le_of_eq ?_) (hroom k _ hk hN)
       push_cast
       ring)
-  exact s.tiling t1 (fun i n hn => by have := (t2 i n hn).2.2; omega) t3
+  exact s.tiling t1 (fun i n hn => by have := (t2 i n hn).2; omega) t3
 
 end MoreTilings

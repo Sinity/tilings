@@ -2,7 +2,7 @@
 
 [Paper, version 8 (PDF)](one-square-of-each-size.pdf) · [Statements with proofs](../../Check/OneSquare.lean) · [Statements only](../../Challenge/OneSquare.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/a293835b-d10b-4e04-bef6-1caeef0d5c74) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Since version 6 the paper has the title *One square of each size, and other tilings by different squares*. It contains the paper *More tilings by different squares*, whose Theorems 1 to 4 are now Theorems 5 to 8; their Lean statements are in [`Check/MoreTilings.lean`](../../Check/MoreTilings.lean), with a [table](../earlier/more-tilings/). Version 8 improves the bounds in Theorems 3, 4, 6 and 7 by a written proof that is not in Lean (see [below](#better-bounds-in-the-paper)). Version 4 says that space cannot be filled with cubes of different integer sides, as Dawson proved in 1984; earlier versions treated this as open. Version 3 cites the proof that in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; version 2 added four further claims proved in Lean.
+[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/a293835b-d10b-4e04-bef6-1caeef0d5c74) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Since version 6 the paper has the title *One square of each size, and other tilings by different squares*. It contains the paper *More tilings by different squares*, whose Theorems 1 to 4 are now Theorems 5 to 8; their Lean statements are in [`Check/MoreTilings.lean`](../../Check/MoreTilings.lean), with a [table](../earlier/more-tilings/). Version 8 improves the bounds in Theorems 3, 4, 6 and 7 ([below](#the-bounds-with-logarithms)). Version 4 says that space cannot be filled with cubes of different integer sides, as Dawson proved in 1984; earlier versions treated this as open. Version 3 cites the proof that in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; version 2 added four further claims proved in Lean.
 
 You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a quarter of the plane with them, using every tile, with no gaps and no overlaps?
 
@@ -53,18 +53,20 @@ The other names are in the namespace `OneSquareOfEachSize`. Only the axioms `pro
 
 In `two_slit_planes` the glued surface is modelled by the complex numbers *w*, where *w* lies above the point *w*² of the plane. That this is the surface obtained by cutting and gluing two planes is explained in the paper and not proved in Lean.
 
-## Better bounds in the paper
+## The bounds with logarithms
 
-Version 8 of the paper proves stronger bounds than Lean has checked. They rest on a new filling lemma (Lemmas 2 and 3 of the paper), which has only a written proof.
+Version 8 of the paper improves the bounds in Theorems 3, 4, 6 and 7 with a stronger filling lemma (Lemmas 2 and 3 of the paper). All of this is in Lean:
 
-| Theorem | Written proof, version 8 | In Lean |
+| Paper | Lean name | Statement |
 |---|---|---|
-| 3 | *L* ≥ *C n*^(3/2) (log 2*n*)^21 | *L* ≥ *C n*^(37/24) |
-| 4 | the squares 1, …, *n* in a square of side O(*n*^(3/2) (log 2*n*)^21), largest side used O(*s* (log 2*s*)^21) | O(*n*^(37/24)) and O(*s*^(25/24)) |
-| 6 | at most *N*/(log *N*)^14 sides up to *N* left out | at most *N*^0.97/2 |
-| 7 | *L* ≥ *C k* (log 2*k*)^21 | *L* ≥ *C k*^(25/24) |
+| Lemma 2 | `StrongCheck.lemma_2` | *k* rectangles with sides between *N*/4 and 4*N* are tiled at once by different squares that avoid a set *X*, if *N* is large and \|*X*\| + *C k* (log *N*)^8 ≤ *N*/(*C* (log *N*)^13). |
+| Lemma 3 | `StrongCheck.lemma_3` | One rectangle with shorter side *N* and longer side at most (3 + 1/log *N*)*N*. |
+| Theorem 3 | `StrongCheck.theorem_3` | As `theorem_3` above, for every *L* ≥ *C n*^(3/2) (log 2*n*)^21. |
+| Theorem 4 | `StrongCheck.theorem_4` | As `theorem_4` above, with a square of side *C n*^(3/2) (log 2*n*)^21 and largest side used *C s* (log 2*s*)^21. |
+| Theorem 6 | `theorem_M_quarter_planes`, `theorem_M_finitely_many`, `theorem_M_plane` | At most *N*/(log *N*)^14 sides up to *N* may be left out. |
+| Theorem 7 | `theorem_S` | *L* ≥ *C k* (log 2*k*)^21 for a surface glued from *k* squares. |
 
-The exponents 3/2 and 1 in Theorem 4 cannot be lowered. We do not know whether the logarithms are needed. The Lean statements of Theorems 6 and 7 are in [`Check/MoreTilings.lean`](../../Check/MoreTilings.lean). `lemma_2` is Lemma 2 of version 7.
+The first four are in [`Check/StrongFilling.lean`](../../Check/StrongFilling.lean), the others in [`Check/MoreTilings.lean`](../../Check/MoreTilings.lean). The exponents 3/2 and 1 in Theorem 4 cannot be lowered. We do not know whether the logarithms are needed. `lemma_2` in the first table is Lemma 2 of version 7.
 
 ## Checking it
 
@@ -76,9 +78,11 @@ lake build Check.OneSquare   # prints the axiom report
 export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
 lake comparator --config papers/one-square-of-each-size/comparator.json
 lake comparator --config papers/one-square-of-each-size/comparator-real-positions.json
+lake comparator --config papers/one-square-of-each-size/comparator-strong-filling.json
+lake comparator --config papers/one-square-of-each-size/comparator-more-tilings.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. Comparator accepted the fifteen statements of the first command and the two on real positions, with the Lean kernel and NanoDa (16 and 5 minutes, at most 8.7 GiB). In the repository this paper had before, a third kernel, con-ron, also accepted the fifteen. All this was done on our own machine, so it is not an independent rebuild.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. @STRONG-CHECKED@
 
 `python3 figure_square.py` checks the squared square in Figure 2 of the paper and prints its drawing commands.
 

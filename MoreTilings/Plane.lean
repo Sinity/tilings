@@ -17,23 +17,15 @@ namespace MoreTilings
 open Finset SquareTilings
 
 /-- Any fixed number of squares used before is small compared to a large `N`. -/
-theorem exists_room (A : ℝ) : ∃ N₂ : ℕ, ∀ N ≥ N₂,
-    A + 4 * cost N ≤ (N : ℝ) ^ ((97 : ℝ) / 100) / 2 := by
-  let a : ℕ := 2 * (⌈A⌉₊ + 260)
-  refine ⟨a ^ 2, fun N hN => ?_⟩
-  have ha : 1 ≤ a := by simp only [a]; omega
-  have hN1 : 1 ≤ N := (Nat.one_le_pow _ _ ha).trans hN
-  have h1 := budget (a := a) hN1 (by
-    calc
-      a ^ 25 ≤ a ^ (2 * 24) := Nat.pow_le_pow_right ha (by norm_num)
-      _ = (a ^ 2) ^ 24 := pow_mul _ _ _
-      _ ≤ _ := Nat.pow_le_pow_left hN _)
-  have h2 := one_le_root hN1
-  have h3 : A ≤ (⌈A⌉₊ : ℝ) := Nat.le_ceil A
-  have h4 : (⌈A⌉₊ : ℝ) ≤ ⌈A⌉₊ * (N : ℝ) ^ ((1 : ℝ) / 100) :=
-    le_mul_of_one_le_right (Nat.cast_nonneg _) h2
-  simp only [a] at h1
-  push_cast at h1
+theorem exists_room {C : ℝ} (hC : 1 ≤ C) (A : ℝ) : ∃ N₂ : ℕ, ∀ N ≥ N₂,
+    N / Real.log N ^ 14 + (A + 4 * cost C N) ≤ room C N := by
+  obtain ⟨N₂, h⟩ := room_of_zeros hC (|A| + 4 * C)
+  refine ⟨N₂, fun N hN => ?_⟩
+  obtain ⟨hL, h⟩ := h N hN
+  have h1 : A ≤ |A| * Real.log N ^ 10 :=
+    (le_abs_self A).trans (le_mul_of_one_le_right (abs_nonneg A) (one_le_pow₀ hL))
+  have h2 : C * Real.log N ^ 8 ≤ C * Real.log N ^ 10 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hL (by norm_num)) (by linarith)
   unfold cost
   linarith
 
@@ -69,22 +61,22 @@ theorem InFrame.unique {o N : ℕ} {i i' : Fin 4} {u v : ℤ} (h : InFrame o N i
 the plane can be tiled by squares, exactly `f n` of them with side `n`. -/
 theorem plane_multiplicity (f : ℕ → ℕ∞)
     (hf : ∀ N₁, ∃ N ≥ N₁,
-      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ N / Real.log N ^ 14) :
     ∃ x y : ℕ × ℕ → ℤ, ∀ u v, ∃! q, IsCopy f q ∧ Contains (x q) (y q) q.1 u v := by
-  obtain ⟨N₀, H⟩ := levels
+  obtain ⟨N₀, C, hC, H⟩ := levels
   have pick (j : ℕ) (s : ℕ × ℝ) : ∃ N : ℕ, N₀ ≤ N ∧ j ≤ N ∧ 1 ≤ N ∧ 2 * s.1 ≤ N ∧
-      (((Icc 1 N).filter (f · = 0)).card : ℝ) + (s.2 + 4 * cost N)
-        ≤ (N : ℝ) ^ ((97 : ℝ) / 100) := by
-    obtain ⟨N₂, h2⟩ := exists_room s.2
+      (((Icc 1 N).filter (f · = 0)).card : ℝ) + (s.2 + 4 * cost C N)
+        ≤ room C N := by
+    obtain ⟨N₂, h2⟩ := exists_room hC s.2
     obtain ⟨N, hN, h1⟩ := hf (N₀ + j + 1 + 2 * s.1 + N₂)
     exact ⟨N, by omega, by omega, by omega, by omega, by linarith [h2 N (by omega)]⟩
   choose F h1 h2 h3 h4 h5 using pick
   -- the board before level `j`, and the possible number of squares used so far
-  let s (j : ℕ) : ℕ × ℝ := Nat.rec (0, 0) (fun j s => (s.1 + F j s, s.2 + 4 * cost (F j s))) j
+  let s (j : ℕ) : ℕ × ℝ := Nat.rec (0, 0) (fun j s => (s.1 + F j s, s.2 + 4 * cost C (F j s))) j
   let N (j : ℕ) : ℕ := F j (s j)
   let o (j : ℕ) : ℕ := (s j).1
   have ho (j : ℕ) : o (j + 1) = o j + N j := rfl
-  have hs2 : ∀ j, (s j).2 = ∑ l ∈ range j, 4 * cost (N l) := by
+  have hs2 : ∀ j, (s j).2 = ∑ l ∈ range j, 4 * cost C (N l) := by
     intro j
     induction j with
     | zero => rfl

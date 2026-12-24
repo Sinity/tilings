@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.StrongFilling",
+  "solution_module": "Check.StrongFilling",
+  "theorem_names": [
+    "StrongCheck.lemma_2",
+    "StrongCheck.lemma_3",
+    "StrongCheck.theorem_3",
+    "StrongCheck.theorem_4"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

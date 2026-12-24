@@ -62,8 +62,10 @@ theorem exists_side_once (hm : 1 ≤ m) :
   let f : ℕ → ℕ∞ := fun n => if n = m then 0 else 1
   have copy : ∀ n, 1 ≤ n → n ≠ m → MoreTilings.IsCopy f (n, 0) := fun n hn h => by
     simp [MoreTilings.IsCopy, f, hn, h]
+  obtain ⟨N₂, hN₂⟩ := MoreTilings.half_power_le
   obtain ⟨k, x, y, h⟩ := MoreTilings.finite_quarter_planes_multiplicity 3 (by norm_num) f
-    ⟨4, fun N hN => by
+    ⟨max 4 N₂, fun N hN' => by
+      obtain ⟨hN, hN2⟩ := max_le_iff.mp hN'
       have h₁ : #{n ∈ Icc 1 N | f n = 0} ≤ 1 := card_le_one.2 fun a ha b hb => by
         have ha := (mem_filter.1 ha).2
         have hb := (mem_filter.1 hb).2
@@ -78,7 +80,7 @@ theorem exists_side_once (hm : 1 ≤ m) :
         _ ≤ (N : ℝ) ^ ((97 : ℝ) / 100) :=
           Real.rpow_le_rpow (by norm_num) (by exact_mod_cast hN) (by norm_num)
       have h₃ : (#{n ∈ Icc 1 N | f n = 0} : ℝ) ≤ 1 := by exact_mod_cast h₁
-      linarith⟩
+      exact le_trans (by linarith) (hN₂ N hN2)⟩
   let p : ℕ → ℤ × ℤ := fun n =>
     if n = m then (0, 0) else upAt m (k (n, 0)) n (x (n, 0)) (y (n, 0))
   let q : ℕ → ℤ × ℤ := fun n => downAt m (k (n, 0)) n (x (n, 0)) (y (n, 0))

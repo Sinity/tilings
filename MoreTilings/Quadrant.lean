@@ -84,7 +84,7 @@ theorem quadrants_multiplicity {β : Type} [Nonempty β] (o : β → ℕ)
     [∀ j, Fintype {d // o d ≤ j}] (K : ℕ)
     (hK : ∀ j, Fintype.card {d // o d ≤ j} ≤ K * (j + 1)) (f : ℕ → ℕ∞)
     (hf : ∃ N₁, ∀ N ≥ N₁,
-      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ N / Real.log N ^ 14) :
     ∃ (k : ℕ × ℕ → β) (x y : ℕ × ℕ → ℕ), ∀ d u v,
       ∃! q, IsCopy f q ∧ k q = d ∧ Covers (x q) (y q) q.1 u v := by
   classical
@@ -156,7 +156,7 @@ theorem quadrants_multiplicity {β : Type} [Nonempty β] (o : β → ℕ)
 quarter-planes can be tiled at once by squares, exactly `f n` of them with side `n`. -/
 theorem quarter_planes_multiplicity (f : ℕ → ℕ∞)
     (hf : ∃ N₁, ∀ N ≥ N₁,
-      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ N / Real.log N ^ 14) :
     ∃ (k : ℕ × ℕ → ℕ) (x y : ℕ × ℕ → ℕ), ∀ d u v,
       ∃! q, IsCopy f q ∧ k q = d ∧ Covers (x q) (y q) q.1 u v := by
   let _ (j : ℕ) : Fintype {d : ℕ // id d ≤ j} :=
@@ -168,7 +168,7 @@ theorem quarter_planes_multiplicity (f : ℕ → ℕ∞)
 /-- The same for `r ≥ 1` quarter-planes. -/
 theorem finite_quarter_planes_multiplicity (r : ℕ) (hr : 1 ≤ r) (f : ℕ → ℕ∞)
     (hf : ∃ N₁, ∀ N ≥ N₁,
-      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ (N : ℝ) ^ ((97 : ℝ) / 100) / 2) :
+      (((Icc 1 N).filter (f · = 0)).card : ℝ) ≤ N / Real.log N ^ 14) :
     ∃ (k : ℕ × ℕ → Fin r) (x y : ℕ × ℕ → ℕ), ∀ d u v,
       ∃! q, IsCopy f q ∧ k q = d ∧ Covers (x q) (y q) q.1 u v := by
   have : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩

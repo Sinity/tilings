@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge.MoreTilings",
+  "solution_module": "Check.MoreTilings",
+  "theorem_names": [
+    "MoreTilingsCheck.theorem_D",
+    "MoreTilingsCheck.theorem_M_quarter_planes",
+    "MoreTilingsCheck.theorem_M_finitely_many",
+    "MoreTilingsCheck.theorem_M_plane",
+    "MoreTilingsCheck.theorem_S",
+    "MoreTilingsCheck.theorem_E"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

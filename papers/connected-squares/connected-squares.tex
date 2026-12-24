@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={The small squares cannot stay together},pdfsubject={Connected prefixes in tilings of the plane by different squares},
+  pdfkeywords={square tilings, squared squares, Henle and Henle, computer-assisted proof, Lean}}
+\newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf}
+\newcommand{\repo}{https://github.com/Sinity/connected-squares}
+\newcommand{\inlean}[1]{\flushend{\footnotesize\color{muted}[Lean: #1]}}
+\field{TILINGS}\shorttitle{The small squares cannot stay together}\version{Version 4}\paperdate{24 December 2026}
+\footlinks{\href{\hhb\#page=16}{A question of Henle and Henle}\slashsep\hyperref[sec:5]{What is verified}}
+\begin{document}
+\papertitle[27]{The small squares\\ cannot stay together}{Research directed by Sinity. AI systems developed the proofs, code and exposition.}
+
+The plane can be tiled with exactly one square of each side $1,2,3,\dots$. Frederick and James Henle proved this in 2008~\cite{1}. In 2015 they asked whether such a tiling can
+also keep its small squares together~\cite[last section]{2}: ``Is there an $\mathbb N$-tiling $T$ such that for all $n$, the squares $1,2,\dots,n$ in $T$ form a connected subset?'' They added: ``That seems unlikely.''
+They were right, and we determine how far one can get: to $18$.
+
+\thmbox{THEOREM 1}{In every tiling of the plane by squares with different integer sides in which the sides $1,2,\dots,19$ occur, there is an $n\le19$ such that the squares $1,\dots,n$ do not form a
+connected set. This holds even if touching at a corner counts as contact.\inlean{\lean{TiltedPrefixes.not_connected}}}
+
+\thmbox{THEOREM 2}{There is a tiling of the plane with exactly one square of each side $1,2,3,\dots$ in which, for every $n\le18$, the squares $1,\dots,n$ are connected along segments of positive length.\inlean{\lean{eighteen_connected}}}
+
+So the largest $n$ for which all of the sets $\{1\},\{1,2\},\dots,\{1,\dots,n\}$ can be connected in one tiling is $18$, whether contact at a corner counts or not. In Theorem~1 the squares may lie at any real
+positions, and larger sides may be missing.
+
+The proof assistant Lean has checked both theorems completely (Section~\ref{sec:5}).
+The proofs given here use two short computations. The Lean proof differs in some steps.
+
+\fig{1}{\input{fig18}}{The squares $1$ to $18$ in the tiling of Theorem~2. Each one except the first shares a segment with a smaller one. The square of side~$1$ is the small one to the left of the $2$.}
+
+\parttitle{1}{Parallel sides and integer positions}
+Suppose that a tiling contains the sides $1,\dots,19$ and that $1,\dots,n$ are connected for every $n\le19$. Then each of the squares $2,\dots,19$ touches a smaller one.
+
+\emph{All squares have parallel sides.} The sides are at least $1$, so only finitely many squares meet a bounded region. Let $p$ be a point that is not a corner of any square. If $p$ lies in two squares, it lies on a side of each. Near $p$ both squares are half-planes, and since they do not overlap, these are opposite.
+So all squares that contain $p$ are parallel. Hence the squares of one direction cover a set that is open and closed in the plane without the corners. There are only countably many corners, and the plane without a countable set is connected. So there is only one direction.
+
+\emph{Integer positions are enough.} Let $(x_s,y_s)$ be the lower left corner of the square of side~$s$.
+
+\stmt{LEMMA 3}
+If each corner $(x_s,y_s)$ is replaced by $(\lfloor x_s\rfloor,\lfloor y_s\rfloor)$, the squares again tile the plane, and squares that touched still touch.\upr
+\pf The half-open squares $(x_s,x_s+s]\times(y_s,y_s+s]$ cover every point of the plane exactly once. For an integer $i$ we have $x_s<i+1\le x_s+s$ exactly if $\lfloor x_s\rfloor\le i<\lfloor x_s\rfloor+s$. So the
+point $(i+1,j+1)$ lies in the half-open square of side $s$ exactly if the unit cell with lower left corner $(i,j)$ lies in the moved square. Hence every cell lies in exactly one moved square. Two closed squares of
+sides $s$ and $t$ touch or overlap exactly if $x_s\le x_t+t$, $x_t\le x_s+s$ and the same holds for $y$. These inequalities survive rounding down, because $s$ and $t$ are integers. \pmark
+
+Two squares that share a segment may share only a corner after rounding. So the search has to allow contact at corners.
+
+\parttitle{2}{Nineteen squares: a search with two rules}
+Some squares are placed, and $m$ is the smallest side that is not. We ask whether a tiling can contain the placed squares. A \emph{concave corner} is a free unit cell with a covered cell on its left or right and a covered cell above or below.
+Its tile cannot contain these two cells. So the tile has a corner of its own there and extends away from both. Its side is not used yet, so it is at least~$m$.
+
+\entry{1}{\bd{Room.} The tile at a concave corner meets no placed square. If a placed square lies in its way, only finitely many sides are possible.}
+\entry{2}{\bd{Pairs.} Take two concave corners whose tiles extend in the same directions, say right and up, and let the second corner lie $a>0$ to the right of the first and $b>0$ below it. The two tiles are different, because a tile has only one lower left corner.
+If the first had side greater than $a$ and the second side greater than $b$, they would overlap. So the first side is at most $a$ or the second is at most~$b$. Again this is a finite list.}
+
+\fig{2}{\begin{tikzpicture}[x=6.2mm,y=6.2mm,font=\sffamily\small]
+  \fill[jade!80] (0,0)--(8,0)--(8,1)--(4,1)--(4,3)--(1,3)--(1,5.4)--(0,5.4)--cycle;
+  \draw[clay,line width=1pt,densely dashed] (1,3) rectangle ++(4,4) (4,1) rectangle ++(3,3);
+  \fill[clay!30] (4,3) rectangle (5,4);
+  \fill[clay!75] (1,3) rectangle ++(.6,.6) (4,1) rectangle ++(.6,.6);
+  \draw[muted,line width=.5pt,<->] (1,2.6)--(4,2.6);\node[text=white] at (2.5,2.15) {$a$};
+  \draw[muted,line width=.5pt,<->] (3.65,1)--(3.65,3);\node[text=white] at (3.25,1.35) {$b$};
+\end{tikzpicture}}{The rule for pairs. The two tiles overlap if the upper one is longer than $a$ and the lower one is longer than $b$.}
+
+The search places $1,2,\dots,19$ in this order. By symmetry the square $2$ has two positions relative to the unit square: it touches it along a segment or at a corner. Every further square $n$ is tried at all
+integer positions where it touches one of $1,\dots,n-1$. For each arrangement of $1,\dots,n$ the program looks for a contradiction: it takes the shortest list that the two rules offer, places each tile of the list and continues.
+An arrangement is dropped as soon as every branch ends with an empty list. If this takes more than $300$ steps, the arrangement is kept. The numbers of arrangements that are kept are
+
+\begin{center}\small\begin{tabular}{@{}l*{17}{@{\hspace{5pt}}r}@{}}\toprule
+$n$&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19\\\midrule
+kept&11&24&58&167&324&573&520&341&212&121&58&37&32&28&26&30&4\\\bottomrule\end{tabular}\end{center}
+
+The last four also lead to a contradiction, after at most $5201$ steps each. This proves Theorem~1. The program, \lean{weak.cc}, takes a few seconds.
+
+A second program, \lean{weak2.cc}, uses the same two rules but finds the corners and their tiles in another way. It gives the same numbers in the table and also refutes the last four arrangements. It takes about a minute.
+
+\parttitle{3}{A second search, with stronger rules}
+Theorem~1 was first found with rules that look at the edges of the outline. They need two lemmas, but they decide almost every case at once. We describe them because the result was reached twice, on different grounds.
+
+Call a length \emph{good} if it is an unused side and at least $m$, or if it is larger than $2m$. A sum of different unused sides is always good: one side is unused, and two or more add up to at least $m+(m+1)$.
+
+\stmt{LEMMA 4}
+In a tiling, (a) an edge of the outline between two concave corners has good length. (b) If exactly one convex vertex $V$ lies between two concave corners, at least one of the two edges at $V$ has good length.\upr
+\pf (a) The tiles on the edge have a side on its line and cannot leave it at either end. So their sides add up to its length. (b)~Let $c$ be the cell at $V$ that lies diagonally opposite to the covered cell.
+If $c$ is covered, the two edges end at concave corners there and (a) applies. Otherwise, if the tiles on one of the edges do not fill it exactly, the tile on its last cell also covers $c$. If this happened on both edges, one tile would contain $c$ and the last cells of both edges, and
+therefore also the covered cell at~$V$. So one of the edges is filled exactly, and its length is a sum of different unused sides. \pmark
+
+The search also looks one step ahead: every concave corner must have a side for which the new state satisfies Lemma~4 and leaves room for a side $m$ at each corner. This would be an infinite test if no placed square is in the way. One side is enough:
+
+\stmt{LEMMA 5}
+Let the placed squares lie in a rectangle of width $W$ and height $H$, and let $T>W+H+4m$ be unused. If the test fails for a tile of side $T$ at a corner, it fails for every tile of side $s\ge T$ there.\upr
+\pf Compare the tiles of sides $s$ and $T$ at the same corner. They cover the same cells of the rectangle, and beyond it they touch nothing. So the outlines have the same edges, except for those that end at a far corner of the new tile. These are longer
+than $T-W-H>4m$, so they are good for both sides. All other edges have length at most $W+H<T$, so it does not matter for them whether $s$ or $T$ is used. The smallest unused side $m$ and the room at every other corner are also the same. \pmark
+
+The numbers of arrangements that pass at $n=3,\dots,20$ are $4$, $5$, $8$, $54$, $55$, $234$, $547$, $559$, $449$, $354$, $625$, $578$, $444$, $633$, $398$, $487$, $890$, $289$. The program then tries all tiles at corners with a finite list.
+At $n=17$ and at $n=18$ one arrangement is left, at $n=19$ and $n=20$ none. Two programs with separately written code agree in all these numbers: \lean{pa.cc} works with lists of squares, \lean{pb.cc} with a grid of cells. They share the rules, so a mistake in a rule would affect both.
+The search of Section~2 uses neither Lemma~4 nor Lemma~5.
+
+According to these two programs, the first $18$ squares can lie only as in Figure~1, up to symmetry, and the first $17$ only as in the same picture without the $18$. This remark rests on them alone. With its limits, the search of Section~2 leaves several arrangements undecided.
+
+\parttitle{4}{Eighteen squares that stay together}
+\textit{Proof of Theorem 2.}\ The list at the end of this section gives $94$ different squares, shown in Figure~3. Among them are $1,\dots,18$, and each of $2,\dots,18$ shares a segment with a smaller one. They fill a rectangle except for three pieces at its corners. The outline has twelve edges.
+Counterclockwise, with the names of Figure~4, their lengths are
+
+\begin{center}\small\begin{tabular}{@{}*{11}{r@{\hspace{9pt}}}r@{}}\toprule
+$A$&$B$&$x_1$&$y_1$&$C$&$x_2$&$u$&$w$&$y_2$&$D$&$x_3$&$y_3$\\\midrule
+5750&3523&4492&315&659&53&362&195&1256&1747&1019&1843\\\bottomrule\end{tabular}\end{center}
+
+\fig{3}{\input{fig94}}{The $94$ squares, drawn to scale, and the three missing pieces (dashed). The small frame contains the squares $1$ to $18$.}
+
+\fig{4}{\begin{tikzpicture}[x=8.2mm,y=5.6mm,font=\sffamily\small]
+  \filldraw[fill=jade!14,draw=jade,line width=.9pt] (4.2,8)--(0,8)--(0,3)--(2.6,3)--(2.6,0)--(5,0)--(5,1.5)--(6.4,1.5)--(6.4,3)--(8.8,3)--(8.8,6)--(4.2,6)--cycle;
+  \draw[clay,densely dashed,line width=.7pt] (0,3)--(0,0)--(2.6,0) (5,0)--(8.8,0)--(8.8,3) (8.8,6)--(8.8,8)--(4.2,8);
+  \node[above] at (2.1,8) {$A$};\node[left] at (0,5.5) {$B$};\node[above] at (1.3,3) {$x_1$};\node[right] at (2.6,1.5) {$y_1$};\node[below] at (3.8,0) {$C$};
+  \node[left] at (5,.8) {$x_2$};\node[above] at (5.6,1.5) {$u$};\node[left] at (6.4,2.3) {$w$};\node[above] at (7.6,3) {$y_2$};\node[right] at (8.8,4.5) {$D$};
+  \node[below] at (6.5,6) {$x_3$};\node[left] at (4.2,7) {$y_3$};
+\end{tikzpicture}}{The names of the edges, not to scale.}
+
+\emph{One round.} Put a new square on an edge, with this edge as its side. Then the edge moves outwards by its own length~$z$. If both its ends are convex, both neighbouring edges become longer by $z$. The edges $A$, $B$, $C$, $D$ are of this kind. They lie on the boundary of the
+surrounding rectangle, so the new square meets nothing. If one end is concave, the neighbour at this end becomes shorter by $z$ and the other one longer by $z$. Here the square fits if $z$ is smaller than the neighbour that becomes shorter.
+
+A round consists of eight squares, in this order: on $A$, $B$, $C$, $D$, $y_1$, $x_3$, $u$, $w$. For the last four, the edges $x_1$, $y_3$, $x_2$, $y_2$ become shorter and $C$, $D$, $w$, $u$ longer. The outline keeps its shape.
+
+\emph{All rounds.} Define four sequences by $z_k=z_{k-1}+z_{k-2}$ and
+\begin{gather*}
+ (p_{-1},p_0)=(315,659),\quad (q_{-1},q_0)=(1019,1747),\\
+ (r_{-1},r_0)=(3523,5750),\quad (s_{-1},s_0)=(195,362).
+\end{gather*}
+Induction shows that after $j$ rounds the edges are
+\begin{gather*}
+ A=r_{2j},\quad B=r_{2j-1},\quad C=p_{2j},\quad y_1=p_{2j-1},\\
+ D=q_{2j},\quad x_3=q_{2j-1},\quad u=s_{2j},\quad w=s_{2j-1},\\
+ x_1=r_{2j}-p_{2j}-599,\quad y_3=r_{2j-1}-q_{2j}+67,\\
+ x_2=p_{2j-1}-s_{2j-1}-67,\quad y_2=q_{2j-1}-s_{2j}+599,
+\end{gather*}
+and that the next round uses the sides with the numbers $2j$ and $2j+1$ of each sequence. In it the four edges $x_1,y_3,x_2,y_2$ first become longer by $r_{2j+1}$, $r_{2j}$, $p_{2j}$, $q_{2j}$, and then shorter by $p_{2j+1}$, $q_{2j+1}$, $s_{2j}$, $s_{2j+1}$. This is possible, and the
+edges grow, because
+\[ r_k>p_{k+1},\qquad r_k>q_{k+1},\qquad p_k>s_k,\qquad q_k>s_{k+1}. \]
+These inequalities hold for $k=-1$ and $k=0$, and adding two consecutive cases gives the next one.
+
+\emph{No side is used twice.} For $k=19$ and $k=20$, and hence for all $k\ge19$, we have
+\[ p_k<q_{k-2}<r_{k-4}<s_{k+2}<p_{k+1}. \]
+So the large terms of the four sequences are different. The program \lean{check18.py} compares the smaller ones with each other and with the $94$ sides.
+
+\emph{Filling the three pieces.} All edges grow like $\varphi^{2j}$, where $\varphi=(1+\sqrt5)/2$, so their ratios converge. Let $N=x_2$ after $j\ge3$ rounds. We cut the missing pieces into $17$ rectangles:
+\entry{8}{from $x_1\times y_1$, by dividing $x_1$ into $8$ parts,}
+\entry{6}{from $x_3\times y_3$, by dividing $x_3$ into $2$ and $y_3$ into $3$ parts,}
+\entry{1}{the rectangle $u\times x_2$,}
+\entry{2}{from $y_2\times(x_2+w)$, by dividing $y_2$ into $2$ parts.}
+
+The parts are equal up to rounding to integers. All sides of the $17$ rectangles lie between $N/4$ and $4N$. For example, $x_1/8$ tends to about $3.86\,N$. By the formulas above, each of these bounds has the form $F_{2j}+c>0$, with a constant $c$ and $F_k=F_{k-1}+F_{k-2}$. So
+it holds for all $j\ge3$ if $F_6$ and $F_7$ are larger than $0$ and than $-c$. The program checks this.
+
+The filling lemma of \cite[Lemma~1]{3} says: if $N$ is large enough, then $k$ rectangles with integer sides between $N/4$ and $4N$ can be tiled at once by squares whose sides are all different and avoid a given finite set $X$, provided that $|X|+16kN^{1/100}\le N^{97/100}$. Here $k=17$, and $X$ is
+the set of the $94+8j$ sides used so far, while $N$ grows like $\varphi^{2j}$. So for large $j$ the lemma fills the three pieces with new different squares. The result is a rectangle.
+
+\emph{From the rectangle to the plane.} Let the rectangle have width $a$ and height $b$, and let $m$ be the smallest side not used so far. For large $N$ put four rectangles round it like a pinwheel, two of width $N$ and height $b+N$ and two of width $a+N$ and height $N$, so that a rectangle of width $a+2N$ and height
+$b+2N$ results. Place the square of side $m$ in the middle of the first of the four, up to rounding, and divide the rest of it into four rectangles that go round this square in the same way. Now seven rectangles remain. For large $N$ their sides lie between $N/4$ and $4N$, so the filling lemma tiles them with different
+squares that have not been used and are not $m$. Repeat this step. The rectangles grow by at least $1$ in all four directions, so they cover the plane, and the squares already placed keep their places. No side is used twice, and every side is used, because the smallest missing one always comes next. \pmark
+
+\emph{The $94$ squares.} Here $s\,@\,x,y$ is the square of side $s$ with lower left corner $(x,y)$.
+
+{\footnotesize\raggedright\emergencystretch=3em \input{list94}\par}
+
+\parttitle{5}{What is verified}
+\textbf{In Lean.} The following statements have been checked completely by Lean~4 with Mathlib. They depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The file \lean{Check.lean} states them with closed squares in the plane. The first four are in the namespace \lean{TiltedPrefixes}. There every square has a real position and is turned by any angle. In the namespace \lean{ConnectedPrefixes} the file has the same statements about Theorem~1 for squares with sides parallel to the axes, and Theorem~2.
+In Theorem~2 all corners are integer points.
+{\setlength{\tabcolsep}{4pt}\begin{leantable}[Statement]
+any two angles differ by a multiple of $90^\circ$: \lean{parallel_sides}&Section 1\\
+$1,\dots,n$ is not connected for some $n\le19$: \lean{not_connected}&Theorem 1\\
+the same for contact along segments: \lean{not_connected_by_segments}&Theorem 1\\
+the same for the union as a set: \lean{union_not_connected}&Theorem 1\\
+$1,\dots,n$ is connected for all $n\le18$ in one tiling: \lean{eighteen_connected}&Theorem 2\\
+\end{leantable}}
+\textbf{Where the Lean proof differs.} For Theorem~1, Lean does not run the programs of Sections~2 and~3. It checks certificates for a search that uses corners and the edge rules of Lemma~4. The certificates come in $25$ parts and are evaluated by Lean's kernel. The program \lean{certificates.cc} writes them.
+For Theorem~2, Lean uses the same $94$ squares and the same rounds. It proves that the sides are different by their remainders modulo $3571$, where the four sequences have period $34$ and no common value, and by the growth of each sequence. It fills the three missing pieces with $6$ rectangles instead of $17$.
+
+\textbf{Not in Lean.} The programs of Sections~2 and~3, Lemma~5, and the remark in Section~3 that the first $18$ squares can lie in only one way. A separate AI agent that had not worked on the result checked the proof, including the searches. No human mathematical review is claimed.
+
+\textbf{How to reproduce it.} The Lean files, the paper and the programs are in the repository \href{\repo}{Sinity/connected-squares} on GitHub. The command \texttt{lake build} checks the Lean proof. The programs are in the folder \lean{scripts}. \lean{weak.cc} and \lean{weak2.cc} are the searches of Section~2, \lean{pa.cc} and \lean{pb.cc} are those of Section~3. \lean{check18.py} reads the squares from \lean{start94.txt}, checks them, twelve rounds with
+coordinates and all inequalities of Section~4, and draws Figures~1 and~3. The first lines of each file say how to run it.
+
+\textbf{How the $94$ squares were found.} The search of Section~3 leaves one arrangement of $18$ squares and eight ways to continue it to where every concave corner allows arbitrarily large tiles. A beam search then added squares until the outline had the shape of Figure~4.
+
+\subsection*{Open question}
+Is there a tiling with one square of each side in which $1,\dots,n$ are connected for infinitely many $n$, or for all $n$ from some point on? Theorem~1 does not answer this: after the first failure the next squares may lie far apart.
+The small squares can be kept \emph{close} together, however. There is a tiling with one square of each side in which, for every $n$, the squares $1,\dots,n$ lie in a square of side $O(n^{3/2}(\log 2n)^{21})$ \cite[Theorem~4]{3}.
+
+\textbf{Changes.} Versions~1 and~2 proved that the largest $n$ lies between $17$ and $24$. Version~3 determines it, with a new Lean proof. In version~4 the step to parallel sides is in Lean too, with a shorter proof, so that Lean covers Theorem~1 completely.
+
+\textbf{Earlier work.} Web searches and OpenAlex gave no earlier answer to the question of~\cite{2}. OpenAlex lists two papers that cite~\cite{2}; judging by their abstracts, neither treats connectedness. We did not search MathSciNet or zbMATH.
+
+\references
+\bibentry{1}{Frederick V. Henle and James M. Henle. \href{https://www.squaring.net/sq/stp/stp.pdf}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
+\bibentry{2}{Frederick V. Henle and James M. Henle. \href{\hhb}{\emph{Squaring and not squaring one or more planes}}. Online J. Anal.\ Comb.\ \textbf{10} (2015).}
+\bibentry{3}{Sinity. \href{https://github.com/Sinity/one-square-of-each-size}{\emph{One square of each size, and other tilings by different squares}}. Version~8, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026). Lemma~1 is proved in Lean, the bound in Theorem~4 on paper.}
+\provenance{Sinity selected and directed this research project. AI systems found the proof, wrote the programs, the Lean code and this text. No human mathematical review is claimed.}
+\end{document}

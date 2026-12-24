@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "The small squares cannot stay together"
+  description: >-
+    Consider tilings of the whole plane by squares whose side lengths are
+    different positive integers. The squares may lie at any real positions and
+    may be turned by any angles. If the sides 1, 2, ..., 19 all occur
+    in such a tiling (larger sides may be missing), then for some n with
+    1 <= n <= 19 the squares 1, ..., n are not connected, even if two squares
+    with only a common corner count as being in contact. The same holds if
+    contact means a common segment of positive length, and for the union of
+    the closed squares 1, ..., n as a subset of the plane. The first
+    step shows that the sides of all squares are parallel. In the other
+    direction there is a tiling of the plane with exactly one square of each
+    side 1, 2, 3, ..., with all corners at integer points, in which for every
+    n <= 18 the squares 1, ..., n are connected along segments of positive
+    length. Connected means that any two of the squares 1, ..., n are joined
+    by a chain of squares from 1, ..., n in which neighbours are in contact.
+    For parallel sides the first part is a finite search whose 25 certificates are checked by
+    evaluation in the kernel.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+related_formalizations:
+  - id: "https://github.com/Sinity/one-square-of-each-size/tree/24ce481a72bafdf49aed6927d3f57009d8b42d0a"
+    relationship: builds-on
+    note: "SquareTilings/ contains copies of three of its files. They prove the filling lemma: large rectangles can be tiled at once by different squares that avoid a given finite set of sides."
+  - id: "https://github.com/Sinity/consecutive-squares/tree/a6ffed348fcbc69a7ba1895be4c1032b9c4ece61"
+    relationship: builds-on
+    note: "ConsecutiveSquares.lean is a copy of its Solution.lean, which adapts Left to Solve files. The filling lemma rests on it."
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C20", "05B45", "68V15"]
+sources:
+  - title: "The small squares cannot stay together"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.06334"
+    note: "The paper of this project, also in paper/. Its Theorems 1 and 2 are formalized completely."
+  - title: "Squaring and not squaring one or more planes"
+    authors: ["Frederick V. Henle", "James M. Henle"]
+    type: paper
+    relationship: background
+    id: "https://www.squaring.net/sq/stp/113.pdf"
+    note: "Asks whether the squares 1, ..., n can be connected for every n in one tiling of the plane (p. 16)."
+  - title: "Squaring the plane"
+    authors: ["Frederick V. Henle", "James M. Henle"]
+    type: paper
+    relationship: background
+    id: "https://www.squaring.net/sq/stp/stp.pdf"
+    note: "First tiling of the plane with one square of each side."
+  - title: "One square of each size"
+    authors: ["Sinity"]
+    type: paper
+    relationship: background
+    id: "https://hexagonmath.org/2612.06070"
+    note: "Source of the filling lemma (Lemma 1)."
+status:
+  scope: >-
+    The eight statements in comparator.json: Theorems 1 and 2 of the paper, two
+    variants of Theorem 1, the same three statements for squares with sides
+    parallel to the axes, and the theorem that all sides are parallel. Not
+    covered: the paper's own search programs with the remark that the first 18
+    squares can lie in only one way.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents found the arguments and the example, wrote the programs,
+        the Lean proof and the paper, and checked each other's work.
+      prompting_notes: "Decide whether the squares 1, ..., n can be connected for every n in a tiling of the plane, and formalize the proof."
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: >-
+    Sinity directed the project. The consecutive-squares project, on which the
+    filling lemma rests, names the models that worked on it.
+fidelity:
+  divergences: >-
+    Squares are named by their sides, so no side can occur twice. A tiling is
+    a set of sides with a position for each: the closed squares cover the
+    plane and their interiors are disjoint. In Theorem 2 the positions are
+    integers. A turned square is given by one corner, its side and an angle.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "ConnectedPrefixes, TiltedPrefixes"
+  statements:
+    - source: "paper, Section 1, parallel sides"
+      lean: "TiltedPrefixes.parallel_sides"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1"
+      lean: "TiltedPrefixes.not_connected"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1, contact along segments"
+      lean: "TiltedPrefixes.not_connected_by_segments"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1, union of the squares as a set"
+      lean: "TiltedPrefixes.union_not_connected"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1 (parallel sides)"
+      lean: "ConnectedPrefixes.not_connected"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1 (parallel sides), contact along segments"
+      lean: "ConnectedPrefixes.not_connected_by_segments"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1 (parallel sides), union of the squares as a set"
+      lean: "ConnectedPrefixes.union_not_connected"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 2"
+      lean: "ConnectedPrefixes.eighteen_connected"
+      module: "Check"
+      status: proved
+acknowledgements: "Frederick and James Henle, whose question started this work, Stuart Anderson's squaring.net, the Left to Solve contributors, and the Lean and Mathlib communities."

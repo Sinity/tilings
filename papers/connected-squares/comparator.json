@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Check",
+  "theorem_names": [
+    "ConnectedPrefixes.not_connected",
+    "ConnectedPrefixes.not_connected_by_segments",
+    "ConnectedPrefixes.union_not_connected",
+    "ConnectedPrefixes.eighteen_connected",
+    "TiltedPrefixes.parallel_sides",
+    "TiltedPrefixes.not_connected",
+    "TiltedPrefixes.not_connected_by_segments",
+    "TiltedPrefixes.union_not_connected"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={Odd tiles in a perfect squared square},pdfsubject={Sharp parity bounds for integer dissections},pdfkeywords={perfect squared squares, parity, dissection, Lean 4}}
+\field{TILINGS}\version{Version 3}\paperdate{23 December 2026}
+\shorttitle{Odd tiles in a perfect squared square}
+\footlinks{\href{\proofurl}{Lean proof}\slashsep\href{\paperurl}{Verification instructions}}
+% The commit registered with the paper.
+\newcommand{\base}{https://github.com/Sinity/odd-tiles/blob/e2ff645a7f82769428ab3acf2ed587538d7935f1}
+\newcommand{\proofurl}{\base/Solution.lean}
+\newcommand{\paperurl}{\base/README.md}
+\newcommand{\catalogue}{https://www.squaring.net/sq/ss/s-pss.html}
+\newcommand{\examples}{https://mathworld.wolfram.com/PerfectSquareDissection.html}
+\begin{document}
+\papertitle{Odd tiles in a perfect\\squared square}{Directed by Sinity. Mathematical proof, Lean code and text by AI systems. No human mathematical review.}
+\noindent\textbf{Merged into} \href{https://hexagonmath.org/2612.05700}{\emph{Odd tiles and the gcd of a perfect squared square}} (Hexagon 2612.05700), which contains all results of this paper. The text of version~2 follows unchanged.\par\medskip
+
+A \emph{perfect squared square} is a square dissected into at least two smaller squares
+of different integer sides, with parallel edges. How many of the tiles must have odd side? None, if we may double all lengths. So first divide
+all lengths by the greatest common divisor of the tile sides; the dissection is then called \emph{reduced}. Integer sides are no
+restriction: a dissection with different real sides becomes one with integer sides after scaling (Section~4).
+
+\thmbox{THEOREM}{\large\color{ink}Every reduced perfect squared square has at least
+\textbf{\textcolor{jade}{eight}} odd tiles if its side is even and at least
+\textbf{\textcolor{lacquer}{nine}} if its side is odd. Both bounds are sharp.}
+\vspace{4pt}
+
+\noindent\begin{minipage}[t]{.487\linewidth}\centering
+\begin{tikzpicture}[x=0.618182mm,y=0.618182mm]
+\filldraw[fill=paper,draw=white,line width=.5pt] (0,0) rectangle ++(60,60);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (30,30) {60};
+\filldraw[fill=paper,draw=white,line width=.5pt] (60,0) rectangle ++(50,50);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (85,25) {50};
+\filldraw[fill=jade,draw=white,line width=.5pt] (60,50) rectangle ++(23,23);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (71.5,61.5) {23};
+\filldraw[fill=jade,draw=white,line width=.5pt] (83,50) rectangle ++(27,27);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (96.5,63.5) {27};
+\filldraw[fill=paper,draw=white,line width=.5pt] (0,60) rectangle ++(24,24);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (12,72) {24};
+\filldraw[fill=paper,draw=white,line width=.5pt] (24,60) rectangle ++(22,22);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (35,71) {22};
+\filldraw[fill=paper,draw=white,line width=.5pt] (46,60) rectangle ++(14,14);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{9.3}{13}\selectfont] at (53,67) {14};
+\filldraw[fill=jade,draw=white,line width=.5pt] (60,73) rectangle ++(7,7);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (63.5,76.5) {7};
+\filldraw[fill=paper,draw=white,line width=.5pt] (67,73) rectangle ++(16,16);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{10.7}{13}\selectfont] at (75,81) {16};
+\filldraw[fill=paper,draw=white,line width=.5pt] (46,74) rectangle ++(8,8);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (50,78) {8};
+\filldraw[fill=paper,draw=white,line width=.5pt] (54,74) rectangle ++(6,6);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (57,77) {6};
+\filldraw[fill=paper,draw=white,line width=.5pt] (83,77) rectangle ++(12,12);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{8.0}{13}\selectfont] at (89,83) {12};
+\filldraw[fill=jade,draw=white,line width=.5pt] (95,77) rectangle ++(15,15);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{10.0}{13}\selectfont] at (102.5,84.5) {15};
+\filldraw[fill=jade,draw=white,line width=.5pt] (54,80) rectangle ++(13,13);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{8.7}{13}\selectfont] at (60.5,86.5) {13};
+\filldraw[fill=paper,draw=white,line width=.5pt] (24,82) rectangle ++(2,2);
+\filldraw[fill=paper,draw=white,line width=.5pt] (26,82) rectangle ++(28,28);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (40,96) {28};
+\filldraw[fill=paper,draw=white,line width=.5pt] (0,84) rectangle ++(26,26);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (13,97) {26};
+\filldraw[fill=paper,draw=white,line width=.5pt] (67,89) rectangle ++(4,4);
+\filldraw[fill=jade,draw=white,line width=.5pt] (71,89) rectangle ++(21,21);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (81.5,99.5) {21};
+\filldraw[fill=jade,draw=white,line width=.5pt] (92,89) rectangle ++(3,3);
+\filldraw[fill=paper,draw=white,line width=.5pt] (92,92) rectangle ++(18,18);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (101,101) {18};
+\filldraw[fill=jade,draw=white,line width=.5pt] (54,93) rectangle ++(17,17);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{11.3}{13}\selectfont] at (62.5,101.5) {17};
+\draw[ink,line width=.45pt] (0,0) rectangle (110,110);
+\end{tikzpicture}
+
+\vspace{5pt}\orient{EVEN BOARD}\par
+{\sffamily\small Side 110\enspace$\cdot$\enspace22 tiles\enspace$\cdot$\enspace\textcolor{jade}{\bfseries 8 odd}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.487\linewidth}\centering
+\begin{tikzpicture}[x=0.489209mm,y=0.489209mm]
+\filldraw[fill=paper,draw=white,line width=.5pt] (0,0) rectangle ++(80,80);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (40,40) {80};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (80,0) rectangle ++(59,59);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (109.5,29.5) {59};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (80,59) rectangle ++(21,21);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{11.1}{13}\selectfont] at (90.5,69.5) {21};
+\filldraw[fill=paper,draw=white,line width=.5pt] (101,59) rectangle ++(38,38);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (120,78) {38};
+\filldraw[fill=paper,draw=white,line width=.5pt] (0,80) rectangle ++(26,26);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (13,93) {26};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (26,80) rectangle ++(19,19);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{10.0}{13}\selectfont] at (35.5,89.5) {19};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (45,80) rectangle ++(15,15);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{7.9}{13}\selectfont] at (52.5,87.5) {15};
+\filldraw[fill=paper,draw=white,line width=.5pt] (60,80) rectangle ++(14,14);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{7.4}{13}\selectfont] at (67,87) {14};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (74,80) rectangle ++(27,27);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (87.5,93.5) {27};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (60,94) rectangle ++(1,1);
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (61,94) rectangle ++(13,13);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{6.9}{13}\selectfont] at (67.5,100.5) {13};
+\filldraw[fill=paper,draw=white,line width=.5pt] (45,95) rectangle ++(16,16);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{8.5}{13}\selectfont] at (53,103) {16};
+\filldraw[fill=paper,draw=white,line width=.5pt] (101,97) rectangle ++(18,18);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{9.5}{13}\selectfont] at (110,106) {18};
+\filldraw[fill=paper,draw=white,line width=.5pt] (119,97) rectangle ++(20,20);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{10.6}{13}\selectfont] at (129,107) {20};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (26,99) rectangle ++(7,7);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (29.5,102.5) {7};
+\filldraw[fill=paper,draw=white,line width=.5pt] (33,99) rectangle ++(12,12);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.3}{13}\selectfont] at (39,105) {12};
+\filldraw[fill=lacquer,draw=white,line width=.5pt] (0,106) rectangle ++(33,33);
+\node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (16.5,122.5) {33};
+\filldraw[fill=paper,draw=white,line width=.5pt] (61,107) rectangle ++(32,32);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (77,123) {32};
+\filldraw[fill=paper,draw=white,line width=.5pt] (93,107) rectangle ++(8,8);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{6.2}{13}\selectfont] at (97,111) {8};
+\filldraw[fill=paper,draw=white,line width=.5pt] (33,111) rectangle ++(28,28);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (47,125) {28};
+\filldraw[fill=paper,draw=white,line width=.5pt] (93,115) rectangle ++(24,24);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (105,127) {24};
+\filldraw[fill=paper,draw=white,line width=.5pt] (117,115) rectangle ++(2,2);
+\filldraw[fill=paper,draw=white,line width=.5pt] (117,117) rectangle ++(22,22);
+\node[inner sep=0pt,text=muted,font=\sffamily\bfseries\fontsize{11.6}{13}\selectfont] at (128,128) {22};
+\draw[ink,line width=.45pt] (0,0) rectangle (139,139);
+\end{tikzpicture}
+
+\vspace{5pt}\textcolor{lacquer}{\smallcapline{ODD BOARD}}\par
+{\sffamily\small Side 139\enspace$\cdot$\enspace23 tiles\enspace$\cdot$\enspace\textcolor{lacquer}{\bfseries 9 odd}}
+\end{minipage}
+
+\vspace{7pt}
+\figcaption{1}{Two known equality cases, drawn from the coordinates checked in Lean.
+Dark tiles have odd sides. Tiles of side below six carry no label; the odd ones
+among them are the tile of side~3 on the left and the tile of side~1 on the right.
+The left dissection is due to A.\,J.\,W.~Duijvestijn \cite{1}. The right one is listed in \cite{2}.}
+
+\subsection*{From the tables to a proof}
+Anderson's catalogue \cite{2} records these minima in the data and discusses
+DeVincentis's observation about area modulo four. That congruence still
+allows four odd tiles on an even board and five on an odd board. We
+exclude both by counting along rows and columns. The proof applies even
+when a proper subset of the tiles forms another rectangle.
+
+\parttitle{1}{Three alternating sums}
+Write $n$ for the reduced side of the board, $O$ for the set of odd tile
+sizes, $k=|O|$ and $e=n\bmod 2$. Since the sizes have gcd one, $k>0$.
+Counting area modulo four gives
+\[
+                   k\equiv n^2\equiv e\pmod 4.
+\]
+Use the lower left corner of the board as the origin. All tile coordinates
+are integers. Indeed, a horizontal line through the interior of a tile,
+avoiding all horizontal edges, reaches the tile after traversing a sum
+of whole tile widths. A vertical line gives the same conclusion for heights.
+
+\subsection*{Columns and rows}
+Write $(x_i,y_i)$ for the lower left corner of the tile of side $i$.
+A row or column means a unit strip. Give its cells signs $+1,-1,+1,\ldots$ from
+bottom to top. The sum is $e$. Even tiles cancel, while each odd tile
+contributes the sign of its first cell. With $C$ the odd sizes meeting
+any fixed column and $R$ those meeting any fixed row, we have
+\begin{equation}
+        \sum_{i\in C}(-1)^{y_i}=e,\qquad
+        \sum_{i\in R}(-1)^{x_i}=e .
+\end{equation}
+In particular, $|C|$ and $|R|$ have parity $e$. A row and a column
+have at most one tile in common, since such a tile must contain their
+intersection cell. Thus $|R\cap C|\le 1$.
+
+\subsection*{The whole board}
+Give the unit cell at $(x,y)$ the sign $(-1)^{x+y}$. The sum over a square
+factors as the product of two one-dimensional sums. On the whole board
+this gives $e^2=e$, so
+\begin{equation}
+                    \sum_{i\in O}(-1)^{x_i+y_i}=e .
+\end{equation}
+
+\parttitle{2}{An even board}
+Consider the largest odd tile. The area congruence already gives at least four odd tiles, so the largest spans more than one column. Each of its extreme columns needs another
+odd tile by (1). No smaller tile can meet both columns, so these witnesses
+are distinct. Likewise the two extreme rows require two distinct witnesses.
+No column witness can serve as a row witness, because their intersection
+cell belongs to the largest odd tile.
+
+Thus there are at least five odd tiles. Since their number is a multiple
+of four, there must be at least eight.\pmark
+
+\vspace{8pt}
+\noindent\begin{minipage}[c]{.31\linewidth}
+\begin{tikzpicture}[x=.675mm,y=.675mm]
+  \foreach \u/\v/\d in {0/23/7,0/0/23,35/27/15,11/39/21}
+    {\draw[draw=jade,fill=sea,line width=.5pt] (\u,\v) rectangle ++(\d,\d);
+     \node[text=jade,inner sep=0pt,font=\sffamily\bfseries\scriptsize] at (\u+\d/2,\v+\d/2) {\d};}
+  \draw[fill=jade,draw=jade] (23,0) rectangle ++(27,27);
+  \node[text=white,font=\sffamily\bfseries] at (36.5,13.5) {27};
+  \draw[draw=lacquer,line width=.8pt] (23.5,27)--(23.5,39) (7,26.5)--(23,26.5);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.68\linewidth}
+{\small\bd{Figure 2.}\enspace Four witnesses. In the side-110 example, the largest odd tile has side~27.
+Its leftmost and rightmost columns meet the tiles of sides~21 and~15.
+Its bottom and top rows meet those of sides~23 and~7 (Lean: \lean{four_witnesses}).
+Only these five tiles are shown. The lines continue the two strips
+through the omitted tiles.\par}
+\end{minipage}\par\vspace{6pt}
+
+\parttitle{3}{An odd board}
+Every row and column meets an odd tile. A single odd tile would therefore
+fill the board. Below nine the area congruence leaves just one possibility.
+Suppose there are five odd tiles.
+
+\subsection*{Counting triple strips}
+The total number of incidences of odd tiles with columns equals the sum
+of their side lengths. The same is true for rows. A column meeting all
+five would force every row to meet exactly one, since a row and column
+share at most one tile. The row total would then be $n$ and the column
+total at least $n+4$, which is impossible. Interchanging rows and columns
+excludes a row meeting all five.
+
+Thus every row and column meets one or three odd tiles. Call a strip
+meeting three \emph{triple}. There are equally many triple rows and triple
+columns, say $b$ of each, since both incidence totals are $n+2b$.
+
+\subsection*{Two tiles forced to have the same size}
+A triple row and a triple column together meet all five odd tiles, because
+their two sets of three share at most one. Any odd tile that misses a
+triple row must therefore meet every triple column. One that meets every
+triple row already has side at least $b$. In either case its side is at
+least $b$.
+
+By (2), exactly two of the five odd tiles have negative checkerboard
+sign. For either such tile, one of $x_i,y_i$ is odd. If $y_i$ is odd,
+the tile contributes $-1$ in each column it meets. For (1) to sum to
+$+1$, each such column must be triple. Hence $i\le b$. If $x_i$ is odd
+the rows give the same conclusion.
+
+Both negative tiles now have side exactly $b$, contradicting distinctness.
+This proves the odd-board bound.\pmark
+
+\parttitle{4}{Real sides}
+\stmt{COMMENSURABILITY}Let a rectangle with real sides $W,H$ be dissected into at least two squares with different real sides. Then
+all sides are rational multiples of $W$, and after scaling the board and the tiles have integer sides and integer corners.\upr
+
+\pf Let the tiles have sides $s_i$, and suppose that some $s_j$ is not a rational multiple of $W$. Then there is a
+$\mathbb Q$-linear map $f$ to $\mathbb Q$, on the rational span of the finitely many coordinates, with $f(W)=0$ and $f(s_j)\ne0$. Extend all edges of the tiles to lines across the rectangle, which cuts
+everything into small rectangles, and give an $a\times b$ rectangle the value $f(a)f(b)$. Since $f$ is additive, the values of the small rectangles add up to the value of each tile and of the whole rectangle. So
+\[
+\sum_i f(s_i)^2=f(W)f(H)=0,
+\]
+against $f(s_j)\ne0$. Hence $s_i=r_iW$ with rational $r_i$, and $H=W\sum_i r_i^2$ by comparing areas. Scale to make $W$, $H$ and all sides integers. The corners are then
+integers by Section~1.\pmark
+
+The rationality of $W/H$ is a theorem of Dehn \cite{3}, and the area function $f(a)f(b)$ is that of Hadwiger and Pokrovskii, as presented in \cite{4}. Our paper on the tile gcd \cite{5} gives a second proof, which moves the tiles, and
+which is the one checked in Lean.
+
+\parttitle{5}{Sharpness and verification}
+
+Both dissections in Figure~1 have gcd one. Their odd sizes are
+\par\vspace{3pt}
+\begingroup\renewcommand{\arraystretch}{1.24}
+\noindent\begin{tabular}{@{}l@{\hspace{20pt}}l@{}}
+\textcolor{jade}{\sffamily\bfseries Side 110} & $3,\; 7,\; 13,\; 15,\; 17,\; 21,\; 23,\; 27$\\
+\textcolor{lacquer}{\sffamily\bfseries Side 139} & $1,\; 7,\; 13,\; 15,\; 19,\; 21,\; 27,\; 33,\; 59$.
+\end{tabular}\par\endgroup
+\vspace{3pt}
+The \href{\base/Challenge.lean}{formal statement}
+and \href{\proofurl}{proof} give the lower bound and verify the two examples
+on the integer grid, including containment, disjointness and area.
+All three statements
+passed Comparator with Lean~4.37.1, con-ron and Nanoda.
+The step from real to integer coordinates in Section~4 and the claims of Figure~2 are proved in a second Lean project, on the
+\href{https://github.com/Sinity/tile-gcd/tree/ce44d8968e59d1157bfce3cf8a01b54d2b534754}{tile gcd}, as \lean{TileGcd.exists_rect} and \lean{TileGcd.Witness.four_witnesses}. They were not part of the Comparator run for the three statements above.
+
+\begin{leantable}
+\lean{SquareParity.lowerBound} & lower bounds\\
+\lean{SquareParity.example110}, \lean{SquareParity.example139} & Figure~1, sharpness\\
+\lean{TileGcd.exists_rect} & Section 4\\
+\lean{TileGcd.Witness.four_witnesses} & Figure 2\\
+\end{leantable}
+
+\references
+\bibentry{1}{E.\,W.~Weisstein, \href{\examples}{\emph{Perfect square dissection}}, MathWorld.
+First side-110 code.}
+\bibentry{2}{S.~E.~Anderson, \href{\catalogue}{\emph{`Special' perfect squared squares}}, squaring.net.
+See the section ``Element parity counts in PSSs'' and the side-139 code beginning
+$80,59,21,38$.}
+\bibentry{3}{M.~Dehn, \href{https://doi.org/10.1007/BF01444289}{\emph{\"Uber Zerlegung von Rechtecken in Rechtecke}}, Math.\ Ann. \textbf{57} (1903), 314--332.}
+\bibentry{4}{C.~Freiling and D.~Rinne, \href{https://intlpress.com/site/pub/files/_fulltext/journals/mrl/1994/0001/0005/MRL-1994-0001-0005-a003.pdf}{\emph{Tiling a square with similar rectangles}}, Math.\ Res.\ Lett. \textbf{1} (1994), 547--558, Section~3.}
+\bibentry{5}{Sinity, \href{https://hexagonmath.org/2612.05700}{\emph{The tile gcd of perfect squared rectangles under deletion}}, Hexagon 2612.05700, version~5, Theorem~2.2.}
+\provenance{Sinity directed the project and maintains the
+\href{\paperurl}{formalization}. OpenAI Codex (GPT-6.3 Astra)
+developed the argument, proof code and exposition of Sections 1 to~3. Anthropic Claude (Opus~5.6) added Section~4 and its Lean proof. No human mathematical
+review or claim of priority is implied.}
+\end{document}

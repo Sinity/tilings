@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Odd tiles in a perfect squared square"
+  description: >-
+    In a nontrivial tiling of an integer square by axis-parallel squares of
+    distinct positive integer sides with gcd one, at least eight tile sides
+    are odd if the board side is even, and at least nine if it is odd.
+    Both bounds are attained. The proof uses alternating signs on rows,
+    columns and the entire board, together with an area congruence.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C20", "05B45"]
+sources:
+  - title: "Special Perfect Squared Squares, Element Parity Counts in PSSs"
+    authors: ["Stuart Anderson"]
+    type: other
+    relationship: independently-proves
+    id: "https://www.squaring.net/sq/ss/s-pss.html#minimum-number-of-even-elements-in-a-PSS"
+    note: >-
+      The catalogue reports the observed minima, gives the area congruence
+      and discusses Joe DeVincentis's parity observation. We supply a proof
+      that the minima hold at every order. The side-139 tablecode comes
+      from the same page. No claim of global priority is made.
+  - title: "Perfect Square Dissection"
+    authors: ["Eric W. Weisstein"]
+    type: other
+    relationship: formalizes
+    id: "https://mathworld.wolfram.com/PerfectSquareDissection.html"
+    note: >-
+      The first listed order-22 side-110 dissection is due to A. J. W.
+      Duijvestijn. The proof verifies its coordinates and odd count.
+  - title: "Tiling rectangles using all squares of sides 1, 2, 3, ..., n"
+    type: "web discussion"
+    relationship: background
+    id: "https://mathoverflow.net/questions/332294"
+    note: "Motivation only. The formal result concerns one square, with no consecutive-size requirement."
+status:
+  scope: >-
+    An all-orders theorem for primitive perfect squared squares on the
+    integer grid, together with two checked equality cases. This includes
+    compound as well as simple tilings. The bound need not hold for a
+    nonsquare rectangle or before division by the common divisor.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Coordinated agents developed the mathematical proof, formalized
+        its steps, verified example coordinates and checked the source
+        statements. Lean and Mathlib provided machine feedback. The final
+        proof was verified with Comparator, Lean, con-ron and Nanoda.
+      prompting_notes: "Investigate square tilings, check prior work and supply a complete Lean proof."
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: >-
+    Sinity initiated and directed the investigation, supplied the
+    computing environment and requested verification and publication.
+    AI agents developed the mathematical argument, code and exposition.
+fidelity:
+  divergences: >-
+    The catalogue observations are stated as sharp universal bounds.
+    We work on the integer grid, indexing tiles by distinct side lengths.
+    The passage from real sides and coordinates to integers is not part of
+    this project. It is proved in https://github.com/Sinity/tile-gcd at commit
+    ce44d8968e59d1157bfce3cf8a01b54d2b534754, as TileGcd.exists_rect.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Agent checks covered the parity argument, sources, formal definitions
+    and example data. There has been no human mathematical review.
+alignment:
+  namespace: "SquareParity"
+  statements:
+    - source: "Parity minima conjectured from the catalogue"
+      lean: "SquareParity.lowerBound"
+      module: "Solution"
+      status: proved
+      note: "The lower bound is eight plus the board side modulo two."
+    - source: "Duijvestijn's order-22 square of side 110"
+      lean: "SquareParity.example110"
+      module: "Solution"
+      status: proved
+    - source: "Order-23 square of side 139 beginning with 80, 59, 21, 38"
+      lean: "SquareParity.example139"
+      module: "Solution"
+      status: proved
+acknowledgements: "Stuart Anderson, Joe DeVincentis, the compilers of squared-square tables, and the Lean and Mathlib communities."

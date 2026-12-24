@@ -231,4 +231,8 @@ alignment:
       lean: "OneSquareOfEachSize.duijvestijn"
       module: "Check.OneSquare"
       status: proved
+    - source: "paper, Theorem 5, squares at integer positions"
+      lean: "MoreTilingsCheck.theorem_D"
+      module: "Check.MoreTilings"
+      status: proved
 acknowledgements: "Frederick and James Henle, whose question started this work, Stuart Anderson's squaring.net, the Left to Solve contributors, and the Lean and Mathlib communities."

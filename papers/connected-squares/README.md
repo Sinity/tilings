@@ -1,6 +1,6 @@
 # The small squares cannot stay together
 
-[Paper (PDF)](paper/connected-squares.pdf) · [Statements with proofs: `Check.lean`](Check.lean) · [Statements only: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml) · [Hexagon 2612.06334](https://hexagonmath.org/2612.06334) · [Diderot](https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8)
+[Paper (PDF)](connected-squares.pdf) · [Statements with proofs](../../Check/ConnectedSquares.lean) · [Statements only](../../Challenge/ConnectedSquares.lean) · [Provenance](formalization.yaml) · [Hexagon 2612.06334](https://hexagonmath.org/2612.06334) · [Diderot](https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8)
 
 The paper here is version 4. Version 3 had the exact value 18 first, and versions 1 and 2 the bounds 17 and 24. New in version 4: Lean also proves that the sides of the squares are parallel.
 
@@ -19,7 +19,7 @@ Lean has checked both theorems as they stand here.
 
 ## What Lean checks
 
-`Check.lean` states the theorems in plain terms, with Mathlib definitions only, and prints the axioms (`propext`, `Classical.choice`, `Quot.sound`). In the namespace `TiltedPrefixes` every square may be turned by any angle; in `ConnectedPrefixes` the sides are parallel to the axes.
+[`Check/ConnectedSquares.lean`](../../Check/ConnectedSquares.lean) states the theorems in plain terms, with Mathlib definitions only, and prints the axioms (`propext`, `Classical.choice`, `Quot.sound`). In the namespace `TiltedPrefixes` every square may be turned by any angle; in `ConnectedPrefixes` the sides are parallel to the axes.
 
 | Lean name | Statement |
 |---|---|
@@ -50,52 +50,45 @@ Theorem 2:
 
 1. `ConnectedSquares/Example.lean`: 94 different squares, among them 1, …, 18, fill a rectangle except for three pieces at its corners, and each of the squares 2, …, 18 shares a segment with a smaller one.
 2. `ConnectedPlane/Sequences.lean`: the sides of the squares in all rounds belong to four sequences of Fibonacci type. Remainders modulo 3571 and the growth of the sequences show that they are all different.
-3. `ConnectedPlane/Rounds.lean`: rounds of eight larger squares keep the shape and make the missing pieces large. Then the filling lemma of [One square of each size](https://github.com/Sinity/one-square-of-each-size) fills them, cut into six rectangles, with new different squares.
+3. `ConnectedPlane/Rounds.lean`: rounds of eight larger squares keep the shape and make the missing pieces large. Then the filling lemma of [One square of each size](../one-square-of-each-size/) fills them, cut into six rectangles, with new different squares.
 4. `ConnectedPlane/Plane.lean`: four large rectangles go round this rectangle like a pinwheel. They are filled in the same way, with the smallest unused square among the new ones. Infinitely many steps fill the plane. `ConnectedPlane/Start.lean` puts the parts together.
 
-The filling lemma is in `SquareTilings/` and `ConsecutiveSquares.lean`, copied without changes from that project (see [NOTICE](NOTICE)).
+The filling lemma is in [`SquareTilings/`](../../SquareTilings/) and [`ConsecutiveSquares.lean`](../../ConsecutiveSquares.lean).
 
 ## Checking it
 
+In the main folder of the repository:
+
 ```sh
 lake exe cache get
-lake build                                 # prints the axiom report from Check.lean
+lake build Check.ConnectedSquares   # prints the axiom report
 export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
-lake comparator --config comparator.json   # Challenge.lean against Check.lean
+lake comparator --config papers/connected-squares/comparator.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. On our own machine all files of this project were compiled anew, with Mathlib already built. That took about 7 minutes and at most 3.3 GB of memory. Comparator compared the eight statements in `Challenge.lean` with `Check.lean` and accepted the proofs with Lean's own kernel (8 minutes, 4.6 GB). That run left out NanoDa, which `comparator.json` switches on; NanoDa and con-ron have not been run on this version.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. In the repository this paper had before, on our own machine, all files of this project were compiled anew, with Mathlib already built. That took about 7 minutes and at most 3.3 GB of memory. Comparator compared the eight statements in `Challenge/ConnectedSquares.lean` with `Check/ConnectedSquares.lean` and accepted the proofs with Lean's own kernel (8 minutes, 4.6 GB). That run left out NanoDa, which `comparator.json` switches on; NanoDa and con-ron have not been run on this version.
 
 The certificates are included. They can be generated again:
 
 ```sh
-g++ -std=c++20 -O2 -o certificates scripts/certificates.cc
+g++ -std=c++20 -O2 -o certificates computations/connected-squares/certificates.cc
 ./certificates 19 5000 pieces.txt
-python3 scripts/write_pieces.py 19 pieces.txt ConnectedSquares 10
+python3 computations/connected-squares/write_pieces.py 19 pieces.txt ConnectedSquares 10
 ```
 
 ## The programs of the paper
 
-They check the theorems without Lean and are in `scripts/`. The first lines of each file say how to run it.
+They check the theorems without Lean and are in [`computations/connected-squares/`](../../computations/connected-squares/). The first lines of each file say how to run it.
 
 - `weak.cc`: the search of Section 2, which proves Theorem 1. It takes a few seconds.
 - `weak2.cc`: the same two rules, programmed in another way, with the same numbers. It takes about a minute.
 - `pa.cc`, `pb.cc`: the second search, with the stronger rules of Section 3.
 - `check18.py`: checks the 94 squares in `start94.txt` and the inequalities for Theorem 2, and draws Figures 1 and 3.
 
-To build the paper, run `pdflatex connected-squares.tex` twice in `paper/`.
-
-## Related projects
-
-- [One square of each size](https://github.com/Sinity/one-square-of-each-size): one square of each side 1, 2, 3, … tiles a quarter-plane and a half-plane.
-- [More tilings by different squares](https://github.com/Sinity/more-square-tilings): unbounded regions, prescribed multiplicities, surfaces, and the squares 1, …, *n* in a small square.
-- [Every triangle twice](https://github.com/Sinity/triangle-tilings): the plane tiled by equilateral triangles of sides 1, 2, 3, …, each side exactly twice.
-- [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares): for every large *n* the squares 1, …, *n* can be split into at least two groups, each of at least two squares that tile a rectangle.
-- [Odd tiles in a perfect squared square](https://github.com/Sinity/odd-tiles): if the sides have gcd 1, at least eight tiles are odd, and at least nine if the side of the square is odd.
-- [The tile gcd of perfect squared squares](https://github.com/Sinity/tile-gcd): how deleting a few tiles can change the gcd of the sides.
+To build the paper, run `pdflatex connected-squares.tex` twice in this folder.
 
 ## Contributions
 
-Sinity directed the project. Anthropic Claude agents found the arguments, wrote the programs, the Lean proof and the paper, and checked each other's work. The filling lemma rests on the project [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares), where OpenAI Codex and Claude agents developed the mathematics and Codex agents wrote the Lean proof, which adapts files from [Left to Solve](https://lefttosolve.com). No human mathematical review is claimed.
+Sinity directed the project. Anthropic Claude agents found the arguments, wrote the programs, the Lean proof and the paper, and checked each other's work. The filling lemma rests on the project [Consecutive squares in disjoint rectangles](../consecutive-squares/), where OpenAI Codex and Claude agents developed the mathematics and Codex agents wrote the Lean proof, which adapts files from [Left to Solve](https://lefttosolve.com). No human mathematical review is claimed.
 
-The whole repository, including the paper, is licensed under Apache-2.0 (`LICENSE`). The paper is also available under CC BY 4.0 (`NOTICE`).
+Licence: [Apache-2.0](../../LICENSE); the paper is also available under CC BY 4.0 ([NOTICE](../../NOTICE)).

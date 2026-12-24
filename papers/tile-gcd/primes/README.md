@@ -1,12 +1,12 @@
 # Tiles whose side is not a multiple of *m*
 
-Lean proofs for version 7 of *Odd tiles and the gcd of a perfect squared square*. They build on the [main project](../) of this repository, which has the statements of version 6, and on the filling lemma of [one-square-of-each-size](https://github.com/Sinity/one-square-of-each-size).
+Lean proofs for version 7 of *Odd tiles and the gcd of a perfect squared square*. They build on the [Lean proofs of version 6](../), and on the filling lemma of [one-square-of-each-size](../../one-square-of-each-size/).
 
 Squares with integer sides tile a rectangle. A tiling is *primitive* if the sides have gcd 1, and *perfect* if there are at least two tiles and all have different sides.
 
 ## What is proved in Lean
 
-The statements are in [`TilePrimesChallenge.lean`](TilePrimesChallenge.lean) (namespace `TileGcd`, 14 theorems and seven definitions), the proofs in [`TilePrimes`](TilePrimes/).
+The statements are in [`Challenge/TilePrimes.lean`](../../../Challenge/TilePrimes.lean) (namespace `TileGcd`, 14 theorems and seven definitions), the proofs in [`TilePrimes`](../../../TilePrimes/).
 
 | Lean name | Statement |
 |---|---|
@@ -31,14 +31,14 @@ Let the vertical and horizontal lines of the tiling move by amounts that depend 
 
 ## Checking it
 
-In this folder:
+In the main folder of the repository:
 
 ```sh
 lake exe cache get
-lake build TileGcd.Zero && lake build TileGcd.One   # two long computations of the main project, one at a time
-lake build                                          # everything; TilePrimesCheck.lean prints the axiom report
-export PATH="$(lean --print-prefix)/bin:$PATH"          # Comparator needs nanoda_bin from the toolchain
-lake comparator --config comparator.json            # TilePrimesChallenge.lean against the proofs
+lake build TileGcd.Zero && lake build TileGcd.One   # two long computations, one at a time
+lake build Check.TilePrimes                         # prints the axiom report
+export PATH="$(lean --print-prefix)/bin:$PATH"      # Comparator needs nanoda_bin from the Lean toolchain
+lake comparator --config papers/tile-gcd/primes/comparator.json
 ```
 
 Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. The modules of this folder were compiled from scratch; the main project, one-square-of-each-size and Mathlib came from earlier builds of the same commits. This took about six minutes and 2.6 GB on a busy machine. Comparator accepted the 14 statements, with the Lean kernel and NanoDa.
@@ -47,4 +47,4 @@ Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. The modu
 
 Sinity directed the project. Anthropic Claude (Fable 5.2, Opus 5.6) developed the mathematics, the Lean proofs and the text. No human mathematical review is claimed. The method for large moduli is close to work of Perrier, and earlier bounds of this kind are due to Conway and Kenyon; the paper gives the references.
 
-Licensed under Apache-2.0 ([`LICENSE`](../LICENSE)).
+Licence: [Apache-2.0](../../../LICENSE).

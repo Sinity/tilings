@@ -40,12 +40,15 @@ project:
     less than binom(k, k/2)^2 and 4^k. Deleting d tiles, not all, from a square
     multiplies the gcd by at most binom(d, d/2). Three statements check
     numbers in the figures. The 14 theorems new in version 7 of the paper, among
-    them the bound ten for the modulus 4 in squares, are in the project
-    lean-tile-primes in this repository, with a formalization.yaml of its own.
+    them the bound ten for the modulus 4 in squares, are in the library
+    TilePrimes in this repository, with a formalization.yaml in primes/.
   authors: ["Sinity"]
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
 related_formalizations:
+  - id: "https://github.com/Sinity/tile-gcd/tree/bffdaf981df6be6b6f53e7a2013c503ffaffe25f"
+    relationship: supersedes
+    note: "The repository this formalization had before. Its Palomar entry is PALOMAR-2026-12-23-000020 (https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020)."
   - id: "https://github.com/Sinity/odd-tiles/tree/380c546c657d58df3c3fca8831f423314dd73ba7"
     relationship: adapts
     note: "SquareParity.lean (the eight-and-nine odd tile bound) is reused from this repository with its definitions exposed for the module system."
@@ -88,7 +91,7 @@ status:
     The 49 theorems listed in comparator.json, without hypotheses beyond those
     stated. Not formalized: exact minima for primes p >= 5; rectangle minima
     beyond p = 2 and 3. The bound of nine_nonmult_four is not attained:
-    lean-tile-primes proves ten. The bound of six_nonmult_rect is not attained
+    TilePrimes proves ten. The bound of six_nonmult_rect is not attained
     either, by a computation that is not in Lean. The computations in Section 9
     of the paper are evidence only and no theorem depends on them.
   sorry_count: 0
@@ -115,7 +118,7 @@ fidelity:
     Square boards are stated as Rect n n; the grid model indexes tiles by their
     distinct integer sides. The paper's proofs are informal summaries of the
     Lean proofs. Lemmas 5.1 and 6.1 and Theorem 5.2 of the paper are proved in
-    the Solution about the structure Net and are not restated in Challenge.lean.
+    the Solution about the structure Net and are not restated in Challenge/TileGcd.lean.
 review:
   status: agent-reviewed
   reviewers: ["OpenAI Codex agents", "Anthropic Claude agents"]

@@ -23,12 +23,15 @@ project:
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
 related_formalizations:
+  - id: "https://github.com/Sinity/connected-squares/tree/fc6f33fa11e14621677257e55a9188ee0ccc4cc6"
+    relationship: supersedes
+    note: "The repository this formalization had before."
   - id: "https://github.com/Sinity/one-square-of-each-size/tree/24ce481a72bafdf49aed6927d3f57009d8b42d0a"
     relationship: builds-on
     note: "SquareTilings/ contains copies of three of its files. They prove the filling lemma: large rectangles can be tiled at once by different squares that avoid a given finite set of sides."
   - id: "https://github.com/Sinity/consecutive-squares/tree/a6ffed348fcbc69a7ba1895be4c1032b9c4ece61"
     relationship: builds-on
-    note: "ConsecutiveSquares.lean is a copy of its Solution.lean, which adapts Left to Solve files. The filling lemma rests on it."
+    note: "ConsecutiveSquares.lean is its Solution.lean, which adapts Left to Solve files. The filling lemma rests on it."
 classification:
   arxiv: ["math.CO", "math.MG"]
   msc2020: ["52C20", "05B45", "68V15"]
@@ -38,7 +41,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06334"
-    note: "The paper of this project, also in paper/. Its Theorems 1 and 2 are formalized completely."
+    note: "The paper of this project, also in this folder. Its Theorems 1 and 2 are formalized completely."
   - title: "Squaring and not squaring one or more planes"
     authors: ["Frederick V. Henle", "James M. Henle"]
     type: paper

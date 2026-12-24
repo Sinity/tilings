@@ -1,25 +1,31 @@
-Consecutive Squares
+Tilings
 Author: Sinity
 
-This project adapts two Lean files from Left to Solve (https://lefttosolve.com).
-Copyright 2026 Guillaume Baud and the Left to Solve contributors.
-The upstream Lean files and this port are licensed under the Apache License,
-Version 2.0. See LICENSE.
+The whole repository, including the papers, figures and notes, is licensed under the
+Apache License, Version 2.0. See LICENSE.
 
-The source snapshot is Sinity/open-math-agents at commit
-402aad08b2d43f25131dde5879e257a6815d5022.
-  statements/mo-332294.lean — formal statement by max-otc
-  proofs/mo-332294.lean — proof by Sinity with AI assistance
-
-This port separates the statement from the proof, exposes the shared
-definitions, and adapts the proof to Lean and Mathlib 4.37.1.
-
-The geometric input to the finite template checks comes from Stuart Anderson's
-catalogues of simple perfect squared squares, orders 27, 28 and 29.
-
-The whole repository, including the paper, is licensed under the Apache
-License, Version 2.0. The author also makes the paper
-(paper/consecutive-squares.tex and .pdf) available under the Creative Commons
-Attribution 4.0 International licence (CC BY 4.0),
+The author also makes the papers (the .tex and .pdf files in papers/) available under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/. This is an additional permission;
 the Apache License applies to these files as well.
+
+Material by others
+------------------
+
+ConsecutiveSquares.lean and Challenge/ConsecutiveSquares.lean adapt two Lean files from
+Left to Solve (https://lefttosolve.com).
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The upstream Lean files are licensed under the Apache License, Version 2.0. The source
+snapshot is Sinity/open-math-agents at commit 402aad08b2d43f25131dde5879e257a6815d5022.
+  statements/mo-332294.lean — formal statement by max-otc
+  proofs/mo-332294.lean — proof by Sinity with AI assistance
+The port separates the statement from the proof, exposes the shared definitions, and
+adapts the proof to Lean and Mathlib 4.37.1.
+
+The geometric input to the finite template checks in ConsecutiveSquares.lean comes from
+Stuart Anderson's catalogues of simple perfect squared squares, orders 27, 28 and 29.
+
+The witness dissections in TileGcd/ are published ones: C. J. Bouwkamp's 259 x 261
+rectangle (1947), Moron's 33 x 32 rectangle, the order-nine 69 x 61 and order-ten 57 x 55
+rectangles and the perfect squared squares of side 110 (order 22), 316 (order 24) and 1026
+(order 29) from the squaring.net catalogues.

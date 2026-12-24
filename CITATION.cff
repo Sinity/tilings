@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the paper you use. All of them are listed under references."
+title: "Tilings by squares and triangles: papers and Lean proofs"
+type: software
+authors:
+  - name: "Sinity"
+license: Apache-2.0
+repository-code: "https://github.com/Sinity/tilings"
+references:
+  - {type: article, title: "One square of each size, and other tilings by different squares", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06070"}
+  - {type: article, title: "The small squares cannot stay together", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06334"}
+  - {type: article, title: "Consecutive squares in disjoint rectangles", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05604"}
+  - {type: article, title: "Every triangle twice", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06327"}
+  - {type: article, title: "Odd tiles and the gcd of a perfect squared square", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05700"}

@@ -38,9 +38,12 @@ project:
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
 related_formalizations:
+  - id: "https://github.com/Sinity/one-square-of-each-size/tree/4ca69b31ede5c2c40e9b48232fd7faf64e66ef3f"
+    relationship: supersedes
+    note: "The repository this formalization had before. Its Palomar entry is PALOMAR-2026-12-23-000097 (https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097)."
   - id: "https://github.com/Sinity/consecutive-squares/tree/a6ffed348fcbc69a7ba1895be4c1032b9c4ece61"
     relationship: builds-on
-    note: "ConsecutiveSquares.lean is a copy of its Solution.lean, which adapts Left to Solve files. The lemma that fills one rectangle with squares of distinct sides comes from there. The statements selected here are different."
+    note: "ConsecutiveSquares.lean is its Solution.lean, which adapts Left to Solve files. The lemma that fills one rectangle with squares of distinct sides comes from there. The statements selected here are different."
 classification:
   arxiv: ["math.CO", "math.MG"]
   msc2020: ["52C20", "05B45", "68V15"]
@@ -50,7 +53,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06070"
-    note: "The paper of this project, also in paper/. The selected theorems formalize version 7. Version 8 has stronger bounds in Theorems 3 and 4, by a written proof that is not formalized."
+    note: "The paper of this project, also in this folder. The selected theorems formalize version 7. Version 8 has stronger bounds in Theorems 3 and 4, by a written proof that is not formalized."
   - title: "Simple perfect squared square of lowest order"
     authors: ["A. J. W. Duijvestijn"]
     type: paper

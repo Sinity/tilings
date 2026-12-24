@@ -1,10 +1,10 @@
 # Odd tiles and the gcd of a perfect squared square
 
-[Paper, version 7 (PDF)](paper/tile-gcd.pdf) · Statements: [1](Challenge.lean), [2](lean-tile-primes/TilePrimesChallenge.lean) · Lean proofs: [`TileGcd`](TileGcd/), [`lean-tile-primes`](lean-tile-primes/) · Provenance: [1](formalization.yaml), [2](lean-tile-primes/formalization.yaml) · [Computations](probes/)
+[Paper, version 7 (PDF)](tile-gcd.pdf) · Statements: [1](../../Challenge/TileGcd.lean), [2](../../Challenge/TilePrimes.lean) · Lean proofs: [`TileGcd`](../../TileGcd/), [`TilePrimes`](../../TilePrimes/) · Provenance: [1](formalization.yaml), [2](primes/formalization.yaml) · [Computations](../../computations/tile-gcd/probes/)
 
 Dissect a square into at least two squares of distinct integer sides, and let *g* be the gcd of the sides. **Deleting any seven tiles never changes *g*.** Eight deletions can double it, so seven is best possible; they can do nothing worse.
 
-![The side-110 perfect squared square with its eight odd tiles in green, and the side-316 square with its ten tiles not divisible by three in green](paper/witnesses.svg)
+![The side-110 perfect squared square with its eight odd tiles in green, and the side-316 square with its ten tiles not divisible by three in green](witnesses.svg)
 
 The numbers are side lengths. Left: Duijvestijn's square 110A of side 110 has gcd 1 and exactly eight odd sides; deleting them leaves gcd 2. Right: the square of side 316 has gcd 1 and exactly ten sides not divisible by 3; deleting them leaves gcd 3.
 
@@ -21,7 +21,7 @@ The paper contains the earlier paper *Odd tiles in a perfect squared square* ([H
 
 ## What is proved in Lean
 
-The statements are in two files, both in the namespace `TileGcd`: [`Challenge.lean`](Challenge.lean) has the 49 theorems of version 6, proved in [`TileGcd`](TileGcd/) and [`TileGcdTen`](TileGcdTen/); [`TilePrimesChallenge.lean`](lean-tile-primes/TilePrimesChallenge.lean) has the 14 new ones, proved in [`lean-tile-primes`](lean-tile-primes/), a Lean project of its own that uses this one. `nonmult m S` is the set of sides not divisible by `m`.
+The statements are in two files, both in the namespace `TileGcd`: [`Challenge/TileGcd.lean`](../../Challenge/TileGcd.lean) has the 49 theorems of version 6, proved in [`TileGcd`](../../TileGcd/) and [`TileGcdTen`](../../TileGcdTen/); [`Challenge/TilePrimes.lean`](../../Challenge/TilePrimes.lean) has the 14 new ones, proved in [`TilePrimes`](../../TilePrimes/); they have a [page of their own](primes/). `nonmult m S` is the set of sides not divisible by `m`.
 
 New in version 7:
 
@@ -61,7 +61,7 @@ From version 6:
 | `Repeated.modulus_bound`, `Repeated.prime_le`, `Repeated.prime_lt_sq`, `Repeated.prime_lt_four_pow` | The corresponding bounds for rectangles. |
 | `Witness.*` | Explicit dissections: squares of side 110, 1026 and 316 where 8, 9 and 10 deletions change the gcd; a square of side 139 with exactly nine odd sides; Bouwkamp's 259 × 261 rectangle, where 3 do; a 195 × 141 rectangle attaining nine for the prime 3; and rectangles with 5, 6, 7, 8 nonmultiples of 3, 5, 7, 11. |
 
-Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `native_decide`. The other theorems use integer sides and corners; `exists_rect` shows that this is no restriction for tiles of different sizes. Six catalogue squares in Section 9 of the paper are checked in [`TileGcd/Catalogue.lean`](TileGcd/Catalogue.lean).
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `native_decide`. The other theorems use integer sides and corners; `exists_rect` shows that this is no restriction for tiles of different sizes. Six catalogue squares in Section 9 of the paper are checked in [`TileGcd/Catalogue.lean`](../../TileGcd/Catalogue.lean).
 
 ## The idea
 
@@ -71,43 +71,34 @@ For 4 the proof needs no search: it counts tile corners on both axes. For large 
 
 ## Checking it
 
+In the main folder of the repository:
+
 ```sh
 lake exe cache get
 lake build TileGcd.Zero && lake build TileGcd.One   # two long kernel computations, one at a time
-lake build                                          # everything of version 6, with the axiom report
-export PATH="$(lean --print-prefix)/bin:$PATH"          # Comparator needs nanoda_bin from the toolchain
-lake comparator --config comparator.json            # Challenge.lean against the proofs
+lake build TileGcd                                  # prints the axiom report
+export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
+lake comparator --config papers/tile-gcd/comparator.json
 
-cd lean-tile-primes                                 # the theorems new in version 7
-lake exe cache get
-lake build
-lake comparator --config comparator.json
+lake build Check.TilePrimes                         # the theorems new in version 7, with their axiom report
+lake comparator --config papers/tile-gcd/primes/comparator.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. Comparator accepted the 41 statements of version 5 locally, with the Lean kernel and NanoDa; it has not been run on the eight that are new in version 6. It accepted the 14 new statements of version 7, with both kernels. A third kernel, con-ron, ran out of memory at 12 GiB here on version 4 and decided nothing. The two long computations take about 4 and 9 minutes and stay below 4 GiB. The search for ten in `TileGcdTen/` is cut into many short runs, in files that are built one after another, which takes about 75 minutes and at most 6 GB here; [`scripts/plan.sh`](scripts/plan.sh) writes these files again.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. In the repository this paper had before, Comparator accepted the 41 statements of version 5 locally, with the Lean kernel and NanoDa; it has not been run on the eight that are new in version 6. It accepted the 14 new statements of version 7, with both kernels. A third kernel, con-ron, ran out of memory at 12 GiB here on version 4 and decided nothing. The two long computations take about 4 and 9 minutes and stay below 4 GiB. The search for ten in `TileGcdTen/` is cut into many short runs, in files that are built one after another, which takes about 75 minutes and at most 6 GB here; [`computations/tile-gcd/scripts/plan.sh`](../../computations/tile-gcd/scripts/plan.sh) writes these files again.
 
 ## What is not proved
 
-- The exact minimum for primes *p* ≥ 5. Lean proves ten. The programs in [`probes/eleven-tiles`](probes/eleven-tiles/) give at least twelve; each of the two long searches was run once. The catalogues give upper bounds from 13 up (`probes/catalogue.py`).
+- The exact minimum for primes *p* ≥ 5. Lean proves ten. The programs in [`computations/tile-gcd/probes/eleven-tiles`](../../computations/tile-gcd/probes/eleven-tiles/) give at least twelve; each of the two long searches was run once. The catalogues give upper bounds from 13 up (`computations/tile-gcd/probes/catalogue.py`).
 - Whether some primitive square has exactly ten sides not divisible by 4. The catalogues have one with eleven.
-- The exact minima for rectangles beyond *p* = 2 and 3. `probes/rect.py` indicates 6, 7, 8 for *p* = 5, 7, 11.
+- The exact minima for rectangles beyond *p* = 2 and 3. `computations/tile-gcd/probes/rect.py` indicates 6, 7, 8 for *p* = 5, 7, 11.
 
-These scripts are exact computations but not formal proofs, and no theorem depends on them. `probes/levels.py` is a separate Python version of the search in the proof. The files in `notes/` are older working notes.
-
-## Related projects
-
-- [One square of each size](https://github.com/Sinity/one-square-of-each-size): one square of each side 1, 2, 3, … tiles a quarter-plane and a half-plane.
-- [More tilings by different squares](https://github.com/Sinity/more-square-tilings): unbounded regions, prescribed multiplicities, surfaces, and the squares 1, …, *n* in a small square.
-- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 19 at once; for all *n* ≤ 18 there is one.
-- [Every triangle twice](https://github.com/Sinity/triangle-tilings): the plane tiled by equilateral triangles of sides 1, 2, 3, …, each side exactly twice.
-- [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares): for every large *n* the squares 1, …, *n* can be split into at least two groups, each of at least two squares that tile a rectangle.
-- [Odd tiles in a perfect squared square](https://github.com/Sinity/odd-tiles): the first Lean proof that at least eight tiles are odd, and at least nine if the side of the square is odd. The paper is now part of the paper here.
+These scripts are exact computations but not formal proofs, and no theorem depends on them. `computations/tile-gcd/probes/levels.py` is a separate Python version of the search in the proof. The files in `computations/tile-gcd/notes/` are older working notes.
 
 ## Sources and contributions
 
 - Dissections from C. J. Bouwkamp (1947), A. J. W. Duijvestijn and S. E. Anderson's catalogues at [squaring.net](https://www.squaring.net); the network theory of Brooks, Smith, Stone and Tutte (1940); parity observations by Anderson and J. DeVincentis.
-- The eight-and-nine odd tile bound is from the earlier paper [Odd tiles in a perfect squared square](https://hexagonmath.org/2612.05367) ([Sinity/odd-tiles](https://github.com/Sinity/odd-tiles)).
-- The method for large moduli is close to that of P. Perrier ([arXiv:2605.01944](https://arxiv.org/abs/2605.01944)); earlier bounds of this kind are due to Conway and Kenyon. Theorem 7.4 uses the filling lemma of [One square of each size](https://github.com/Sinity/one-square-of-each-size).
+- The eight-and-nine odd tile bound is from the earlier paper [Odd tiles in a perfect squared square](https://hexagonmath.org/2612.05367) ([PDF](../earlier/odd-tiles/odd-tiles.pdf)).
+- The method for large moduli is close to that of P. Perrier ([arXiv:2605.01944](https://arxiv.org/abs/2605.01944)); earlier bounds of this kind are due to Conway and Kenyon. Theorem 7.4 uses the filling lemma of [One square of each size](../one-square-of-each-size/).
 - Sinity directed the project. OpenAI Codex (GPT-6.3 Astra) and Anthropic Claude (Fable 5.2, Opus 5.5, Opus 5.6) developed the mathematics, the Lean proofs, the computations and the text. No human mathematical review is claimed, and no claim of priority is made beyond the literature search described in the paper.
 
-The whole repository, including the paper, is licensed under Apache-2.0 (`LICENSE`). The paper is also available under CC BY 4.0 (`NOTICE`).
+Licence: [Apache-2.0](../../LICENSE); the paper is also available under CC BY 4.0 ([NOTICE](../../NOTICE)).

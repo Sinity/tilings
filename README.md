@@ -1,0 +1,51 @@
+# Tilings by squares and triangles
+
+Can you tile the plane with one square of each side 1, 2, 3, …? Yes, as Frederick and James Henle proved in 2008. This repository has five papers on questions of this kind: tilings by squares or triangles of different sizes, and squares cut into different squares. The main theorems are proved in Lean 4; each paper says exactly which.
+
+<p align="center"><img src="papers/one-square-of-each-size/quarter-plane.svg" width="420" alt="The first four steps of a tiling of the quarter-plane. A square board in the corner doubles again and again, and the tiles 1, 2, 3 and 4 sit in the middle of new regions"></p>
+
+One square of each side 1, 2, 3, … fills a quarter of the plane: the finished board doubles again and again, and each time the smallest unused square goes into the middle of a new region. The drawing is not to scale.
+
+## Papers
+
+| Paper | What it proves | In Lean | Published |
+|---|---|---|---|
+| [**One square of each size, and other tilings by different squares**](papers/one-square-of-each-size/) ([PDF](papers/one-square-of-each-size/one-square-of-each-size.pdf)) | One square of each side 1, 2, 3, … tiles a half-plane and a quarter-plane. Also: prescribed multiplicities, unbounded regions, surfaces, and all of the squares 1, …, *n* inside a small square. | Theorems 1 to 8, with [weaker bounds](papers/one-square-of-each-size/README.md#better-bounds-in-the-paper) in Theorems 3, 4, 6 and 7 than the paper proves: [`Check/OneSquare.lean`](Check/OneSquare.lean), [`Check/MoreTilings.lean`](Check/MoreTilings.lean) | [Hexagon](https://hexagonmath.org/2612.06070), [Diderot](https://projectdiderot.com/papers/a293835b-d10b-4e04-bef6-1caeef0d5c74), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1) |
+| [**The small squares cannot stay together**](papers/connected-squares/) ([PDF](papers/connected-squares/connected-squares.pdf)) | In no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 19 at once. For all *n* ≤ 18 it is possible. | both theorems: [`Check/ConnectedSquares.lean`](Check/ConnectedSquares.lean) | [Hexagon](https://hexagonmath.org/2612.06334), [Diderot](https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8) |
+| [**Consecutive squares in disjoint rectangles**](papers/consecutive-squares/) ([PDF](papers/consecutive-squares/consecutive-squares.pdf)) | For every large *n* the squares 1, …, *n* can be split into at least two groups, each of at least two squares that tile a rectangle. Answers a question of Bernardo Recamán Santos. | the theorem: [`Check/ConsecutiveSquares.lean`](Check/ConsecutiveSquares.lean) | [Hexagon](https://hexagonmath.org/2612.05604), [Diderot](https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&version=2) |
+| [**Every triangle twice**](papers/triangles/) ([PDF](papers/triangles/triangles.pdf)) | Equilateral triangles of sides 1, 2, 3, …, each side exactly twice, tile the plane. Once each is impossible, by theorems of Pach and Tardos and of Richter and Wirth; but infinitely many sides can occur only once. | Theorems 1 to 4, not Theorem 7: [`Check/Triangles.lean`](Check/Triangles.lean) | [Hexagon](https://hexagonmath.org/2612.06327), [Diderot](https://projectdiderot.com/papers/02f22363-e239-4d5f-9160-03c5624df682) |
+| [**Odd tiles and the gcd of a perfect squared square**](papers/tile-gcd/) ([PDF](papers/tile-gcd/tile-gcd.pdf)) | A square cut into different squares: if the sides have gcd 1, at least eight are odd. Deleting seven tiles never changes the gcd of the sides; deleting eight can at most double it; deleting nine never multiplies it by 4. | 49 + 14 theorems: [`Challenge/TileGcd.lean`](Challenge/TileGcd.lean), [`Challenge/TilePrimes.lean`](Challenge/TilePrimes.lean) | [Hexagon](https://hexagonmath.org/2612.05700), [Diderot](https://projectdiderot.com/papers/440fd749-a427-4932-bca9-ed2a23ce13b7), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&version=2) |
+
+Each folder in [`papers`](papers/) has the paper, its figures and a page that explains the result, the proof and the Lean statements.
+
+Two earlier papers are now part of others: [*More tilings by different squares*](papers/earlier/more-tilings/) ([Hexagon](https://hexagonmath.org/2612.06348)) is in the first, and [*Odd tiles in a perfect squared square*](papers/earlier/odd-tiles/odd-tiles.pdf) ([Hexagon](https://hexagonmath.org/2612.05367), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&version=1)) is in the last.
+
+## Checking the proofs
+
+Everything is one Lean project. With [elan](https://github.com/leanprover/elan) installed:
+
+```sh
+lake exe cache get              # Mathlib, already compiled
+lake build Check.OneSquare      # one paper, here the first
+lake build                      # all of them
+```
+
+- [`Check`](Check/) states the theorems of each paper in plain terms, proves them from the files of the project and prints the axioms they use. For the last paper this is [`TileGcd.lean`](TileGcd.lean).
+- [`Challenge`](Challenge/) has the same statements without proofs, with Mathlib only. The tool Comparator checks that the proofs prove exactly these: `lake comparator --config papers/connected-squares/comparator.json`. It needs `nanoda_bin` from the Lean toolchain in the `PATH`; the paper folders have the full commands. (There is no such file for *More tilings*.)
+- All theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` in a proof and no `native_decide`.
+
+@BUILD@
+
+The papers share much of their Lean code. [`ConsecutiveSquares.lean`](ConsecutiveSquares.lean) shows how to fill a rectangle with different squares while avoiding given sides. [`SquareTilings`](SquareTilings/) builds the tilings of the first paper on it, and the papers on connected squares and on triangles use both.
+
+The programs in [`computations`](computations/) wrote the certificates or explored small cases. No theorem proved in Lean depends on trusting them.
+
+## Before this repository
+
+Each paper had a repository of its own until December 2026: `one-square-of-each-size`, `more-square-tilings`, `connected-squares`, `consecutive-squares`, `triangle-tilings`, `tile-gcd` and `odd-tiles`. They stay readable, because the published papers link to them. Their whole history is also part of this one.
+
+## Contributions
+
+Sinity directed the projects. Anthropic Claude and OpenAI Codex agents found the arguments and wrote the Lean proofs, the programs and the papers; the page of each paper says who did what, and names the sources. No human mathematical review is claimed.
+
+The repository is licensed under [Apache-2.0](LICENSE). The papers are also available under CC BY 4.0. [NOTICE](NOTICE) names the material by others. To cite a paper, see [CITATION.cff](CITATION.cff).

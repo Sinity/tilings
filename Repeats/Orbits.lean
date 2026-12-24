@@ -574,7 +574,8 @@ theorem halfPlane_or_cylinder (fin : {F | T.Final F}.Finite) :
       intro m
       have e : T.P ^ m = T.s⁻¹ * T.Q⁻¹ ^ m * T.s := by
         rw [this]; simpa using conj_zpow (a := T.s⁻¹) (b := T.Q⁻¹) (i := m)
-      rw [e]; simp
+      rw [e, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, ← Equiv.Perm.mul_apply T.s, mul_inv_cancel,
+        Equiv.Perm.one_apply]
     intro m hm
     rw [turn] at hm
     exact h.inv m (T.s⁻¹.injective hm)

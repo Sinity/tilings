@@ -62,9 +62,8 @@ status:
     accepted them through Comparator. Theorem 7 (if every side occurs and none
     more than M times, infinitely many sides are repeated) has a list of its
     own, comparator-repeats.json, with three statements. It is proved in Lean
-    with the same three axioms. Comparator found its statements identical, and
-    NanoDa accepted the exported proof. The replay in Lean's own kernel
-    through Comparator ran out of memory at over 16 GB and is not claimed.
+    with the same three axioms. Lean's kernel and
+    NanoDa accepted them through Comparator.
     Not covered: what Lemma 14 of version 7 says about cones without the
     bound M, and the theorems of Pach and Tardos and of Richter and Wirth.
   sorry_count: 0

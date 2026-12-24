@@ -1,0 +1,1077 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newcommand{\handend}[1]{\flushend{\footnotesize\textcolor{clay}{\sffamily [#1]}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={One square of each size, and other tilings by different squares},pdfsubject={Tilings of the quarter-plane, of other regions and of surfaces by squares of different integer sides},pdfkeywords={squaring the plane, squared squares, tilings, Lean}}
+\newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf\#page=9}
+\newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf\#page=16}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
+\field{TILINGS}\shorttitle{One square of each size}\version{Version 8}\paperdate{23 December 2026}
+\footlinks{\href{\hh}{A question of Henle and Henle}\slashsep\hyperref[sec:9]{What is verified}}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\cl}[1]{\lceil#1\rceil}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\papertitle[26]{One square of each size, and other\\tilings by different squares}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
+
+You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a
+quarter of the plane with them, using every tile, with no gaps and no overlaps?
+
+Frederick and James Henle showed in 2008 that the whole plane can be covered in this way~\cite{1}. They
+asked whether a half-plane or a quarter-plane can be covered too, and in 2015 they still did not
+know~\cite{2}. Both can.
+
+\thmbox{THEOREM 1}{A quarter-plane can be tiled by squares with exactly one square of each side
+$1,2,3,\dots$. More generally, for every $r\ge1$, one set of squares with sides $1,2,3,\dots$ can be
+shared out so that it tiles $r$ quarter-planes at once.\leanend{theorem_1}}
+
+\noindent\begin{minipage}[c]{99mm}
+\begin{tikzpicture}[x=.57mm,y=.57mm,font=\sffamily\small]
+  \foreach \x/\y in {80/0,80/80,0/80}{\filldraw[fill=jade!19,draw=white,line width=1.3pt] (\x,\y) rectangle ++(80,80);}
+  \foreach \x/\y in {40/0,40/40,0/40}{\filldraw[fill=jade!34,draw=white,line width=1.3pt] (\x,\y) rectangle ++(40,40);}
+  \foreach \x/\y in {20/0,20/20,0/20}{\filldraw[fill=jade!52,draw=white,line width=1.3pt] (\x,\y) rectangle ++(20,20);}
+  \filldraw[fill=jade!74,draw=white,line width=1.3pt] (0,0) rectangle (20,20);
+  \pinwheel{0}{0}{20}{5}\pinwheel{20}{20}{20}{5.6}\pinwheel{40}{40}{40}{7.4}\pinwheel{80}{80}{80}{10}
+  \node[text=white,font=\sffamily\bfseries\fontsize{6.5}{7}\selectfont] at (10,10) {1};
+  \node[text=white,font=\sffamily\bfseries\fontsize{7.5}{8}\selectfont] at (30,30) {2};
+  \node[text=white,font=\sffamily\bfseries\fontsize{9.5}{10}\selectfont] at (60,60) {3};
+  \node[text=white,font=\sffamily\bfseries\fontsize{12}{13}\selectfont] at (120,120) {4};
+  \draw[ink,line width=1pt,->] (0,0)--(170,0); \draw[ink,line width=1pt,->] (0,0)--(0,170);
+  \foreach \x/\l in {20/M,40/2M,80/4M,160/8M}{\draw[ink] (\x,0)--++(0,-2); \node[text=muted,below] at (\x,-1.5) {$\l$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{49mm}\small\setlength{\parskip}{5pt}
+\textbf{Figure 1.} The first four steps. At every step the finished board doubles: three new squares, each as large as the old board, are added around it. The
+smallest tile not yet used goes into the middle of one of them. Every other region is then cut into many different tiles that have not been used. The next step adds three squares of side $8M$, and so on without end.
+
+\textbf{What a drawing cannot show.} This is only a plan. The first board is so large that tiles $1$ to $4$ would be invisible in it, and our proof does not even say how large it must be.
+\end{minipage}
+
+\vspace{4pt}
+Because each step uses up the smallest remaining tile, every tile is used sooner or later. The difficulty is hidden in the
+word \emph{different}. The other regions must be cut into squares of which no two are equal, in the whole infinite picture, and a tile
+used once is gone. A lemma built on our earlier work does exactly this once the regions are large enough. 
+
+\textbf{Also in this paper.} Small tiles can be chosen freely (Theorem~3), and the squares can be laid so that the first $n$ of them stay in a square of side at most a constant times $n^{3/2}(\log 2n)^{21}$ (Theorem~4). The exponent $3/2$ cannot be lowered; whether the logarithm is needed is open. The same tools answer four more questions.
+
+\entry{a}{Which unbounded regions with finitely many horizontal and vertical edges can be tiled in this way, after enlarging? Exactly those of which no end is a half-strip (Theorem~5).}
+\entry{b}{Can one prescribe how often each side is used? Yes, almost without restriction \mbox{(Theorem~6)}.}
+\entry{c}{Can a torus, or the surface of a cube, be tiled by different squares so that the edges of tiles never line up to a line across it? Yes, for all large sizes and all surfaces glued from squares (Theorem~7).}
+\entry{d}{How small can a square be that is tiled by the squares $1,\dots,n$ and some larger ones? For large $n$ its area need only be slightly larger than $1^2+\dots+n^2$ (Theorem~8).}
+
+Lemma~1 and Theorems 1, 2, 5 and~8 have been checked by computer, in the proof assistant Lean. For Theorems 3, 4, 6 and~7 Lean has checked slightly weaker bounds; the bounds given here rest on Lemma~2, which has only a written proof. Labels and Section~9 say what is checked in which form.
+
+\parttitle{1}{From one square to a quarter-plane}
+
+\begin{center}
+\begin{minipage}[c]{74mm}
+\begin{tikzpicture}[x=.6mm,y=.6mm]
+\filldraw[draw=white,fill=jade!72,line width=.6pt] (0,62) rectangle ++(50,50);\node[text=white,font=\sffamily\bfseries\fontsize{12.0}{12.0}\selectfont] at (25,87) {50};
+\filldraw[draw=white,fill=jade!52,line width=.6pt] (70,0) rectangle ++(42,42);\node[text=ink,font=\sffamily\bfseries\fontsize{12.0}{12.0}\selectfont] at (91,21) {42};
+\filldraw[draw=white,fill=clay!38,line width=.6pt] (33,0) rectangle ++(37,37);\node[text=ink,font=\sffamily\bfseries\fontsize{12.0}{12.0}\selectfont] at (51.5,18.5) {37};
+\filldraw[draw=white,fill=ink!62,line width=.6pt] (50,77) rectangle ++(35,35);\node[text=white,font=\sffamily\bfseries\fontsize{11.7}{11.7}\selectfont] at (67.5,94.5) {35};
+\filldraw[draw=white,fill=jade!30,line width=.6pt] (0,0) rectangle ++(33,33);\node[text=ink,font=\sffamily\bfseries\fontsize{11.2}{11.2}\selectfont] at (16.5,16.5) {33};
+\filldraw[draw=white,fill=ink!38,line width=.6pt] (0,33) rectangle ++(29,29);\node[text=ink,font=\sffamily\bfseries\fontsize{10.3}{10.3}\selectfont] at (14.5,47.5) {29};
+\filldraw[draw=white,fill=jade!72,line width=.6pt] (85,85) rectangle ++(27,27);\node[text=white,font=\sffamily\bfseries\fontsize{9.8}{9.8}\selectfont] at (98.5,98.5) {27};
+\filldraw[draw=white,fill=jade!52,line width=.6pt] (29,37) rectangle ++(25,25);\node[text=ink,font=\sffamily\bfseries\fontsize{9.3}{9.3}\selectfont] at (41.5,49.5) {25};
+\filldraw[draw=white,fill=clay!38,line width=.6pt] (88,42) rectangle ++(24,24);\node[text=ink,font=\sffamily\bfseries\fontsize{9.1}{9.1}\selectfont] at (100,54) {24};
+\filldraw[draw=white,fill=ink!62,line width=.6pt] (93,66) rectangle ++(19,19);\node[text=white,font=\sffamily\bfseries\fontsize{7.9}{7.9}\selectfont] at (102.5,75.5) {19};
+\filldraw[draw=white,fill=jade!30,line width=.6pt] (70,42) rectangle ++(18,18);\node[text=ink,font=\sffamily\bfseries\fontsize{7.6}{7.6}\selectfont] at (79,51) {18};
+\filldraw[draw=white,fill=ink!38,line width=.6pt] (65,60) rectangle ++(17,17);\node[text=ink,font=\sffamily\bfseries\fontsize{7.4}{7.4}\selectfont] at (73.5,68.5) {17};
+\filldraw[draw=white,fill=jade!72,line width=.6pt] (54,37) rectangle ++(16,16);\node[text=white,font=\sffamily\bfseries\fontsize{7.1}{7.1}\selectfont] at (62,45) {16};
+\filldraw[draw=white,fill=clay!38,line width=.6pt] (50,62) rectangle ++(15,15);\node[text=ink,font=\sffamily\bfseries\fontsize{6.9}{6.9}\selectfont] at (57.5,69.5) {15};
+\filldraw[draw=white,fill=jade!30,line width=.6pt] (82,66) rectangle ++(11,11);\node[text=ink,font=\sffamily\bfseries\fontsize{5.9}{5.9}\selectfont] at (87.5,71.5) {11};
+\filldraw[draw=white,fill=ink!62,line width=.6pt] (54,53) rectangle ++(9,9);\node[text=white,font=\sffamily\bfseries\fontsize{5.5}{5.5}\selectfont] at (58.5,57.5) {9};
+\filldraw[draw=white,fill=ink!38,line width=.6pt] (85,77) rectangle ++(8,8);\node[text=ink,font=\sffamily\bfseries\fontsize{5.2}{5.2}\selectfont] at (89,81) {8};
+\filldraw[draw=white,fill=jade!52,line width=.6pt] (63,53) rectangle ++(7,7);\node[text=ink,font=\sffamily\bfseries\fontsize{5.2}{5.2}\selectfont] at (66.5,56.5) {7};
+\filldraw[draw=white,fill=jade!72,line width=.6pt] (82,60) rectangle ++(6,6);\node[text=white,font=\sffamily\bfseries\fontsize{5.2}{5.2}\selectfont] at (85,63) {6};
+\filldraw[draw=white,fill=ink!62,line width=.6pt] (29,33) rectangle ++(4,4);
+\filldraw[draw=white,fill=jade!30,line width=.6pt] (63,60) rectangle ++(2,2);
+\end{tikzpicture}
+\end{minipage}\hspace{2mm}%
+\begin{minipage}[c]{74mm}
+\setlength{\parskip}{5pt}
+Cutting a square into smaller squares of different whole-number sides is already a hard puzzle. The first solution was published by Roland
+Sprague in 1939 \cite[ref.~12]{2}. The square on the left has side $112$ and consists of $21$ different squares. A.\,J.\,W.~Duijvestijn found
+it by computer in 1978, and proved that no such square has fewer pieces~\cite{3}.
+
+{\small\textbf{Figure 2.} A square made of different squares. The two smallest, $2$ and $4$, are too small for a label. This drawing is exact.}
+\end{minipage}
+\end{center}
+
+\subsection*{A short history}
+In 1975 Solomon Golomb asked whether the plane can be tiled with one square of each whole-number side. Henle and Henle proved that it
+can~\cite{1}. Their method repeatedly completes an L-shaped figure to a rectangle by adding larger squares, and it grows in all four directions.
+So it does not fit into a corner. ``Can the half-plane be squared? Can the quarter-plane be squared?'' they asked \href{\hh}{[1, p.~11]}, and seven years
+later: ``We don't know if the half-plane or the quarterplane can be tiled with squares'' \href{\hhb}{[2, p.~16]}.
+
+If some sizes may be left out, a quarter-plane is easy: start from a rectangle made of different squares and keep adding a square along its
+longer side. The sides then grow like the Fibonacci numbers. Berkoff, Henle, McDonough and Wesolowski tiled four
+quarter-planes in this way, with no size used twice \href{http://www.squaring.net/sq/stp/IJCGApaper.pdf}{[4, Prop.~2]}. Using \emph{every} size is the difficulty.
+
+\subsection*{The tool}
+A tiling covers without gaps or overlaps. All squares and rectangles have sides parallel to the axes. Except in Theorem~2 and for the one extra square of any real side, their sides are positive integers, and in our constructions their corners have integer coordinates. A family of rectangles is tiled \emph{at once} by different squares if no
+side length occurs twice in the whole family.
+
+\stmt{LEMMA 1 (FILLING)}
+There is a number $N_0$ such that the following holds for all integers $N\ge N_0$. Let $R_1,\dots,R_k$ be rectangles with integer sides between $N/4$ and
+$4N$, and let $X$ be a finite set of forbidden side lengths. If
+\begin{equation}\label{room}
+ |X|+16\,k\,N^{1/100}\le N^{97/100},
+\end{equation}
+then the rectangles can be tiled at once by different squares, with no side in $X$. All sides lie between $N^{0.995}$ and $N/8$, and each rectangle
+uses at most $16N^{1/100}$ squares.
+
+In words: a great many large rectangles can be filled together, each with few tiles, even when a long list of sizes is already taken. The lemma is
+the engine of our earlier paper on consecutive squares~\cite{5}. There the forbidden sizes were those used in the other rectangles; \hyperref[sec:9]{Section~9} explains the
+small change. Its proof starts from known squared squares and uses prime numbers to keep the sides apart.
+
+The proof gives no practical value of $N_0$. That is why Figure~1 is only a plan.
+
+\subsection*{A tile in the middle}
+Let a rectangle have sides between $N$ and $2N$, and let $s\le N/4$. Put a square of side $s$ in the middle, up to rounding, and extend its
+four sides like a pinwheel (Figure~4, right). This leaves four rectangles. Their sides are at most $2N$ and at least
+$\frac12(N-s)-\frac12\ge\frac38N-\frac12$, which is more than $N/4$ for $N>4$. So they are allowed in Lemma~1.
+
+\subsection*{Proof of Theorem 1}
+Let $M$ be a large integer, to be chosen depending on $r$, and put $W_j=2^jM$. After step $j$ we shall have a tiled board
+$[0,W_j]\times[0,W_j]$ in the corner of each quarter-plane.
+
+\emph{Step $0$} fills $r$ empty squares of side $W_0=M$. \emph{Step $j\ge1$} enlarges each board from side $W_{j-1}$ to $2W_{j-1}$, by three new squares of side
+$W_{j-1}$. In every step we do the following.
+
+\entry{1}{Let $s$ be the smallest side not used so far. Put a square of side $s$ in the middle of one of the new squares, and cut the rest of that square into four rectangles.}
+\entry{2}{Tile these four rectangles and all the other new squares by Lemma~1, where $N$ is the side of the new squares and $X$ consists of $s$ and all sides used before.}
+
+Only the condition~\eqref{room} needs checking. A step has at most $3r$ new squares, so at most $3r+3\le6r$ regions, and uses at most $96\,r\,N^{1/100}+1\le97\,r\,N^{1/100}$
+tiles. In step $j$ we have $N\ge W_j/2$ and all earlier values of $N$ are no larger. So the left side of~\eqref{room} is at most
+\[ 97\,r\,(j+1)\,N^{1/100},\qquad\text{while}\qquad N^{96/100}\ge (2^{\,j-1}M)^{96/100} . \]
+The exponential beats $j+1$, so for $M$ large in terms of $r$ the condition holds in every step, with room to spare. In the same way $s$ is at most one more
+than the number of tiles used before, so $s\le N/4$.
+
+No side is used twice, because the lemma avoids $X$. Every side is used: the smallest missing one is placed in each step, so the side $n$ is used
+by the $n$-th step at the latest. The boards grow without end and fill the quarter-planes. \sq
+
+The steps never change a tile that has been laid. So the tiling is an explicit infinite process, although a hopeless one to carry out.
+
+\subsection*{What can be glued from quarter-planes}
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+  \begin{scope}
+   \fill[jade!34] (0,0) rectangle (20,14); \fill[clay!26] (-20,0) rectangle (0,14);
+   \draw[ink,line width=.9pt] (-20,0)--(20,0); \draw[white,line width=1pt] (0,.3)--(0,14);
+   \node[text=muted] at (0,-19) {half-plane, $r=2$};
+  \end{scope}
+  \begin{scope}[xshift=52mm]
+   \fill[jade!34] (0,0) rectangle (20,14); \fill[clay!26] (-20,0) rectangle (0,14);
+   \fill[jade!16] (-20,-14) rectangle (0,0); \fill[ink!20] (0,-14) rectangle (20,0);
+   \draw[white,line width=1pt] (-20,0)--(20,0) (0,-14)--(0,14);
+   \node[text=muted] at (0,-19) {plane, $r=4$};
+  \end{scope}
+  \begin{scope}[xshift=104mm]
+   \fill[jade!34] (-3.5,3.5) rectangle (20,14); \fill[ink!20] (3.5,-14) rectangle (20,3.5);
+   \fill[jade!16] (-20,-14) rectangle (3.5,-3.5); \fill[clay!26] (-20,-3.5) rectangle (-3.5,14);
+   \draw[white,line width=1pt] (-3.5,-3.5)--(-3.5,14) (-3.5,3.5)--(20,3.5) (3.5,3.5)--(3.5,-14) (3.5,-3.5)--(-20,-3.5);
+   \fill[ink] (-3.5,-3.5) rectangle (3.5,3.5); \node[text=white] at (0,0) {$\pi$};
+   \node[text=muted] at (0,-19) {plane with a guest, $r=4$};
+  \end{scope}
+\end{tikzpicture}
+\par}\vspace{5pt}
+{\small\textbf{Figure 3.} Each colour is a quarter-plane, and together they use one square of each whole-number side. The dark square is one extra tile, here of side $\pi$.}
+\end{minipage}\par\addvspace{4pt}
+
+\vspace{4pt}
+\textbf{Half-plane.} Two quarter-planes make a half-plane. \textbf{Plane.} Four make the plane, which gives a new proof of the theorem of Henle and Henle.
+
+\textbf{One extra square of any size.} Four quarter-planes can also be placed around a square of any real side, for instance $\pi$. Henle and Henle pointed out
+this consequence, with this example, as their reason for asking about the quarter-plane \href{\hh}{[1, p.~11]}.
+
+\textbf{Two slit planes.} Bill Zwicker asked about a surface made of two planes, each cut along a ray, where each side of one cut is glued to the
+opposite side of the other \href{\hhb}{[2, p.~16]}. Divide each plane into four quarter-planes that meet at the end of the ray. Theorem~1 with $r=8$ tiles the surface. \hyperref[sec:9]{Section~9} says how Lean describes it.
+
+\thmbox{THEOREM 2}{A quarter-plane can be tiled by squares with exactly one square of each positive rational side. More generally, one set of such
+squares can be shared out so that it tiles $r$ quarter-planes at once, for every $r\ge1$.\leanend{theorem_2}}
+
+Henle and Henle noted that their method tiles the plane with one square of every rational side, and added: ``As with integral squares, we don't know if a similar procedure works for the half- or
+quarter-plane'' \href{\hh}{[1, p.~11]}. With $r=2$ we get the half-plane.
+
+\pf Write the positive rationals in a list. Let the boards double as before, now starting from side $1$. In a step with new squares of side $N$, let $s$ be the first number in the list that is
+unused and at most $N/4$. Put a square of side $s$ in the middle of one new square, with rational corners, and cut the rest of that square into four rectangles.
+
+Choose a common denominator $D$ of all numbers that occur so far: the sides used before, $s$, and the sides of the four rectangles. Measured in units of $1/D$, all of them are integers, and the new
+squares have side $DN$. Now apply Lemma~1 with $DN$ in place of $N$. The number of regions and the number of forbidden sides are fixed, and $D$ may be replaced by any multiple. So $DN\ge N_0$ and
+condition~\eqref{room} hold for a suitable $D$. The new tiles have rational sides, and none has been used before.
+
+Every rational $x$ is used. Once $N\ge4x$, each step uses $x$ or a number that stands before $x$ in the list, and there are only finitely many of these. \sq
+
+\parttitle{2}{Choose the small tiles freely}
+
+Squared squares are usually found by search, and one takes the small tiles as they come. With the filling lemma they can be prescribed. How large the outer square must be depends on how many sides can be forbidden. Lemma~1 allows about $N^{0.97}$ of them. We first improve this to $N$ divided by a power of $\log N$.
+
+\subsection*{Filling with a logarithmic loss}
+The idea is a recursion. Cut a rectangle into nine cells. Each cell is divisible by a prime that divides few forbidden sides. Divide the cell by this prime, and fill the smaller rectangle in the same way, until the numbers are so small that Lemma~1 can be used.
+
+\stmt[clay]{LEMMA 2 (FILLING, STRONG FORM)}
+There are constants $N_*$ and $C$ with the following property. Let $N\ge N_*$, let $R_1,\dots,R_k$ be rectangles with integer sides between $N/4$ and $4N$, and let $X$ be a finite set of forbidden side lengths. If
+\begin{equation}\label{many}
+ |X|+C\,k\,(\log N)^{8}\ \le\ \frac{N}{C(\log N)^{13}},
+\end{equation}
+then the rectangles can be tiled at once by different squares, with no side in $X$. All sides lie between $N/(C(\log N)^{4})$ and $N/2$, and each rectangle uses at most $C(\log N)^{8}$ squares.
+\handend{written proof, not formalized}
+
+\stmt[clay]{LEMMA 3 (ONE RECTANGLE)}
+There are constants $N_1,A,A'$ and $c>0$ such that, with $D(u)=A(\log u)^{13}$ and $t(u)=A'(\log u)^{8}$, the following holds for all $N\ge N_1$. Let $R$ be a rectangle with integer sides, the shorter equal to $N$
+and the longer at most $(3+\frac1{\log N})N$. Let $|X|\le N/D(N)$. Then $R$ can be tiled by at most $t(N)$ different squares with no side in $X$. All sides lie between $cN/(\log N)^4$ and $N/8$.
+\handend{written proof, not formalized}
+
+\pf \emph{Constants.} Let $N_1\ge N_0$ be so large that $\log N_1\ge 13$ and $N^{0.97}-16N^{0.01}\ge\frac12N^{0.97}$ for $N\ge N_1$. Then $u/D(u)$ increases for $u\ge N_1$.
+Choose $N_2$ with $N_2^{0.66}\ge N_1$ and so large that the finitely many statements marked ``large'' below hold for all $N\ge N_2$. Put $A=2N_2^{0.03}$, $A'=16N_2^{0.01}$ and $c=N_2^{-0.005}$.
+
+\emph{Start.} Let $N_1\le N<N_2$. Since $D(N)\ge 2N^{0.03}$, we have $|X|\le\frac12N^{0.97}$, and Lemma~1 with $k=1$ gives the tiling. It has at most $16N^{0.01}\le t(N)$ squares, with sides between $N^{0.995}\ge cN$ and $N/8$.
+
+\emph{Step.} Let $N\ge N_2$ and suppose that the lemma holds for all smaller values from $N_1$ on. Let the sides of $R$ be $U$ and $V$. We may assume $X\subseteq[1,N]$.
+
+\emph{Three primes.} Let $P$ be the set of primes in $(N^{0.25},N^{0.33}]$. By Mertens' theorem $\sum_{p\in P}1/p$ tends to $\log\frac{33}{25}=0.2776\dots$. So it is at least $0.275$, even without two of the primes (large).
+For a prime $p$ let $c_p$ be the number of $x\in X$ divisible by $p$. A positive integer up to $N$ has at most three prime factors above $N^{0.25}$. So for every $P'\subseteq P$
+\[ \sum_{p\in P'}\frac1p\,(p\,c_p)\ =\ \sum_{p\in P'}c_p\ \le\ 3|X| .\]
+If $P'$ lacks at most two primes of $P$, some $p\in P'$ therefore satisfies $p\,c_p\le 3|X|/0.275\le 11\,|X|$. In this way we find three different primes $p_0,p_1,p_2$ with this property. Their product $M$ is at most $N^{0.99}$.
+
+\emph{Nine cells.} By the Chinese remainder theorem we can write $U=u_0+u_1+u_2$ such that $u_i\equiv U$ modulo $p_i$ and $u_i\equiv0$ modulo the other two primes: choose $u_0,u_1\in[U/3,U/3+M)$ with these residues; then $u_2=U-u_0-u_1$ has the
+right residues too, and $U/3-2M<u_2\le U/3$. Cut $V=v_0+v_1+v_2$ in the same way. For each cell $(i,j)$ choose $r\in\{0,1,2\}$ different from $i$ and $j$. Then $p=p_r$ divides $u_i$ and $v_j$. Let $N'$ be the shorter side of the rectangle $\frac{u_i}p\times\frac{v_j}p$. Then (large)
+\[ \frac N{3.1\,p}\le N'\le\frac Np\le N^{0.75},\qquad N'\ge N^{0.66}\ge N_1 .\]
+The ratio of the sides is at most $3+\frac1{\log N}+O(N^{-0.01})$. This is at most $3+\frac1{\log N'}$ (large), because $\log N'\le\frac34\log N$.
+
+\emph{Filling a cell.} Treat the nine cells one after another. In the cell $(i,j)$ let $X'$ be the set of all $z$ such that $pz$ lies in $X$ or is a side already used in $R$. Tile the rectangle $\frac{u_i}p\times\frac{v_j}p$ with no side in $X'$, by the lemma for $N'$, and multiply by $p$.
+The new sides are different from each other, from all sides used before, and from all elements of~$X$. We must check that $|X'|\le N'/D(N')$. Each earlier cell has used at most $t(N^{0.75})$ squares. So
+\[ |X'|\ \le\ \frac{11\,|X|}p+9\,t(N^{0.75})\ \le\ \frac{11\,N}{p\,D(N)}+9\,t(N^{0.75}),\qquad \frac{N'}{D(N')}\ \ge\ \frac{N}{3.1\,p\,D(N^{0.75})} .\]
+Now $D(N)/D(N^{0.75})=(4/3)^{13}>42$, so the first term is at most $\frac{11}{42}\cdot\frac{N}{p\,D(N^{0.75})}$. The second is at most $\frac1{20}\cdot\frac{N}{p\,D(N^{0.75})}$, because $N/p\ge N^{0.67}$ and $180\,AA'(\log N)^{21}\le N^{0.67}$ (large; note that $AA'=32N_2^{0.04}\le32N^{0.04}$). Finally $\frac{11}{42}+\frac1{20}<\frac1{3.1}$.
+
+\emph{Counting and sizes.} The number of squares in $R$ is at most $9\,t(N^{0.75})\le t(N)$, since $(4/3)^{8}>9$. A side is at least
+\[ p\cdot\frac{cN'}{(\log N')^4}\ \ge\ \frac{cN}{3.1\,(0.75\log N)^4}\ \ge\ \frac{cN}{(\log N)^4},\]
+since $3.1\cdot0.75^4<1$, and at most $pN'/8\le N/8$. \sq
+
+\textit{Proof of Lemma 2.}\ Let $s$ be the shorter side of $R_i$ and $\ell\le16s$ the longer. If $\ell>3s$, cut $\ell$ into $\lfloor\ell/s\rfloor\le16$ nearly equal integer parts, which lie between $s$ and $2s$. Now apply Lemma~3 to all pieces, one after another, and add all sides used so far to the forbidden set.
+Since $N/4\le s\le4N$, all numbers $D(s)$ and $t(s)$ are at most constant multiples of $(\log N)^{13}$ and $(\log N)^{8}$. So \eqref{many} with a large $C$ guarantees the condition of Lemma~3 each time. \sq
+
+In one step the share of forbidden sides grows by a constant factor, and $\log N$ shrinks by a constant factor. So there are about $\log\log N$ steps, and together they cost a power of $\log N$. The powers $8$ and $13$ are what this simple version gives; we did not try to find the best ones.
+
+\subsection*{Prescribed small tiles}
+\thmbox{THEOREM 3}{There is a constant $C$ with the following property. Let $n\ge1$, let $F$ be any set of integers from $1$ to $n$, and let $L\ge C\,n^{3/2}(\log2n)^{21}$ be an integer.
+Then the square of side $L$ can be tiled by two or more different squares, and the sides up to $n$ that occur are exactly those in $F$.\handend{written proof; in Lean for $L\ge C\,n^{37/24}$, \textup{\texttt{theorem\_3}}}}
+
+So a square can have $1,2,4,7$ as its only tiles of side at most $7$, or the first million primes as its only tiles up to the millionth prime. Every large enough outer side
+$L$ works.
+
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+  \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+    \pgfmathsetmacro{\t}{ifthenelse(mod(\i+\j,2)==0,30,18)}
+    \filldraw[fill=jade!\t,draw=white,line width=1.2pt] (18*\i,18*\j) rectangle ++(18,18);}}
+  \pinwheel{0}{36}{18}{3.4}\pinwheel{36}{36}{18}{3.9}\pinwheel{18}{18}{18}{4.7}\pinwheel{0}{0}{18}{6}
+  \foreach \x/\y/\l in {9/45/1,45/45/2,27/27/4,9/9/7}{\node[text=white,font=\sffamily\bfseries\fontsize{7.5}{8}\selectfont] at (\x,\y) {\l};}
+  \node[text=muted] at (27,-4) {$L$};
+  \draw[clay,line width=.9pt] (18,18) rectangle ++(18,18);
+  \draw[clay!60] (36,36)--(72,54) (36,18)--(72,0);
+  \begin{scope}[xshift=72mm]
+    \fill[jade!30] (0,0) rectangle (32.5,20); \fill[jade!18] (32.5,0) rectangle (54,32.5);
+    \fill[jade!30] (20,32.5) rectangle (54,54); \fill[jade!18] (0,20) rectangle (20,54);
+    \draw[white,line width=1.4pt] (32.5,0)--(32.5,20) (54,32.5)--(32.5,32.5) (20,54)--(20,32.5) (0,20)--(20,20);
+    \fill[ink] (20,20) rectangle (32.5,32.5);
+    \node[text=white,font=\sffamily\bfseries\large] at (26.25,26.25) {4};
+    \draw[clay,line width=.9pt] (0,0) rectangle (54,54);
+    \node[text=muted] at (27,-4) {$N$ or $N+1$};
+    \foreach \x/\y in {16.25/10,43.25/16.25,37/43.25,10/37}{\node[text=jade,align=center] at (\x,\y) {filled by\\Lemma 2};}
+  \end{scope}
+\end{tikzpicture}
+\par}\vspace{5pt}
+{\small\textbf{Figure 4.} Plan of the proof for $F=\{1,2,4,7\}$, with $q=3$. Each chosen tile sits in its own cell, and pale regions are filled with tiles larger than $n$.
+Not to scale: in a real tiling the cells are enormous compared with the chosen tiles.}
+\end{minipage}\par\addvspace{4pt}
+
+
+\pf Put $q=\lceil\sqrt n\,\rceil$ and $N=\lfloor L/q\rfloor$. Then $q\le2\sqrt n$ and $N\ge\frac C2n(\log2n)^{21}-1$. For large $C$ we have $N\ge q$, so the square can be cut into $q\times q$ cells with sides $N$ or $N+1$. Put the elements of $F$ in the middle of different cells, and cut the rest of these cells into four rectangles each. This is possible, since $n\le N/4$. There are now at most
+$4q^2\le16n$ regions, with sides between $N/4$ and $4N$. Fill them by Lemma~2 with $X=\{1,\dots,n\}$. Its condition \eqref{many} holds if $K n(\log N)^{21}\le N$, for some constant $K$. This is true if $C$ is large: $N/(\log N)^{21}$ increases for large $N$, and
+for the least possible $L$ we have $\log N=O(\log C+\log 2n)$. All tiles have side less than $L$, so there are at least two. \sq
+
+The point of Theorem~3 is that $F$ is arbitrary. For $F=\{1,\dots,n\}$ and large $n$, Theorem~8 is better: there $L\ge(1+\eps)n^{3/2}/\sqrt3$ is enough, without a logarithm. For this $F$ the exponent $3/2$ cannot be lowered, since comparing areas gives $L^2\ge1^2+\dots+n^2>n^3/3$. For smaller sets $F$ we claim nothing of this kind.
+
+\stmt{COROLLARY}
+The positive integers can be divided into finite sets, each with at least two elements, such that the squares with sides in each set tile a square. The sides of these outer squares can be chosen from
+any given infinite set of integers, for example the powers of two.\leanend{corollary}
+\pf Build the sets one after another. Let $i$ be the smallest integer not used so far, and let $n$ be the largest of $i$ and all integers used so far. Apply Theorem~3 with $F=\{i\}$ and an
+allowed side $L\ge C\,n^{3/2}(\log2n)^{21}$. Apart from $i$, the new tiles are larger than $n$, so they are unused. Every integer is reached. \sq
+
+So all the whole numbers can be dealt out into infinitely many finished puzzles: every number belongs to exactly one puzzle, and the squares of each puzzle fit together to one larger square. A single such puzzle, like the one in Figure~2, is already hard to find.
+
+Henle and Henle proved statements of this kind for other shapes. Any L-shaped figure made of squares can be completed to a rectangle by larger squares
+\href{https://www.squaring.net/sq/stp/113.pdf\#page=4}{[2, Lemma~2.2]}, and the positive integers can be divided into infinitely many sets that each tile a plane
+\href{https://www.squaring.net/sq/stp/113.pdf\#page=5}{[2, Theorem~2.3]}.
+
+\parttitle{3}{Growing at a reasonable rate}
+
+The tiling of Henle and Henle grows very fast. Starting from the tiles $1$ and $2$, their procedure first completes a rectangle with sides
+\[ 1\,106\,481\,365\,205\,154\,721\,693\quad\text{and}\quad2\,659\,648\,557\,852\,203\,795\,117, \]
+and at that moment tile $4$ is still unused \href{\hh}{[1, p.~10]}. They asked for something better, twice. Is there a tiling of the plane in which the perimeter of the smallest
+rectangle containing the squares $1,\dots,n$ is bounded by a polynomial in $n$ \href{\hhb}{[2, p.~16]}? And is there a way to build a tiling as a growing connected island, so that the largest tile used is
+polynomially bounded in terms of the smallest tile not yet used \href{\hh}{[1, p.~11]}? The answer to both is yes. Write $O(\cdot)$ for a bound up to a constant factor.
+
+\thmbox{THEOREM 4}{There is a tiling of the plane with exactly one square of each side $1,2,3,\dots$ such that, for every $n$, the squares $1,\dots,n$ lie in a square of side
+$O\bigl(n^{3/2}(\log2n)^{21}\bigr)$. Its squares can be laid one at a time, each after the first sharing a segment with an earlier one, so that after every step
+\[ \text{largest side used}\ =\ O\bigl(s\,(\log2s)^{21}\bigr),\qquad s=\text{smallest side not yet used}.\]
+In every tiling of this kind, a rectangle containing the squares $1,\dots,n$ has perimeter at least $2n^{3/2}$.\handend{written proof; in Lean with $n^{37/24}$ and $s^{25/24}$, \textup{\texttt{theorem\_4}}; lower bound for integer corners, \textup{\texttt{theorem\_4\_lower\_bound}}}}
+
+So the exponent $3/2$ cannot be lowered. Neither can the exponent $1$ of $s$: after every step all of $1,\dots,s-1$ have been used, so the largest side used is at least $s-1$. We do not know whether the logarithms are needed.
+
+The boards grow as in Figure~1, but now each step places many small tiles, as in Figure~4, and the boards grow by a larger factor.
+
+\pf \emph{The boards.} Tile $r$ quarter-planes, with $r=4$ for the plane. Let $M\ge4$ be a large integer, depending on $r$. For $j\ge1$ put
+\[ W_j=M\,8^j j^{21},\qquad N_j=W_j/2^j=M\,4^j j^{21} .\]
+Step $j$ enlarges each board from side $W_j$ to side $W_{j+1}$; in step $1$ the old board is empty. The ratio $W_{j+1}/W_j$ lies between $8$ and $\rho=8\cdot2^{21}$. So the new part of a board consists of at most three rectangles with sides between $W_j$ and $\rho W_j$.
+Cut each side $\ell$ of such a rectangle into $\lfloor\ell/N_j\rfloor$ nearly equal integer parts. This gives cells with sides between $N_j$ and $2N_j$, at least $4^j$ and at most $K4^j$ in each board, where $K=3\rho^2$.
+
+Let $F$ be the set of all sides up to $4^j$ that are still unused. Put them in the middle of different cells and cut the rest of these cells into four rectangles. This is possible since $4^j\le N_j/4$. We now have at most $4rK4^j$ regions with sides between $N_j/4$ and $2N_j$. Fill them by Lemma~2 with $N=N_j$, where $X$ consists of $F$ and all sides used before.
+
+\emph{The condition.} Step $i$ uses at most $4^i+4rK4^i\,C(\log N_i)^{8}\le5rKC\,4^i(\log N_i)^{8}$ squares. Sum this over $i<j$ and add the new regions and $F$: the left side of \eqref{many} is at most $7rKC\,4^j(\log N_j)^{8}$. So it is enough that
+\[ 7rKC^2\,(\log N_j)^{21}\ \le\ N_j/4^j\ =\ M j^{21} .\]
+Since $\log N_j=\log M+j\log4+21\log j\le(\log M+23)\,j$, this holds for all $j\ge1$ as soon as $7rKC^2(\log M+23)^{21}\le M$, which is true for large $M$. We also take $M\ge N_*$. No side is used twice, and after step $j$ all sides up to $4^j$ have been used.
+
+\emph{The small tiles.} Given $n\ge2$, let $j\ge1$ be the first index with $4^j\ge n$. After step $j$ the tiles $1,\dots,n$ lie in boards of side $W_{j+1}=M\,8^{j+1}(j+1)^{21}$. Here $n>4^{j-1}$, so $8^{j+1}<64\,n^{3/2}$, and $j+1=O(\log2n)$. The four boards in the plane form one square of twice this side.
+
+\emph{One tile at a time.} At the end of each step the four boards form a square around the origin. Join two tiles of this square if they share a segment. This graph is connected, since a path that avoids the corners of tiles
+can join any two of them. So the new tiles can be laid in an order in which each touches the island along a segment. During step $j\ge2$ all tiles used have side at most $2N_j=2M4^jj^{21}$, and the smallest missing side $s$
+is larger than $4^{j-1}$. So the largest side used is $O(s(\log2s)^{21})$. In step $1$ it is bounded.
+
+\emph{The lower bound.} A rectangle containing the squares $1,\dots,n$ has area more than $n^3/3$. Its perimeter is at least four times the square root of its area, and $4/\sqrt3>2$. \sq
+
+The proof gives the same growth for $r$ quarter-planes, for every $r$.
+
+\parttitle{4}{Which unbounded regions can be tiled}
+Let $R$ be a closed unbounded region, the closure of its interior, bounded by finitely many horizontal and vertical segments and rays with integer end points. A full line counts as two rays with a common integer end point. Let $B$ be a square that contains all these end points in its interior. An \emph{end} of $R$ is a component of the interior of $R\setminus B$. The lines through the sides of $B$ cut the
+outside of $B$ into four quadrants and four half-strips. No end point lies outside $B$, so $R$ contains each quadrant completely or not at all, up to boundary, and it meets each half-strip in parallel half-strips. Hence an end contains a quadrant, or it is itself a half-strip.
+
+\thmbox{THEOREM 5}{The following are equivalent.
+\entry{a}{No end of $R$ is a half-strip.}
+\entry{b}{For all large integers $c$, the region $cR$ can be tiled with exactly one square of each side $1,2,3,\dots$.}
+\entry{c}{For some integer $c\ge1$, the region $cR$ can be tiled by squares whose sides are different integers.\leanend{theorem_D}}}
+\pf (b) implies (c). For (c)$\Rightarrow$(a), suppose that $cR$ has an end that is a half-strip of width $w$. Every square that meets it at distance more than $w$ from its short side lies in the strip and has side at most $w$. There are at most $w$ such squares, and they cover only a bounded area. (The Lean proof assumes integer positions here. This is no loss: rounding all positions down turns a tiling of $cR$ into one at integer positions.)
+
+(a)$\Rightarrow$(b). Outside $B$, every half-strip of $R$ is next to a quadrant of $R$. Give it to one such quadrant. A quadrant $Q$ together with the at most two half-strips given to it is a larger quadrant $Q^+$ from which a rectangle at the corner is removed (possibly empty). So $R$ is the union of $R\cap B$ and finitely many
+such regions, without overlap. In each $Q^+$ choose a square $S_Q$ at the corner of $Q^+$, all of the same integer side $W$, so large that $S_Q$ contains the removed rectangle. All corners are integer points, so $R\cap B$ and the regions $S_Q\cap R$ consist of a fixed number of unit squares.
+In $cR$ these are squares of side $c$. For large $c$ Lemma~1 with $N=c$ and $X=\varnothing$ tiles all of them by different squares.
+
+From now on we have $q$ quadrants, each with a finished square board of side $cW$ at its corner; that a part of the first board lies outside $R$ does not matter. As in the proof of Theorem~1, double all boards again and again. A step adds $3q$ squares whose side $M$ is the present side of the boards. Put the smallest unused integer $x$ with
+$x\le M/4$, if there is one, in the middle of one of them, cut the rest of that square into four rectangles, and tile all $3q+3$ rectangles by Lemma~1 with $N=M$, where $X$ consists of $x$ and all sides used before. After $j$ steps $O(jM^{0.01})$ sides have been used, plus a number depending on $c$ and $R$ that is at most
+$O_R(c^{0.01})$. So the condition holds in all steps if $c$ is large. The boards fill the quadrants, no side is used twice, and every integer is used, because once $M\ge4x$ each step uses $x$ or a smaller unused integer. \pmark
+
+The factor $c$ is needed: a region with two notches of width and depth~1 needs two unit squares. The theorem covers the plane outside any polygon with horizontal and vertical sides, and the union of three quadrants. It excludes an infinite cross (Figure~5).
+
+\fig{5}{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+  \begin{scope}\clip (0,0) rectangle (34,34);\fill[jade!28] (0,0) rectangle (34,34);\fill[white] (10,10)--(24,10)--(24,17)--(18,17)--(18,24)--(10,24)--cycle;\end{scope}
+  \draw[ink,line width=.8pt] (10,10)--(24,10)--(24,17)--(18,17)--(18,24)--(10,24)--cycle;
+  \node[text=jade] at (17,-4) {yes};
+  \begin{scope}[xshift=39mm]\fill[jade!28] (0,0) rectangle (34,34);\fill[white] (17,0) rectangle (34,17);\draw[ink,line width=.8pt] (17,0)--(17,17)--(34,17);\node[text=jade] at (17,-4) {yes};\end{scope}
+  \begin{scope}[xshift=78mm]\fill[clay!28] (0,12) rectangle (34,22);\fill[clay!28] (12,0) rectangle (22,34);
+    \draw[ink,line width=.8pt] (0,12)--(12,12)--(12,0) (22,0)--(22,12)--(34,12) (34,22)--(22,22)--(22,34) (12,34)--(12,22)--(0,22);\node[text=clay] at (17,-4) {no};\end{scope}
+  \begin{scope}[xshift=117mm]\fill[clay!28] (0,0) rectangle (17,34);\fill[clay!28] (17,12) rectangle (34,22);
+    \draw[ink,line width=.8pt] (17,0)--(17,12)--(34,12) (34,22)--(17,22)--(17,34);\node[text=clay] at (17,-4) {no};\end{scope}
+\end{tikzpicture}}{Theorem 5 for four regions, which continue beyond the pictures: the plane outside a polygon, three quadrants, an infinite cross, and a half-plane with an arm. The arms of the last two are half-strips.}
+
+\parttitle{5}{Prescribed multiplicities}
+\thmbox{THEOREM 6}{Let $f(n)\in\{0,1,2,\dots,\infty\}$ for $n\ge1$, and let $Z=\{n:f(n)=0\}$.
+\entry{a}{If $|Z\cap[1,N]|\le N/(\log N)^{14}$ for all large $N$, then countably many quarter-planes can be tiled so that, in all of them together, the square of side $n$ is used exactly $f(n)$ times for every $n$. The same holds for any finite number $r\ge1$ of quarter-planes.}
+\entry{b}{If the bound holds for infinitely many $N$, then the plane can be tiled so that the square of side $n$ is used exactly $f(n)$ times for every $n$.}
+\handend{written proof; in Lean for $|Z\cap[1,N]|\le\frac12N^{0.97}$, \textup{\texttt{theorem\_M\_plane}} and two more}}
+\pf List all pairs $(n,i)$ with $1\le i\le f(n)$, $i<\infty$, in one sequence in which $(n,i)$ always comes before $(n,i+1)$. In each step we place one square as a \emph{centre} and all others as \emph{fillers}. A filler of side $n$ is used only if $n\notin Z$ and $n$ has not been used before; it counts as the first copy $(n,1)$. The $i$th copy of $n$ used is $(n,i)$.
+At each step the centre is the first unused pair $(n,i)$ in the list with $n\le N/4$, if there is one; by the order of the list it is the next copy of $n$.
+
+(a) Let $M_0$ be large. In step $j\ge1$ all boards get side $2^jM_0$. The first $j-1$ quadrants have boards of half that side, and the board of the $j$th quadrant is new. This adds $3(j-1)+4$ squares of side $N=2^{j-1}M_0$. Put the centre in the middle of one of them, cut the rest of that square into four rectangles, and use Lemma~2.
+Let $X$ consist of all sides used before, the centre, and $Z\cap[1,N]$; the fillers have side at most $N/2$. The sides used so far, including this step, number $O(j^2(\log N)^8)$, and $j=O(\log N)$. So the left side of \eqref{many} is at most $N/(\log N)^{14}+O((\log N)^{10})$, which is below $N/(C(\log N)^{13})$ in all steps if $M_0$ is large. So the lemma applies. For $r$ quarter-planes open all of them in the first step.
+
+(b) Given a finished square board of side $W$, choose $N\ge W$ for which the bound holds and the lemma applies. Surround the board by four rectangles $N\times(W+N)$ to a square of side $W+2N$. Their sides lie in $[N,2N]$. Put the centre in the middle of one of them and cut the rest of it into four rectangles, with sides in $[N/4,2N]$. Then use the lemma as in (a). Start with $W=0$ and four
+squares of side $N$. The number of sides used before is fixed when $N$ is chosen, so the condition holds for large $N$. The boards fill the plane, since $N\ge1$ on all four sides.
+
+In both cases every pair is used: only finitely many pairs stand before it, and from some step on each step uses one of these or the pair itself. No side is used more than $f(n)$ times. \pmark
+
+Examples: every size exactly $k$ times; one square of each size that is not a perfect square; one square of each size from a set that misses at most $N/(\log N)^{14}$ of the numbers up to $N$. With $f=1$, part (a) strengthens \cite[Theorem~2.3]{2}, where the integers are divided among countably many planes. Some condition on $Z$ is needed: the odd numbers, of density $1/2$, do not tile the plane \cite[Corollary~1.4]{2}, and neither do the
+primes \cite[Theorem~3.1]{2}. We do not know whether every set of density~1 tiles the plane.
+
+Tilings by squares also give tilings by equilateral triangles: shear the picture and cut every rhombus along its short diagonal. With $f=1$ every side then occurs twice. In \cite{11} we save copies: many sides can occur only once. The proof there needs part~(b) for $f\le1$, which is \cite[Lemma~6]{11}.
+
+\parttitle{6}{Surfaces without fault lines}
+Let $\Sigma$ be a closed surface glued from $k$ unit squares, its \emph{faces}: the $4k$ sides are glued in pairs, each pair by an isometry. Examples are the torus, the Klein bottle and the projective plane with $k=1$, and the surface of a cube with $k=6$. Any number of corners may meet in a point. Two sides of the same face may be glued to each other. Let $L\Sigma$ be the same
+surface made from squares of side~$L$. A tile may lie across a glued edge, because the surface is flat there.
+
+One can simply tile the $k$ faces, by Lemma~1. Then every glued edge consists of sides of tiles. We now avoid such lines. Call a tiling \emph{free of fault lines} if every glued edge, and every segment that crosses a face from one side to the opposite side and is parallel to the other two, meets the interior of a tile. In such a tiling no straight line that runs through whole faces or along
+glued edges, closed or not, consists only of sides of tiles.
+
+\thmbox{THEOREM 7}{There is a constant $C$ such that for every surface $\Sigma$ glued from $k$ unit squares and every integer $L\ge C\,k(\log2k)^{21}$, the surface $L\Sigma$ can be tiled without fault lines by squares whose sides are different integers.\handend{written proof; in Lean for $L\ge C\,k^{25/24}$, \textup{\texttt{theorem\_S}}}}
+
+\fig{6}{\begin{tikzpicture}[x=.68mm,y=.68mm,line join=round]
+\draw[muted!70,line width=.25pt] (0,0) rectangle +(4,6);
+\draw[muted!70,line width=.25pt] (0,6) rectangle +(4,16);
+\draw[muted!70,line width=.25pt] (0,22) rectangle +(4,20);
+\draw[muted!70,line width=.25pt] (0,42) rectangle +(4,2);
+\draw[muted!70,line width=.25pt] (0,56) rectangle +(6,4);
+\draw[muted!70,line width=.25pt] (0,60) rectangle +(6,16);
+\draw[muted!70,line width=.25pt] (0,76) rectangle +(6,20);
+\draw[muted!70,line width=.25pt] (0,96) rectangle +(6,4);
+\draw[muted!70,line width=.25pt] (4,0) rectangle +(20,6);
+\draw[muted!70,line width=.25pt] (4,6) rectangle +(20,16);
+\draw[muted!70,line width=.25pt] (4,42) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (6,42) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (6,44) rectangle +(16,12);
+\draw[muted!70,line width=.25pt] (6,56) rectangle +(16,4);
+\draw[muted!70,line width=.25pt] (6,60) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (6,76) rectangle +(16,20);
+\draw[muted!70,line width=.25pt] (6,96) rectangle +(16,4);
+\draw[muted!70,line width=.25pt] (22,42) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (22,44) rectangle +(2,12);
+\draw[muted!70,line width=.25pt] (22,56) rectangle +(2,4);
+\draw[muted!70,line width=.25pt] (22,60) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (22,96) rectangle +(20,4);
+\draw[muted!70,line width=.25pt] (24,0) rectangle +(16,6);
+\draw[muted!70,line width=.25pt] (24,6) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (24,22) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (24,24) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (24,40) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (24,42) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (24,44) rectangle +(16,12);
+\draw[muted!70,line width=.25pt] (24,56) rectangle +(16,4);
+\draw[muted!70,line width=.25pt] (24,60) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (40,0) rectangle +(4,6);
+\draw[muted!70,line width=.25pt] (40,6) rectangle +(4,16);
+\draw[muted!70,line width=.25pt] (40,22) rectangle +(4,2);
+\draw[muted!70,line width=.25pt] (40,24) rectangle +(4,16);
+\draw[muted!70,line width=.25pt] (40,60) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (42,60) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (42,76) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (42,78) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (42,94) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (42,96) rectangle +(2,4);
+\draw[muted!70,line width=.25pt] (44,6) rectangle +(12,16);
+\draw[muted!70,line width=.25pt] (44,22) rectangle +(12,2);
+\draw[muted!70,line width=.25pt] (44,24) rectangle +(12,16);
+\draw[muted!70,line width=.25pt] (44,60) rectangle +(12,16);
+\draw[muted!70,line width=.25pt] (44,76) rectangle +(12,2);
+\draw[muted!70,line width=.25pt] (44,78) rectangle +(12,16);
+\draw[muted!70,line width=.25pt] (56,0) rectangle +(2,4);
+\draw[muted!70,line width=.25pt] (56,4) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (56,6) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (56,22) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (56,24) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (56,60) rectangle +(4,16);
+\draw[muted!70,line width=.25pt] (56,76) rectangle +(4,2);
+\draw[muted!70,line width=.25pt] (56,78) rectangle +(4,16);
+\draw[muted!70,line width=.25pt] (56,94) rectangle +(4,6);
+\draw[muted!70,line width=.25pt] (58,0) rectangle +(20,4);
+\draw[muted!70,line width=.25pt] (58,24) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (60,24) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (60,40) rectangle +(16,4);
+\draw[muted!70,line width=.25pt] (60,44) rectangle +(16,12);
+\draw[muted!70,line width=.25pt] (60,56) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (60,58) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (60,60) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (60,76) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (60,78) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (60,94) rectangle +(16,6);
+\draw[muted!70,line width=.25pt] (76,24) rectangle +(2,16);
+\draw[muted!70,line width=.25pt] (76,40) rectangle +(2,4);
+\draw[muted!70,line width=.25pt] (76,44) rectangle +(2,12);
+\draw[muted!70,line width=.25pt] (76,56) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (76,78) rectangle +(20,16);
+\draw[muted!70,line width=.25pt] (76,94) rectangle +(20,6);
+\draw[muted!70,line width=.25pt] (78,0) rectangle +(16,4);
+\draw[muted!70,line width=.25pt] (78,4) rectangle +(16,20);
+\draw[muted!70,line width=.25pt] (78,24) rectangle +(16,16);
+\draw[muted!70,line width=.25pt] (78,40) rectangle +(16,4);
+\draw[muted!70,line width=.25pt] (78,44) rectangle +(16,12);
+\draw[muted!70,line width=.25pt] (78,56) rectangle +(16,2);
+\draw[muted!70,line width=.25pt] (94,0) rectangle +(6,4);
+\draw[muted!70,line width=.25pt] (94,4) rectangle +(6,20);
+\draw[muted!70,line width=.25pt] (94,24) rectangle +(6,16);
+\draw[muted!70,line width=.25pt] (94,40) rectangle +(6,4);
+\draw[muted!70,line width=.25pt] (94,56) rectangle +(2,2);
+\draw[muted!70,line width=.25pt] (96,56) rectangle +(4,2);
+\draw[muted!70,line width=.25pt] (96,58) rectangle +(4,20);
+\draw[muted!70,line width=.25pt] (96,78) rectangle +(4,16);
+\draw[muted!70,line width=.25pt] (96,94) rectangle +(4,6);
+\filldraw[fill=jade!22,line width=.5pt] (4,22) rectangle +(20,20);
+\node[text=ink,font=\sffamily\bfseries] at (14,32) {1};
+\filldraw[fill=jade!22,line width=.5pt] (22,76) rectangle +(20,20);
+\node[text=ink,font=\sffamily\bfseries] at (32,86) {2};
+\filldraw[fill=jade!22,line width=.5pt] (40,40) rectangle +(20,20);
+\node[text=ink,font=\sffamily\bfseries] at (50,50) {3};
+\filldraw[fill=jade!22,line width=.5pt] (58,4) rectangle +(20,20);
+\node[text=ink,font=\sffamily\bfseries] at (68,14) {4};
+\filldraw[fill=jade!22,line width=.5pt] (76,58) rectangle +(20,20);
+\node[text=ink,font=\sffamily\bfseries] at (86,68) {5};
+\filldraw[fill=jade!60,line width=.5pt] (0,44) rectangle +(6,12);
+\filldraw[fill=jade!60,line width=.5pt] (94,44) rectangle +(6,12);
+\filldraw[fill=clay!60,line width=.5pt] (44,0) rectangle +(12,6);
+\filldraw[fill=clay!60,line width=.5pt] (44,94) rectangle +(12,6);
+\draw[ink,line width=.8pt] (0,0) rectangle (100,100);
+\end{tikzpicture}}{The pattern of placed squares on a torus made from one square, drawn to scale. Opposite sides are glued, so the two halves of the same colour form one square across a glued edge. The placed squares have slightly different sizes; the drawing ignores this. The thin lines are the cuts. Every white rectangle is then filled with much smaller different squares.}
+
+\pf We give lengths in percent of~$L$. In each face put five squares of side about $20$ with lower left corners at
+\[ (4,22),\quad(22,76),\quad(40,40),\quad(58,4),\quad(76,58), \]
+and put a square of side about $12$ across the middle of each glued edge, with one half on each side (Figure~6). If a half is not an integer, the two depths differ by $1$, and the position along the edge may be off the middle by $\frac12$. An isometry of the edge maps its middle to its middle, so this is possible for every gluing. All corners are integer points. Choose the $5k$ sides near $20$ and the $2k$ sides near $12$ different; this moves every
+corner by at most $5k+1$ units, which is below $0.01$ percent of $L$ if $C$ is large. The placed squares stay at least $1.9$ percent apart.
+
+\emph{No fault lines.} The horizontal extents of the squares in a face are about
+\[ (0,6),\ (4,24),\ (22,42),\ (40,60),\ (58,78),\ (76,96),\ (94,100). \]
+Neighbouring intervals overlap by about $2$ percent, so every vertical segment across the face meets the interior of one of these squares. The vertical extents are the same. The middle of each glued edge lies inside a tile.
+
+\emph{Cutting the rest.} Prolong each side of a placed square within the face, in both directions, until it meets another placed square or the boundary of the face. Every corner of a placed square then lies on a cut, so the pieces of the rest have no inward corners and are rectangles. Two parallel cuts have a distance of at least $1.9$ percent, with one kind of exception: the
+squares on two opposite sides of a face have nearly the same position, so their sides are nearly on one line. But these cuts end at the central square, coming from opposite sides, and no rectangle lies between them. So the sides of all rectangles are at least $1.9$ percent. They are at most $21$ percent. In each direction the cuts have at most $14$ positions, if nearly equal ones count once, so there are at most $15\cdot15=225$ rectangles in each face.
+
+\emph{Filling.} Apply Lemma~2 to all rectangles at once, with $N=\lfloor L/15\rfloor$, and let $X$ consist of the $7k$ sides of the placed squares. The sides of the rectangles lie in $[N/4,4N]$. The condition \eqref{many} is of the form $C'k(\log N)^{21}\le N$ with a constant $C'$, so it holds if $L\ge Ck(\log2k)^{21}$ and $C$ is large. \pmark
+
+\textbf{Remarks.} (i) Every new square lies inside one face, and only the $2k$ placed squares cross glued edges, away from the corners. So it does not matter how many corners meet in a point. (ii) The tilings are not simple: every filled rectangle is itself tiled by different squares, so many groups of tiles form smaller rectangles. (iii) The theorem says nothing about small $L$ or few tiles.
+
+\textbf{Earlier work.} Small examples have been collected for a long time. In that literature a fault line is a glued edge that no tile crosses, which is a weaker notion than ours. For the torus, the census at squaring.net lists square examples with parallel sides from order $22$ and side $76$ on~\cite{19}. For the Klein bottle Morley gives rectangles of orders $4$ to $7$ and one square, of side
+$110$ with $22$ tiles~\cite{20}. For the projective plane squaring.net counts examples of orders $2$ to $7$~\cite{19}. We found no statement for all large sizes or for general surfaces, and no source on the surface of the cube.
+
+\parttitle{7}{\texorpdfstring{The squares $1$ to $n$ in the smallest possible square}{The squares 1 to n in the smallest possible square}}
+\thmbox{THEOREM 8}{For every $\eps>0$ there is $n_0$ such that for all $n\ge n_0$ and all integers $L\ge(1+\eps)\,n^{3/2}/\sqrt3$, the square of side $L$ can be tiled by the squares of sides $1,2,\dots,n$ and further squares, where all sides are different and
+the further sides are larger than~$n$. If $L\le n^{1.51}$, then $O(n^{0.95})$ further squares suffice.\leanend{theorem_E}}
+The constant $1/\sqrt3$ is best possible, since $1^2+\dots+n^2>n^3/3$. The idea is to tile most of the area by blocks of consecutive squares, to give each remaining side a cell of its own, and to pack all this into shelves (Figure~7).
+
+\fig{7}{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small,line join=round]
+\filldraw[draw=muted,fill=paper,line width=.3pt] (0.000,11.625) rectangle (11.625,20.925);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (56.110,14.260) rectangle (62.000,22.010);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (0.000,20.925) rectangle (11.703,30.148);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (56.110,22.010) rectangle (62.000,30.922);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (0.000,30.148) rectangle (11.703,39.602);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (55.102,30.922) rectangle (62.000,38.828);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (0.000,39.602) rectangle (12.710,48.050);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (55.102,38.828) rectangle (62.000,46.965);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (0.000,48.050) rectangle (12.710,57.660);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (55.025,46.965) rectangle (62.000,55.025);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (11.625,0.000) rectangle (20.925,11.625);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (12.710,57.660) rectangle (22.320,62.000);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (20.925,0.000) rectangle (30.457,11.625);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (22.320,56.032) rectangle (30.302,62.000);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (30.457,0.000) rectangle (38.983,12.633);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (30.302,56.032) rectangle (39.138,62.000);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (38.983,0.000) rectangle (48.360,12.633);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (39.138,55.025) rectangle (46.965,62.000);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (48.360,0.000) rectangle (56.110,14.260);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (46.965,55.025) rectangle (55.025,62.000);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (0.000,0.000) rectangle (11.625,11.625);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (56.110,0.000) rectangle (62.000,14.260);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (0.000,57.660) rectangle (12.710,62.000);
+\filldraw[draw=muted,fill=paper,line width=.3pt] (55.025,55.025) rectangle (62.000,62.000);
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (11.625,11.625) rectangle (20.925,20.925);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (16.275,16.275) {120};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (11.703,20.925) rectangle (20.925,30.148);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (16.314,25.536) {119};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (11.703,30.148) rectangle (21.157,39.602);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (16.430,34.875) {122};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (12.710,39.602) rectangle (21.157,48.050);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (16.934,43.826) {109};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (12.710,48.050) rectangle (22.320,57.660);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (17.515,52.855) {124};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (20.925,11.625) rectangle (30.457,21.157);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (25.691,16.391) {123};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (20.925,21.157) rectangle (29.915,30.148);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (25.420,25.652) {116};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (21.157,30.148) rectangle (29.915,38.905);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (25.536,34.526) {113};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (21.157,38.905) rectangle (30.302,48.050);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (25.730,43.477) {118};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (22.320,48.050) rectangle (30.302,56.032);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (26.311,52.041) {103};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (30.457,12.633) rectangle (38.983,21.157);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (34.720,16.895) {110};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (29.915,21.157) rectangle (38.983,30.225);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (34.449,25.691) {117};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (29.915,30.225) rectangle (38.595,38.905);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (34.255,34.565) {112};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (30.302,38.905) rectangle (38.595,47.197);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (34.449,43.051) {107};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (30.302,47.197) rectangle (39.138,56.032);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (34.720,51.615) {114};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (38.983,12.633) rectangle (48.360,22.010);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (43.671,17.321) {121};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (38.983,22.010) rectangle (47.197,30.225);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (43.090,26.117) {106};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (38.595,30.225) rectangle (47.197,38.828);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (42.896,34.526) {111};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (38.595,38.828) rectangle (46.965,47.197);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (42.780,43.013) {108};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (39.138,47.197) rectangle (46.965,55.025);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (43.051,51.111) {101};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (48.360,14.260) rectangle (56.110,22.010);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (52.235,18.135) {100};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (47.197,22.010) rectangle (56.110,30.922);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (51.654,26.466) {115};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (47.197,30.922) rectangle (55.102,38.828);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (51.150,34.875) {102};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (46.965,38.828) rectangle (55.102,46.965);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (51.034,42.896) {105};
+\filldraw[draw=white,fill=jade!48,line width=.6pt] (46.965,46.965) rectangle (55.025,55.025);
+\node[font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=ink,inner sep=0pt] at (50.995,50.995) {104};
+\begin{scope}[xshift=76mm]
+\filldraw[draw=none,fill=paper] (0.000,0.000) rectangle (61.000,61.000);
+\draw[thinrule,line width=.25pt,step=2] (0,0) grid (58,58);
+\draw[thinrule,line width=.25pt] (58,0) grid[xstep=3,ystep=2] (58,58);
+\draw[thinrule,line width=.25pt] (58,0)--(61,0) (0,58)--(0,61);
+\draw[thinrule,line width=.25pt] (58,2)--(61,2) (2,58)--(2,61);
+\draw[thinrule,line width=.25pt] (58,4)--(61,4) (4,58)--(4,61);
+\draw[thinrule,line width=.25pt] (58,6)--(61,6) (6,58)--(6,61);
+\draw[thinrule,line width=.25pt] (58,8)--(61,8) (8,58)--(8,61);
+\draw[thinrule,line width=.25pt] (58,10)--(61,10) (10,58)--(10,61);
+\draw[thinrule,line width=.25pt] (58,12)--(61,12) (12,58)--(12,61);
+\draw[thinrule,line width=.25pt] (58,14)--(61,14) (14,58)--(14,61);
+\draw[thinrule,line width=.25pt] (58,16)--(61,16) (16,58)--(16,61);
+\draw[thinrule,line width=.25pt] (58,18)--(61,18) (18,58)--(18,61);
+\draw[thinrule,line width=.25pt] (58,20)--(61,20) (20,58)--(20,61);
+\draw[thinrule,line width=.25pt] (58,22)--(61,22) (22,58)--(22,61);
+\draw[thinrule,line width=.25pt] (58,24)--(61,24) (24,58)--(24,61);
+\draw[thinrule,line width=.25pt] (58,26)--(61,26) (26,58)--(26,61);
+\draw[thinrule,line width=.25pt] (58,28)--(61,28) (28,58)--(28,61);
+\draw[thinrule,line width=.25pt] (58,30)--(61,30) (30,58)--(30,61);
+\draw[thinrule,line width=.25pt] (58,32)--(61,32) (32,58)--(32,61);
+\draw[thinrule,line width=.25pt] (58,34)--(61,34) (34,58)--(34,61);
+\draw[thinrule,line width=.25pt] (58,36)--(61,36) (36,58)--(36,61);
+\draw[thinrule,line width=.25pt] (58,38)--(61,38) (38,58)--(38,61);
+\draw[thinrule,line width=.25pt] (58,40)--(61,40) (40,58)--(40,61);
+\draw[thinrule,line width=.25pt] (58,42)--(61,42) (42,58)--(42,61);
+\draw[thinrule,line width=.25pt] (58,44)--(61,44) (44,58)--(44,61);
+\draw[thinrule,line width=.25pt] (58,46)--(61,46) (46,58)--(46,61);
+\draw[thinrule,line width=.25pt] (58,48)--(61,48) (48,58)--(48,61);
+\draw[thinrule,line width=.25pt] (58,50)--(61,50) (50,58)--(50,61);
+\draw[thinrule,line width=.25pt] (58,52)--(61,52) (52,58)--(52,61);
+\draw[thinrule,line width=.25pt] (58,54)--(61,54) (54,58)--(54,61);
+\draw[thinrule,line width=.25pt] (58,56)--(61,56) (56,58)--(56,61);
+\draw[thinrule,line width=.25pt] (58,58)--(61,58) (58,58)--(58,61);
+\filldraw[draw=ink,fill=white,line width=.4pt] (0.000,0.000) rectangle (18.000,18.000);
+\filldraw[draw=none,fill=jade!48] (0.200,0.200) rectangle (15.300,15.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (18.000,0.000) rectangle (34.000,16.000);
+\filldraw[draw=none,fill=jade!48] (18.200,0.200) rectangle (31.300,13.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (34.000,0.000) rectangle (48.000,14.000);
+\filldraw[draw=none,fill=jade!48] (34.200,0.200) rectangle (45.300,11.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (48.000,0.000) rectangle (58.000,10.000);
+\filldraw[draw=none,fill=jade!48] (48.200,0.200) rectangle (55.300,7.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (0.000,18.000) rectangle (10.000,28.000);
+\filldraw[draw=none,fill=jade!48] (0.200,18.200) rectangle (7.300,25.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (10.000,18.000) rectangle (20.000,28.000);
+\filldraw[draw=none,fill=jade!48] (10.200,18.200) rectangle (17.300,25.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (20.000,18.000) rectangle (30.000,28.000);
+\filldraw[draw=none,fill=jade!48] (20.200,18.200) rectangle (27.300,25.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (30.000,18.000) rectangle (40.000,28.000);
+\filldraw[draw=none,fill=jade!48] (30.200,18.200) rectangle (37.300,25.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (40.000,18.000) rectangle (50.000,28.000);
+\filldraw[draw=none,fill=jade!48] (40.200,18.200) rectangle (47.300,25.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (50.000,18.000) rectangle (58.000,26.000);
+\filldraw[draw=none,fill=jade!48] (50.200,18.200) rectangle (55.300,23.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (0.000,28.000) rectangle (8.000,36.000);
+\filldraw[draw=none,fill=jade!48] (0.200,28.200) rectangle (5.300,33.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (8.000,28.000) rectangle (16.000,36.000);
+\filldraw[draw=none,fill=jade!48] (8.200,28.200) rectangle (13.300,33.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (16.000,28.000) rectangle (24.000,36.000);
+\filldraw[draw=none,fill=jade!48] (16.200,28.200) rectangle (21.300,33.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (24.000,28.000) rectangle (32.000,36.000);
+\filldraw[draw=none,fill=jade!48] (24.200,28.200) rectangle (29.300,33.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (32.000,28.000) rectangle (40.000,36.000);
+\filldraw[draw=none,fill=jade!48] (32.200,28.200) rectangle (37.300,33.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (40.000,28.000) rectangle (48.000,36.000);
+\filldraw[draw=none,fill=jade!48] (40.200,28.200) rectangle (45.300,33.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (48.000,28.000) rectangle (54.000,34.000);
+\filldraw[draw=none,fill=jade!48] (48.200,28.200) rectangle (51.300,31.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (0.000,36.000) rectangle (6.000,42.000);
+\filldraw[draw=none,fill=jade!48] (0.200,36.200) rectangle (3.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (6.000,36.000) rectangle (12.000,42.000);
+\filldraw[draw=none,fill=jade!48] (6.200,36.200) rectangle (9.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (12.000,36.000) rectangle (18.000,42.000);
+\filldraw[draw=none,fill=jade!48] (12.200,36.200) rectangle (15.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (18.000,36.000) rectangle (24.000,42.000);
+\filldraw[draw=none,fill=jade!48] (18.200,36.200) rectangle (21.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (24.000,36.000) rectangle (30.000,42.000);
+\filldraw[draw=none,fill=jade!48] (24.200,36.200) rectangle (27.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (30.000,36.000) rectangle (36.000,42.000);
+\filldraw[draw=none,fill=jade!48] (30.200,36.200) rectangle (33.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (36.000,36.000) rectangle (42.000,42.000);
+\filldraw[draw=none,fill=jade!48] (36.200,36.200) rectangle (39.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.4pt] (42.000,36.000) rectangle (48.000,42.000);
+\filldraw[draw=none,fill=jade!48] (42.200,36.200) rectangle (45.300,39.300);
+\filldraw[draw=ink,fill=white,line width=.3pt] (48.000,36.000) rectangle (50.000,38.000);
+\filldraw[draw=none,fill=clay] (48.650,36.650) rectangle (49.350,37.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (50.000,36.000) rectangle (52.000,38.000);
+\filldraw[draw=none,fill=clay] (50.650,36.650) rectangle (51.350,37.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (52.000,36.000) rectangle (54.000,38.000);
+\filldraw[draw=none,fill=clay] (52.650,36.650) rectangle (53.350,37.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (54.000,36.000) rectangle (56.000,38.000);
+\filldraw[draw=none,fill=clay] (54.650,36.650) rectangle (55.350,37.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (56.000,36.000) rectangle (58.000,38.000);
+\filldraw[draw=none,fill=clay] (56.650,36.650) rectangle (57.350,37.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (0.000,42.000) rectangle (2.000,44.000);
+\filldraw[draw=none,fill=clay] (0.650,42.650) rectangle (1.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (2.000,42.000) rectangle (4.000,44.000);
+\filldraw[draw=none,fill=clay] (2.650,42.650) rectangle (3.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (4.000,42.000) rectangle (6.000,44.000);
+\filldraw[draw=none,fill=clay] (4.650,42.650) rectangle (5.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (6.000,42.000) rectangle (8.000,44.000);
+\filldraw[draw=none,fill=clay] (6.650,42.650) rectangle (7.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (8.000,42.000) rectangle (10.000,44.000);
+\filldraw[draw=none,fill=clay] (8.650,42.650) rectangle (9.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (10.000,42.000) rectangle (12.000,44.000);
+\filldraw[draw=none,fill=clay] (10.650,42.650) rectangle (11.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (12.000,42.000) rectangle (14.000,44.000);
+\filldraw[draw=none,fill=clay] (12.650,42.650) rectangle (13.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (14.000,42.000) rectangle (16.000,44.000);
+\filldraw[draw=none,fill=clay] (14.650,42.650) rectangle (15.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (16.000,42.000) rectangle (18.000,44.000);
+\filldraw[draw=none,fill=clay] (16.650,42.650) rectangle (17.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (18.000,42.000) rectangle (20.000,44.000);
+\filldraw[draw=none,fill=clay] (18.650,42.650) rectangle (19.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (20.000,42.000) rectangle (22.000,44.000);
+\filldraw[draw=none,fill=clay] (20.650,42.650) rectangle (21.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (22.000,42.000) rectangle (24.000,44.000);
+\filldraw[draw=none,fill=clay] (22.650,42.650) rectangle (23.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (24.000,42.000) rectangle (26.000,44.000);
+\filldraw[draw=none,fill=clay] (24.650,42.650) rectangle (25.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (26.000,42.000) rectangle (28.000,44.000);
+\filldraw[draw=none,fill=clay] (26.650,42.650) rectangle (27.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (28.000,42.000) rectangle (30.000,44.000);
+\filldraw[draw=none,fill=clay] (28.650,42.650) rectangle (29.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (30.000,42.000) rectangle (32.000,44.000);
+\filldraw[draw=none,fill=clay] (30.650,42.650) rectangle (31.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (32.000,42.000) rectangle (34.000,44.000);
+\filldraw[draw=none,fill=clay] (32.650,42.650) rectangle (33.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (34.000,42.000) rectangle (36.000,44.000);
+\filldraw[draw=none,fill=clay] (34.650,42.650) rectangle (35.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (36.000,42.000) rectangle (38.000,44.000);
+\filldraw[draw=none,fill=clay] (36.650,42.650) rectangle (37.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (38.000,42.000) rectangle (40.000,44.000);
+\filldraw[draw=none,fill=clay] (38.650,42.650) rectangle (39.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (40.000,42.000) rectangle (42.000,44.000);
+\filldraw[draw=none,fill=clay] (40.650,42.650) rectangle (41.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (42.000,42.000) rectangle (44.000,44.000);
+\filldraw[draw=none,fill=clay] (42.650,42.650) rectangle (43.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (44.000,42.000) rectangle (46.000,44.000);
+\filldraw[draw=none,fill=clay] (44.650,42.650) rectangle (45.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (46.000,42.000) rectangle (48.000,44.000);
+\filldraw[draw=none,fill=clay] (46.650,42.650) rectangle (47.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (48.000,42.000) rectangle (50.000,44.000);
+\filldraw[draw=none,fill=clay] (48.650,42.650) rectangle (49.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (50.000,42.000) rectangle (52.000,44.000);
+\filldraw[draw=none,fill=clay] (50.650,42.650) rectangle (51.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (52.000,42.000) rectangle (54.000,44.000);
+\filldraw[draw=none,fill=clay] (52.650,42.650) rectangle (53.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (54.000,42.000) rectangle (56.000,44.000);
+\filldraw[draw=none,fill=clay] (54.650,42.650) rectangle (55.350,43.350);
+\filldraw[draw=ink,fill=white,line width=.3pt] (56.000,42.000) rectangle (58.000,44.000);
+\filldraw[draw=none,fill=clay] (56.650,42.650) rectangle (57.350,43.350);
+\draw[ink,line width=.8pt] (0,0) rectangle (61,61);
+\end{scope}
+\end{tikzpicture}}{Left: a grid block, exact for $k=5$ and $L_0=100$. The $25$ squares have the sides $100$ to $124$, and $24$ rectangles fill the margin. In the proof the margin is chosen differently. Right: a plan of the packing, not to scale. Blocks stand in squares on a grid of width~$N$. Each side that is left over (small dots) gets a grid cell of its own. The rest is cut along the grid and filled with different larger squares.}
+
+\subsection*{The grid block}
+Let $k$ be odd and $k^3\le T\le L_0$. We tile a square board of side $kL_0+16T$ by the squares of sides $L_0,L_0+1,\dots,L_0+k^2-1$ and $4k+4$ rectangles whose sides are at least $T$ and whose shorter side is at most~$10T$.
+This is the construction of \cite[Sections 3 and 4]{5} with common difference~1. For $0\le u,v<k$ put $s_{uv}=L_0+r_{uv}$ with
+\[ r_{uv}=(k-1-u)k+v\ \ (u+v\text{ even}),\qquad r_{uv}=(k-1-v)k+(k-1-u)\ \ (u+v\text{ odd}). \]
+As $k$ is odd, both formulas permute $0,\dots,k^2-1$ and give a number of the parity of $u+v$. So together they are a permutation. They satisfy
+\begin{align*} s_{uv}+s_{u+1,v}&=s_{u,v+1}+s_{u+1,v+1}&&(u+v\text{ odd}),\\ s_{uv}+s_{u,v+1}&=s_{u+1,v}+s_{u+1,v+1}&&(u+v\text{ even}).\end{align*}
+Put the squares $s_{0v},\dots,s_{k-1,v}$ side by side in row $v$, with vertical cuts $X_{0v},\dots,X_{kv}$, and shift the rows so that $X_{uv}=X_{u,v+1}$ for one $u\in\{0,1\}$ with $u+v$ odd. By the first identity this then holds for all $u$ with $u+v$ odd. In the same
+way define horizontal cuts $Y_{uv}$ in the columns, with $Y_{uv}=Y_{u+1,v}$ whenever $u+v$ is even. Start from $X_{00}=Y_{00}=8T$ and put $s_{uv}$ at $(X_{uv},Y_{uv})$. At each inner grid point the four squares around it meet along a common vertical line or a common horizontal line, so
+no gap and no overlap arises near that point. One shift changes the position by less than $k^2$, so all cuts differ from $8T+uL_0$, or $8T+vL_0$, by at most $2k^3\le2T$. Hence the four margins of the board have width between $6T$ and $10T$. The boundary squares have $4k$ outer sides.
+From both ends of each outer side draw the perpendicular line to the wall. This cuts the margins into $4k$ rectangles, one behind each outer side, and four at the corners.
+
+These pieces tile the board. Give the lower left and upper right corner of each piece the sign $+1$ and the other two corners the sign $-1$, as in \cite[Section~4]{5}. At every point other than the four corners of the board the signs add up to $0$, because there the corners of the pieces coincide in pairs of opposite sign: at an inner grid point the four squares meet along one line, and on the outline of the squares and at the wall each corner of a margin rectangle meets a corner of its neighbour. The number of pieces that cover a
+point $(x,y)$ not on any edge is the sum of the signs at all corners to the left of and below $(x,y)$. This is the same sum as for the board alone, so it is $1$ inside the board and $0$ outside.
+
+\subsection*{Proof of Theorem 8}
+Let $n$ be large. From $L\ge n^{3/2}/\sqrt3$ we get $n=O(L^{2/3})$. Let
+\[ T=\cl{n^{0.9}},\qquad N=\cl{L^{0.69}},\qquad k\text{ odd with }\tfrac14n^{0.3}\le k\le n^{0.3}. \]
+So $k^3\le T$. If $n\le L^{0.6}$, skip Step~1 and use no blocks at all.
+
+\emph{Step 1: blocks.} Divide $\{T,\dots,n\}$ into $J=O(n^{0.4})$ intervals of $k^2$ integers and a remainder of fewer than $k^2$ integers. Build the grid block of each interval, and cut its $4k+4$ rectangles into rectangles with sides in $[T,2T]$. In one block the $4k+4$ rectangles have total area at most $32Tkn+256T^2$, so this gives $O(kn/T)=O(n^{0.4})$ pieces. All blocks
+together have $O(n^{0.8})$ of them. As $0.8+0.009<0.9\cdot0.97$, Lemma~1 with $N=T$ and $X=\varnothing$ tiles all of them by different squares. Their sides are at most $T/8$, hence smaller than all sides in the intervals.
+
+\emph{Step 2: the sides left over.} The sides up to $n$ that are still unused are those below $T$ that Step~1 did not use, and the remainder. They number at most $T+k^2=O(n^{0.9})=O(L^{0.6})$, and at most $n\le L^{0.6}$ if there are no blocks. Put each of them in the middle of its own square cell of side $N$. It fits, because $4n\le N$.
+
+\emph{Step 3: packing.} A block has side $b=kL_0+16T\ge kT$, where $L_0$ is its smallest side. Since $n>L^{0.6}$ here, $kT\ge\frac14n^{1.2}>N$. Put the block in a corner of a square of side $c=N(\fl{b/N}+2)$. This leaves two margins of width between $N$ and $2N$. For every $\delta>0$ we have
+\[ c^2\le(kL_0+16T+2N)^2\le(1+\delta)(kL_0)^2+(1+\tfrac1\delta)(16T+2N)^2,\qquad (kL_0)^2\le\sum_{i<k^2}(L_0+i)^2 . \]
+So the squares of side $c$ have total area at most $\frac{1+\delta}3(n+1)^3+O_\delta(n^{0.4}N^2)$, and the cells of Step~2 have total area $O(L^{0.6}N^2)$. Both error terms are $o(L^2)$, and $n^3/3\le L^2/(1+\eps)^2$. If $\delta$ is small, the total area is therefore at most $A=(1-\delta)L^2$ for large $n$. The largest of all these squares has side $s=O(kn+N)=o(L)$.
+
+Let $L'=N(\fl{L/N}-1)$. We place the squares in the square of side $L'$ in shelves: sort them by size, fill the first shelf from left to right until the next square does not fit, open a new shelf on top of the first square of the old one, and so on. A full shelf is filled to a width greater than $L'-s$ by squares at least as high as the next shelf. So the height of all shelves is at most $s+A/(L'-s)$. This is at most
+$L'$, because $(L'-s)^2\ge A$ for large $n$. All positions are multiples of $N$.
+
+\emph{Step 4: filling.} Cut what remains of the square of side $L'$ along the lines of the $N$-grid. Outside this square there is a strip of width between $N$ and $2N$ on two sides of the square of side $L$. Cut it, and the margins next to the blocks, into rectangles with sides in $[N,2N]$. This gives $O((L/N)^2)=O(L^{0.62})$ rectangles, and four more around each side in Step~2. Tile them all by Lemma~1 with
+the present $N$ and $X=\varnothing$. The new sides are at least $N^{0.995}$, which is larger than $n$ because $0.69\cdot0.995>\frac23$. So the square of side $L$ is tiled, each of $1,\dots,n$ is used once, and all sides are different.
+
+\emph{Counting.} Only Step~4 uses sides above $n$. Their number is $O(L^{0.62}N^{0.01})=O(L^{0.627})$, which is $O(n^{0.95})$ if $L\le n^{1.51}$. \pmark
+
+\textbf{Remarks.} (i) For $n>1$ at least one further square is needed. Without one, $1^2+\dots+n^2$ would be a square number, so $n=24$ and the side is $70$ (Watson 1918), and this square cannot be tiled by $1,\dots,24$. Korf showed this by computer~\cite{14}, and Sgall et al.\ gave a proof without one~\cite{18}. We do not know whether the number of further squares can be bounded, or be much smaller than $n^{0.95}$.
+
+(ii) The theorem does not remove the logarithm in Theorem~4. There a later step has to place the sides that earlier fillings left out, and these no longer form long intervals.
+
+(iii) The number $n_0$ is enormous. Already the cells of Step~2 cost a share of order $L^{-0.02}$ of the area. For $n=10^{14}$ the number $L^{-0.02}$ is still about $0.4$.
+
+\textbf{Earlier work.} Without the condition that the waste be filled, the question is to pack the squares $1,\dots,n$ into a small square. Balogh, D\'osa, Hvattum, Olaj and Tuza~\cite{12} proved much more than the right asymptotic size: with $N^2=1^2+\dots+n^2$ there is a packing into a square of side $N+cn+O(\sqrt n)$ for a constant $c<1$, even if only guillotine cuts are allowed. The same authors studied coverings of a
+square by consecutive squares~\cite{13}. Korf~\cite{14} computed the rectangles of least area that hold the squares $1,\dots,n$ for $n\le25$. The smallest squares are listed in OEIS A005842. Meir and Moser~\cite{15} showed that squares of total area $A$ and largest side $s$ fit in a square of side
+$L\ge s$ if $s^2+(L-s)^2\ge A$; the shelf argument above is of this kind. They also asked for perfect packings of the squares of sides $1/2,1/3,\dots$, where Tao~\cite{16} has the best partial result known to us. The waste studied by Erd\H os and Graham~\cite{17} concerns \emph{equal} squares, and tilted squares are allowed there. We found no result in which the waste is filled by different squares.
+
+\parttitle{8}{Further questions}
+\textbf{Can the first $n$ squares always be connected?} Theorem~4 puts the squares $1,\dots,n$ close together, but between them lie large tiles. Henle and Henle asked for more: is there a tiling with one square of each size in which the squares
+$1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'' they wrote \href{\hhb}{[2, p.~16]}. They were right. In every tiling of the plane by squares with parallel sides and different integer side lengths that contains the squares $1,\dots,25$, the set $1,\dots,n$ is disconnected for some $n\le25$, even if contact at a corner counts as connected. In the other direction, there is a tiling of the plane with one square of each side in which $1,\dots,n$ is connected for every $n\le17$. Both are proved in Lean in our paper~\cite{9}.
+
+\textbf{Can the logarithm be removed?} The side in Theorem~4 is at least of order $n^{3/2}$ and at most of order $n^{3/2}(\log n)^{21}$. The design of the proof gives each small tile a cell of its own. This alone does not exclude $n^{3/2}$; the logarithms come only from Lemma~2. They would disappear if, for some $\delta>0$ and all large $N$, one could fill $\delta N$ rectangles with sides near~$N$, each with a bounded number of tiles, while avoiding any $\delta N$ given sides. We do not know whether this is true.
+
+\textbf{A tiling one can see.} All our tilings begin at a size that we cannot name. Is there a tiling of the quarter-plane by one square of each side whose first few hundred tiles can be drawn?
+
+\textbf{Space.} Henle and Henle also asked whether space can be filled with one cube of each size. It cannot: Dawson had proved in 1984 that whenever space is filled with cubes of integer sides, two neighbouring cubes have the same size~\cite[Theorem~2]{10}.
+
+\textbf{Other questions} stand with the theorems: whether every set of density~1 tiles the plane (Section~5), and how many further squares Theorem~8 needs (Section~7).
+
+\parttitle{9}{What is verified}
+Lean~4 with Mathlib has checked Lemma~1, Theorems 1, 2, 5 and~8, the corollary, the lower bound in Theorem~4 for squares and rectangles with integer corners, and the further claims listed below.
+
+\textbf{What is not in Lean.} Lemmas 2 and~3 have only a written proof, found and written by an AI system. A separate AI agent that had not worked on them checked these proofs and the four theorems that use them. The bounds in Theorems 3, 4, 6 and~7 that contain logarithms use Lemma~2, so they are not in Lean either. What Lean has checked is version~7 of these four theorems:
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+&\textsf{\textbf{Written proof, this version}}&\textsf{\textbf{In Lean}}\\
+\midrule
+Theorem 3&$L\ge C\,n^{3/2}(\log 2n)^{21}$&$L\ge C\,n^{37/24}$\\
+Theorem 4&side $O(n^{3/2}(\log 2n)^{21})$, largest side $O(s(\log 2s)^{21})$&$O(n^{37/24})$, $O(s^{25/24})$\\
+Theorem 6&$|Z\cap[1,N]|\le N/(\log N)^{14}$&$|Z\cap[1,N]|\le\frac12N^{0.97}$\\
+Theorem 7&$L\ge C\,k(\log 2k)^{21}$&$L\ge C\,k^{25/24}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proofs of the Lean versions are the same with Lemma~1 in place of Lemma~2 and other parameters; version~7 of this paper prints them.
+
+\textbf{The projects.} There are two projects, \href{https://github.com/Sinity/one-square-of-each-size}{one-square-of-each-size} for Sections 1 to~3 and \href{https://github.com/Sinity/more-square-tilings}{more-square-tilings}, which uses the first, for Sections 4 to~7. In each the file \texttt{Check.lean} states the results, almost always in plain inequalities between coordinates, so that they can be read without the
+rest. For example, this is the quarter-plane:
+{\small
+\begin{verbatim}
+theorem quarter_plane : ∃ x y : ℕ → ℕ, ∀ u v : ℕ,
+    ∃! n, 1 ≤ n ∧ x n ≤ u ∧ u < x n + n ∧ y n ≤ v ∧ v < y n + n
+\end{verbatim}}
+\vspace{-3pt}
+The square of side $n$ sits at the point $(x_n,y_n)$, and every unit cell $(u,v)$ lies in exactly one square. The half-plane (\lean{half_plane}) and the plane with one extra square of any real side $s>0$
+(\lean{plane_with_extra_square}) are stated in the same way. There is no \texttt{sorry}, and all statements depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The first project imports the Lean proof of~\cite{5}, whose cell lemma fills one rectangle and avoids given sides; Lemma~1 fills the rectangles one after another.
+
+\textbf{Where the formal proof differs.} Theorem~1 is proved twice in Lean: by the doubling proof of Section~1, with slightly larger constants, and by the construction of Section~3 in version~7, which also gives the growth bound stated in \texttt{Check.lean}.
+The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2 are placed in a slightly different order. In Lean, Theorem~2 also gives rational positions. In Theorem~7 the rest of a face is cut into $33$ rectangles, fewer than in Figure~6.
+
+\textbf{Further claims in Lean.} The half-plane with one square of each positive rational side (\lean{rational_half_plane}); that no exponent below $3/2$ works in Theorem~3 (\lean{theorem_3_exponent}); that the square of side $112$ can be tiled by $21$ different squares (\lean{duijvestijn}); and the tiling of Zwicker's surface (\lean{two_slit_planes}).
+
+\textbf{How the surface is modelled.} In Lean a point of the surface is a complex number $w$, and it lies above the point $w^2$ of the plane. Cut both planes along the negative real axis. The numbers $w$ with positive real part form one slit plane, and those with negative real part form the other. The two halves of the imaginary axis, without $0$, are the two seams where the cuts are glued, and $0$ is the common end of the cuts. So every point of the plane except $0$ has two points above it: one in each slit plane, or, on the cut, one on each seam. This paragraph explains why the model is the glued surface; Lean does not prove it.
+
+\textbf{Sections 4 to 7.} A region is a set of unit cells, and a square of side $n$ at $(x,y)$ consists of the cells $(u,v)$ with $x\le u<x+n$ and $y\le v<y+n$. So all squares have integer positions. In Theorem~5 this loses nothing, as the proof explains; that explanation is not in Lean. An end that is a half-strip is described there by strips of cells, not by components of the interior. For Theorem~7 the definitions are in \lean{SurfaceStatement.lean}: a gluing pairs the $4k$ sides of the faces, each pair with or without reversal, and a tile is a square in one face or two rectangles on both sides of a glued edge. The lines across a face are tested at integer positions. This loses nothing, because any other line runs through the interior of unit cells and so of tiles. The remarks in Sections 4 to~7 and results quoted from other papers are not in Lean.
+
+\textbf{Checks.} \texttt{lake build} checks a project and prints the axioms. We built both projects from fresh clones, on our own machine; the READMEs say which further checks have been run. Figure~2 and the left half of Figure~7 are exact and also checked by short programs. Figures 1, 3 and~4 and the right half of Figure~7 are plans. Figure~6 ignores small differences of size.
+
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textsf{\textbf{Here}}&\textsf{\textbf{Lean name}}&\textsf{\textbf{Before}}\\
+\midrule
+Lemma 1, Corollary&\lean{lemma_1}, \lean{corollary}&the same\\
+Theorems 1, 2, 3*&\lean{theorem_1}, \lean{theorem_2}, \lean{theorem_3}&the same\\
+Theorem 4*&\lean{theorem_4}, \lean{theorem_4_lower_bound}&the same\\
+Theorem 5&\lean{theorem_D}&M, Theorem 1\\
+Theorem 6(a)*&\lean{theorem_M_quarter_planes}, \lean{theorem_M_finitely_many}&M, Theorem 2(a)\\
+Theorem 6(b)*&\lean{theorem_M_plane}&M, Theorem 2(b)\\
+Theorem 7*&\lean{theorem_S}&M, Theorem 3\\
+Theorem 8&\lean{theorem_E}&M, Theorem 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+A star marks the theorems that Lean has with the weaker bounds of the table above. Lemma~2 of version~7, \lean{lemma_2}, is no longer needed here. This is version~8 of \emph{One square of each size}, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070}. New are Lemmas 2 and~3 and the logarithmic bounds. It contains the paper \emph{More tilings by different squares}, \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348}; the last column gives the numbers there, marked M.
+
+\textbf{Earlier work.} Emma Hartman's undergraduate thesis (Wheaton College, Massachusetts, 2014)~\cite{6} tiles the half-plane by squares of different integer sides in two ways. One is a sequence of growing squares, similar to the Fibonacci numbers. The other starts from two squares and repeats a pattern of four moves; her Theorem~2.4 says for which ratios of the first two sides all squares are different. These tilings do not use every integer. A tiling with exactly one square of each side was her aim too, but this ``proved difficult to extend to the half-plane'', and the thesis leaves it open. A paper from 2024
+cites the thesis and still lists the half-plane among the questions raised by the problem~\cite{7}.
+The page on this problem at squaring.net states: ``No solution to tiling the half and quarter plane has been found using all the integral squares''~\cite{8}. The page is undated; its server gives November 2020 as the last change. We found no other work on the half-plane and the quarter-plane, but a search cannot prove that there is none. We know the result of~\cite{15} only from later papers, and \cite{12}, \cite{13} and~\cite{18} only from their abstracts.
+
+\references\setlength{\bibwidth}{2.1em}
+\bibentry{1}{Frederick V. Henle and James M. Henle. \href{https://www.squaring.net/sq/stp/stp.pdf}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12. It reports Golomb's question from the Journal of Recreational Mathematics.}
+\bibentry{2}{Frederick V. Henle and James M. Henle. \href{https://www.squaring.net/sq/stp/113.pdf}{\emph{Squaring and not squaring one or more planes}}. Online J.\ Anal.\ Comb.\ \textbf{10} (2015). Page numbers refer to the linked version.}
+\bibentry{3}{A.\,J.\,W.~Duijvestijn. \href{https://doi.org/10.1016/0095-8956(78)90041-2}{\emph{Simple perfect squared square of lowest order}}. J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243. See also Stuart Anderson, \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}, squaring.net.}
+\bibentry{4}{A.\,M.~Berkoff, J.\,M.~Henle, A.\,E.~McDonough and A.\,P.~Wesolowski. \href{http://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}. Internat.\ J.\ Comput.\ Geom.\ Appl.\ \textbf{21} (2011), 545--558.}
+\bibentry{5}{Sinity. \href{https://github.com/Sinity/consecutive-squares}{\emph{Consecutive squares in disjoint rectangles}}. \href{https://hexagonmath.org/2612.05604}{Hexagon 2612.05604} (2026), with Lean proof.}
+\bibentry{6}{Emma Hartman. \href{https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889}{\emph{Tiling the half-plane with squares of integral sides}}. Honors thesis, Wheaton College (2014).}
+\bibentry{7}{B.~Sadeghi Bigham, M.~Davoodi Monfared, S.~Mazaheri and J.~Kheyrabadi. \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}. Mathematics \textbf{12} (2024), 1027.}
+\bibentry{8}{\href{https://www.squaring.net/sq/stp/stpI.html}{\emph{Squaring the plane I}}. squaring.net, undated. Read on 22 December 2026.}
+\bibentry{9}{Sinity. \href{https://github.com/Sinity/connected-squares}{\emph{The small squares cannot stay together}}. Version~2, on GitHub (2026), with Lean proof; \href{https://hexagonmath.org/2612.06334}{Hexagon 2612.06334}.}
+\bibentry{10}{R.\,J.\,M.~Dawson. \href{https://doi.org/10.1016/0097-3165(84)90007-4}{\emph{On filling space with different integer cubes}}. J.~Combin.\ Theory Ser.~A \textbf{36} (1984), 221--229.}
+\bibentry{11}{Sinity. \href{https://github.com/Sinity/triangle-tilings}{\emph{Every triangle twice}}. \href{https://hexagonmath.org/2612.06327}{Hexagon 2612.06327} (2026), with Lean proof.}
+\bibentry{12}{J. Balogh, G. D\'osa, L. M. Hvattum, T. Olaj and Zs. Tuza. \href{https://doi.org/10.1007/s11590-022-01858-w}{\emph{Guillotine cutting is asymptotically optimal for packing consecutive squares}}. Optim.\ Lett.\ \textbf{16} (2022), 2775--2785.}
+\bibentry{13}{J. Balogh, G. D\'osa, L. M. Hvattum, T. Olaj and Zs. Tuza. \emph{Covering a square with consecutive squares}. Ann.\ Oper.\ Res.\ \textbf{350} (2025), 911--926.}
+\bibentry{14}{R. E. Korf. \href{https://icaps04.icaps-conference.org/icapspapers/ICAPS04KorfR.pdf}{\emph{Optimal rectangle packing: new results}}. ICAPS 2004, 142--149.}
+\bibentry{15}{A. Meir and L. Moser. \emph{On packing of squares and cubes}. J. Combin.\ Theory \textbf{5} (1968), 126--134.}
+\bibentry{16}{T. Tao. \href{https://arxiv.org/abs/2202.03594}{\emph{Perfectly packing a square by squares of nearly harmonic sidelength}}. arXiv:2202.03594.}
+\bibentry{17}{P. Erd\H os and R. L. Graham. \emph{On packing squares with equal squares}. J. Combin.\ Theory A \textbf{19} (1975), 119--123.}
+\bibentry{18}{J. Sgall, J. Balogh, J. B\'ek\'esi, G. D\'osa, L. M. Hvattum and Zs. Tuza. \href{https://doi.org/10.4230/LIPIcs.FUN.2024.28}{\emph{No tiling of the $70\times70$ square with consecutive squares}}. FUN 2024, LIPIcs \textbf{291}, 28:1--28:16.}
+\bibentry{19}{S. Anderson. \href{https://www.squaring.net}{squaring.net}, pages on squared tori and projective planes.}
+\bibentry{20}{G. H. Morley. \emph{Perfect squared Klein bottle myths}. 2014.}
+\provenance{Sinity selected and directed this research project. Claude agents found the arguments in this paper, checked them, formalized them in Lean and wrote the text. The filling lemma and the grid block of Section~7 rest on [5], where OpenAI Codex and Claude agents
+developed the mathematics and Codex agents wrote the Lean proof. No human mathematical review is claimed.}
+\end{document}

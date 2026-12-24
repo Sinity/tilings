@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Check",
+  "theorem_names": [
+    "OneSquareOfEachSize.lemma_1",
+    "OneSquareOfEachSize.lemma_2",
+    "OneSquareOfEachSize.theorem_1",
+    "OneSquareOfEachSize.quarter_plane",
+    "OneSquareOfEachSize.half_plane",
+    "OneSquareOfEachSize.plane_with_extra_square",
+    "OneSquareOfEachSize.theorem_2",
+    "OneSquareOfEachSize.theorem_3",
+    "OneSquareOfEachSize.corollary",
+    "OneSquareOfEachSize.theorem_4",
+    "OneSquareOfEachSize.theorem_4_lower_bound",
+    "OneSquareOfEachSize.two_slit_planes",
+    "OneSquareOfEachSize.theorem_3_exponent",
+    "OneSquareOfEachSize.rational_half_plane",
+    "OneSquareOfEachSize.duijvestijn"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

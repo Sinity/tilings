@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={More tilings by different squares},pdfsubject={Regions, multiplicities, surfaces and small squares},
+  pdfkeywords={square tilings, squared squares, squared torus, square packing, Lean}}
+\newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
+\newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf}
+\newcommand{\eps}{\varepsilon}\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\cl}[1]{\lceil#1\rceil}
+\field{TILINGS}\shorttitle{More tilings by different squares}\version{Version 2}\paperdate{23 December 2026}
+\footlinks{\hyperref[sec:1]{The tool}\slashsep\hyperref[sec:6]{What is verified}}
+\begin{document}
+\papertitle{More tilings by\\ different squares}{Research directed by Sinity. AI systems developed the proofs, code and exposition.}
+
+\noindent\textbf{Merged into} \href{https://hexagonmath.org/2612.06070}{\emph{One square of each size, and other tilings by different squares}} (Hexagon 2612.06070), which contains all results of this paper; Theorems 1 to 4 are Theorems 5 to 8 there. The text of version~1 follows unchanged.\par\medskip
+
+One square of each side $1,2,3,\dots$ is enough to tile the plane~\cite{2}, a half-plane and a quarter-plane~\cite{1}. The proof for the quarter-plane rests on a filling lemma: any moderate number of large rectangles of similar size
+can be tiled at once by squares that are all different and avoid a given set of sides. Here we use the same lemma to answer four further questions.
+
+\entry{1}{Which unbounded regions can be tiled in this way? A region with finitely many edges, suitably enlarged, can be tiled exactly if none of its ends is a half-strip (Theorem~1).}
+\entry{2}{Can one prescribe how often each side is used? Yes, almost without restriction \mbox{(Theorem~2)}.}
+\entry{3}{Can a torus, or the surface of a cube, be tiled by different squares so that no tile edges line up to a fault line? Yes, for all large sizes and all surfaces glued from squares (Theorem~3).}
+\entry{4}{How small can a square be that is tiled by the squares $1,\dots,n$ and some larger ones? Its area need only be slightly larger than $1^2+\dots+n^2$ (Theorem~4).}
+
+\fig{1}{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+  \begin{scope}\clip (0,0) rectangle (34,34);\fill[jade!28] (0,0) rectangle (34,34);\fill[white] (10,10)--(24,10)--(24,17)--(18,17)--(18,24)--(10,24)--cycle;\end{scope}
+  \draw[ink,line width=.8pt] (10,10)--(24,10)--(24,17)--(18,17)--(18,24)--(10,24)--cycle;
+  \node[text=jade] at (17,-4) {yes};
+  \begin{scope}[xshift=39mm]\fill[jade!28] (0,0) rectangle (34,34);\fill[white] (17,0) rectangle (34,17);\draw[ink,line width=.8pt] (17,0)--(17,17)--(34,17);\node[text=jade] at (17,-4) {yes};\end{scope}
+  \begin{scope}[xshift=78mm]\fill[clay!28] (0,12) rectangle (34,22);\fill[clay!28] (12,0) rectangle (22,34);
+    \draw[ink,line width=.8pt] (0,12)--(12,12)--(12,0) (22,0)--(22,12)--(34,12) (34,22)--(22,22)--(22,34) (12,34)--(12,22)--(0,22);\node[text=clay] at (17,-4) {no};\end{scope}
+  \begin{scope}[xshift=117mm]\fill[clay!28] (0,0) rectangle (17,34);\fill[clay!28] (17,12) rectangle (34,22);
+    \draw[ink,line width=.8pt] (17,0)--(17,12)--(34,12) (34,22)--(17,22)--(17,34);\node[text=clay] at (17,-4) {no};\end{scope}
+\end{tikzpicture}}{Theorem 1 for four regions, which continue beyond the pictures: the plane outside a polygon, three quadrants, an infinite cross, and a half-plane with an arm. The arms of the last two are half-strips.}
+
+All four theorems and the filling lemma are verified in the proof assistant Lean. Section~6 gives the details.
+
+\parttitle{1}{The tool}
+All squares and rectangles have integer sides and sides parallel to the axes. A \emph{tiling} covers without gaps or overlaps. A family of rectangles is tiled \emph{at once} by different squares if no side occurs twice in the whole family.
+
+\stmt{FILLING LEMMA}
+\cite[Lemma~1]{1} There is $N_0$ such that the following holds for all $N\ge N_0$. Let $r$ rectangles have sides in $[N/4,4N]$, and let $X$ be a finite set of positive integers with
+\[ |X|+16\,r\,N^{0.01}\le N^{0.97}. \]
+Then the rectangles can be tiled at once by squares whose sides are all different, not in $X$, and in $[N^{0.995},N/8]$. At most $16N^{0.01}$ squares are used in each rectangle.\upr
+
+A typical use: to place a given square of side at most $N/4$, put it in the middle of a larger square of side between $N$ and $2N$, cut the rest into four rectangles around it, and fill these. We call the given square the \emph{centre} and the others \emph{fillers}. The number $N_0$ is not known explicitly.
+
+\parttitle{2}{Which unbounded regions can be tiled}
+Let $R$ be a closed unbounded region, the closure of its interior, bounded by finitely many horizontal and vertical segments and rays with integer end points. A full line counts as two rays with a common integer end point. Let $B$ be a square that contains all these end points in its interior. An \emph{end} of $R$ is a component of the interior of $R\setminus B$. The lines through the sides of $B$ cut the
+outside of $B$ into four quadrants and four half-strips. No end point lies outside $B$, so $R$ contains each quadrant completely or not at all, up to boundary, and it meets each half-strip in parallel half-strips. Hence an end contains a quadrant, or it is itself a half-strip.
+
+\thmbox{THEOREM 1}{The following are equivalent.
+\entry{a}{No end of $R$ is a half-strip.}
+\entry{b}{For all large integers $c$, the region $cR$ can be tiled with exactly one square of each side $1,2,3,\dots$.}
+\entry{c}{For some integer $c\ge1$, the region $cR$ can be tiled by different squares.\leanend{theorem_D}}}
+\pf (b) implies (c). For (c)$\Rightarrow$(a), suppose that $cR$ has an end that is a half-strip of width $w$. Every square that meets it at distance more than $w$ from its short side lies in the strip and has side at most $w$. There are at most $w$ such squares, and they cover only a bounded area. (The Lean proof assumes integer positions here. This is no loss: rounding all positions down turns a tiling of $cR$ into one at integer positions.)
+
+(a)$\Rightarrow$(b). Outside $B$, every half-strip of $R$ is next to a quadrant of $R$. Give it to one such quadrant. A quadrant $Q$ together with the at most two half-strips given to it is a larger quadrant $Q^+$ from which a rectangle at the corner is removed (possibly empty). So $R$ is the union of $R\cap B$ and finitely many
+such regions, without overlap. In each $Q^+$ choose a square $S_Q$ at the corner of $Q^+$, all of the same integer side $W$, so large that $S_Q$ contains the removed rectangle. All corners are integer points, so $R\cap B$ and the regions $S_Q\cap R$ consist of a fixed number of unit squares.
+In $cR$ these are squares of side $c$. For large $c$ the lemma with $N=c$ and $X=\varnothing$ tiles all of them by different squares.
+
+From now on we have $q$ quadrants, each with a finished square board of side $cW$ at its corner; that a part of the first board lies outside $R$ does not matter. As in \cite[Theorem~1]{1}, double all boards again and again. A step adds $3q$ squares whose side $M$ is the present side of the boards. Put the smallest unused integer $x$ with
+$x\le M/4$, if there is one, in the middle of one of them, cut the rest of that square into four rectangles, and tile all $3q+3$ rectangles by the lemma with $N=M$, where $X$ consists of $x$ and all sides used before. After $j$ steps $O(jM^{0.01})$ sides have been used, plus a number depending on $c$ and $R$ that is at most
+$O_R(c^{0.01})$. So the condition holds in all steps if $c$ is large. The boards fill the quadrants, no side is used twice, and every integer is used, because once $M\ge4x$ each step uses $x$ or a smaller unused integer. \pmark
+
+The factor $c$ is needed: a region with two notches of width and depth~1 needs two unit squares. The theorem covers the plane outside any polygon with horizontal and vertical sides, and the union of three quadrants. It excludes an infinite cross.
+
+\parttitle{3}{Prescribed multiplicities}
+\thmbox{THEOREM 2}{Let $f(n)\in\{0,1,2,\dots,\infty\}$ for $n\ge1$, and let $Z=\{n:f(n)=0\}$.
+\entry{a}{If $|Z\cap[1,N]|\le\frac12N^{0.97}$ for all large $N$, then countably many quarter-planes can be tiled so that, in all of them together, the square of side $n$ is used exactly $f(n)$ times for every $n$. The same holds for any finite number $r\ge1$ of quarter-planes.}
+\entry{b}{If the bound holds for infinitely many $N$, then the plane can be tiled so that the square of side $n$ is used exactly $f(n)$ times for every $n$.}
+\raggedleft{\footnotesize\color{muted}[\texttt{theorem\_M\_quarter\_planes, theorem\_M\_finitely\_many, theorem\_M\_plane}]\par}}
+\pf List all pairs $(n,i)$ with $1\le i\le f(n)$, $i<\infty$, in one sequence in which $(n,i)$ always comes before $(n,i+1)$. In each step we place one square as a \emph{centre} and all others as \emph{fillers}. A filler of side $n$ is used only if $n\notin Z$ and $n$ has not been used before; it counts as the first copy $(n,1)$. The $i$th copy of $n$ used is $(n,i)$.
+At each step the centre is the first unused pair $(n,i)$ in the list with $n\le N/4$, if there is one; by the order of the list it is the next copy of $n$.
+
+(a) Let $M_0$ be large. In step $j\ge1$ all boards get side $2^jM_0$. The first $j-1$ quadrants have boards of half that side, and the board of the $j$th quadrant is new. This adds $3(j-1)+4$ squares of side $N=2^{j-1}M_0$. Put the centre in the middle of one of them, cut the rest of that square into four rectangles, and use the lemma.
+Let $X$ consist of all sides used before, the centre, and $Z\cap[1,N]$; the fillers have side at most $N/8$. The sides used so far, including this step, number $O(j^2N^{0.01})$, which is below $\frac12N^{0.97}$ in all steps if $M_0$ is large. So the lemma applies. For $r$ quarter-planes open all of them in the first step.
+
+(b) Given a finished square board of side $W$, choose $N\ge W$ for which the bound holds and the lemma applies. Surround the board by four rectangles $N\times(W+N)$ to a square of side $W+2N$. Their sides lie in $[N,2N]$. Put the centre in the middle of one of them and cut the rest of it into four rectangles, with sides in $[N/4,2N]$. Then use the lemma as in (a). Start with $W=0$ and four
+squares of side $N$. The number of sides used before is fixed when $N$ is chosen, so the condition holds for large $N$. The boards fill the plane, since $N\ge1$ on all four sides.
+
+In both cases every pair is used: only finitely many pairs stand before it, and from some step on each step uses one of these or the pair itself. No side is used more than $f(n)$ times. \pmark
+
+Examples: every size exactly $k$ times; one square of each size that is not a perfect square; any set with finite complement. With $f=1$, part (a) strengthens \cite[Theorem~2.3]{3}, where the integers are divided among countably many planes. Some condition on $Z$ is needed: the odd numbers, of density $1/2$, do not tile the plane \cite[Corollary~1.4]{3}, and neither do the
+primes \cite[Theorem~3.1]{3}. We do not know whether every set of density~1 tiles the plane.
+
+Tilings by squares also give tilings by equilateral triangles: shear the picture and cut every rhombus along its short diagonal. With $f=1$ every side then occurs twice. In \cite{5} we save copies: many sides can occur only once. The proof there needs part~(b) for $f\le1$, which is \cite[Lemma~6]{5}.
+
+\parttitle{4}{Surfaces without fault lines}
+Let $\Sigma$ be a closed surface glued from $k$ unit squares, its \emph{faces}: the $4k$ sides are glued in pairs, each pair by an isometry. Examples are the torus, the Klein bottle and the projective plane with $k=1$, and the surface of a cube with $k=6$. Any number of corners may meet in a point. Two sides of the same face may be glued to each other. Let $L\Sigma$ be the same
+surface made from squares of side~$L$. A tile may lie across a glued edge, because the surface is flat there.
+
+One can simply tile the $k$ faces one by one, by \cite[Lemma~2]{1}. Then every glued edge consists of sides of tiles. We now avoid such lines. Call a tiling \emph{free of fault lines} if every glued edge, and every segment that crosses a face from one side to the opposite side and is parallel to the other two, meets the interior of a tile. In such a tiling no straight line that runs through whole faces or along
+glued edges, closed or not, consists only of sides of tiles.
+
+\thmbox{THEOREM 3}{There is a constant $C$ such that for every surface $\Sigma$ glued from $k$ unit squares and every integer $L\ge C\,k^{25/24}$, the surface $L\Sigma$ can be tiled without fault lines by squares whose sides are different integers.\leanend{theorem_S}}
+
+\fig{2}{\input{fig-torus}}{The pattern of placed squares on a torus made from one square, drawn to scale. Opposite sides are glued, so the two halves of the same colour form one square across a glued edge. The placed squares have slightly different sizes; the drawing ignores this. The thin lines are the cuts. Every white rectangle is then filled with much smaller different squares.}
+
+\pf We give lengths in percent of~$L$. In each face put five squares of side about $20$ with lower left corners at
+\[ (4,22),\quad(22,76),\quad(40,40),\quad(58,4),\quad(76,58), \]
+and put a square of side about $12$ across the middle of each glued edge, with one half on each side (Figure~2). If a half is not an integer, the two depths differ by $1$, and the position along the edge may be off the middle by $\frac12$. An isometry of the edge maps its middle to its middle, so this is possible for every gluing. All corners are integer points. Choose the $5k$ sides near $20$ and the $2k$ sides near $12$ different; this moves every
+corner by at most $5k+1$ units, which is below $0.01$ percent of $L$ if $C$ is large. The placed squares stay at least $1.9$ percent apart.
+
+\emph{No fault lines.} The horizontal extents of the squares in a face are about
+\[ (0,6),\ (4,24),\ (22,42),\ (40,60),\ (58,78),\ (76,96),\ (94,100). \]
+Neighbouring intervals overlap by about $2$ percent, so every vertical segment across the face meets the interior of one of these squares. The vertical extents are the same. The middle of each glued edge lies inside a tile.
+
+\emph{Cutting the rest.} Prolong each side of a placed square within the face, in both directions, until it meets another placed square or the boundary of the face. Every corner of a placed square then lies on a cut, so the pieces of the rest have no inward corners and are rectangles. Two parallel cuts have a distance of at least $1.9$ percent, with one kind of exception: the
+squares on two opposite sides of a face have nearly the same position, so their sides are nearly on one line. But these cuts end at the central square, coming from opposite sides, and no rectangle lies between them. So the sides of all rectangles are at least $1.9$ percent. They are at most $21$ percent. In each direction the cuts have at most $14$ positions, if nearly equal ones count once, so there are at most $15\cdot15=225$ rectangles in each face.
+
+\emph{Filling.} Apply the filling lemma to all rectangles at once, with $N=\lfloor L/15\rfloor$ and $X=\varnothing$. The sides lie in $[N/4,4N]$. The condition $16\cdot225\,k\,N^{0.01}\le N^{0.97}$ holds if $L\ge Ck^{25/24}$ and $C$ is large. The new squares have sides at most $N/8<L/100$, so they differ from the placed ones. \pmark
+
+\textbf{Remarks.} (i) Every new square lies inside one face, and only the $2k$ placed squares cross glued edges, away from the corners. So it does not matter how many corners meet in a point. (ii) The tilings are not simple: every filled rectangle is itself tiled by different squares, so many groups of tiles form smaller rectangles. (iii) The theorem says nothing about small $L$ or few tiles.
+
+\textbf{Earlier work.} Small examples have been collected for a long time. In that literature a fault line is a glued edge that no tile crosses, which is a weaker notion than ours. For the torus, the census at squaring.net lists square examples with parallel sides from order $22$ and side $76$ on~\cite{13}. For the Klein bottle Morley gives rectangles of orders $4$ to $7$ and one square, of side
+$110$ with $22$ tiles~\cite{14}. For the projective plane squaring.net counts examples of orders $2$ to $7$~\cite{13}. We found no statement for all large sizes or for general surfaces, and no source on the surface of the cube.
+
+\parttitle{5}{\texorpdfstring{The squares $1$ to $n$ in the smallest possible square}{The squares 1 to n in the smallest possible square}}
+\thmbox{THEOREM 4}{For every $\eps>0$ there is $n_0$ such that for all $n\ge n_0$ and all integers $L\ge(1+\eps)\,n^{3/2}/\sqrt3$, the square of side $L$ can be tiled by the squares of sides $1,2,\dots,n$ and further squares, where all sides are different and
+the further sides are larger than~$n$. If $L\le n^{1.51}$, then $O(n^{0.95})$ further squares suffice.\leanend{theorem_E}}
+The constant $1/\sqrt3$ is best possible, since $1^2+\dots+n^2>n^3/3$. The idea is to tile most of the area by blocks of consecutive squares, to give each remaining side a cell of its own, and to pack all this into shelves (Figure~3).
+
+\fig{3}{\input{fig-blocks}}{Left: a grid block, exact for $k=5$ and $L_0=100$. The $25$ squares have the sides $100$ to $124$, and $24$ rectangles fill the margin. In the proof the margin is chosen differently. Right: a plan of the packing, not to scale. Blocks stand in squares on a grid of width~$N$. Each side that is left over (small dots) gets a grid cell of its own. The rest is cut along the grid and filled with different larger squares.}
+
+\subsection*{The grid block}
+Let $k$ be odd and $k^3\le T\le L_0$. We tile a square board of side $kL_0+16T$ by the squares of sides $L_0,L_0+1,\dots,L_0+k^2-1$ and $4k+4$ rectangles whose sides are at least $T$ and whose shorter side is at most~$10T$.
+This is the construction of \cite[Sections 3 and 4]{4} with common difference~1. For $0\le u,v<k$ put $s_{uv}=L_0+r_{uv}$ with
+\[ r_{uv}=(k-1-u)k+v\ \ (u+v\text{ even}),\qquad r_{uv}=(k-1-v)k+(k-1-u)\ \ (u+v\text{ odd}). \]
+As $k$ is odd, both formulas permute $0,\dots,k^2-1$ and give a number of the parity of $u+v$. So together they are a permutation. They satisfy
+\begin{align*} s_{uv}+s_{u+1,v}&=s_{u,v+1}+s_{u+1,v+1}&&(u+v\text{ odd}),\\ s_{uv}+s_{u,v+1}&=s_{u+1,v}+s_{u+1,v+1}&&(u+v\text{ even}).\end{align*}
+Put the squares $s_{0v},\dots,s_{k-1,v}$ side by side in row $v$, with vertical cuts $X_{0v},\dots,X_{kv}$, and shift the rows so that $X_{uv}=X_{u,v+1}$ for one $u\in\{0,1\}$ with $u+v$ odd. By the first identity this then holds for all $u$ with $u+v$ odd. In the same
+way define horizontal cuts $Y_{uv}$ in the columns, with $Y_{uv}=Y_{u+1,v}$ whenever $u+v$ is even. Start from $X_{00}=Y_{00}=8T$ and put $s_{uv}$ at $(X_{uv},Y_{uv})$. At each inner grid point the four squares around it meet along a common vertical line or a common horizontal line, so
+no gap and no overlap arises near that point. One shift changes the position by less than $k^2$, so all cuts differ from $8T+uL_0$, or $8T+vL_0$, by at most $2k^3\le2T$. Hence the four margins of the board have width between $6T$ and $10T$. The boundary squares have $4k$ outer sides.
+From both ends of each outer side draw the perpendicular line to the wall. This cuts the margins into $4k$ rectangles, one behind each outer side, and four at the corners.
+
+These pieces tile the board. Give the lower left and upper right corner of each piece the sign $+1$ and the other two corners the sign $-1$, as in \cite[Section~4]{4}. At every point other than the four corners of the board the signs add up to $0$, because there the corners of the pieces coincide in pairs of opposite sign: at an inner grid point the four squares meet along one line, and on the outline of the squares and at the wall each corner of a margin rectangle meets a corner of its neighbour. The number of pieces that cover a
+point $(x,y)$ not on any edge is the sum of the signs at all corners to the left of and below $(x,y)$. This is the same sum as for the board alone, so it is $1$ inside the board and $0$ outside.
+
+\subsection*{Proof of Theorem 4}
+Let $n$ be large. From $L\ge n^{3/2}/\sqrt3$ we get $n=O(L^{2/3})$. Let
+\[ T=\cl{n^{0.9}},\qquad N=\cl{L^{0.69}},\qquad k\text{ odd with }\tfrac14n^{0.3}\le k\le n^{0.3}. \]
+So $k^3\le T$. If $n\le L^{0.6}$, skip Step~1 and use no blocks at all.
+
+\emph{Step 1: blocks.} Divide $\{T,\dots,n\}$ into $J=O(n^{0.4})$ intervals of $k^2$ integers and a remainder of fewer than $k^2$ integers. Build the grid block of each interval, and cut its $4k+4$ rectangles into rectangles with sides in $[T,2T]$. In one block the $4k+4$ rectangles have total area at most $32Tkn+256T^2$, so this gives $O(kn/T)=O(n^{0.4})$ pieces. All blocks
+together have $O(n^{0.8})$ of them. As $0.8+0.009<0.9\cdot0.97$, the lemma with $N=T$ and $X=\varnothing$ tiles all of them by different squares. Their sides are at most $T/8$, hence smaller than all sides in the intervals.
+
+\emph{Step 2: the sides left over.} The sides up to $n$ that are still unused are those below $T$ that Step~1 did not use, and the remainder. They number at most $T+k^2=O(n^{0.9})=O(L^{0.6})$, and at most $n\le L^{0.6}$ if there are no blocks. Put each of them in the middle of its own square cell of side $N$. It fits, because $4n\le N$.
+
+\emph{Step 3: packing.} A block has side $b=kL_0+16T\ge kT$, where $L_0$ is its smallest side. Since $n>L^{0.6}$ here, $kT\ge\frac14n^{1.2}>N$. Put the block in a corner of a square of side $c=N(\fl{b/N}+2)$. This leaves two margins of width between $N$ and $2N$. For every $\delta>0$ we have
+\[ c^2\le(kL_0+16T+2N)^2\le(1+\delta)(kL_0)^2+(1+\tfrac1\delta)(16T+2N)^2,\qquad (kL_0)^2\le\sum_{i<k^2}(L_0+i)^2 . \]
+So the squares of side $c$ have total area at most $\frac{1+\delta}3(n+1)^3+O_\delta(n^{0.4}N^2)$, and the cells of Step~2 have total area $O(L^{0.6}N^2)$. Both error terms are $o(L^2)$, and $n^3/3\le L^2/(1+\eps)^2$. If $\delta$ is small, the total area is therefore at most $A=(1-\delta)L^2$ for large $n$. The largest of all these squares has side $s=O(kn+N)=o(L)$.
+
+Let $L'=N(\fl{L/N}-1)$. We place the squares in the square of side $L'$ in shelves: sort them by size, fill the first shelf from left to right until the next square does not fit, open a new shelf on top of the first square of the old one, and so on. A full shelf is filled to a width greater than $L'-s$ by squares at least as high as the next shelf. So the height of all shelves is at most $s+A/(L'-s)$. This is at most
+$L'$, because $(L'-s)^2\ge A$ for large $n$. All positions are multiples of $N$.
+
+\emph{Step 4: filling.} Cut what remains of the square of side $L'$ along the lines of the $N$-grid. Outside this square there is a strip of width between $N$ and $2N$ on two sides of the square of side $L$. Cut it, and the margins next to the blocks, into rectangles with sides in $[N,2N]$. This gives $O((L/N)^2)=O(L^{0.62})$ rectangles, and four more around each side in Step~2. Tile them all by the lemma with
+the present $N$ and $X=\varnothing$. The new sides are at least $N^{0.995}$, which is larger than $n$ because $0.69\cdot0.995>\frac23$. So the square of side $L$ is tiled, each of $1,\dots,n$ is used once, and all sides are different.
+
+\emph{Counting.} Only Step~4 uses sides above $n$. Their number is $O(L^{0.62}N^{0.01})=O(L^{0.627})$, which is $O(n^{0.95})$ if $L\le n^{1.51}$. \pmark
+
+\textbf{Remarks.} (i) For $n>1$ at least one further square is needed. Without one, $1^2+\dots+n^2$ would be a square number, so $n=24$ and the side is $70$ (Watson 1918), and this square cannot be tiled by $1,\dots,24$. Korf showed this by computer~\cite{8}, and Sgall et al.\ gave a proof without one~\cite{12}. We do not know whether the number of further squares can be bounded, or be much smaller than $n^{0.95}$.
+
+(ii) The theorem does not improve the exponent $37/24$ in the growth theorem \cite[Theorem~4]{1}. There a later step has to place the sides that earlier fillings left out, and these no longer form long intervals.
+
+(iii) The number $n_0$ is enormous. Already the cells of Step~2 cost a share of order $L^{-0.02}$ of the area. For $n=10^{14}$ the number $L^{-0.02}$ is still about $0.4$.
+
+\textbf{Earlier work.} Without the condition that the waste be filled, the question is to pack the squares $1,\dots,n$ into a small square. Balogh, D\'osa, Hvattum, Olaj and Tuza~\cite{6} proved much more than the right asymptotic size: with $N^2=1^2+\dots+n^2$ there is a packing into a square of side $N+cn+O(\sqrt n)$ for a constant $c<1$, even if only guillotine cuts are allowed. The same authors studied coverings of a
+square by consecutive squares~\cite{7}. Korf~\cite{8} computed the rectangles of least area that hold the squares $1,\dots,n$ for $n\le25$. The smallest squares are listed in OEIS A005842. Meir and Moser~\cite{9} showed that squares of total area $A$ and largest side $s$ fit in a square of side
+$L\ge s$ if $s^2+(L-s)^2\ge A$; the shelf argument above is of this kind. They also asked for perfect packings of the squares of sides $1/2,1/3,\dots$, where Tao~\cite{10} has the best partial result known to us. The waste studied by Erd\H os and Graham~\cite{11} concerns \emph{equal} squares, and tilted squares are allowed there. We found no result in which the waste is filled by different squares.
+
+\parttitle{6}{What is verified}
+Lean~4 with Mathlib has checked the filling lemma in the project of~\cite{1}, and the theorems of this paper in a second project. There the file \lean{Check.lean} states them so that they can be read without the proofs. The definitions for surfaces are in \lean{SurfaceStatement.lean}.
+\begin{leantable}
+\lean{theorem_D}&Theorem 1\\
+\lean{theorem_M_quarter_planes theorem_M_finitely_many}&Theorem 2(a)\\
+\lean{theorem_M_plane}&Theorem 2(b)\\
+\lean{theorem_S}&Theorem 3\\
+\lean{theorem_E}&Theorem 4\\
+\end{leantable}
+All of them depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A region is a set of unit cells and a square of side $n$ at $(x,y)$ consists of the cells $(u,v)$ with $x\le u<x+n$ and $y\le v<y+n$. So all squares have integer positions. In Theorem~1 this loses nothing, as the proof explains. For Theorem~3 a gluing pairs the $4k$ sides of the faces, each pair with or without reversal, and a tile is a square in one face or two rectangles on both sides of a glued edge. The lines across a face are tested at integer positions. This loses nothing, because any other line runs through the interior of unit cells and so of tiles.
+
+\textbf{Where the formal proof differs.} In Theorem~3 the rest of a face is cut into $33$ rectangles, fewer than in Figure~2.
+
+\textbf{Not in Lean.} The remarks, the reduction to integer positions in the proof of Theorem~1, and the results quoted from other papers.
+
+\textbf{How to reproduce it.} Lean files and paper are at \href{https://github.com/Sinity/more-square-tilings}{\mbox{github.com/Sinity/more-square-tilings}}. \texttt{lake build} checks everything and prints the axioms. Comparator and independent proof checkers other than Lean's own kernel have not been run yet for this version. A short program, \lean{paper/figures.py}, draws Figure~3 and checks its left half in exact arithmetic.
+
+\textbf{Sources.} We know the result of~\cite{9} only from later papers, and \cite{6}, \cite{7} and~\cite{12} only from their abstracts.
+
+\references\setlength{\bibwidth}{2.1em}
+\bibentry{1}{Sinity. \href{https://github.com/Sinity/one-square-of-each-size}{\emph{One square of each size}}. \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026), with Lean proof.}
+\bibentry{2}{F. V. Henle and J. M. Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
+\bibentry{3}{F. V. Henle and J. M. Henle. \href{\hhb}{\emph{Squaring and not squaring one or more planes}}. Online J. Anal.\ Comb.\ \textbf{10} (2015).}
+\bibentry{4}{Sinity. \href{https://github.com/Sinity/consecutive-squares}{\emph{Consecutive squares in disjoint rectangles}}. \href{https://hexagonmath.org/2612.05604}{Hexagon 2612.05604} (2026), with Lean proof.}
+\bibentry{5}{Sinity. \href{https://github.com/Sinity/triangle-tilings}{\emph{Every triangle twice}}. \href{https://hexagonmath.org/2612.06327}{Hexagon 2612.06327} (2026), with Lean proof.}
+\bibentry{6}{J. Balogh, G. D\'osa, L. M. Hvattum, T. Olaj and Zs. Tuza. \href{https://doi.org/10.1007/s11590-022-01858-w}{\emph{Guillotine cutting is asymptotically optimal for packing consecutive squares}}. Optim.\ Lett.\ \textbf{16} (2022), 2775--2785.}
+\bibentry{7}{J. Balogh, G. D\'osa, L. M. Hvattum, T. Olaj and Zs. Tuza. \emph{Covering a square with consecutive squares}. Ann.\ Oper.\ Res.\ \textbf{350} (2025), 911--926.}
+\bibentry{8}{R. E. Korf. \href{https://icaps04.icaps-conference.org/icapspapers/ICAPS04KorfR.pdf}{\emph{Optimal rectangle packing: new results}}. ICAPS 2004, 142--149.}
+\bibentry{9}{A. Meir and L. Moser. \emph{On packing of squares and cubes}. J. Combin.\ Theory \textbf{5} (1968), 126--134.}
+\bibentry{10}{T. Tao. \href{https://arxiv.org/abs/2202.03594}{\emph{Perfectly packing a square by squares of nearly harmonic sidelength}}. arXiv:2202.03594.}
+\bibentry{11}{P. Erd\H os and R. L. Graham. \emph{On packing squares with equal squares}. J. Combin.\ Theory A \textbf{19} (1975), 119--123.}
+\bibentry{12}{J. Sgall, J. Balogh, J. B\'ek\'esi, G. D\'osa, L. M. Hvattum and Zs. Tuza. \href{https://doi.org/10.4230/LIPIcs.FUN.2024.28}{\emph{No tiling of the $70\times70$ square with consecutive squares}}. FUN 2024, LIPIcs \textbf{291}, 28:1--28:16.}
+\bibentry{13}{S. Anderson. \href{https://www.squaring.net}{squaring.net}, pages on squared tori and projective planes.}
+\bibentry{14}{G. H. Morley. \emph{Perfect squared Klein bottle myths}. 2014.}
+\provenance{Sinity selected and directed this research project. AI systems found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review is claimed.}
+\end{document}

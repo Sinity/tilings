@@ -82,7 +82,7 @@ lake comparator --config papers/one-square-of-each-size/comparator-strong-fillin
 lake comparator --config papers/one-square-of-each-size/comparator-more-tilings.json
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. @STRONG-CHECKED@
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. Comparator accepted the statements of all four commands with the Lean kernel and NanoDa, each in two to six minutes with at most 5.8 GiB. In the repository this paper had before, a third kernel, con-ron, also accepted the fifteen statements of the first command. All this was done on our own machine, so it is not an independent rebuild.
 
 `python3 figure_square.py` checks the squared square in Figure 2 of the paper and prints its drawing commands.
 

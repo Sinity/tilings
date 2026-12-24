@@ -24,7 +24,7 @@ lake exe cache get
 lake build Check.MoreTilings   # prints the axiom report
 ```
 
-Lean and Mathlib are pinned at 4.37.1. The Lean files of [One square of each size](../../one-square-of-each-size/) supply the filling lemma. After Mathlib, the build takes about 3 minutes and 2.2 GB of memory on our own machine. Comparator compares the statements with [`Challenge/MoreTilings.lean`](../../../Challenge/MoreTilings.lean); see [One square of each size](../../one-square-of-each-size/#checking-it).
+Lean and Mathlib are pinned at 4.37.1. The Lean files of [One square of each size](../../one-square-of-each-size/) supply the filling lemma. After Mathlib, the build takes about 3 minutes and 2.2 GB of memory on our own machine. Comparator compared the statements with [`Challenge/MoreTilings.lean`](../../../Challenge/MoreTilings.lean) and accepted the proofs with the Lean kernel and NanoDa; see [One square of each size](../../one-square-of-each-size/#checking-it).
 
 `python3 -I figures.py` checks the grid block on the left of Figure 3 in exact arithmetic and draws the figure. To build the paper, run `pdflatex more-tilings.tex` twice in this folder.
 

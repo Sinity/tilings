@@ -1,6 +1,0 @@
-/.lake/
-/lean-tile-primes/.lake/
-/paper/*.aux
-/paper/*.log
-/paper/*.out
-__pycache__/

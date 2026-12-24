@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={Every triangle twice},pdfsubject={Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...},
+  pdfkeywords={equilateral triangles, tilings of the plane, squared squares, Lean}}
+\newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
+\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 6}\paperdate{23 December 2026}
+\footlinks{\hyperref[sec:2]{The construction}\slashsep\hyperref[sec:4]{Finitely many repeats}\slashsep\hyperref[sec:6]{What is verified}}
+\begin{document}
+\papertitle{Every triangle twice}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
+
+The plane can be tiled with exactly one square of each side $1,2,3,\dots$. Henle and Henle proved this in 2008~\cite{1}. For equilateral triangles the same is impossible: in every tiling of the plane by equilateral triangles with
+integer sides, some side occurs at least twice. This follows from theorems of Pach and Tardos~\cite{2} and of Richter and Wirth~\cite{3}. So how many copies are needed? We show that two of each side are enough, and that many sides need only one. But if every side is used and there is a bound on the number of copies, infinitely many sides must be repeated.
+
+All our triangles are drawn in one triangular grid, so each of them points up or down.
+
+\thmbox{THEOREM 1}{The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs exactly twice, once pointing up and once pointing down.\leanend{every_side_twice}\par\vspace{7pt}\orient{THEOREM 2}\par\nobreak The plane can be tiled by equilateral triangles so that infinitely many of the sides $1,2,3,\dots$ occur exactly once and all others exactly twice.\leanend{infinitely_many_sides_once}}
+
+Theorem~1 takes one line once the squares are known: shear the tiling and cut every square in two (Figure~1). Theorem~2 needs a construction of its own, which places a single large triangle in each step (Figure~2). Section~3 goes further. Any one side can be made to occur once and all others twice (Theorem~3), and the sides that occur once can have positive upper density (Theorem~4). These four theorems have been checked in the proof assistant Lean.
+
+Section~4 answers a question from earlier versions of this paper. If every side $1,2,3,\dots$ is used and no side more than $M$ times, then infinitely many sides are repeated (Theorem~7). So one triangle of each side and finitely many further ones never tile the plane. This theorem has a written proof and is not in Lean.
+
+\fig{1}{\input{fig-shear}}{From squares to triangles. Left: a square of side $112$ made of $21$ different squares~\cite{4}. Right: the same picture after a shear. Every square has become a rhombus, and its short diagonal cuts it into two equilateral triangles of the same side, one pointing up (dark) and one pointing down (light).}
+
+\parttitle{1}{Shear and cut}
+We use oblique coordinates. Let $\omega$ be the unit vector at $60^\circ$ to the horizontal unit vector, and let $(u,v)$ stand for the point $u+v\omega$. The linear map that takes the usual square grid to these coordinates turns a square of side $n$ with parallel sides into a rhombus of side $n$ with an angle of $60^\circ$.
+The short diagonal of this rhombus cuts it into two equilateral triangles of side $n$, one pointing up and one pointing down.
+
+\textit{Proof of Theorem 1.}\ Take a tiling of the plane with exactly one square of each side $1,2,3,\dots$~\cite{1}, apply the linear map, and cut every rhombus along its short diagonal. \pmark
+
+Theorem~1 is so close to the theorem of Henle and Henle that it may have been noticed before. The same argument works for every triangle $\Delta$ in place of the equilateral one: some linear map takes the equilateral triangle of side~$1$ to $\Delta$. So the plane can be tiled with one copy of $n\Delta$ and one of $-n\Delta$ for every $n\ge1$. Theorems 2 to 4 carry over in the same way, and Theorem~7 for tilings by translates of the triangles $n\Delta$ and~$-n\Delta$.
+
+\parttitle{2}{One large triangle at a time}
+Now we save copies. The idea is to let a tiled triangle grow. In each step we add one new triangle that will never get a partner, and fill the remaining gap with halved squares.
+
+The gap has to be filled with squares that are all different and have not been used before. This is what the following lemma from our paper on squares does.
+
+\stmt{LEMMA 5}\cite[Lemma 2]{5} There is a number $L_0$ such that the following holds for all integers $L\ge L_0$. Let $m\le L/4$ be a positive integer and $X$ a finite set of positive integers with $m\notin X$ and
+\begin{equation}\label{room}|X|+130\,L^{0.01}\le L^{0.97}.\end{equation}
+Then two squares of side $L$ can be tiled at once by squares whose sides are all different, also between the two. One of these sides is $m$, no side is in $X$, and all sides are less than $L$. At most $130\,L^{0.01}$ squares are used.\upr
+
+\subsection*{The step}
+Let $T$ be a triangle of side $L$ that points up and is already tiled by triangles. Extend its base by $2L$ to the left, and put on this new part a single triangle of side $2L$ that points up. The two triangles stand side by side in a triangle of side $3L$, as in Figure~2. What is missing is a parallelogram with sides $2L$ and~$L$.
+
+This parallelogram consists of two rhombi of side $L$, so it is the image of two squares of side $L$ under a linear map. Let $m$ be the smallest side not used so far. Tile the two squares by Lemma~5, where $X$ consists of all sides used so far. Then cut every rhombus along its short diagonal, which is horizontal here.
+
+Now a triangle of side $3L$ is tiled. The side $2L$ occurs once. Each of the other new sides, among them $m$, occurs twice, once pointing up and once pointing down. No side is used again, since all of them, including $2L$, belong to $X$ from now on.
+
+\subsection*{Growing in three directions}
+The step extends $T$ beyond its left side. Turned by $120^\circ$ and by $240^\circ$, it extends a triangle beyond its lower side and beyond its right side. We use the three forms in turn (Figure~3).
+
+\fig{2}{\input{fig-step}}{One step, drawn to scale. The grey triangle $T$ of side $L$ is already tiled. The single new triangle has side $2L$. The gap is filled with $43$ halved squares. This picture is exact for $L=6160$: the upper rhombus comes from the squared square of Figure~1, enlarged $55$ times, and the lower one from a squared square of side $110$, enlarged $56$ times~\cite{4}. All $43$ sides are different, because $55s=56t$ would need $s\ge56$, and the largest square of Figure~1 has side~$50$.}
+
+\fig{3}{\input{fig-growth}}{Three steps in a row, to scale. The small grey triangle at the start has side $L$, the whole triangle has side $27L$. The single triangles have sides $2L$, $6L$ and $18L$. Each pair of rhombi is filled as in Figure~2.}
+
+\textit{Proof of Theorem 2.}\ Let $M$ be a large integer. Start with one triangle of side $M$, which will stay without a partner, and repeat the step in the three directions. Before step $j=0,1,2,\dots$ the tiled triangle has side $L=3^jM$.
+
+\emph{The lemma applies in every step.} A step uses at most $130\,L^{0.01}+1$ new sides, so before step $j$ at most $1+131\,j\,L^{0.01}$ sides have been used. Hence the left side of~\eqref{room} is at most $131\,(j+1)\,L^{0.01}$, while $L^{0.96}\ge(3^jM)^{0.96}$ grows much faster than $j+1$. If $M$ is large, \eqref{room} holds for all $j$. The smallest unused side $m$ is at most one more than the number of sides used, so $m\le L/4$ holds as well.
+
+\emph{The whole plane is covered.} Three steps in a row move the left side of the triangle outwards by $2L$, the lower side by $6L$ and the right side by $18L$, measured along the grid lines. So every point of the plane is covered from some step on.
+
+\emph{The count.} Each step uses the smallest missing side, so every positive integer is used. The sides that occur once are
+\[ M,\ 2M,\ 6M,\ 18M,\ 54M,\ \dots \]
+There are infinitely many of them, and every other side occurs exactly twice. \pmark
+
+\parttitle{3}{How many sides can occur once?}
+In Theorem~3 one side of our choice occurs once, and in Theorem~4 many sides do. Both proofs start from tilings by squares in which some sides are missing.
+
+\thm{3}{any_side_once} For every $m\ge1$ the plane can be tiled by equilateral triangles so that the side $m$ occurs once and every other side $1,2,3,\dots$ exactly twice.\upr
+
+\pf Take a triangle of side $m$ and prolong each side beyond one of its ends, going around in one direction. The three rays divide the outside into three sectors of $120^\circ$ (Figure~4). Each sector is the image of a quarter-plane under a linear map that takes squares with parallel sides to rhombi with an angle of $120^\circ$, and the short diagonal cuts such a rhombus into two equilateral triangles of the same side.
+
+It remains to tile three quarter-planes at once with exactly one square of each side except~$m$. This is possible by our theorem on prescribed multiplicities \cite[Theorem~2(a)]{8}: finitely many quarter-planes can be tiled so that, in all of them together, the side $n$ is used exactly $f(n)$ times. The condition is that at most $\frac12N^{0.97}$ of the numbers $1,\dots,N$ have $f(n)=0$, for all large~$N$. Here $f(m)=0$ and $f(n)=1$ for all other~$n$. \pmark
+
+\fig{4}{\input{fig-sectors}}{Theorem 3. One triangle of side $m$ and three sectors of $120^\circ$, which continue beyond the picture. Each sector is a sheared quarter-plane, tiled by halved squares.}
+
+\thm{4}{positive_upper_density} The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs once or twice, and for infinitely many $N$ at least $N/69$ of the sides $1,\dots,N$ occur once.\upr
+
+So the sides that occur once have upper density at least $1/69$. Theorem~4 contains Theorem~2, but the two proofs are different. The idea here is a rhombus made of triangles in which three sides occur only once, and these three are the largest (Figure~5). We place many enlarged copies of it in one tiling of the plane by rhombi.
+
+\fig{5}{\input{fig-rhombus}}{A rhombus of side $65$ tiled by $21$ triangles, drawn to scale. The sides $32$, $33$ and $65$ occur once. The rest is a sheared copy of the well-known $32\times33$ rectangle made of nine different squares, with every square cut into two triangles. The two triangles of side~$1$ have no label.}
+
+The small triangles in these copies use up some sides. So the remaining squares must tile the plane without them.
+
+\lem{6}{squares_with_missing_sides}\cite[Theorem~2(b)]{8} Let $Z$ be a set of positive integers such that $|Z\cap[1,N]|\le\frac12N^{0.97}$ for infinitely many $N$. Then the plane can be tiled with exactly one square of each side not in $Z$.\upr
+This is the theorem on multiplicities for the plane, with $f(n)=0$ for $n\in Z$ and $f(n)=1$ otherwise. The proof lets a tiled square board grow. In each step one chooses a much larger $N$ for which the bound holds, surrounds the board by four rectangles of width $N$, puts the smallest unused side not in~$Z$ into one of them, and fills the rest with different squares whose sides are new and not in~$Z$.
+
+\textit{Proof of Theorem 4.}\ \emph{Many copies of the rhombus.} In Figure~5 the sides $32,33,65$ occur once, and the sides in $Q=\{1,4,7,8,9,10,14,15,18\}$ occur twice. Let $A=Q\cup\{32,33,65\}$. We shall use enlarged copies of this rhombus with factors $c$ from a set $C$ of integers prime to
+$30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$. The products $ca$ with $c\in C$ and $a\in A$ are all different, because $a$ is the largest divisor of $ca$ composed of these six primes.
+
+\emph{The factors.} Let $W=33\cdot65\cdot30030$, let $y_1=1$ and $y_{j+1}=(Wy_j)^2+1$, and let $C$ consist of the integers prime to $30030$ in the intervals $[y_j,Wy_j]$. The intervals are long, and the gaps between them are much longer. Let $Z$ be the set of all products $ca$ with $c\in C$, $a\in A$ and $a\ne65$. For $N=(Wy_j)^2$ the elements of $Z$ up to $N$ come from factors
+$c\le Wy_j$, because all other factors are at least $y_{j+1}>N$. So $|Z\cap[1,N]|\le11\,Wy_j=11N^{0.5}\le\frac12N^{0.97}$. By Lemma~6 the plane can be tiled with exactly one square of each side not in $Z$.
+
+\emph{The tiling.} Turn this tiling into a tiling by rhombi, as in Section~1. The sides $65c$ with $c\in C$ are not in $Z$, so each of them belongs to one rhombus. Divide it as in Figure~5, enlarged by the factor $c$. Cut every other rhombus into two triangles.
+
+\emph{The count.} A side that is not of the form $ca$ occurs twice. A side $ca$ occurs twice if $a\in Q$ and once if $a\in\{32,33,65\}$. In particular the factors $c\in C$ themselves (the case $a=1$) lie in $Z$ and occur twice, only inside divided rhombi. Now let $y=y_j$ and $N=32\,Wy$. We count the products $32c$, $33c$ and $65c$ up to~$N$. Exactly $5760\,k$ of the integers below $30030\,k$ are prime to $30030$. For $32c$ we take $k=33\cdot65\,y$, for $33c$ we take $k=32\cdot65\,y$ and for $65c$ we take $k=32\cdot33\,y$. In each case fewer than $y$ of these integers are below $y$, and all others belong to $C$. Hence the number of sides up to $N$ that occur once is at least
+\[ 5760\,(33\cdot65+32\cdot65+32\cdot33)\,y-3y\ =\ 30\,418\,557\,y\ >\ \frac N{69}. \tag*{\textcolor{jade}{$\blacksquare$}}\]
+
+The constant is not optimized. The proof gives a positive \emph{upper} density only: at the scales $N=(Wy_j)^2$ the sides that occur once are rare.
+
+\input{section-repeats}
+
+\parttitle{5}{Open questions and earlier work}
+\textbf{Why once each is impossible.} Pach and Tardos \cite[Corollary~4]{2} proved that no tiling of the plane by equilateral triangles of pairwise different sizes has sides bounded from below by a positive constant. Integer sides are at least~$1$. Their Theorem~3 says more: if the sides are bounded from below and no two triangles share a side, then at most three different sides occur.
+Richter and Wirth~\cite{3} found such results independently, probably slightly earlier~\cite{2}. Scherer~\cite{6} had shown before that such a tiling by triangles of different sizes has no smallest tile.
+
+\textbf{Finite tilings.} Tutte~\cite{7} studied dissections of an equilateral triangle into equilateral triangles. He proved that the parts cannot all have different sides.
+
+\textbf{Harmonic functions.} That the sides of the triangles are differences of a harmonic function was used in~\cite{2} and~\cite{3}. Kenyon~\cite{13} showed in general how finite tilings by trapezoids correspond to harmonic functions on planar Markov chains, and he treats equilateral triangles as a special case. For these he refers to Brooks, Smith, Stone and Tutte~\cite{15}. The graph~$G$ of Section~4, the harmonic height and the relation between energy and area are in his paper. It does not treat infinite tilings or count repeated sides. For infinite planar Markov chains it announces a joint paper with Benjamini, Peres and Schramm, which we could not find. The segments of our tilings are far out like those of a T-graph of Kenyon and Sheffield~\cite{14}: each of them has its two ends inside other segments.
+
+\textbf{Questions.} How many of the sides $1,\dots,N$ must be repeated, if all sides are used and none more than $M$ times? Theorem~7 only says that their number tends to infinity. In Theorem~4 at least $N/69$ of them are not repeated, but only for infinitely many~$N$; we do not know whether the sides that occur once can have positive lower density. And what happens without the bound~$M$? Then we do not know whether a tiling by triangles with integer sides, finitely many shared sides and infinitely many different sides can have the structure of a cone in Section~4, for instance with $k=2$ or $k=4$.
+
+In a few web searches we found no earlier tiling of the plane by equilateral triangles that uses each integer side a prescribed number of times. We also found no earlier result on tilings with finitely many shared sides. Such a search cannot prove that there is none.
+
+\parttitle{6}{What is verified}
+Lean~4 with Mathlib has checked Theorems 1 to~4 and Lemma~6 completely, but not Theorem~7. This includes the tilings by squares that they use. In \lean{TrianglesCheck.lean} the plane is the plane of complex numbers and a triangle is the convex hull of its three corners. The statements say that the triangles cover the plane and that the interiors of any two of them are disjoint. Lemma~6 is stated for unit squares of the grid: each of them lies in exactly one of the squares.
+\begin{leantable}
+\lean{every_side_twice}&Theorem 1\\
+\lean{infinitely_many_sides_once}&Theorem 2\\
+\lean{any_side_once}&Theorem 3\\
+\lean{positive_upper_density}&Theorem 4\\
+\lean{squares_with_missing_sides}&Lemma 6\\
+\lean{equilateral}&equilateral triangles\\
+\end{leantable}
+All six depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\textbf{Where the formal proof differs.} For Theorem~1 it starts from the tiling by squares in~\cite{5} and not from that of Henle and Henle. For Theorem~2 it is the construction of Section~2, but the induction runs over groups of three steps. The list $M,2M,6M,\dots$ of the sides that occur once is not part of the Lean statement, which only says that there are infinitely many. Theorems 3 and~4 follow the proofs printed here.
+
+\textbf{Not in Lean.} That the sides $1,2,3,\dots$ cannot all occur exactly once is a theorem of~\cite{2} and~\cite{3}. We only quote it. Theorem~7 and Lemmas 8 to~14 have a written proof, printed in Section~4, but no formal one. The remark in Section~1 on triangles of other shapes is not in Lean either.
+
+\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/triangle-tilings}{github.com/Sinity/triangle-tilings}. Four files on tilings by squares are copied from the repository of~\cite{8}. \texttt{lake build} checks everything and prints the axioms. The file \lean{TrianglesChallenge.lean} repeats the statements without proofs, for Comparator; its \texttt{sorry} warnings are expected. The README lists further checks. A short program, \lean{paper/figures.py}, draws Figures 1 to~5 and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
+
+\textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{15} only from~\cite{13}.
+
+\textbf{Changes in version 6.} We have now read Kenyon's paper~\cite{13}. Section~4 credits the graph, the harmonic height and the relation between energy and area to him. The results and proofs are the same as in version~5, which added Section~4 with Theorem~7. The README lists the changes in earlier versions.
+
+\setlength{\bibwidth}{2.1em}\references
+\bibentry{1}{Frederick V. Henle and James M. Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
+\bibentry{2}{J\'anos Pach and G\'abor Tardos. \href{https://arxiv.org/abs/1805.08840}{\emph{Tiling the plane with equilateral triangles}}. arXiv:1805.08840.}
+\bibentry{3}{Christian Richter and Melchior Wirth. \href{https://arxiv.org/abs/1711.08903}{\emph{Tilings of convex sets by mutually incongruent equilateral triangles contain arbitrarily small tiles}}. Discrete Comput.\ Geom.\ \textbf{63} (2020), 169--181.}
+\bibentry{4}{Stuart Anderson. \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}. squaring.net. A.\,J.\,W.~Duijvestijn found the square of side $112$: \emph{Simple perfect squared square of lowest order}, J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243.}
+\bibentry{5}{Sinity. \href{https://github.com/Sinity/one-square-of-each-size}{\emph{One square of each size}}. \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026), with Lean proof.}
+\bibentry{6}{Karl Scherer. \emph{The impossibility of a tesselation of the plane into equilateral triangles whose sidelengths are mutually different, one of them being minimal}. Elem.\ Math.\ \textbf{38} (1983), 1--4.}
+\bibentry{7}{W.\,T.~Tutte. \emph{The dissection of equilateral triangles into equilateral triangles}. Proc.\ Cambridge Philos.\ Soc.\ \textbf{44} (1948), 463--482.}
+\bibentry{8}{Sinity. \href{https://github.com/Sinity/more-square-tilings}{\emph{More tilings by different squares}}. \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348} (2026), with Lean proof.}
+\bibentry{9}{Ian Stewart. \href{https://doi.org/10.1038/scientificamerican0696-102}{\emph{Tales of a neglected number}}. Scientific American \textbf{274}, no.~6 (June 1996), 102--103.}
+\bibentry{10}{Christian Richter. \href{https://arxiv.org/abs/1903.10431}{\emph{Tilings of convex polygons by equilateral triangles of many different sizes}}. Discrete Math.\ \textbf{343} (2020). arXiv:1903.10431.}
+\bibentry{11}{Jan-Hendrik Evertse. \emph{On sums of $S$-units and linear recurrences}. Compositio Math.\ \textbf{53} (1984), 225--244.}
+\bibentry{12}{Clemens Fuchs and Sebastian Heintze. \href{https://arxiv.org/abs/2006.11074}{\emph{On the growth of linear recurrences in function fields}}. Bull.\ Aust.\ Math.\ Soc.\ \textbf{104} (2021), 11--20.}
+\bibentry{13}{Richard Kenyon. \href{https://doi.org/10.1007/BF02780322}{\emph{Tilings and discrete Dirichlet problems}}. Israel J.\ Math.\ \textbf{105} (1998), 61--84.}
+\bibentry{14}{Richard W.~Kenyon and Scott Sheffield. \href{https://arxiv.org/abs/math/0310195}{\emph{Dimers, tilings and trees}}. J.~Combin.\ Theory Ser.~B \textbf{92} (2004), 295--317.}
+\bibentry{15}{R.\,L.~Brooks, C.\,A.\,B.~Smith, A.\,H.~Stone and W.\,T.~Tutte. \emph{Leaky electricity and triangulated triangles}. Philips Research Reports \textbf{30} (1975), 205--219.}
+\provenance{Sinity selected and directed this research project. AI systems found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review is claimed.}
+\end{document}

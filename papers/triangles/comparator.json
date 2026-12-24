@@ -1,0 +1,19 @@
+{
+  "challenge_module": "TrianglesChallenge",
+  "solution_module": "TrianglesCheck",
+  "theorem_names": [
+    "TrianglesCheck.equilateral",
+    "TrianglesCheck.every_side_twice",
+    "TrianglesCheck.infinitely_many_sides_once",
+    "TrianglesCheck.any_side_once",
+    "TrianglesCheck.positive_upper_density",
+    "TrianglesCheck.squares_with_missing_sides"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,147 @@
+\parttitle{4}{Finitely many repeats are not enough}
+Theorems 1 to~4 repeat infinitely many sides. We now show that this cannot be avoided. As always, the triangles of a tiling cover the plane, and their interiors are disjoint. Two triangles \emph{share a side} if a whole side of one is also a whole side of the other. Such triangles have equal sides. A set of positive integers has \emph{density zero} if the number of its elements up to $N$, divided by $N$, tends to~$0$.
+
+\wthm{7} Let the plane be tiled by equilateral triangles with integer sides, and let $M$ be a number such that each side is used at most $M$ times, that is, at most $M$ of the triangles have the same side.\\
+(a) If only finitely many pairs of triangles share a side, then the sides that occur have density zero.\\
+(b) If every side $1,2,3,\dots$ occurs, then infinitely many pairs of triangles share a side. So infinitely many sides are repeated.\upr
+
+In particular, one triangle of each side $1,2,3,\dots$ and finitely many further ones never tile the plane. Part~(b) follows from~(a). The last sentence of~(b) needs some bound~$M$: one triangle of each side $2,3,4,\dots$ can be placed in the triangular grid without overlap, and the rest filled with triangles of side~$1$.
+
+\fig{6}{\input{fig-spirals}}{Two tilings in which exactly three pairs of triangles share a side (white lines). Left: the spiral with the Padovan numbers $1,1,1,2,2,3,4,5,7,9,\dots$~\cite{9}. Right: a triangle of side~$1$, three of side~$1$ around it, then three of side~$2$, three of side~$4$, and so on.}
+
+Figure~6 shows that finitely many shared sides are possible if sides may be missing. In both pictures the sides grow exponentially, and a remark at the end of this section says that this is the general case. The proof has four steps: far out the tiling has the structure of a triangular lattice on a cone or a cylinder; the heights of the horizontal lines form a harmonic function on this lattice; on a cone there are too many triangles for their sides; on a cylinder the sides lie in few residue classes.
+
+\subsection*{Step 1. A descent}
+A point that is a corner of some triangle is a corner of exactly six (a \emph{six-vertex}), or it lies inside a side of one triangle and is a corner of three others. In the second case we call the three triangles \emph{flank, middle, flank} in their order around the point, and say that the side of a flank that lies on the long side \emph{continues} there. At a given corner at most one side of a triangle continues.
+A \emph{segment} is a maximal connected union of sides on one line with no six-vertex inside. It has $m$ triangles on one side and $n$ on the other; $m=n=1$ means a shared side.
+
+Let $P$ be a triangle and $BC$ a side of it with a chosen direction from $B$ to~$C$. We call $(P,BC)$ a \emph{token} if no side of $P$ continues at $B$ and no corner of a triangle lies inside $BC$. The triangle across $BC$ then has a side that starts at $B$ and contains $BC$. Either the two are equal, a shared side, and we call the token \emph{final}; or $BC$ continues at~$C$.
+
+\stmt[clay]{LEMMA 8} From every token that is not final one can pass to a \emph{next} token, so that different tokens have different next tokens and every chain ends in a final token.\upr
+
+\pf Let $A$ be the third corner of $P$. If $CA$ does not continue at $A$, go to the triangle across $CA$ at the corner~$C$. If $CA$ continues at $A$, go to the triangle across $AB$ at the corner~$A$. The side $s$ of $P$ that we cross, $CA$ or $AB$, continues at neither end, and $P$ is a flank at the starting corner. So the new triangle is the middle one there, its side along $s$ lies in $s$, and with the direction away from the starting corner it gives a token. If this token is not final, its side is smaller than $s$, by at least~$1$. So the chain ends.
+
+Conversely, let $B'$ be the start of the new token. The triangle across is $P$, and $P$ is a flank at $B'$. Let $P_1$ be the other end of its side that continues at $B'$, and $P_2$ its third corner. The first rule was used on the token $(P,P_1B')$, where no side of $P$ continues at $P_1$. The second was used on $(P,P_2P_1)$, where $P_2P_1$ continues at~$P_1$. Only one of these can hold, so the old token is determined. \pmark
+
+A \emph{source} is a token that is not a next token. By the lemma there are at most as many sources as final tokens, and each shared side belongs to at most four final tokens. The end of the proof also shows when $(P',B'C')$ is a source. This is so if the triangle $P$ across is not a flank at $B'$, if the crossed side $B'P_2$ of $P$ continues at an end, or if neither of the two possible old tokens exists.
+
+\stmt[clay]{LEMMA 9} If only finitely many pairs of triangles share a side, then there are finitely many six-vertices, every segment is finite, and all but finitely many segments have $m+n=3$.\upr
+
+\pf We find a source near every exception. A source is counted for a bounded number of exceptions, because its starting corner or the triangle across is named in the exception.
+
+\emph{A six-vertex $B'$.} On each of its six edges the shorter triangle has a token that starts at $B'$. No triangle is a flank at $B'$, so this is a source.
+
+\emph{A triangle $DEF$ with $D$ and $E$ inside one segment.} At most one of $DF$, $EF$ continues at $F$, say $DF$ does not. The triangle across $DF$ at $D$ is a middle one and has a token that starts at~$D$. Here $P=DEF$ and $P_1=E$. The side $DE$ continues at $E$, so $P$ is a flank there and $FE$ does not continue at~$E$. So neither old token exists.
+
+\emph{A segment $AB$ with $m=n=2$.} Let its inner corners be $D$ and $D'$, in the order $A,D,D',B$. They are different, because there is no six-vertex inside. Let $L$ be the triangle with side $DB$ and $L'$ the one with side $D'B$. If $L'$ is not a flank at $B$, then $(L',BD')$ is a token, and the crossed side $BD$ of $L$ continues at $D$, so it is a source. Otherwise $L$ is not a flank at~$B$. Let $Y$ be the third corner of~$L$. If $DY$ does not continue at $Y$, take the token across $DY$ at~$D$; otherwise $YB$ continues at neither end, and we take the token across $YB$ at~$Y$. In both cases one possible old token would need $DB$ without a corner inside, but $D'$ is there. In the first case the other would need $YB$ to continue at~$B$; in the second it would need that no side of $L$ continues at~$D$. So the token is a source.
+
+A segment with $m+n\ge4$ is of the last kind or contains at least $m+n-4$ triangles of the kind before, at least one. An infinite segment contains infinitely many. \pmark
+
+From now on we assume that only finitely many pairs share a side.
+
+\subsection*{Step 2. The lattice}
+The graph in this step and the harmonic height on it are not new. Kenyon~\cite[Section~4]{13} describes them for finite tilings of polygons by trapezoids with horizontal parallel sides, where a triangle counts as a trapezoid. What we add is the shape of the graph far out in our infinite tilings (Lemma~10) and the counts in Steps 3 and~4.
+
+Join horizontal segments that meet in a six-vertex, and contract each of the resulting horizontal lines to a point, a \emph{node}. Draw each triangle as an arc from the node of its horizontal side to the node that contains its opposite corner. This gives a planar graph~$G$ (Figure~7). A horizontal line with $m+n$ triangles on it also contains $m+n$ opposite corners, so its node has degree $2(m+n)$. The faces of $G$ correspond to the other segments; a segment with $m$ and $n$ triangles gives a face with $m+n$ arcs.
+
+\fig{7}{\input{fig-node}}{A horizontal segment with one triangle above it and two below. These three give the arcs that go out (green). Three further triangles have their opposite corners on the segment and give the arcs that come in (brown). Right: the node in~$G$.}
+
+Give each triangular face the shape of an equilateral triangle of side~$1$. By Lemma~9, outside a bounded region all faces are triangles and six of them meet at each node, with arcs alternately going out and coming in. So $G$ is there a piece of the flat triangular lattice, with arcs in three directions at $120^\circ$ to each other. We call them $\epsilon_0,\epsilon_1,\epsilon_2$ and write points of the lattice as complex numbers, so that $\epsilon_j=e^{2\pi ij/3}$. We give an angle of $60^\circ$ to every corner of every face. Then Euler's formula shows that a large loop turns by $60k$ degrees, where
+\begin{equation}\label{curv}k=6-\sum 2\,(3-m-n),\end{equation}
+summed over all nodes and faces: a node is short of $360^\circ$ by $6-2(m+n)$ units of $60^\circ$, and a face with $m+n$ corners counts for $2(3-m-n)$ units. So $k$ is even. Only shared sides give positive terms, two each. (For a horizontal line with six-vertices $m$ and $n$ are the numbers on the whole line.) This is an infinite form of the count by Euler's formula in~\cite[Lemma ``necessary'']{10}, which goes back to Tutte~\cite{7}.
+
+\stmt[clay]{LEMMA 10} Outside a bounded region, $G$ is a cone with angle $60k$ degrees, $k\ge2$, or a half-cylinder, $k=0$. If $k$ is divisible by~$6$, the cone may be cut along a ray and glued with a shift.\upr
+
+\pf Let $E$ be the flat part, with compact boundary. Unroll its universal cover into the plane. Going once around $E$ becomes a motion $g$ of the plane.
+
+\emph{Let $g$ be a rotation about a point $c$ by an angle that is not~$0$.} The distance $\rho$ from $c$ is then a function on $E$. It is not bounded, because $E$ contains flat discs of every radius. For $R$ larger than $\rho$ on the boundary, each component of $\{\rho\ge R\}$ in the cover is a copy of the set of all $(r,\theta)$ with $r\ge R$, $\theta\in\mathbb R$. (It covers the set $\rho\ge R$ of the plane. If the angle $\theta$ closed up, the edge would be a circle in the simply connected cover and would bound a disc there. This is impossible, since the unbounded component lies on one side of it and the boundary of the cover, a line, on the other.) If no power of the covering motion preserved it, it would embed in $E$, and its edge $r=R$ would be a properly embedded line. But from each of its points a ray towards $c$ meets the boundary of $E$ within length~$R$, except for $\theta$ in intervals of length at most~$2\pi$, where it reaches a point over~$c$. (On a longer interval two points of the edge would coincide.) So the edge stays within a bounded distance of the boundary of~$E$ and is not properly embedded, a contradiction. So $E$ contains the far part of a cone, and the rest is bounded.
+
+\emph{Let $g$ be a translation or the identity.} Let $h$ be the coordinate perpendicular to the translation; it is a function on $E$. For large $R$, a component of $\{h\ge R\}$ or $\{h\le-R\}$ is a half-cylinder or an embedded half-plane. In the first case $E$ is a half-cylinder outside a bounded set. Otherwise all are half-planes, upper and lower ones. Let $K$ be the set of points within distance $2R+2$ of the boundary of $E$. A point with $|h|\le R$ outside $K$ lies on a vertical segment in $E$ from a lower half-plane to an upper one. So each of the two ends of the boundary line of a half-plane runs along an embedded half-strip to a half-plane of the other kind, and the half-strips pair these ends. A boundary line that misses $K$ would bound a whole strip and a second half-plane, together a complete plane that covers $E$; but $E$ has a boundary. So each half-plane contains a half-disc of radius $1$ about a point of $K$. These are disjoint, so there are finitely many half-planes. Half-planes and half-strips now form one ring around~$E$, with $j\ge1$ upper and $j$ lower half-planes and total angle $360j$ degrees. \pmark
+
+Let $y(p)$ be the height of the node $p$, and for an arc from $p$ to $p+\epsilon_j$ let
+\[ a_j(p)=\tfrac{2}{\sqrt3}\,\bigl(y(p+\epsilon_j)-y(p)\bigr). \]
+So $|a_j(p)|$ is the side of the triangle, and $a_j(p)>0$ if it points up. A horizontal segment has one triangle on one side and two on the other. This says $a_0+a_1+a_2=0$, or
+\begin{equation}\label{harm}y(p)=\tfrac13\bigl(y(p+\epsilon_0)+y(p+\epsilon_1)+y(p+\epsilon_2)\bigr).\end{equation}
+We call such functions \emph{harmonic}. This is a case of~\cite[Lemma~2]{13}. Pach and Tardos~\cite{2} and Richter and Wirth~\cite{3} use the property in the case without shared sides. Let $X(p,j)$ be the horizontal coordinate of the opposite corner of the triangle $(p,j)$, which is also that of the middle of its horizontal side. In Figure~7 one reads off, with indices modulo~$3$,
+\begin{equation}\label{cr}X(p,j+1)-X(p,j)=\tfrac12a_{j+2}(p),\end{equation}
+and the arc that enters $p$ between the arcs $j$ and $j+1$ has the coordinate $X(p,j+1)+\frac12a_{j+1}(p)$. These are discrete Cauchy--Riemann equations. They say that the triangles at a node lie side by side, which is also how Kenyon~\cite[Section~5]{13} builds a tiling from a harmonic function.
+
+\subsection*{Step 3. The cylinder}
+Let $k=0$. Then $y$ is a function on one half of $\Lambda/\mathbb Zu$, where $\Lambda$ is the triangular lattice and $u\ne0$ a vector in it. This group is $\mathbb Z\times T$ with $T$ finite. Let $v$ generate~$\mathbb Z$. We decompose $y$ into Fourier components along~$T$. By~\eqref{harm} each of them satisfies a linear recurrence in the direction~$v$, with characteristic equation
+\begin{equation}\label{char}\chi_0\lambda^\alpha+\chi_1\lambda^\beta+\chi_2\lambda^\gamma=3 .\end{equation}
+Here $\alpha,\beta,\gamma$ are the $\mathbb Z$-components of $\epsilon_0,\epsilon_1,\epsilon_2$, not all zero, with sum~$0$, and $\chi_0,\chi_1,\chi_2$ are roots of unity, the values of a character of $T$, with $\chi_0\chi_1\chi_2=1$. If $|\lambda|=1$, all three terms must be~$1$; then the character of $\Lambda$ given by $\lambda$ and $\chi_0,\chi_1,\chi_2$ is trivial, and $\lambda=1$. This root of the trivial component is double, since $\alpha+\beta+\gamma=0$ and $\alpha^2+\beta^2+\gamma^2>0$.
+
+\stmt[clay]{LEMMA 11} All other roots of the equations~\eqref{char} are simple.\upr
+
+\pf Let $X,Y,Z$ be the three terms at a multiple root. Then $X+Y+Z=3$, $\alpha X+\beta Y+\gamma Z=0$ and $XYZ=1$. With $d_1=\beta-\gamma$, $d_2=\gamma-\alpha$, $d_3=\alpha-\beta$ the first two give $(X,Y,Z)=(1,1,1)+s\,(d_1,d_2,d_3)$, and the third becomes
+\[ s^2\Bigl(s\,d_1d_2d_3-\tfrac12\bigl(d_1^2+d_2^2+d_3^2\bigr)\Bigr)=0. \]
+For $s=0$ we are at the root $\lambda=1$ of the trivial component. Otherwise
+$X=\frac{d_1^2}{d_2d_3}$, $Y=\frac{d_2^2}{d_1d_3}$, $Z=\frac{d_3^2}{d_1d_2}$. Moreover $|\lambda|\ne1$, so from $|X|=|\lambda|^\alpha$, $|Y|=|\lambda|^\beta$, $|Z|=|\lambda|^\gamma$ we get $|X|^\beta=|Y|^\alpha$ and $|X|^\gamma=|Z|^\alpha$. The formulas do not change if we divide $d_1,d_2,d_3$ by their common divisor. As their sum is $0$, they are then pairwise coprime, and one of them is not $\pm1$, say~$d_1$. Let a prime $q$ divide it exactly $r\ge1$ times. Then $q$ occurs in $X,Y,Z$ with the exponents $2r,-r,-r$. So $2\beta=-\alpha$ and $2\gamma=-\alpha$, hence $\beta-\gamma=0$, a contradiction. The other cases are the same. \pmark
+
+So along each line $p,p+v,p+2v,\dots$ the numbers $a_j$ are, from some place on, sums $\sum c_i\lambda_i^n$ with different $\lambda_i$; the double root $1$ contributes a constant. There are finitely many such sequences, say~$I$, and they contain all but finitely many triangles.
+
+Make each equation~\eqref{char} a polynomial with non-zero constant term. The product over all characters of $T$ has integer coefficients, by Galois theory. Let $F$ be the product of its different irreducible factors; $x-1$ is one of them. All $I$ sequences satisfy the recurrence of $F$. By Chebotarev's theorem there are infinitely many odd primes $q$ that do not divide the first and the last coefficient of $F$ and modulo which $F$ splits into different linear factors. Modulo such a prime every solution of the recurrence is a combination of sequences $\sigma^n$ with $\sigma\not\equiv0$, so it has a period that divides $q-1$.
+
+Take $t$ such primes, with product~$m$. Modulo $m$ the period divides the least common multiple of the even numbers $q_i-1$, which is at most $m/2^{t-1}$. So, up to finitely many, the sides lie in at most $2I\,m/2^{t-1}$ residue classes modulo~$m$; the factor $2$ is for the sign of $a_j$. Their density is at most $4I/2^t$ for every~$t$, so it is zero. This proves Theorem~7(a) for $k=0$, without the bound~$M$.
+
+\subsection*{Step 4. The cones}
+Let $k\ge2$. We show that this contradicts the bound $M$. Let $r$ be the distance from the apex in $G$, and let the origin of the plane be a point of the bounded part. $C$ and $c$ stand for positive constants that may change from line to line and do not depend on~$r$. Let $R^+(r)$ be the largest distance from the origin of a point in a triangle within distance $r$ in~$G$, and $R^-(r)$ the smallest one for triangles beyond~$r$. There are at least $cr^2$ and at most $Cr^2$ triangles between $r$ and $4r$.
+
+\stmt[clay]{LEMMA 12} $R^-(4r)\le C\,R^+(r)$ and $R^+(r)\le C\,R^-(2r)$ for all large~$r$.\upr
+
+\pf Consider a ring in the plane whose radii have the quotient $e^\ell$. For a triangle $\Delta$ let $w(\Delta)$ be the variation of the logarithm of the distance from the origin on the part of $\Delta$ in the ring. Let the points of this part have distances from $\rho_1$ to $\rho_2$. Then $\Delta$ has at least the side $\rho_2-\rho_1$. Shrink $\Delta$ to the side $\frac12(\rho_2-\rho_1)$ towards one of its points at distance $\frac12(\rho_1+\rho_2)$; this smaller triangle lies in $\Delta$ and in the ring. If $w<1$, then $\rho_2<e\rho_1$, and the integral of $|x|^{-2}$ over the smaller triangle is at least $cw^2$. As the triangles are disjoint, $\sum w^2\le C\ell+C$ for those with $w<1$. Now divide the ring from the inside into rings of quotient $\sqrt e$; a thinner last one is not counted. By the same argument at most $C$ disjoint triangles cross one of them. A triangle with $w\ge1$ crosses at least $w/2$ of them, so $\sum w\le C\ell+C$ for these triangles.
+
+For the first inequality let the radii be $R^+(r)$ and $R^-(4r)$. There are $cr$ paths in $G$ from distance $r$ to $4r$, each with at most $Cr$ arcs, such that no arc is used more than $C$ times. Add to a path at each of its nodes the largest triangle on the horizontal segment. It touches the other five triangles of the node, so the triangles of the path form a connected chain that crosses the ring, and $\sum w\ge\ell$ on it. We add over all paths and use the inequality of Cauchy and Schwarz: $cr\ell\le Cr\sqrt{\ell+1}+C\ell+C$. So $\ell\le C$.
+
+For the second let the radii be $R^-(2r)$ and $R^+(r)$. The triangles within distance $r$ form, with the bounded part, a connected set that contains the origin and a point outside the ring. Those beyond $2r$ form an unbounded connected set with a point inside the ring. So each circle in the ring meets both, and hence at least $cr$ triangles between them. Integrating over the circles we get $cr\ell\le\sum w\le Cr\sqrt{\ell+1}+C\ell+C$, and again $\ell\le C$. \pmark
+
+So $R^+(2r)\le C\,R^+(r)$. In particular $|y|$ grows at most like a power of~$r$.
+
+\stmt[clay]{LEMMA 13} Let $h$ be harmonic in a disc of radius $\rho$ in $\Lambda$ about $p$, with $|h|\le H$. Then $|h(p+\epsilon_j)-h(p)|\le CH/\rho$. If $h$ is harmonic on $\Lambda$ and $|h(p)|\le C(1+|p|)^D$, then $h$ is a polynomial.\upr
+
+\pf Consider the random walk that in each step chooses $j\in\{0,1,2\}$ and then stays or moves by $\epsilon_j$, with probability $\frac12$ each. By~\eqref{harm}, $h$ is a martingale along it. Let $q_n$ be the distribution after $n$ steps from~$0$. If the direction $j$ was chosen $n_j$ times, the walk is at $\sum b_j\epsilon_j$, where $b_0,b_1,b_2$ are independent and $b_j$ is the number of heads in $n_j$ tosses of a coin. So $z$ is the image of $(b_0,b_1,b_2)$ under a linear map, and moving $z$ by $\epsilon_j$ corresponds to raising $b_j$ by~$1$. The sum of $|P(b_j=i)-P(b_j=i-1)|$ over all $i$ is twice the largest probability, so at most $2/\sqrt{n_j}$. Given $b_2$, the point $z$ determines $b_0$ and $b_1$, so its probability is at most $1/\sqrt{n_0n_1}$. Except with exponentially small probability all $n_j$ are at least $n/4$. So for every fixed $e\in\Lambda$
+\begin{equation}\label{shift}\sum_z|q_n(z+e)-q_n(z)|\le C|e|/\sqrt n,\qquad q_n(z)\le C/n .\end{equation}
+
+Let $V$ be the difference between the largest and the smallest value of $h$ in a disc of radius $\rho$. Let $n=\delta\rho^2$. The walk from a point near the centre leaves the disc within $n$ steps with probability at most $\frac18$, if $\delta$ is small. So by~\eqref{shift} the values of $h$ at two points with distance at most $\tau\rho$ from the centre differ by at most $\frac12V$, if $\tau$ is small and $\rho$ is large.
+Now let $g(p)=h(p+\epsilon_j)-h(p)$, which is harmonic too, and let $d$ be the distance from the edge of the disc. Let $d|g|$ be largest at $p_0$, and put $d_0=d(p_0)$, $g_0=|g(p_0)|$. In the disc of radius $d_0/2$ about $p_0$ we have $|g|\le2g_0$. If $d_0$ is bounded by a constant, then $d_0g_0\le CH$ is clear. Otherwise, after three steps of the previous argument, $g$ has a fixed sign and $|g|\ge g_0/2$ in the disc of radius $\tau^3d_0/2$. Adding $g$ along the direction $\epsilon_j$ in this disc gives $cd_0g_0\le2H$. This is the first claim. Applied more than $D$ times in larger and larger discs, it shows that all differences of $h$ of a fixed order vanish, so $h$ is a polynomial. \pmark
+
+\stmt[clay]{LEMMA 14} $R^+(r)\le r^{7.5/k}$ for all large $r$.\upr
+
+\pf We compare the energy of $\log|x|$ on $G$ with that of a flow from the apex outwards; this is the method of extremal length.
+
+\emph{Displacements.} By Lemma~12, all points of triangles at distance about $r$ in $G$ have a distance between $cR$ and $CR$ from the origin, where $R=R^+(r)$. By Lemma~13 their sides $|a_j|$ are at most $CR/r$, and the differences of $a_j$ between neighbouring nodes are at most $CR/r^2$. Let $\bar X(p)$ be the mean of $X(p,0),X(p,1),X(p,2)$, and let $\xi(p)=(\bar X(p),y(p))$, a point at distance at most $CR/r$ from the triangles of~$p$. By~\eqref{cr},
+\[ \xi(p+\epsilon_j)-\xi(p)=\delta_j+O(R/r^2),\qquad \delta_j=\bigl(\tfrac12(a_{j+1}-a_{j+2}),\ \tfrac{\sqrt3}2a_j\bigr). \]
+As $a_0+a_1+a_2=0$, the vectors $\delta_0,\delta_1,\delta_2$ have the same length and make angles of $120^\circ$. So for every unit vector $\nu$
+\[ \sum_j(\delta_j\cdot\nu)^2=\tfrac34\sum_ja_j^2=\sqrt3\,\cdot\text{(area of the three triangles $(p,j)$)}. \]
+For vertical~$\nu$ this is Kenyon's identity between the energy of the height and the area~\cite[Section~9]{13}, and it holds for each triangle separately.
+
+\emph{Energy.} Let $U(p)=\log|\xi(p)|$. Its derivative in the plane has length $1/|\xi|$. So for $p$ at distance $r$ the sum $\sum_j(U(p+\epsilon_j)-U(p))^2$ is $\sqrt3$ times the area of the three triangles divided by $|\xi(p)|^2$, up to an error $O(r^{-3})$. There are $O(r)$ nodes at distance about $r$, so the errors have a finite sum. Fix a large $r_1$, let $r_2>r_1$, and put $\ell=\log R^+(r_2)$. The triangles between $r_1$ and $r_2$ are disjoint, and they lie in a ring whose radii have a quotient of at most $Ce^\ell$. So the sum over all arcs between $r_1$ and $r_2$ is
+\[ \sum\,(\Delta U)^2\ \le\ \sqrt3\cdot2\pi\,\ell+C . \]
+
+\emph{A flow.} The far part of the cone consists of $k$ sectors of $60^\circ$. In each of them the nodes lie in rows parallel to the outer side, with $n+O(1)$ nodes in the $n$-th row and one more in each next row. We treat each sector by itself; the rows of different sectors need not fit together. Send the amount $1/k$ through each sector, spread evenly over each row. For this the node at the fraction $t$ of its row sends the parts $1-t$ and $t$ of its share to its two neighbours in the next row, up to $O(1/n)$. The sum of the squares of the flow between two rows, over all sectors, is
+\[ k\cdot n\cdot\frac1{(kn)^2}\int_0^1\bigl((1-t)^2+t^2\bigr)dt+O(n^{-2})=\frac2{3kn}+O(n^{-2}). \]
+We use only rows between the distances $r_1$ and~$r_2$, the last at distance at least $cr_2$. So the total energy of the flow is at most $\frac2{3k}\log r_2+C$.
+
+\emph{Conclusion.} The sum of flow times $\Delta U$ over all arcs is the mean of $U$ over the last row minus the mean over the first, so at least $\ell-C$ by Lemma~12. By the inequality of Cauchy and Schwarz
+\[ (\ell-C)^2\ \le\ \bigl(\tfrac2{3k}\log r_2+C\bigr)\bigl(2\pi\sqrt3\,\ell+C\bigr). \]
+As $\frac23\cdot2\pi\sqrt3<7.26$, this gives $\ell\le\frac{7.5}k\log r_2$ for large~$r_2$. \pmark
+
+The true exponent is $6/k$, as the map $z\mapsto z^{6/k}$ suggests, but we do not need this.
+
+\emph{The case $k\ge4$.} By Lemmas 13 and~14 the triangles at distance between $r$ and $2r$ have sides at most $CR^+(2r)/r\le Cr^{0.875}$. But there are at least $cr^2$ of them, and each side is used at most $M$ times. This is a contradiction.
+
+\emph{The case $k=2$.} The cone of $120^\circ$ is the plane modulo a rotation. So we lift $y$ to a function on $\Lambda$ outside a bounded set, invariant under a rotation by $120^\circ$, and extend it in some way to~$\Lambda$. Let $Q$ be the averaging operator of the random walk. Then $f=y-Qy$ is zero outside a finite set. The sum of $q_n$ over all $n$ diverges, but that of its differences converges. For $e\in\Lambda$ let
+\[ g_e(z)=\sum_{n\ge0}\sum_v f(v)\,\bigl(q_n(v-z-e)-q_n(v-z)\bigr). \]
+Splitting $n$ steps into two halves we get from~\eqref{shift} that the differences $q_n(z+e)-q_n(z)$ are at most $Cn^{-3/2}$. So the series converges uniformly, and $g_e(z)\to0$ as $|z|\to\infty$, since each term has finite support. Moreover $y(z+e)-y(z)-g_e(z)$ is harmonic on $\Lambda$ and grows at most like a power of $|z|$. By Lemma~13 it is a polynomial~$P_e$.
+
+A polynomial that tends to $0$ is~$0$. So $P_{e+e'}(z)=P_e(z+e')+P_{e'}(z)$, and there is a polynomial $Y$ with $Y(z+e)-Y(z)=P_e(z)$ for all~$e$. For the same reason $Y$ is harmonic, as $P_{\epsilon_0}+P_{\epsilon_1}+P_{\epsilon_2}$ tends to~$0$, and the rotation changes $Y$ only by a constant, which is zero because the rotation has order~$3$. As the differences of $y-Y$ tend to~$0$, $y-Y$ is of smaller order than~$|z|$. The part of highest degree of $Y$ is harmonic in the usual sense, so it is $\operatorname{Re}(\kappa z^{3s})$ with a complex number $\kappa\ne0$. Here $s\ge1$, since otherwise the sides would tend to~$0$, and $3s\le7.5/2$ by Lemma~14. So $s=1$, and
+\[ a_0(z)=\operatorname{Re}(\kappa'z^2)+(\text{linear terms})+O(1),\qquad \kappa'\ne0. \]
+The arcs of direction $\epsilon_0$ in $\Lambda$ correspond to the arcs of all three directions on the cone, so to different triangles. For a small constant $\eta$ consider the $z$ with $\sqrt N/\eta\le|z|\le\eta N$ and $|\operatorname{Re}(\kappa'z^2)|\le N/2$. For large $N$ all of them satisfy $|a_0(z)|\le N$. They fill strips along two lines, and at distance $|z|$ these have a width of order $N/|z|\ge1/\eta$. So there are at least
+\[ c\int_{\sqrt N/\eta}^{\eta N}\frac N{\varrho}\,d\varrho\ \ge\ c\,N\log N \]
+such lattice points. But the integers $1,\dots,N$ can be sides of at most $MN$ triangles. This is a contradiction, and Theorem~7 is proved. \pmark
+
+\lead{Remark: a sharper bound.}In case~(a) at most $C\log N$ of the sides $1,\dots,N$ occur, with a constant $C$ that depends on the tiling. This needs a deep theorem. Divide each of the $I$ sequences into finitely many subsequences, so that in each of them no quotient of two different $\lambda_i$ is a root of unity. If no $|\lambda_i|>1$ is left in a subsequence, then all $\lambda_i\ne1$ have $|\lambda_i|<1$, so its integers are finally constant, against the bound~$M$. Otherwise $|a_j|\ge\mu^n$ for some $\mu>1$ and all large $n$. This growth theorem follows from work of Evertse~\cite{11}, and of van der Poorten and Schlickewei; a complete proof is in the appendix of~\cite{12}. There the $\lambda_i$ have to be algebraic integers; by a lemma of Fatou this is always so for a sequence of integers, if only the $\lambda_i$ that really occur are counted. The growth theorem gives no way to compute~$C$.
+
+\lead{The two examples.}In Figure~6 the sum in~\eqref{curv} has three terms equal to $2$, and all others vanish. So $k=0$. For the spiral $u$ is $2\epsilon_1-\epsilon_0$, a vector of length $\sqrt7$, and for the second tiling it is $2\epsilon_1+\epsilon_0$, of length~$\sqrt3$. By~\eqref{curv} every tiling as in Theorem~7(a) has at least three pairs of triangles that share a side. We do not know which other vectors $u$ occur.
+
+\textbf{Status.} The proof of Theorem~7 is a written proof and is not in Lean. One AI system found it, and two others checked it: one an earlier version with a different Step~4, and one the whole of this section.

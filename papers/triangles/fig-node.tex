@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=8.5mm,y=8.5mm,line join=round,>={Stealth[length=2mm]}]
+\filldraw[draw=white,fill=jade!28,line width=.8pt] (0,0)--(5,0)--(2.5,4.330)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.8pt] (0,0)--(3,0)--(1.5,-2.598)--cycle;
+\filldraw[draw=white,fill=jade!28,line width=.8pt] (3,0)--(5,0)--(4,-1.732)--cycle;
+\filldraw[draw=white,fill=clay!35,line width=.8pt] (0,0)--(-1,1.732)--(1,1.732)--cycle;
+\filldraw[draw=white,fill=clay!35,line width=.8pt] (3,0)--(2.2,-1.386)--(3.8,-1.386)--cycle;
+\filldraw[draw=white,fill=clay!35,line width=.8pt] (5,0)--(4.2,-1.386)--(5.8,-1.386)--cycle;
+\draw[ink,line width=1.3pt] (0,0)--(5,0);
+\draw[jade,->,line width=.9pt] (2.5,.08)--(2.5,4.2);
+\draw[jade,->,line width=.9pt] (1.5,-.08)--(1.5,-2.45);
+\draw[jade,->,line width=.9pt] (4,-.08)--(4,-1.6);
+\draw[clay,->,line width=.9pt] (0,1.7)--(0,.08);
+\draw[clay,->,line width=.9pt] (3,-1.35)--(3,-.08);
+\draw[clay,->,line width=.9pt] (5,-1.35)--(5,-.08);
+\begin{scope}[shift={(10,.6)}]
+\foreach \a in {0,120,240} {\draw[jade,->,line width=.9pt] (\a:.16)--(\a:2);\draw[clay,->,line width=.9pt] (\a+60:2)--(\a+60:.16);}
+\fill[ink] (0,0) circle[radius=1.1mm];
+\end{scope}
+\end{tikzpicture}

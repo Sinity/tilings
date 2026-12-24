@@ -1,6 +1,6 @@
 # Every triangle twice
 
-[Paper (PDF)](triangles.pdf) · [Provenance](formalization.yaml) · Statements: [Theorems 1 to 4](../../Check/Triangles.lean), [Theorem 7](../../Check/TriangleRepeats.lean) · Proofs: [Theorems 1 to 4](../../Triangles/), [Theorem 7](../../Repeats/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/02f22363-e239-4d5f-9160-03c5624df682)
+[Paper (PDF)](triangles.pdf) · [Provenance](formalization.yaml) · Statements: [Theorems 1 to 4](../../Check/Triangles.lean), [Theorem 7](../../Check/TriangleRepeats.lean) · Proofs: [Theorems 1 to 4](../../Triangles/), [Theorem 7](../../Repeats/) · [Hexagon 2612.06327](https://hexagonmath.org/2612.06327) · [Diderot](https://projectdiderot.com/papers/87693460-8ee9-47bf-b90f-ff5d50885a06)
 
 The plane can be tiled with exactly one square of each side 1, 2, 3, … For equilateral triangles this is impossible: some side must occur at least twice, by theorems of [Pach and Tardos](https://arxiv.org/abs/1805.08840) and of Richter and Wirth. Two copies are enough, and many sides need only one.
 

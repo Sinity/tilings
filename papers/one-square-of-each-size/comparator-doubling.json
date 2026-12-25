@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.Doubling",
+  "solution_module": "SquareTilings.Doubling",
+  "theorem_names": [
+    "SquareTilings.quarter_planes_by_doubling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

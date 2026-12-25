@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.TriangleSegments",
+  "solution_module": "Check.TriangleRepeats",
+  "theorem_names": [
+    "RepeatsCheck.lemma_nine"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

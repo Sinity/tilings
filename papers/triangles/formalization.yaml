@@ -13,7 +13,13 @@ project:
     last uses a theorem on squares: if for infinitely many N at most
     N^0.97/2 of the numbers 1, ..., N lie in a set Z, the plane can be tiled
     with one square of each side outside Z. The tilings come from tilings by
-    squares, sheared and cut along diagonals.
+    squares, sheared and cut along diagonals. Theorem 7 (selected in
+    comparator-repeats.json) proves that if every positive integer side occurs
+    and no side occurs more than M times, then every side has uniformly bounded
+    multiplicity across orientations, at most density zero of sides can occur
+    once when finitely many pairs share a whole side, and infinitely many sides
+    occur more than once in any tiling containing every positive integer length
+    (both in total and with bounded multiplicity).
   authors: ["Sinity"]
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"

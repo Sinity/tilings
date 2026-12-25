@@ -33,7 +33,13 @@ project:
     once by different squares that include every side of a given set F; only
     the sides outside F must avoid X. Its conditions, with N = floor(L/q), are
     1 <= q <= N, N large, |F| <= q^2, all sides in F between 1 and N/4, and
-    |X| + 65 k q^2 N^(1/100) <= N^(97/100).
+    |X| + 65 k q^2 N^(1/100) <= N^(97/100). Additional results (selected in
+    comparator-more-tilings.json) establish the half-strip criterion for scaled
+    unbounded regions bounded by finitely many horizontal and vertical edges
+    with integer endpoints, tilings of the plane and quarter-planes with
+    prescribed multiplicities for every integer side, fault-line-free tilings
+    of closed surfaces glued from square faces, and a square tiling near the
+    area lower bound that includes every integer side from 1 through n.
   authors: ["Sinity"]
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"

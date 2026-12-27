@@ -12,3 +12,4 @@ references:
   - {type: article, title: "Consecutive squares in disjoint rectangles", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05604"}
   - {type: article, title: "Every triangle twice", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06327"}
   - {type: article, title: "Odd tiles and the gcd of a perfect squared square", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05700"}
+  - {type: article, title: "Three odd tiles", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/three-odd-tiles"}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge.ThreeOddTiles",
+  "solution_module": "Check.ThreeOddTiles",
+  "theorem_names": [
+    "ThreeOddTiles.plane",
+    "ThreeOddTiles.reduction",
+    "ThreeOddTiles.necessary",
+    "ThreeOddTiles.example_",
+    "ThreeOddTiles.many_exceptions",
+    "ThreeOddTiles.few_exceptions"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Three odd tiles"
+  description: >-
+    For all odd a < b < c the squares of sides a, b, c, 2, 4, 6, ..., one of
+    each, tile the plane. A rectangle can be tiled by different squares whose
+    odd sides are exactly a, b, c if and only if two rectangles, of sizes
+    (b-a)/2 x (c+a)/2 and (c-a)/2 x (b+a)/2, can be tiled by squares with
+    integer sides with no side used twice; then (b-a)^2 >= 2c. For every odd c
+    at least floor(c/16) * floor(sqrt(c)/4) triples with largest number c do
+    not occur in a rectangle. If a filling theorem for two long rectangles
+    holds, then at most a constant times c^(3/2) triples do not occur. The
+    paper proves that filling theorem; its proof is not formalized.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C20", "05B45", "68V15"]
+sources:
+  - title: "Three odd tiles"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://github.com/Sinity/tilings/tree/main/papers/three-odd-tiles"
+    note: "The paper of this project, in this folder. Theorems 1 to 3 are formalized; Theorems 4 and 5 are written proofs."
+  - title: "Possibilities and impossibilities in square-tiling"
+    authors: ["A. M. Berkoff", "J. M. Henle", "A. E. McDonough", "A. P. Wesolowski"]
+    type: paper
+    relationship: background
+    id: "https://www.squaring.net/sq/stp/IJCGApaper.pdf"
+    note: "Has the example 3, 5, 11 (Proposition 3) and asks whether any three odd numbers will do (Section 5)."
+  - title: "On the dissection of rectangles into squares, II"
+    authors: ["C. J. Bouwkamp"]
+    type: paper
+    relationship: background
+    id: "https://dwc.knaw.nl/DL/publications/PU00018294.pdf"
+    note: "Source of the example 1, 129, 131."
+  - title: "One square of each size, and other tilings by different squares"
+    authors: ["Sinity"]
+    type: paper
+    relationship: background
+    id: "https://hexagonmath.org/2612.06070"
+    note: "Its Theorem 6 fills the rest of the plane. It is proved in this repository."
+status:
+  scope: >-
+    The six statements in comparator.json: Theorems 1 to 3, the example, and
+    the step from Theorem 5 to Theorem 4. Not covered: Theorem 5 itself, hence
+    also Theorem 4, and the count over all triples up to N.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra", "Anthropic Claude Opus 5.6"]
+      framework: "OpenAI Codex and Claude Code"
+      tool_setup: >-
+        Codex agents found the arguments and wrote most of the Lean proofs.
+        Claude completed the Lean proofs, wrote the paper and checked the
+        arguments.
+      prompting_notes: "Decide which triples of odd numbers can be the odd sides of a tiling by different squares, and formalize the proof."
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: "Sinity directed the project."
+fidelity:
+  divergences: >-
+    Squares are named by their sides, so no side can occur twice. In the plane
+    the corners are integer points and the closed squares cover the real plane
+    with disjoint interiors. In a rectangle a tiling is a tiling of the unit
+    cells. few_exceptions has Theorem 5 as an explicit hypothesis.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents", "Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "ThreeOddTiles"
+  statements:
+    - source: "paper, Theorem 1"
+      lean: "ThreeOddTiles.plane"
+      module: "Check.ThreeOddTiles"
+      status: proved
+    - source: "paper, Theorem 2, first part"
+      lean: "ThreeOddTiles.reduction"
+      module: "Check.ThreeOddTiles"
+      status: proved
+    - source: "paper, Theorem 2, second part, and inequality (3)"
+      lean: "ThreeOddTiles.necessary"
+      module: "Check.ThreeOddTiles"
+      status: proved
+    - source: "paper, Section 2, example"
+      lean: "ThreeOddTiles.example_"
+      module: "Check.ThreeOddTiles"
+      status: proved
+    - source: "paper, Theorem 3"
+      lean: "ThreeOddTiles.many_exceptions"
+      module: "Check.ThreeOddTiles"
+      status: proved
+    - source: "paper, Section 3: Theorem 5 implies Theorem 4"
+      lean: "ThreeOddTiles.few_exceptions"
+      module: "Check.ThreeOddTiles"
+      status: proved
+acknowledgements: "A. M. Berkoff, J. M. Henle, A. E. McDonough and A. P. Wesolowski, whose question started this work, Stuart Anderson's squaring.net, the Left to Solve contributors, and the Lean and Mathlib communities."

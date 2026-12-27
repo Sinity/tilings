@@ -65,3 +65,8 @@ moreLeanArgs = ["-M3800"]
 [[lean_lib]]
 name = "ParallelSides"
 globs = ["ParallelSides.+"]
+
+# Three odd tiles: the plane and the rectangles.
+[[lean_lib]]
+name = "ThreeOdd"
+globs = ["ThreeOdd.+"]

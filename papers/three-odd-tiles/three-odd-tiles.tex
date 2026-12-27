@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={Three odd tiles}}
+\field{TILINGS BY DIFFERENT SQUARES}\version{Research preprint}\paperdate{28 December 2026}
+\shorttitle{Three odd tiles}\footlinks{}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\eps}{\varepsilon}
+\begin{document}
+\papertitle{Three odd tiles}{Lean has checked Theorems 1 to 3. Theorems 4 and 5 are written proofs. No human mathematical review.}
+Take three different odd numbers $a<b<c$. Can the plane be tiled by different squares, of which exactly three have an odd side, namely $a$, $b$ and $c$? Berkoff, Henle, McDonough and Wesolowski~\cite{1} found such a tiling for 3, 5 and 11 and asked whether any three odd numbers will do. We show that they will, and that all even sides can be used.
+
+\thmbox{THEOREM 1}{For all odd $a<b<c$ the squares of sides
+\[ a,\;b,\;c,\;2,\;4,\;6,\;8,\;\dots, \]
+one of each, tile the plane.\leanend{plane}}
+
+In a finite rectangle the answer is different. Call $(a,b,c)$ \emph{realizable} if some rectangle can be tiled by finitely many different squares whose odd sides are exactly $a$, $b$ and $c$. An example is $(1,129,131)$, from a dissection found by Bouwkamp~\cite{2}. So the claim in~\cite{3}, Lemma~6, that a rectangle never has exactly three odd tiles, is not correct; this was noted in~\cite{4}.
+
+\thm{2}{reduction, necessary} Let $a<b<c$ be odd. Then $(a,b,c)$ is realizable if and only if the two rectangles
+\begin{equation} \frac{b-a}2\times\frac{c+a}2,\qquad\frac{c-a}2\times\frac{b+a}2 \tag{1} \end{equation}
+can be tiled by squares with integer sides so that no side is used twice, neither in one rectangle nor in both. If it is realizable, then $(b-a)^2\ge2c$.\upr
+
+So for example $(a,a+2,c)$ is never realizable. The condition $(b-a)^2\ge2c$ is not sufficient: it holds for $(1,7,9)$, but (1) asks for a $3\times5$ rectangle, whose area 15 is more than $1+4+9$. Up to a constant factor, however, it is the truth.
+
+\thm{3}{many_exceptions} For every odd $c$ at least $\floor{c/16}\floor{\sqrt c/4}$ triples with largest number $c$ are not realizable.\upr
+
+\wthm{4} There is a constant $C$ such that $(a,b,c)$ is realizable whenever $(b-a)^2\ge Cc$. So the number of triples with largest number $c$ that are not realizable is of the order $c^{3/2}$ for odd $c$. Among all triples of odd numbers up to $N$, the share of those that are not realizable is of the order $N^{-1/2}$.\upr
+
+Theorem 4 follows from a statement about tilings without any prescribed odd sides, which may be of interest by itself.
+
+\wthm{5} There are $s_0$ and $\eps>0$ such that any two rectangles with integer sides $s_i\le T_i$ and
+\[ s_0\le s_i,\qquad T_i\le\eps s_i^2\qquad(i=1,2) \]
+can be tiled by squares with integer sides so that no side is used twice, neither in one rectangle nor in both. The two rectangles may be equal.\upr
+
+The order $s^2$ is best possible, even for one rectangle, because its area is at most $1^2+2^2+\dots+s^2$.
+
+That Theorem~5 implies Theorem~4 is checked by Lean (\lean{few_exceptions}). The proof of Theorem~5 in Sections~4 to~7 is a written proof only. It uses one result from the paper~\cite{5}, which has been proved in Lean.
+
+\parttitle{1}{The plane}
+Place the three odd squares with lower left corners
+\[ a\text{ at }(-a,\,c-a),\qquad c\text{ at }(0,0),\qquad b\text{ at }(c,0). \]
+The rest of the plane consists of two quadrants, $x\le-a$, $y\ge c-a$ and $x\ge c+b$, $y\le b$, and of two \emph{notched} quadrants. In its own coordinates $u,v\ge0$, a notched quadrant is what is left when a rectangle of width $w$ and height $h$ is removed from the corner.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}l@{\hspace{7mm}}l@{\hspace{7mm}}l@{\hspace{7mm}}l@{}}
+\toprule
+\textsf{\textbf{Region}} & \textsf{\textbf{$(u,v)$}} & \textsf{\textbf{$w$}} & \textsf{\textbf{$h$}}\\
+\midrule
+$X$ & $(x+a,\;y-b)$ & $c+a$ & $c-b$\\
+$Y$ & $(c+b-x,\;c-a-y)$ & $c+b$ & $c-a$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\fig{1}{\begin{tikzpicture}[x=2.6mm,y=2.6mm]
+\begin{scope}\clip (-13,-9) rectangle (25,19);
+\fill[sea] (-13,8) rectangle (-3,19);\fill[sea] (16,-9) rectangle (25,5);
+\fill[amber] (-3,11) rectangle (25,19);\fill[amber] (11,5) rectangle (25,19);
+\fill[warm] (-13,-9) rectangle (16,0);\fill[warm] (-13,-9) rectangle (0,8);
+\draw[thinrule,line width=.6pt] (-3,8)--(-3,19) (-13,8)--(-3,8) (16,5)--(25,5) (16,-9)--(16,5);
+\end{scope}
+\fill[ink] (0,0) rectangle (11,11);\fill[jade] (11,0) rectangle (16,5);\fill[clay] (-3,8) rectangle (0,11);
+\node[text=white] at (5.5,5.5) {$c$};\node[text=white] at (13.5,2.5) {$b$};\node[text=white] at (-1.5,9.5) {$a$};
+\node at (10,15.2) {$X$};\node at (-7,-4.5) {$Y$};
+\end{tikzpicture}}{The three odd squares for $(3,5,11)$, the notched quadrants $X$ and $Y$, and two quadrants.}
+
+\lead{Notched quadrants.} Put a square on top of the missing rectangle, of side $w$, or to the right of it, of side $h$. Together with the missing rectangle it forms a larger rectangle. Continue in turns above and to the right. The squares tile the notched quadrant. Their sides are $w,\,w+h,\,2w+h,\dots$ if we start above, and $h,\,w+h,\,w+2h,\dots$ if we start on the right: from the third on, each is the sum of the two before it. We call these starts $\mathsf L$ (the longer side $w$) and $\mathsf S$. All sides are even.
+
+Let $x_1<x_2<\dots$ and $y_1<y_2<\dots$ be the sides for $X$ and for $Y$. We must choose the starts so that no number occurs in both sequences. If
+\begin{equation} x_i<y_j<x_{i+1}<y_{j+1}<x_{i+2}, \tag{2} \end{equation}
+then the two sequences alternate from there on. Indeed the differences $y_{j+n}-x_{i+n}$ satisfy the same recurrence as the sequences and are positive for $n=0,1$, hence always, and the same is true for $x_{i+1+n}-y_{j+n}$. The following choices work.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}l@{\hspace{5mm}}c@{\hspace{5mm}}l@{}}
+\toprule
+\textsf{\textbf{Condition}} & \textsf{\textbf{Starts for $X$, $Y$}} & \textsf{\textbf{Increasing order; the bar shows where (2) begins}}\\
+\midrule
+$c+3a<2b$ & $\mathsf{L,L}$ & $x_1\,|\,x_2\,y_1\,x_3\,y_2\,x_4$\\
+$c+3a=2b$ & $\mathsf{S,S}$ & $x_1\,y_1\,x_2\,|\,x_3\,y_2\,x_4\,y_3\,x_5$\\
+$c+3a>2b$, $b>2a$ & $\mathsf{L,S}$ & $y_1\,x_1\,|\,x_2\,y_2\,x_3\,y_3\,x_4$\\
+$c+3a>2b$, $b<2a$, $c+a<2b$ & $\mathsf{L,L}$ & $x_1\,x_2\,y_1\,y_2\,|\,x_3\,y_3\,x_4\,y_4\,x_5$\\
+$c+3a>2b$, $b<2a$, $c+a=2b$ & $\mathsf{S,S}$ & $x_1\,y_1\,x_2\,x_3\,y_2\,y_3\,|\,x_4\,y_4\,x_5\,y_5\,x_6$\\
+$c+3a>2b$, $b<2a$, $c+a>2b$ & $\mathsf{L,L}$ & $|\,x_1\,y_1\,x_2\,y_2\,x_3$\\
+\bottomrule
+\end{tabular}\end{center}
+The case $b=2a$ does not occur, because $b$ is odd. Each comparison in the table is a linear inequality in $a,b,c$. For example, in the first row $x_2=2c+a-b$, $y_1=c+b$ and $x_3=3c+2a-b$, so $y_1-x_2=2b-a-c>0$ and $x_3-y_1=2(c+a-b)>0$. It does matter which start we take: for $(1,5,7)$ the starts $\mathsf{L,L}$ give $x_3=y_2=18$.
+
+\lead{The other even squares.} The numbers used so far, divided by 2, have only $O(\log N)$ members up to $N$, since every second member of a sequence is at least twice as large. Theorem~6 of~\cite{5} says: if a set of positive integers misses at most $N/(\log N)^{14}$ of the numbers up to $N$, for all large $N$, then squares with these sides, one of each, tile any given finite number of quadrants together. We apply it to two quadrants and to the numbers not used, double all lengths, and place the result in the two remaining quadrants. This proves Theorem~1.\pmark
+
+The corners of all squares are integer points, and only finitely many squares meet any bounded region.
+
+\parttitle{2}{Rectangles with three odd tiles}
+We prove Theorem 2. Let a rectangle be tiled by different squares whose odd sides are exactly $a<b<c$.
+
+\lead{Parity.} All squares have sides parallel to those of the rectangle, and all corners are integer points if one corner of the rectangle is the origin: a line parallel to a side that avoids all corners crosses squares whose sides add up to the length of the rectangle, and the same holds on every part of the line up to an edge. The area is $\equiv3\pmod4$, so both dimensions $W,H$ are odd. Hence each unit column, and each unit row, meets an odd number of odd squares, so one or three. There cannot be a column and a row that both meet three, because their common cell would lie in all three squares. If no column and no row met three, then $W=H=a+b+c$ and the area would be $\equiv1\pmod4$. So we may assume that some column meets all three odd squares, and that every row meets exactly one.
+
+\lead{Position of the odd squares.} The projections of the three squares to the horizontal axis have a common interval $[l,r]$. No column meets exactly two of them, so at least two projections begin at $l$: otherwise just left of $l$ there would be exactly two. In the same way at least two end at $r$. All three cannot begin at the same place and two of them end at the same place, since the sides are different. So exactly one projection is $[l,r]$; it is the shortest and belongs to $a$. The other two extend from it to different sides. They reach the ends of the rectangle, since every column meets an odd square. After a reflection the projections are $[0,b]$ for $b$, $[b-a,b]$ for $a$ and $[b-a,b-a+c]$ for $c$.
+
+Vertically the three squares follow one another without gap. In a column that meets only $b$, the even squares below $b$ show that its lower edge has even height; the same holds for $c$. But the second of three odd heights begins at an odd height. So the second square is $a$, and after a reflection the order from below is $b,a,c$. Then $W=b+c-a$, $H=a+b+c$, and what remains are the two rectangles
+\[ [0,b-a]\times[b,H],\qquad[b,W]\times[0,b+a], \]
+with sizes $(b-a)\times(c+a)$ and $(c-a)\times(b+a)$. No square meets both, because $a$ is between them.
+
+\lead{Halving.} In each of these rectangles all squares are even and all corners have even distances from the edges, again by parallel lines. So we can divide all lengths by 2, which gives tilings of (1) with different sides. Conversely, from tilings of (1) we get back a tiling with the odd squares $a,b,c$ by doubling. This proves the first part.
+
+\lead{The area.} Let $k=(b-a)/2$. The first rectangle of (1) has different squares of sides at most $k$, so
+\begin{equation} \frac{k(c+a)}2\le\sum_{j=1}^kj^2=\frac{k(k+1)(2k+1)}6,\qquad\text{that is}\quad3(c+a)\le(k+1)(2k+1). \tag{3} \end{equation}
+For $k=1$ and $k=2$ the right side is 6 and 15, and (3) is false since $c+a\ge(a+2k+2)+a\ge2k+4$. For $k\ge3$ it gives $3c<2k^2+3k+1\le6k^2$, so $2c\le4k^2=(b-a)^2$.\pmark
+
+\lead{Example.} For $(1,129,131)$ the rectangles (1) are $64\times66$ and $65\times65$. For the second take one square. For the first double the following tiling of a $32\times33$ rectangle, given by lower left corners and sides:
+\[ \begin{gathered}(0,0;18)\ \ (18,0;14)\ \ (18,14;4)\ \ (22,14;10)\ \ (0,18;15)\\ (15,18;7)\ \ (22,24;1)\ \ (23,24;9)\ \ (15,25;8).\end{gathered} \]
+The result is Bouwkamp's $259\times261$ rectangle.
+
+\parttitle{3}{Counting}
+\emph{Proof of Theorem 3.} Let $a=2i+1$ and $b=a+2(j+1)$ with $0\le i<\floor{c/16}$ and $0\le j<\floor{\sqrt c/4}$. Then $b<c$ and $(b-a)^2\le c/4<2c$, so $(a,b,c)$ is not realizable. Different pairs $(i,j)$ give different triples.\pmark
+
+\emph{Proof of Theorem 4 from Theorem 5.} Let $k=(b-a)/2$. In both rectangles (1) the shorter side is at least $k$ and the longer side at most $c$. If $(b-a)^2\ge Cc$ with $C=4\max(s_0^2,1/\eps)$, then $k\ge s_0$ and $c\le\eps k^2$, so Theorem~5 applies to them, and $(a,b,c)$ is realizable by Theorem~2. For given $c$ and $a$ at most $\sqrt{Cc}$ values of $b$ remain. This gives the upper bound for the number of exceptions, and Theorem~3 gives the lower bound. Summation over the odd $c\le N$ gives the order $N^{5/2}$ for the exceptions, and there are of the order $N^3$ triples.\pmark
+
+\parttitle{4}{Filling a long rectangle: one step}
+The rest of the paper proves Theorem~5. The difficulty is the length. If $T$ is of the order $s^2$, an $s\times T$ rectangle needs of the order $s$ different squares with sides of the order $s$. We cut the rectangle into two strips and fill each strip by a process that advances two columns at a time. The line between the columns moves in a way that is ruled by doubling modulo an integer. So a fixed collection of small tilings, enlarged by many factors, gives linearly many steps, and arithmetic shows that no side is repeated.
+
+We use one known result for rectangles that are not long.
+
+\lem{1}{OneSquareOfEachSize.lemma_1} (\cite{5}, Lemma 1.) Let $n$ be sufficiently large. Let $j$ rectangles be given whose sides are integers in $[n/4,4n]$, and a finite set $\Omega$ of positive integers with
+\begin{equation} |\Omega|+16j\,n^{0.01}\le n^{0.97}. \tag{4} \end{equation}
+Then all the rectangles can be tiled together by squares with integer sides so that no side is used twice and none is in $\Omega$. Each rectangle has at most $16n^{0.01}$ squares, and all sides are in $[n^{0.995},n/8]$.\upr
+
+If a side $d\ge n$ is too long, we cut it into $\floor{d/n}$ integer parts that differ by at most 1; they lie in $[n,2n]$.
+
+Now fix $\tau$ with $0<\tau<1$. Consider a vertical strip of width $w=DKM$, where $K\ge1001$ is odd, $K$ divides $D$, and $M$ is variable. Let $A$ and $B$ be the integers nearest to $0.48K$ and $0.52K$. The \emph{state} of the process is an integer $z$ with $0\le z<M$. The state before it is $z_-$ and the state after it is $z_+$, where
+\[ 2z_-=z+eM,\qquad z_+=2z-dM,\qquad d,e\in\{0,1\}. \]
+So the states follow a cycle of doubling modulo $M$. The \emph{centre} is $A$ and $B$ in turn. If the centre at $z$ is $U$, then it is the other one, $V$, at $z_-$ and at $z_+$. Let
+\[ x=D(UM+z),\qquad x_\pm=D(VM+z_\pm),\qquad\beta=\frac{5U-4V-e+2d}K. \]
+A direct calculation gives
+\begin{equation} 5x-2x_--2x_+=\beta w. \tag{5} \end{equation}
+Rounding changes $\beta$ by at most $6.5/K$ from $0.32$ or $0.68$, so $\beta$ and $1-\beta$ lie in $[0.29,0.71]$. In the same way $x$ and $w-x$ lie in $[0.47w,0.53w]$, and $|x_+-x|$ and $|x-x_-|$ lie in $[0.03w,0.05w]$.
+
+\lead{The step.} Suppose that the strip is filled up to the height $L$ on the left of the line $x$ and up to the height $R$ on the right of it, and that $L-R=2(x-x_-)$. Put a rectangle of size $x\times(1-\beta)x$ on the left column and one of size $(w-x)\times\beta(w-x)$ on the right column. Their sides are integers since $K$ divides $D$. By (5) the difference of the heights is now
+\[ 2(x-x_-)+(1-\beta)x-\beta(w-x)=2(x-x_-)+x-\beta w=2(x_+-x). \]
+If this is positive, put a rectangle of width $x_+-x$ and height $2(x_+-x)$ on the right column, next to the line. If it is negative, put one of width $x-x_+$ and height $2(x-x_+)$ on the left column, next to the line. After this the two columns meet at the line $x_+$, and their heights again differ as supposed, with $x_+$ and $x$ in place of $x$ and $x_-$. The third rectangle does not change the larger height. So in each step the larger height grows by at least $w/10$ and at most $w$.
+
+\fig{2}{\begin{tikzpicture}[x=2.1mm,y=1.35mm]
+\fill[paper] (0,0) rectangle (19.2,14);\fill[paper] (19.2,0) rectangle (40,10.8);
+\draw[thinrule] (19.2,0)--(19.2,14) (0,14)--(19.2,14)--(19.2,10.8)--(40,10.8);
+\fill[sea] (0,14) rectangle (19.2,27);\draw[jade] (0,14) rectangle (19.2,27);
+\fill[sea] (19.2,10.8) rectangle (40,23.8);\draw[jade] (19.2,10.8) rectangle (40,23.8);
+\fill[warm] (19.2,23.8) rectangle (20.8,27);\draw[clay] (19.2,23.8) rectangle (20.8,27);
+\draw[ink] (0,0)--(0,31) (40,0)--(40,31);
+\node at (9.6,20.5) {\small$x\times(1-\beta)x$};\node at (29.6,17.3) {\small$(w-x)\times\beta(w-x)$};
+\node at (9.6,6) {\small$L$};\node at (29.6,5) {\small$R$};\node at (19.2,-3) {\small$x$};
+\draw[clay,densely dashed] (20.8,27)--(20.8,31);\node[text=clay] at (22,33) {\small$x_+$};
+\end{tikzpicture}}{One step. The dividing line moves from $x$ to $x_+$. The third rectangle, twice as high as wide, evens out the heights next to the line.}
+
+\parttitle{5}{No side twice in a strip}
+A \emph{type} consists of $U$, $e$, $d$ and one of the three rectangles of a step. There are 24 types. For each we choose one tiling of a small rectangle, its \emph{template}, of width $D$ and height $(1-\beta)D$, $\beta D$ or $2D$. The rectangles of the step are the templates enlarged by the factors
+\begin{equation} y=UM+z,\qquad y=(K-U)M-z,\qquad y=|(V-U-d)M+z|. \tag{6} \end{equation}
+All these factors satisfy $y\equiv\pm z\pmod M$. For a fixed type, $y$ determines $z$, and any two factors have a ratio less than 2, because $0.53/0.47<2$ and $0.05/0.03<2$.
+
+\lead{Choice of $D$ and of the templates.} Let an even number $J>0$ be given. Choose an odd $K\ge1001$ coprime to $J$, and then $D=K(1+iJ)$ with a sufficiently large integer $i$. So $D$ is odd and coprime to $J$. Cut the 24 template rectangles into pieces with sides in $[n,2n]$, where $n=\floor{\tau D/10}$; the number of pieces is bounded in terms of $\tau$. Tile the templates one after another by Lemma~1. Each time let $\Omega$ consist of all integers up to $D$ of the form $2^it$, where $t$ is a side already used and $i$ is any integer, also a negative one. Then $|\Omega|$ is $O(D^{0.01}\log D)$, so (4) holds if $D$ is large. As a result
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] in each template all sides $t$ are different, with $1\le t\le\tau D$;
+\item[--] the ratio of two sides from templates of different types is never a power of 2, and in particular not 1.
+\end{itemize}
+Now choose a prime $h$ so large that $Q=2^h-1$ satisfies
+\[ Q>D(1+2^{h/2}),\qquad\gcd(Q,J)=1. \]
+The second condition holds for all large primes $h$: if an odd prime $\ell$ divides $J$ and $2^h-1$, then the order of 2 modulo $\ell$ is greater than 1 and divides $h$, so it is $h$. From now on $D$, $K$, $Q$ and the templates are fixed. We require that $Q$ divides $M$, and we use only states $z$ that are congruent modulo $Q$ to one of the $h$ different powers $1,2,\dots,2^{h-1}$. Doubling modulo $M$ preserves this property.
+
+\lem{2}{} If in a strip every state is used at most once, then all squares in the rectangles of its steps have different sides.\par
+\pf Suppose that $t_1y_1=t_2y_2$, where $t_i$ is a side in a template and $y_i$ a factor. Modulo $Q$ both factors are $\pm$ powers of 2, which are invertible, so $t_1\equiv\pm2^jt_2\pmod Q$ with $0\le j<h$. If $j>h/2$, multiply by $2^{h-j}$ and use $2^h\equiv1$; then $t_1$ and $t_2$ change places and the exponent is less than $h/2$. So we may assume $j\le h/2$. Then $|t_1\mp2^jt_2|\le D(1+2^{h/2})<Q$, hence $t_1=\pm2^jt_2$, and the sign is $+$. So $t_1/t_2$ is a power of 2, and both sides belong to the same type. Now $y_2=2^jy_1$, and the ratio of the factors is less than 2, so $j=0$, $t_1=t_2$ and $y_1=y_2$. Then the states are equal too, and it is the same square.\pmark
+
+The width $Dy$ of each rectangle is at least $0.03w$ and at most $0.53w$. So all sides lie in $[\mu w,\tau w]$ with $\mu=0.03/D$.
+
+\parttitle{6}{One rectangle, except for a few holes}
+Let $G=DKQ$. Use Section~5 twice with the same $\tau$: first with $J=2$, which gives $D_1,K_1,Q_1,G_1,\mu_1$, then with $J=2G_1$, which gives $D_2,\dots,\mu_2$. So $G_1$ and $G_2$ are odd and coprime. Choose a constant $\lambda$ with $0<\lambda<\min(0.05,\mu_1/10)$.
+
+\lem{3}{} There are constants $\nu,\gamma,\rho',\eps'>0$, depending only on $\tau$, such that for all sufficiently large $s$ and all $T$ with $s\le T\le\eps's^2$ the $s\times T$ rectangle can be cut into $O(s^{3/4})$ rectangles with sides in $[\gamma s,5s]$, called \emph{holes}, and squares with different sides in $[\nu s,\tau s]$.\par
+\pf \emph{The strips.} We cut the width $s$ into two strips of widths $w_1+w_2=s$ with $\lambda s\le w_2\le2\lambda s$. Then $w_2<\mu_1w_1$, so the sides in the second strip are smaller than those in the first. All sides are at least $\nu s$ with $\nu=\min(\mu_1/2,\lambda\mu_2)$.
+
+Let $p_1,p_2$ be two different fixed odd primes that do not divide $G_1G_2$, and let $P_i$ be the least power of $p_i$ with $P_i\ge s^{1/4}$. We require that $G_iP_i$ divides $w_i$, and also that
+\[ (w_1,w_2)\equiv(3,2)\pmod4\ \text{ if }s\equiv1\pmod4,\qquad(w_1,w_2)\equiv(1,s-1)\pmod4\ \text{ otherwise.} \]
+In both cases the residues add up to $s$ and neither is 0. These are conditions for $w_2$ modulo the pairwise coprime numbers $G_1P_1$, $G_2P_2$ and 4. By the Chinese remainder theorem they have a solution in every interval of length $4G_1G_2P_1P_2=O(s^{1/2})$, so for large $s$ there is one with $\lambda s\le w_2\le2\lambda s$.
+
+\emph{Long cycles.} Consider one strip and leave out the index. Then $M=w/(DK)$ is divisible by $Q$ and by $P$, and it is not divisible by 4. Besides the condition modulo $Q$ we require of a state $z$ that $g=\gcd(2,M)$ divides $z$ and that $p$ does not. Doubling permutes the multiples of $g$ modulo $M$, since $M/g$ is odd, so it permutes the allowed states. Their number is
+\[ M\cdot\frac hQ\cdot\Bigl(1-\frac1p\Bigr)\cdot\frac1g\;\ge\;\rho s \]
+with a constant $\rho>0$, since $g$, $Q$, $p$ are pairwise coprime divisors of $M$.
+
+Let $l$ be the length of a cycle of allowed states. Then $(2^l-1)z\equiv0\pmod M$, so $P$ divides $2^l-1$, because $p$ does not divide $z$. Let $r$ be the order of 2 modulo $p$ and $p^v$ the exact power of $p$ in $2^r-1$. Then $l=rj$, and the exact power of $p$ in $2^{rj}-1$ is $p^v$ times that in $j$. So $l\ge rP/p^v$, which is at least a constant times $s^{1/4}$. Hence there are only $O(s^{3/4})$ cycles.
+
+\emph{Filling up to the height $T$.} We fill each strip separately. Let $F$ be the height that is still to be filled above the current base line; at the beginning $F=T\ge w$. If $F<5w$, the rest of the strip is one hole. Otherwise take a cycle that has not been used. Two holes of widths $x$ and $w-x$ at the base bring the columns to heights that differ by $2|x-x_-|$ as the step requires, the lower one to $w$. The larger height is then at most $1.1w$. Now carry out steps until the larger height is at least $F-2w$ or the cycle is used up. In the first case the larger height is at most $F-w$, and two holes up to the height $F$ finish the strip. In the second case two holes up to the larger height plus $w$ give a new horizontal base line, and more than $w$ remains above it. Continue with a new cycle. The holes at the base and at the top have heights between $w$ and $3w$.
+
+The cycles suffice: if all were used up, there would have been at least $\rho s$ steps, each of which raises the larger height by at least $w/10\ge\lambda s/10$. The total would be at least $\rho\lambda s^2/10$, which is more than $T$ if $\eps'<\rho\lambda/10$. Each cycle gives at most four holes, and each strip at most one more. Their sides are between $0.4\lambda s$ and $5s$. Within a strip every state is used once, so by Lemma~2 all sides are different.\pmark
+
+\parttitle{7}{Two rectangles}
+\emph{Proof of Theorem 5.} Let $k\le m$ be the shorter sides of the two rectangles. Apply Lemma~3 to the rectangle with shorter side $m$ with $\tau=\frac12$, and let $\nu_m$ be its constant $\nu$. Then apply Lemma~3 to the other with $\tau=\nu_m/2$. The constants for both are fixed before the rectangles are given. The squares found so far have sides at least $\nu_mm$ in the first case and at most $\nu_mk/2$ in the second, so no side occurs twice. Let $\eta>0$ be a constant smaller than $\nu$ and $\gamma$ in both cases. It remains to fill the holes with Lemma~1.
+
+\lead{If $m\le k^{1.01}$,} cut all holes into pieces with sides in $[n,2n]$ for $n=\floor{\eta k}$. The number of pieces is
+\[ O\bigl(k^{0.75}+m^{0.75}(m/k)^2\bigr)=O(k^{0.7775}). \]
+So the left side of (4), with $\Omega=\varnothing$, is $O(k^{0.7875})$, and (4) holds for large $k$. Lemma~1 fills all pieces together. The new sides are at most $n/8$, which is less than all sides found before.
+
+\lead{If $m>k^{1.01}$,} fill the holes of each rectangle separately, with $n=\floor{\eta k}$ and with $n=\floor{\eta m}$. Now each has $O(k^{0.75})$ or $O(m^{0.75})$ pieces, and (4) holds with $\Omega=\varnothing$. Within one rectangle the new sides are again smaller than those found before. All sides in the rectangle with shorter side $k$ are at most $k$. In the other rectangle the sides from Lemma~3 are at least $\nu_mm$ and those from Lemma~1 at least $\floor{\eta m}^{0.995}$. Both are greater than $k$ for large $k$, because $1.01\cdot0.995=1.00495>1$.
+
+So for all sufficiently large $k$ no side is used twice, and Theorem~5 is proved.\pmark
+
+\parttitle{8}{What Lean has checked}
+The file \lean{Check/ThreeOddTiles.lean} defines everything from scratch and states Theorems~1 to~3, the example and the step from Theorem~5 to Theorem~4; reading it is enough to know what has been proved. The proofs use only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, with Lean and Mathlib 4.37.1.
+
+{\setlength{\tabcolsep}{4pt}\begin{leantable}[Statement]
+the squares $a,b,c,2,4,6,\dots$ tile the plane: \lean{plane}&Theorem 1\\
+the two rectangles (1): \lean{reduction}&Theorem 2\\
+$(b-a)^2\ge2c$, and (3): \lean{necessary}&Theorem 2\\
+$(1,129,131)$ is realizable: \lean{example_}&Section 2\\
+triples that are not realizable: \lean{many_exceptions}&Theorem 3\\
+Theorem 5 implies Theorem 4: \lean{few_exceptions}&Section 3\\
+\end{leantable}}
+In \lean{reduction} a tiling of a rectangle is a tiling of its unit cells by squares of cells. That every tiling of a rectangle by squares with integer sides has this form is the first remark in the proof of Theorem~2; it is not in Lean. Also not in Lean: Theorem~5 itself, and the last sentence of Theorem~4.
+
+\parttitle{9}{Questions}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] Is (3), with finitely many exceptions or with small corrections, also sufficient for a triple to be realizable?
+\item[--] Which sets of more than three odd numbers can be the odd sides of a rectangle, or of the plane?
+\item[--] Berkoff et al.~\cite{1} also ask about one odd square together with all even squares in the plane. Our method does not apply to one odd square.
+\end{itemize}
+
+\references
+\bibentry{1}{A. M. Berkoff, J. M. Henle, A. E. McDonough, A. P. Wesolowski, \href{https://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}, Internat.\ J.\ Comput.\ Geom.\ Appl.\ 21 (2011), 545--558. The example is Proposition~3, the question is in Section~5.}
+\bibentry{2}{C. J. Bouwkamp, \href{https://dwc.knaw.nl/DL/publications/PU00018294.pdf}{\emph{On the dissection of rectangles into squares, II}}, Proc.\ Kon.\ Ned.\ Akad.\ Wetensch.\ 50 (1947), 58--71.}
+\bibentry{3}{B. Sadeghi Bigham, M. Davoodi Monfared, S. Mazaheri, J. Kheyrabadi, \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}, Mathematics 12 (2024), 1027.}
+\bibentry{4}{Sinity, \href{https://hexagonmath.org/2612.05700}{\emph{Odd tiles and the gcd of a perfect squared square}}, Hexagon 2612.05700 (2026).}
+\bibentry{5}{Sinity, \href{https://hexagonmath.org/2612.06070}{\emph{One square of each size, and other tilings by different squares}}, Hexagon 2612.06070 (2026).}
+
+\provenance{Sinity directed the project. OpenAI Codex agents (GPT-6.3 Astra) found the arguments and wrote most of the Lean proofs. Claude (Opus 5.6, Anthropic) completed the Lean proofs, wrote the paper and checked the arguments. No human mathematical review is claimed. We searched the web for earlier results on 28 December 2026; the search was not exhaustive.}
+\end{document}

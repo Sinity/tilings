@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={Greedy colours of touching squares}}
+\field{TILINGS BY DIFFERENT SQUARES}\version{Research preprint}\paperdate{28 December 2026}
+\shorttitle{Greedy colours of touching squares}\footlinks{}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\begin{document}
+\papertitle{Greedy colours of\\ touching squares}{Written proofs with an exact computer check of the construction in small cases. Theorem 2 uses a lemma that is verified in Lean. No human mathematical review.}
+Place squares of different sizes in the plane, one at a time and without overlaps, so that each new square touches one of the earlier ones. Give each square the smallest of the colours $1,2,3,\dots$ that no earlier square next to it has. Henle and Henle~\cite{1} asked for the largest colour that can be forced in this way. We show that there is none, and that the number of squares needed for colour $h$ grows exponentially with~$h$. The colours stay unbounded even if the squares have to tile the plane and every size has to be used.
+
+All squares have parallel sides and different positive integer side lengths. Two squares \emph{touch} if they have a boundary segment of positive length in common. The results also hold if a single common point is enough, with the changes given below. An order of the squares is \emph{connected} if every square after the first touches an earlier one. The greedy rule is also called \emph{first fit}.
+
+\thmbox{THEOREM 1}{Let $N(h)$ be the smallest number of squares that can be placed in a connected order so that the greedy rule uses the colour $h$. Let $F_1=F_2=1$, $F_{k+1}=F_k+F_{k-1}$ be the Fibonacci numbers. For $h\ge3$
+\[ 3\,\bigl(\tfrac43\bigr)^{h-3}\;\le\;N(h)\;\le\;F_{h+2}-1-(h\bmod2) . \]\upr}
+If common points count, the lower bound is $\frac94\bigl(\frac54\bigr)^{h-3}$ and the upper bound is the same. So with $n$ squares the largest possible colour is between constant multiples of $\log n$. For $h=3,\dots,10$ the upper bound is $3,7,11,20,32,54,87,143$. Figure~1 shows the case $h=5$.
+
+\thmbox{THEOREM 2}{There is a tiling of the plane with exactly one square of each side $1,2,3,\dots$, and a connected order of its squares, for which the greedy rule uses every colour.\upr}
+Of course four colours suffice for any such tiling if one may choose them freely and only segments count. The theorem is about the greedy rule.
+
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.029cm,y=.029cm]
+\clip (-236,-93) rectangle (12,18);
+\definecolor{k1}{HTML}{D9EFEB}\definecolor{k2}{HTML}{F9E5D8}\definecolor{k3}{HTML}{8FC7BE}\definecolor{k4}{HTML}{E3B79C}\definecolor{k5}{HTML}{FFF4DC}
+\newcommand{\tile}[4]{\filldraw[draw=ink,line width=.5pt,fill=k#4] (#1,-#2) rectangle ++(#3,-#3);}
+\tile{-228}{0}{60}{1}\tile{-168}{0}{58}{2}\tile{-110}{57}{7}{1}\tile{-103}{57}{33}{2}\tile{-70}{56}{16}{1}\tile{-54}{71}{17}{2}\tile{-37}{54}{19}{1}\tile{-18}{54}{18}{2}\tile{-110}{0}{56}{3}\tile{-54}{0}{54}{4}\tile{-223}{-229}{229}{5}
+\foreach \x/\y/\t in {-198/-30/1,-139/-29/2,-86.5/-73.5/2,-62/-64/1,-45.5/-79.5/2,-27.5/-63.5/1,-9/-63/2,-82/-28/3,-27/-27/4,-108/9/5}
+  \node[font=\sffamily\bfseries\scriptsize,text=ink] at (\x,\y) {\t};
+\end{tikzpicture}
+
+\smallskip
+{\small\bd{Figure 1.} Eleven squares and the colour 5. The sides are 60, 58, 7, 33, 16, 17, 19, 18, 56, 54, 229 in the order of placement. The first eight squares form a path with the colours 1, 2, 1, 2, \dots{} The smallest one, with side 7, has colour 1. Only a part of the last square is shown.}
+\end{minipage}
+
+
+\lead{Earlier work.} That the greedy rule can be bad for planar graphs in a bad order is well known; for example there are trees with $2^{h-1}$ vertices on which it uses $h$ colours in some order. But on trees a connected order never leads to more than two colours. General bounds of the form $\log n/\log(1+1/d)$ for the greedy rule on graphs with at most $d$ edges per vertex in every subgraph are due to Chang and Hsu~\cite{2}, and our lower bound uses the same idea. New here, as far as we know, are the connected orders for squares of different sizes and the tiling in Theorem~2. We searched for earlier answers to the question of Henle and Henle and found none, but the search was limited.
+
+\lead{How this was made.} AI systems found and checked the arguments and wrote the text under the author's direction.
+
+\parttitle{1}{Many squares are necessary}
+The graph of touching squares is planar. To draw it, join the centres of two touching squares through an inner point of their common segment that is not a corner. So $a\ge3$ squares have at most $3a-6$ touching pairs.
+
+If common points count, there may be more pairs. At most four squares meet in a point, and if there are four, then each has a corner there. As $a$ squares have $4a$ corners, there are at most $a$ such points. For each of them ignore one of the two pairs of opposite squares. The other pairs can be drawn without crossings: where two or three squares meet in a point, connect their centres near this point, and where four meet, add only one diagonal. So there are at most $4a-6$ pairs. Let $d=3$ or $d=4$ in the two cases.
+
+Consider a connected order in which the last square is the first one with colour~$h$. For $1\le i\le h$ let $A_i$ be the set of squares with one of the $i$ largest colours $h-i+1,\dots,h$, and let $a_i$ be their number. All colours occur, so $a_i\ge i$. A square with colour $c$ touches an earlier square of each colour below~$c$. Count these pairs within $A_i$. A square with colour $c$ in $A_i$ contributes $c-(h-i+1)$ pairs, and it lies in just as many of the sets $A_1,\dots,A_{i-1}$. No pair is counted twice, since it is counted only for its larger colour. So there are at least $S_i=a_1+\dots+a_{i-1}$ pairs in $A_i$, and for $i\ge3$
+\[ S_i\le d\,a_i-6,\qquad S_{i+1}+6=S_i+a_i+6\ge\bigl(1+\tfrac1d\bigr)(S_i+6). \]
+Since $S_3\ge1+2$, we get $a_h\ge\frac1d(S_h+6)\ge\frac9d\bigl(1+\frac1d\bigr)^{h-3}$. This is the lower bound.\ \pmark
+
+\parttitle{2}{A pattern of rows}
+We construct squares with real sides first and make them different integers at the end. Let $h\ge3$ and $\beta=20h$. Depth is measured downwards.
+
+A \emph{row} $R_m$, for $m\ge1$, starts with $m$ squares side by side with their tops at the same depth. We number them $1,\dots,m$ from left to right. The side of square $i$ is any number within $\frac18$ of $\beta^m+m-i$. So the sides decrease from left to right by steps between $\frac34$ and $\frac54$. Under each square $i\ge3$ we put a row $R_{i-2}$. Its top lies on the bottom of square~$i$, and its right end is below the right end of square~$i$. The squares $1$ and $2$ have nothing below them. We call them \emph{leaves}. This defines all $R_m$ by recursion. We start with $R_{h-1}$.
+
+The width of $R_k$ with $k\le m-2$ is at most $k(\beta^k+k)\le2h\beta^{m-2}\le\frac1{10}\beta^{m-1}$. So it is less than a tenth of the side of the square above it. Everything below square $i$ stays within the vertical strip below it and at a distance from the left side of this strip. On the line between two neighbours $i-1$ and $i$ of a row, everything under square $i-1$ is deeper than the bottom of the shorter square~$i$. So two squares touch only if they are neighbours in a row, or if one is in the row directly under the other. They have no isolated common points.
+
+\lead{Gaps.} From left to right the leaves cover the width of $R_{h-1}$ except for one gap for each square $i\ge3$ of each row. The gap is the part of the strip below square $i$ to the left of its row $R_{i-2}$. Let $\ell$ be the leaf before the gap and $\ell'$ the leaf after it. Then $\ell'$ is the first square of $R_{i-2}$, and its top is at the depth $D$ of the bottom of square~$i$. The leaf $\ell$ is square $i-1$, or it is the last leaf under it. In both cases its right side is on the left side of the strip. Let $b$ and $b'$ be the depths of the bottoms of $\ell$ and $\ell'$. We claim
+\begin{equation} D+\tfrac34<b<b' . \tag{1} \end{equation}
+The first inequality holds since the bottom of square $i-1$ is deeper than $D$ by at least~$\frac34$. The squares with right side on this line are square $i-1$, the last square of the row below it, and so on down to~$\ell$. If there are rows at all, their numbers are $i-3,i-5,\dots$, so that $b\le D+\frac54+2(\beta^{i-3}+\beta^{i-5}+\cdots)$, where the sum ends with a positive exponent. This is less than $D+\frac12\beta^{i-2}<b'$.
+
+\lead{Bridges.} In each gap we put one or two squares with their tops at depth $a=b-\frac14$. By (1) we have $D<a<b'$, and $a$ is deeper than the top of $\ell$, because leaves have sides greater than~$1$. A single square fills the width of the gap. Alternatively, put a square with side less than $\frac14$ at the left end and let the other one fill the rest. The width of the gap is more than nine tenths of the side of square~$i$. So the large square reaches down further than $b$ and $b'$, and it touches $\ell'$. The square at the left end touches $\ell$, and if there are two, they touch each other. The bridge does not touch square $i$, because $a>D$. It also touches no other square on the line at the left end, because all of these end above~$a$. Hence the leaves and the bridges form a path from left to right, and there are no other contacts between them or with other squares, except for those between leaves and the squares $i\ge3$ that we have already described.
+
+\lead{The last square.} Finally put a square on top of the first row $R_{h-1}$. Its left end is above the interior of the first leaf, and its right end is to the right of the row. It touches exactly the $h-1$ squares of this row.
+
+\lead{Order and colours.} First place the path from left to right. Its squares get the colours $1,2,1,2,\dots$. We want a leaf to have the colour $1$ if it is the first in its row and $2$ if it is the second. The second leaf of a row follows the first directly. The leaf after a gap is always the first of its row. So we use one square in the gap if $\ell$ has colour $1$ and two if it has colour~$2$. Then place all other squares, each one after the row under it and after its left neighbour. By induction square $i\ge3$ gets colour~$i$: the earlier squares that it touches are its left neighbour with colour $i-1$ and the row $R_{i-2}$ under it with the colours $1,\dots,i-2$. So the last square, which touches the colours $1,\dots,h-1$, gets colour~$h$. The order is connected.
+
+\lead{The number of squares.} Let $T_m$ be the number of squares of $R_m$ with the bridges inside it. Then $T_1=1$ and $T_2=2$. For $m\ge3$ the row $R_m$ consists of $R_{m-1}$, square $m$, the row $R_{m-2}$ under it and a bridge. The last leaf of $R_{m-1}$ is the first or second square of its row if $m-1$ is odd or even, respectively. So the bridge has two squares for odd $m$ and one for even~$m$, and
+\[ T_m=T_{m-1}+T_{m-2}+2+(m\bmod2) . \]
+By induction $T_m=F_{m+3}-2-((m+1)\bmod2)$. With the last square we get $T_{h-1}+1=F_{h+2}-1-(h\bmod2)$.
+
+\lead{Different integers.} We may choose freely, in open intervals: the sides of all squares in rows, the sides of the small squares in bridges, and the two ends of the last square. The side of the large square in a bridge is the side of square $i$ minus the sides of the squares in the row $R_{i-2}$, and minus the side of the small square if there is one. The side of the last square contains the free position of its right end. So all sides are linear functions of the free numbers, and no two of these functions are equal. Hence we can choose rational values for which all sides are different. Multiply by a common denominator. This proves Theorem~1. Since there are no isolated common points, the upper bound also holds in the other case.\ \pmark
+
+\lead{An additional square.} For Theorem 2 put one more square $E$ to the left of the first leaf. Its side is less than~$1$ and is also free, and its right side lies within the left side of this leaf. It touches no other square. Suppose that $E$ is placed first and has any colour. Then the first leaf gets colour $1$ or $2$, and the squares of the path alternate between these colours. If the first leaf has colour $2$, then the colours $1$ and $2$ are exchanged for the whole path. This makes no difference for the other squares. The square $3$ of a row touches its left neighbour $2$ and a first leaf under it, which have the two colours $1$ and $2$ in some order. Every other square that is not in the path touches both leaves of the row under it. So the last square still gets the colour~$h$. After multiplication by a common denominator we get a set $P_h$ of different squares with integer sides, which lies in a square $[0,J]^2$, where $J$ is an integer. Only $E$ touches the line $x=0$.
+
+\parttitle{3}{A tiling with every size}
+We use the following lemma from~\cite{3}, which is verified in Lean.
+
+\stmt{LEMMA (FILLING)} There is a number $N_0$ such that the following holds for all integers $N\ge N_0$. Let $R_1,\dots,R_k$ be rectangles with integer sides between $N/4$ and $4N$, and let $X$ be a finite set with $|X|+16kN^{1/100}\le N^{97/100}$. Then the rectangles can be tiled at once by different squares with integer sides not in~$X$, and at most $16N^{1/100}$ squares are used in each.
+
+\emph{Proof of Theorem 2.} Start with a single square of side $M_0$, which is large. Suppose that a square $Q$ of side $M$ has been tiled by different squares, and let $X$ be the set of their sides. The sum of the squares of $|X|$ different positive integers is at least $|X|^3/3$, so $|X|\le2M^{2/3}$. We extend the tiling to the square of side $3M$ with $Q$ in the middle. It consists of nine cells of side~$M$. Let $x\le|X|+1$ be the smallest side that is missing in $X$, and let $h\ge3$ be the next colour that we want to reach. Everything in the following steps is possible if $M$ is large in terms of~$h$.
+
+\emph{The pattern.} Let $C$ be the cell to the right of $Q$. Choose an integer $\delta$ with $M/(4J)\le\delta\le M/(2J)$ such that $\delta P_h$ has no side in $X\cup\{x\}$. For each square of $P_h$ this excludes at most $|X|+1$ values of~$\delta$, so there is such a number for large~$M$. Put $\delta P_h$ into the box of side $\delta J$ in the lower left corner of $C$, so that $\delta E$ touches the right side of~$Q$. The rest of the box consists of at most $J^2$ squares of side~$\delta$.
+
+\emph{The missing side.} Put a square of side $x$ into the middle of the cell above $Q$, up to $\frac12$ if the parity requires it. Extend each of its sides at one end up to the boundary of the cell, going around in one direction. This divides the rest of the cell into four rectangles with sides between $M/4$ and~$M$.
+
+\emph{The rest.} The part of $C$ outside the box consists of two rectangles with sides between $M/4$ and~$M$. There are six further cells. Tile these $4+2+6$ regions by the lemma with $N=M$, where the forbidden sides are those in $X$, $x$ and the sides of $\delta P_h$. Then tile the squares of side $\delta$ in the box by the lemma with $N=\delta$, where all sides used so far are forbidden. These are $O(M^{2/3})$ sides, and $\delta\ge M/(4J)$. So the condition of the lemma holds in both cases for large~$M$.
+
+If $M$ is not yet large enough for the colour $h$, then do the same step without the pattern and treat $C$ like the other six cells. This is possible for all $M\ge M_0$ if $M_0$ is a sufficiently large absolute constant. The side of the large square triples in each step, so every $h$ has its turn. The squares cover the plane. No side occurs twice, and every side occurs, because the smallest missing one is added in each step.
+
+\emph{The order.} In each step first place the new pattern, starting with $\delta E$, in the order of Section~2. The square $\delta E$ touches the right side of $Q$ along a segment, so it touches a square that is already there. No other square of the pattern touches $Q$. So by the end of Section~2 the pattern ends with a square of colour~$h$. Then place the other new squares in any order in which each touches an earlier one. There is one, because the graph of touching squares of a tiled square is connected: two inner points can be joined by a path that avoids all corners. The colours of squares that are already placed do not change. So every colour $h\ge3$ is used, and with it all smaller colours.\ \pmark
+
+If common points count, the same proof works, because the squares of the pattern other than $\delta E$ do not meet~$Q$.
+
+\parttitle{4}{Checks and open questions}
+The program \href{https://github.com/Sinity/tilings/blob/main/papers/greedy-colours/squares_check.py}{\lean{squares_check.py}} builds the pattern of Section~2 with random choices of the free lengths, with exact integers. For $h\le20$ it checks that no squares overlap, that there are no isolated common points, that all sides are different, that the colours and the number of squares are as claimed, and that the pattern also works if $E$ has the colour 1, 2 or~7. It also checks Figure~1. The proofs do not depend on it. Theorems~1 and~2 are not formalized; the filling lemma is \lean{lemma_1} in \href{https://github.com/Sinity/tilings/blob/main/Check/OneSquare.lean}{\lean{Check/OneSquare.lean}}.
+
+We do not know the exponential rate of $N(h)$. It lies between $\frac43$ and the golden ratio $1.618\dots$ in Theorem~1. The tiling in Theorem~2 is not explicit, because the lemma gives no practical value of~$N_0$.
+
+\begin{thebibliography}{9}
+\bibitem{1} F. V. Henle and J. M. Henle, \href{https://www.squaring.net/sq/stp/113.pdf}{Squaring and not squaring one or more planes}, Section~5, p.~16.
+\bibitem{2} G. J. Chang and H.-C. Hsu, \href{https://doi.org/10.1016/j.disc.2012.03.029}{First-fit chromatic numbers of $d$-degenerate graphs}, \emph{Discrete Math.}~312 (2012), 2088--2090.
+\bibitem{3} Sinity, \href{https://sinity.github.io/math/papers/one-square-of-each-size.pdf}{One square of each size}, preprint, 2026, Lemma~1.
+\end{thebibliography}
+\end{document}

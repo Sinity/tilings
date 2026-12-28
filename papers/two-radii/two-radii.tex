@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={Two fixed radii in a triangular tiling}}
+\shorttitle{Two fixed radii in a triangular tiling}
+\field{DISCRETE GEOMETRY}\version{Research preprint}\paperdate{28 December 2026}
+\begin{document}
+\papertitle[25]{Two fixed radii in a triangular tiling}{AI systems developed the argument, arithmetic checks and text under Sinity's direction.}
+{\small\lead{Abstract.} Can pairwise noncongruent triangles with the same inradius and the same circumradius tile the plane? We rule out edge-to-edge tilings for every choice of radii. Even allowing vertices inside sides, we prove impossibility when the inradius is at least $381/1000$ of the circumradius.\par}
+
+\parttitle{1}{How much can a side tell us?}
+We consider \href{https://mathoverflow.net/questions/423942}{Nandakumar's question} for closed triangles with disjoint interiors covering the Euclidean plane. Reflections count as congruences. \href{https://arxiv.org/abs/1711.04504}{Kupavskii, Pach and Tardos} ruled out equal area and equal perimeter. With fixed radii two different triangles can still share a side. We shall see that too many such pairs force two quadrilaterals to overlap.
+
+Let $r,R$ be the common inradius and circumradius and put $q=r/R$. Measure angles in degrees. For angles $A,B,C$ of a tile put $u=\sin(A/2)$. Then
+\[
+ q=4\sin(A/2)\sin(B/2)\sin(C/2)
+  =2u\big(\cos((B-C)/2)-u\big)\le 2u(1-u).
+\]
+Thus $q\le1/2$, with equality only for equilateral triangles, already excluded. One angle determines $|B-C|$ and hence, with $R$, the triangle up to congruence. By the sine law any length appears on at most two tiles. When two tiles share a whole side, their opposite angles must be distinct and supplementary. Call these tiles partners. They form a convex cyclic quadrilateral, since the apices lie on opposite sides and the two angles at the ends of the common side sum to $180^\circ$.
+
+\lead{Boundary estimates.} A disk of radius $D$ meets $N=\Theta(D^2)$ tiles. Indeed their diameters are at most $2R$ and their areas at least $\pi r^2$. Only $O(D)$ meet any fixed-width strip about the circle, by the same area comparison in an enlarged strip. This also proves local finiteness. All estimates are for fixed radii as $D$ tends to infinity.
+
+In an edge-to-edge tiling, every side belongs to a whole-side pair. Thus the disk sees $3N/2+O(D)$ pairs. Each uses an obtuse angle, and each tile supplies at most one. This is impossible for large $D$.
+
+\newpage
+\parttitle{2}{Charging long sides}
+Suppose now that $q\ge381/1000$. The bound on $2u(1-u)$ gives
+\[
+                     29.6^\circ<A<98^\circ.
+\]
+Indeed at $u=\sin(14.8^\circ)$ and $\sin(49^\circ)$ the quadratic is strictly below $381/1000$. All sides therefore have length at least $2R\sin(29.6^\circ)$.
+
+Charge both sides of each whole-side pair. When one side faces two complete sides whose union equals it, charge only the single side. Every charged side faces an angle above $81^\circ$. In a pair it exceeds $82^\circ$ by supplementation. In the other case use $2\sin(29.6^\circ)>\sin(81^\circ)$ and the sine law. No tile receives two charges, since $2\cdot81+29.6>180$.
+
+\lead{A short side prevents a charge.} A side of length at most $R$ faces an angle $B\le30^\circ$. Suppose the tile has a charged side opposite $A>81^\circ$. Holding $B$ fixed and decreasing $A$ to $81^\circ$ increases the product of half-angle sines, since $(180^\circ-B)/2<81^\circ$. With $A=81^\circ$, increasing $B$ to $30^\circ$ can only increase the product. This gives
+\[
+ q\le 4\sin(15^\circ)\sin(40.5^\circ)\sin(34.5^\circ)<381/1000.
+\]
+The accompanying \textsf{angles.py} verifies all four strict numerical tests using rational bounds. It brackets $\pi$ by the alternating series in $16\arctan(1/5)-4\arctan(1/239)$ and then brackets each sine by two consecutive Taylor sums.
+
+\parttitle{3}{Counting along lines}
+At a tile corner at most one tile can contain the point inside a side. Call the point a T-junction if there is such a tile and ordinary otherwise. Write $T,V$ for their respective counts inside the disk. Summing corner angles, $180^\circ$ at a junction and $360^\circ$ at an ordinary point, gives
+\[
+                         T+2V=N+O(D).
+\]
+Choose arbitrarily large disk radii avoiding vertices and tangencies to side lines. Clip all sides to the disk. On each line group the pieces by overlap of positive length, taking the transitive closure. On each bank of a group the pieces partition the same interval. A break inside the group on one bank lies strictly inside a piece on the other, since simultaneous breaks end a group. Each such break is a T-junction and every junction is counted just once, along its unique straight side. Starting with two pieces and adding one at each break gives $s-2$ junctions for a group of $s$ pieces. Clipping also handles infinite chains.
+
+\newpage
+Let $F,G$ count unclipped groups of two and three sides respectively. These give exactly the two types of charges away from the boundary. Only $O(D)$ groups meet the boundary, as each involves a boundary tile. The total number of pieces is $3N+O(D)$. For $s\ge4$ we have $s-2\ge s/2$. Allowing a loss of at most one per clipped group gives
+\[
+ T\ge 3N/2-F-G/2-O(D),\qquad 2F+G\ge N+4V-O(D).
+\]
+But $2F+G\le N$ by uniqueness of the charge. Hence $V=O(D)$, and all but $O(D)$ tiles receive a charge. Each three-side group contains a side of length at most $R$ on an uncharged tile. Such a tile accounts for at most three groups, so $G=O(D)$. Consequently $2F=N+O(D)$ and $T=N+O(D)$.
+
+\parttitle{4}{Two diagonals in the same place}
+Except for $O(D)$ tiles, every tile belongs to a whole-side pair. Discard from consideration the junctions near the circle or incident to exceptional tiles. This loses only $O(D)$ junctions. At any remaining junction the corners come in two kinds. There are apices of pairs, with angles between $82^\circ$ and $98^\circ$, and there are two corners together at each endpoint of a paired side.
+
+There must be at least one such endpoint. Otherwise exactly two apices would fill $180^\circ$. Their opposite sides would have equal length. Each already has a partner sharing that length, and the length can occur on only two tiles. Thus the two tiles must be partners, whose apices are distinct.
+
+There are $2F=N+O(D)$ endpoint incidences and $N+O(D)$ remaining junctions. All but $O(D)$ of these junctions therefore have exactly one endpoint. Its two angles sum to less than $180^\circ$ by convexity. At most one other apex fits, since $2\cdot29.6+2\cdot82>180$. Thus there is exactly one.
+
+Choose a pair for which both endpoints have this property. Such a pair exists for large $D$, since only $O(D)$ points are exceptional and the angle bound limits the number of corners at each. The two endpoint angles of the quadrilateral sum to $180^\circ$. The additional apices at the two ends are therefore supplementary. They belong to different tiles, each having only one paired side. As before they must be partners. Their quadrilateral has the first pair's common side as its other diagonal. Its open diagonal lies inside both quadrilaterals, contradicting disjoint interiors of the tiles.
+
+This leaves the question with junctions and $0<r/R<381/1000$ unresolved.
+
+\provenance{Sinity directed the work. AI systems developed and checked the argument, code and text. No human peer review or priority claim.}
+\end{document}

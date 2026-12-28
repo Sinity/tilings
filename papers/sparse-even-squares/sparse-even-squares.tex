@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={A sparse supply of even squares}}
+\field{TILINGS BY DIFFERENT SQUARES}\version{Research preprint}\paperdate{28 December 2026}
+\shorttitle{A sparse supply of even squares}\footlinks{}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\ceil}[1]{\lceil#1\rceil}
+\begin{document}
+\papertitle{A sparse supply of even squares}{Written proofs, not formalized; they use one lemma that Lean has checked. No human mathematical review.}
+For a set $M$ of positive integers we ask whether the plane can be tiled by squares with sides in $M$, one square of each side. The squares have sides parallel to the axes, their interiors are disjoint, and they need not meet edge to edge. Henle and Henle~\cite{1} showed that the set of all positive integers has such a tiling. A set of odd numbers has none; see~\cite{2}.
+
+How many even squares must we add so that a tiling exists, if we do not know in advance which odd squares have to be used? We show that a very thin set is enough, and that it can be the same for all infinite sets of odd squares. Let $\log$ be the natural logarithm, and let $\log^*x$ be the number of times that one has to take it, starting with $x$, to get a number that is at most 1.
+
+\wthm{1} There are a set $E$ of positive even integers and a constant $C$ with
+\[ |E\cap[1,x]|=O\bigl((\log x)^3\,C^{\log^*x}\bigr)\qquad(x\ge3) \]
+such that the following holds. Let $A$ be any infinite set of positive odd integers, and let $F$ be any set of positive even integers that contains all elements of $E$ except finitely many. Then the plane can be tiled by one square of each side in $A\cup F$.\upr
+
+So $E$ has fewer than $(\log x)^{3+\varepsilon}$ elements up to $x$, for every $\varepsilon>0$ and large $x$. With $F$ the set of all even numbers we get a tiling for every infinite set of odd squares together with all even squares. The next theorem shows that about $\log x$ elements are necessary.
+
+\wthm{2} Let $E=\{e_1<e_2<\cdots\}$ be a set of positive even integers such that for every infinite set $A$ of positive odd integers the plane can be tiled by one square of each side in $A\cup E$. Then $E$ is infinite, and there is a constant $K$ with
+\[ e_{n+1}\le e_1+e_2+\dots+e_n+K\qquad(n\ge1). \]
+Consequently $|E\cap[1,x]|\ge\log_2x-K'$ with a constant $K'$.\upr
+
+We do not know the right order between $\log x$ and $(\log x)^3$.
+
+\parttitle{1}{Why logarithmically many are necessary}
+\lead{Rectangles with rapidly growing odd sides.} Let $b_1<b_2<\dots<b_m$ with $m\ge2$ be odd numbers, $c=b_m$ and $H=b_1+\dots+b_{m-1}$, and let $c>(2H)^3$. We show that no rectangle can be tiled by finitely many different squares with integer sides whose odd sides are exactly $b_1,\dots,b_m$. Suppose there is one, of width $W$ and height $V$. Lines parallel to the sides show that $W$, $V$ and the distances of all corners from the edges are integers.
+
+Let $m$ be even. The area is even, so we may assume that $W$ is even. Then each row of unit cells meets an even number of odd squares. So each of the $c$ rows that meet the square $c$ meets another odd square, and $c\le H$, a contradiction.
+
+Let $m$ be odd. Then $W$ and $V$ are odd, so each row and each column meets an odd square. Hence $c\le W,V\le c+H$. Every other square lies entirely to the left, to the right, above or below $c$, and has a side at most $H$. There are other squares, so $W>c$ or $V>c$, and the area that $c$ leaves free is at least $c$. But it is at most $1^2+2^2+\dots+H^2\le H^3$, a contradiction.
+
+\lead{A gap forces rectangles.} Let $P$ be a finite nonempty set of squares of a tiling of the plane by different squares with integer sides, let $T$ be the sum of their sides, and let every square that is not in $P$ have a side greater than $T$. We call two squares neighbours if their edges have a segment of positive length in common. Let $C$ be a connected component of $P$ with respect to this relation. We show that $C$ fills a rectangle.
+
+Let $B$ be the smallest rectangle that contains $C$. The projections of $C$ to the axes are intervals, so the sides of $B$ are at most $T$. Enlarge $B$ on all sides by a small amount to $B'$, so that the sides of $B'$ are still smaller than those of all squares outside $P$. Let $Q$ be a neighbour of a square of $C$ that is not in $C$. Then $Q$ is not in $P$, and it meets the interior of $B'$. In each projection $Q$ is longer than $B'$, so it contains an end of the projection of $B'$. Hence $Q$ contains a corner of $B'$ in its interior. So there are at most four such $Q$.
+
+On the other hand, some square of $C$ has an edge on the left edge of $B$, and it has a neighbour across this edge, which lies outside $B$. The same holds for the other three edges of $B$. These four neighbours are different: each of them lies on the outer side of its edge and meets a segment inside this edge. So they are all the squares $Q$, and all of them lie outside $B$. If $C$ did not fill $B$, we could go from $C$ inside $B$ to a point that is not covered by $C$, avoiding all corners. This is possible because only finitely many squares meet $B$. Where we leave $C$ for the first time we would find a square $Q$ that meets the interior of $B$, a contradiction.
+
+\lead{Proof of Theorem 2.} Let $S_n=e_1+\dots+e_n$. Suppose that $e_{n+1}-S_n$ is not bounded from above, or that $E$ is finite; in the second case we put $e_{n+1}=\infty$ for $n=|E|$. We choose odd numbers $a_1<a_2<\cdots$ and indices $n_1\le n_2\le\cdots$ in turn. After $a_1,\dots,a_j$ choose $n_j$ with $e_{n_j+1}-S_{n_j}>a_1+\dots+a_j$; if $E$ is infinite, choose $n_j\ge j$. Then choose $a_{j+1}$ greater than $S_{n_j}+a_1+\dots+a_j$, greater than $(2(a_1+\dots+a_j))^3$, and greater than $e_{n_j+1}$ if this is finite.
+
+Suppose that the squares with sides in $E\cup\{a_1,a_2,\dots\}$ tile the plane. Let $P_j$ consist of the squares $e_1,\dots,e_{n_j}$ and $a_1,\dots,a_j$. By our choice every other square has a side greater than the sum of the sides in $P_j$. There is a finite chain of neighbours from $a_1$ to $a_2$, and it lies in $P_j$ for all large $j$. So one component of $P_j$ contains $a_1$ and $a_2$. By the second step it fills a rectangle. Its odd sides are at least two of the $a_i$, and the largest of them is greater than $(2H)^3$, where $H$ is the sum of the others. This contradicts the first step.
+
+So $E$ is infinite and $e_{n+1}\le S_n+K$. It follows that $S_{n+1}+K\le2(S_n+K)$, hence $e_n\le S_n\le2^n(S_1+K)$, and this gives the last claim.\pmark
+
+\parttitle{2}{One finite set for all rectangles of about the same size}
+We say that a finite set $D$ of positive integers \emph{serves} a rectangle if the rectangle can be tiled by squares with sides in $D$, with no side used twice; not all sides need to be used. We use the following lemma from~\cite{3}, which has been proved in Lean.
+
+\lead{Filling Lemma} (\cite[Lemma 2]{3}).\enspace\emph{There is a constant $C_0$ such that for all large $n$ the following holds. Let $R_1,\dots,R_j$ be rectangles with integer sides between $n/4$ and $4n$, and $X$ a finite set with $|X|+C_0\,j\log^8n\le n/(C_0\log^{13}n)$. Then the rectangles can be tiled by squares with integer sides so that no side is used twice, neither in one rectangle nor in two, and no side is in $X$. Each rectangle needs at most $C_0\log^8n$ squares, and all sides are between $n/(C_0\log^4n)$ and $n/2$.}
+
+\lead{Lemma 3.}\emph{There are constants $N_1$ and $C$ such that for every integer $N\ge N_1$ and every set $X$ of at most $\sqrt N$ positive integers there is a set $D$ with
+\[ |D|\le(\log N)^2\,C^{\log^*N},\qquad D\subset[\sqrt N,3N],\qquad D\cap X=\emptyset, \]
+which serves every rectangle whose sides are integers between $N$ and $(2+\frac1{\log N})N$.}
+
+It is essential that $D$ does not depend on the rectangle. We write $l=\log N$ and prove the lemma in several steps.
+
+\lead{A first bound.} We construct such a set with $|D|\le C_1l^{10}$. Let $b=\floor{N/(8l)}$. We write a side of the rectangle as $qb+s$ with $0\le s<b$. Then $8l-1<q\le30l$ for large $N$. We write $s$ as a sum of different powers of 2; there are at most $2l$ of them, so we can add them to different ones of the $q$ parts $b$. So every side is the sum of some members of one fixed list, which consists of $\ceil{30l}$ times the number $b$ and of the numbers $b+2^i$ with $2^i<b$, once each. Take all rectangles whose width and height are members of this list, one for each pair of places in the list. These are $O(l^2)$ rectangles with sides between $b$ and $2b$. For large $N$ the Filling Lemma with $n=b$ tiles all of them at the same time. Let $D$ be the set of all sides that are used. A given rectangle is divided into rectangles from this collection by choosing rows and columns. The bounds for $D$ follow from the lemma.
+
+\lead{The moduli.} Now we improve the bound. Let $P=\ceil{l^{10}}$ and $T=N/l^3$. For large $N$ we find numbers $m_1,\dots,m_r$ in $[P,2P^3]$, any two of them coprime, whose product $M$ lies in $(T/2,T]$, and such that
+\begin{equation} \parbox{.8\linewidth}{\centering if we leave out at most two of the factors, then the product of the others divides no $x\in X$ with $x\le3N$.} \tag{1} \end{equation}
+By Chebyshev there are at least $c_1P^2/\log P$ primes in $[P,P^2]$, with a constant $c_1>0$. We consider sets of $s=\floor{0.9\,l/(2\log P)}$ of these primes. Their number is at least
+\[ \Bigl(\frac{c_1P^2}{s\log P}\Bigr)^s=N^{0.855+o(1)}, \]
+since $\log s=(\frac1{10}+o(1))\log P$. Let $x\le3N$. At most $u=\log(3N)/\log P$ of the primes divide $x$. If the product of a set divides $x$ after leaving out at most two of the primes, then the set consists of divisors of $x$ and at most two other primes. There are at most $2^u(1+P^2)^2=N^{o(1)}$ such sets. Since $|X|\le N^{1/2}$, some set avoids this for all $x\in X$. Its product is at most $P^{2s}\le N^{0.9}$. We add more primes from the interval, one after the other, until the product is at least $T/(2P^3)$ for the first time. It is then at most $T/(2P)$. This takes $O(l/\log P)$ primes, far fewer than there are. At last we add the largest power of 2 for which the product stays at most $T$. This power lies in $[P,2P^3]$, and (1) holds because of the primes that we chose first. The number of factors is $r=O(l/\log l)$; for large $N$ we have $2\le r\le l$.
+
+\lead{The cuts.} Let $W$ be the width of a rectangle, $N\le W\le(2+\frac1l)N$. For each $i$ consider the integers that are congruent to $W$ modulo $m_i$ and to 0 modulo all other $m_j$. They form a residue class modulo $M$. Let $w_i$ be the largest of them that is at most $W/r$. The sum of the $w_i$ is congruent to $W$ modulo each $m_i$, so $W-\sum w_i$ is a multiple of $M$. It is at least 0 and less than $rM$. So we can add $M$ to some of the $w_i$, at most once to each, and obtain
+\[ W=w_1+\dots+w_r,\qquad\Bigl|w_i-\frac Wr\Bigr|\le M. \]
+In the same way we divide the height into $h_1,\dots,h_r$. The cell with sides $w_i$ and $h_j$ has sides divisible by $M/m_i$ and by $M/m_j$. So both are divisible by $d_{ij}$, where
+\[ d_{ij}=\frac M{m_im_j}\quad(i\ne j),\qquad d_{ii}=\frac M{m_i}. \]
+We divide the cell by $d_{ij}$. Then its sides are integers between $n_{ij}$ and $(2+1/\log n_{ij})\,n_{ij}$, where
+\[ n_{ij}=\Bigl\lfloor\frac{N/r-M}{d_{ij}}\Bigr\rfloor. \]
+To see this, note that $N/M\in[l^3,2l^3)$ and $M/d_{ij}\in[P,4P^6]$. Hence $l^{11}\le n_{ij}\le l^{65}$ for large $N$. The upper end of the range of the sides, divided by $n_{ij}$, is at most
+\[ \frac{2+\frac1l+\frac{rM}N}{1-\frac{rM}N-\frac{rd_{ij}}N}=2+\frac1l+O(l^{-2})\le2+\frac1{65\log l}\le2+\frac1{\log n_{ij}}. \]
+
+\lead{The recursion.} The numbers $n_{ij}$ and $d_{ij}$ depend only on $N$ and the moduli, not on the rectangle. We go through the $r^2$ pairs $(i,j)$ in some order. For each pair we take a set $D_{ij}$ as in Lemma~3 for the number $n_{ij}$ in place of $N$. The forbidden numbers are all $y$ for which $d_{ij}y$ is in one of the sets $d_{i'j'}D_{i'j'}$ that we already have. Then $D=\bigcup d_{ij}D_{ij}$ serves every rectangle in question: divide it into cells and tile the cell $(i,j)$ with sides from $d_{ij}D_{ij}$. No side occurs twice, because these sets are disjoint.
+
+We check the conditions. By induction we may assume the first bound for all smaller numbers, $|D_{ij}|\le C_1(\log n_{ij})^{10}\le C_1(65\log l)^{10}$. So all these sets together have at most $l^2\,C_1(65\log l)^{10}$ elements. For large $N$ this is less than $\sqrt{l^{11}}\le\sqrt{n_{ij}}$, so the forbidden sets are small enough, and it is less than $C_1l^{10}$, so the first bound also holds for $D$. The elements of $D$ are at most $3d_{ij}n_{ij}\le3N$ and multiples of some $d_{ij}$. By (1) they are not in $X$. They are at least $d_{ij}\ge M/(4P^6)\ge\sqrt N$.
+
+\lead{The size.} We use the recursion for $N\ge N_2$ with a suitable constant $N_2$, and the first bound for $N_1\le N<N_2$; here $N_2$ is so large that always $n_{ij}\ge N_1$. Let $\varphi(N)$ be the largest value of $|D|/(\log N)^2$ for the sets $D$ constructed for $N$, over all $X$. For $N\ge N_2$
+\[ \varphi(N)\le\frac{r^2(65\log l)^2}{l^2}\,\max_{i,j}\varphi(n_{ij})\le C_2\max_{i,j}\varphi(n_{ij}), \]
+since $r=O(l/\log l)$. One step replaces $N$ by a number that is at most $(\log N)^{65}$. Two steps lead to a number that is at most $(65\log\log N)^{65}\le\log N$, if $N$ is large. So there are at most $2\log^*N+O(1)$ steps, and $\varphi(N)\le C^{\log^*N}$ with a suitable constant $C$. This proves Lemma~3.\pmark
+
+\parttitle{3}{One set for all scales}
+Let $0<a<b$ be real numbers and $J\ge1$ an integer. Consider a sequence of finite collections of rectangles, one for each $k\ge k_0$. The collection for $k$ contains between one and $J$ rectangles, with integer sides between $a2^k$ and $b2^k$.
+
+\lead{Lemma 4.}\emph{There is a set $R$ of positive integers, which depends only on $a$, $b$ and $J$, with $|R\cap[1,x]|=O((\log x)^3C^{\log^*x})$, such that the following holds. Let $G$ be a set of positive integers that contains all elements of $R$ except finitely many. Then for all sufficiently large $k_0$ and all collections as above, all the rectangles can be tiled by squares so that each side in $G$ is used exactly once in all, and no other side is used.}
+
+\pf Suppose we want to place a square of side $m\le k$ in one of the rectangles for $k$. We put it in the middle; the distances to opposite edges differ by at most 1. We prolong each side of the square in one direction, in cyclic order, to the edge of the rectangle. This leaves four rectangles, and for large $k$ their sides are between $a2^k/4$ and $b2^k$. So with or without such a square we have at most $J+3$ rectangles with sides in this range. Let $N=\floor{a2^k/8}$. We divide each side $w$ of these rectangles into $\floor{w/N}$ integer parts that differ by at most 1. The parts are between $N$ and $2N$. So we obtain at most $g$ rectangles with sides in $[N,2N]$, where $g$ depends only on $a$, $b$ and $J$.
+
+For each $k\ge k_1$, with $k_1$ sufficiently large, we take $g$ sets from Lemma~3 with this $N$, one for each place in a list of $g$ rectangles. As the set $X$ we use the union of all sets that we took before, for smaller $k$ and for the same $k$. By the first bound it has $O(k^{11})$ elements, which is less than $\sqrt N$ if $k_1$ is large. So all these sets are disjoint. Let $R$ be their union. The sets for $k$ have only elements that are at least $\sqrt N$, and we may assume that $\sqrt N>k$. So only $O(\log x)$ values of $k$ contribute to $R\cap[1,x]$, and each contributes $O((\log x)^2C^{\log^*x})$ elements, after an increase of $C$.
+
+Let $G$ be given. We choose $k_0\ge k_1$ so large that $G$ contains all elements of the sets for $k\ge k_0$. For $k=k_0,k_0+1,\dots$ let $m=k-k_0+1$. If $m\in G$ and $m$ has not been used, we place a square of side $m$ in one of the rectangles for $k$. Then we tile what is left, with the sets for $k$. The number $m\le k$ is not in one of the sets for $k$ or for a larger number, so no side is used twice. All sides are in $G$. Every $m\in G$ has been used at the latest for $k=k_0+m-1$.\pmark
+
+The squares that are placed first are necessary because in general most elements of $R$ are not used for the filling, and $G$ may contain other numbers.
+
+\parttitle{4}{The odd squares}
+Let $A$ be an infinite set of odd numbers, and let $k_0$ be given. We arrange all squares with sides in $A$ in a chain, so that the rest of the plane can be divided into rectangles as in Lemma~4.
+
+\lead{The chain.} We choose different numbers $s_1,u_1,s_2,u_2,\dots$ in $A$. Let $s_1$ and $s_2$ be the two smallest elements, and let $u_1$ be greater than $100s_1$, $100s_2$ and $100\cdot2^{k_0}$. For $i\ge2$ let $s_{i+1}$ be the smallest element that has not been used, and let $u_i$ be an unused element greater than $100s_i$, $100s_{i+1}$ and $100u_{i-1}$. In this way every element of $A$ is used.
+
+We place the squares from left to right in the order $s_1,u_1,s_2,u_2,\dots$, each touching the one before with a vertical edge. The lower left corner of $s_1$ is the origin. The lower edges of $s_i$ and $u_i$ are at the same height, and the upper edges of $u_i$ and $s_{i+1}$ are at the same height. Let $(A_i,B_i)$ be the lower left corner of $s_i$, and $X_i=A_i+s_i$, $T_i=B_i+s_i$. Then
+\[ A_{i+1}=X_i+u_i,\qquad T_{i+1}=B_i+u_i,\qquad B_{i+1}=B_i+u_i-s_{i+1}. \]
+The numbers $A_i$, $B_i$ and $T_i$ increase to infinity. The rest of the plane consists of the quadrant $x\le0$, $y\le T_1$, and for all $i\ge1$ of the strips
+\[ U_i:\ T_i\le y\le T_{i+1},\ x\le X_i,\qquad\qquad L_i:\ A_i\le x\le A_{i+1},\ y\le B_i. \]
+Indeed, above the chain a horizontal line at a height between $T_i$ and $T_{i+1}$ runs from the left up to $u_i$, which begins at $X_i$. Below the chain a vertical line between $A_i$ and $A_{i+1}$ comes up to the height $B_i$.
+
+\fig{1}{\begin{tikzpicture}[x=1.05mm,y=1.05mm]
+\begin{scope}\clip (-22,-14) rectangle (88,60);
+\fill[sea] (-22,3) rectangle (88,60);
+\fill[amber] (-22,-14) rectangle (0,3);
+\fill[warm] (0,-14) rectangle (17,0);\fill[warm] (17,-14) rectangle (88,10);\fill[warm] (61,-14) rectangle (88,44);
+\draw[thinrule,line width=.6pt] (-22,3)--(0,3) (0,-14)--(0,0) (17,-14)--(17,10) (61,-14)--(61,44) (-22,14)--(3,14) (-22,50)--(21,50);
+\end{scope}
+\fill[clay] (0,0) rectangle (3,3);\fill[ink] (3,0) rectangle (17,14);\fill[clay] (17,10) rectangle (21,14);\fill[ink] (21,10) rectangle (61,50);\fill[clay] (61,45) rectangle (66,50);
+\fill[warm] (61,43) rectangle (88,45);\fill[warm] (66,44) rectangle (88,45);
+\node[text=white] at (10,7) {$u_1$};\node[text=white] at (41,30) {$u_2$};
+\node at (-3,1) {\small$s_1$};\node at (24.5,8) {\small$s_2$};\node at (69.5,48) {\small$s_3$};
+\node at (-11,8.5) {$U_1$};\node at (-2,32) {$U_2$};\node at (8.5,-7) {$L_1$};\node at (39,-3) {$L_2$};\node at (75,15) {$L_3$};
+\end{tikzpicture}}{The beginning of the chain, not to scale, with strips above and below it. On the lower left is the quadrant.}
+
+\lead{Two staircases.} In the union of the strips $U_i$ we use the coordinates $t=y-T_1$ and $z=x-X_1$. In the union of the strips $L_i$ we use $t=x$ and $z=y$. In both cases the region has the form
+\begin{equation} t_i\le t\le t_{i+1},\quad z\le z_i\qquad(i\ge1),\qquad t_1=z_1=0. \tag{2} \end{equation}
+The lengths $t_{i+1}-t_i$ and the steps $z_{i+1}-z_i$ are
+\begin{center}\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}l@{\hspace{9mm}}l@{\hspace{9mm}}l@{}}
+\toprule
+ & \textsf{\textbf{length}} & \textsf{\textbf{step}}\\
+\midrule
+strips $U_i$ & $u_i-s_i$ & $u_i+s_{i+1}$\\
+strips $L_i$ & $u_i+s_i$ & $u_i-s_{i+1}$\\
+\bottomrule
+\end{tabular}\end{center}
+All these numbers are even. We divide all coordinates by 2, in both staircases and in the quadrant. Then all corners are integer points, each step is at most 3 times the length with the same $i$, each length is at least 10 times the one before, and the first length is greater than $10\cdot2^{k_0}$.
+
+\lead{Rectangles in a staircase.} For $k=k_0,k_0+1,\dots$ let $L=2^k$. Suppose that before the step $k$ we have covered the part of the region (2) with $0\le t\le t'$ and $z\ge-L/2$, with $t'=0$ for $k=k_0$. Let $\lambda$ be the distance from $t'$ to the end of the strip in which we are; if $t'$ is the end of a strip, we are in the next one. We always have $\lambda\ge L$. We take the next piece of this strip, of length $L$ if $\lambda\ge3L$, and of length $\lambda$ otherwise. So the piece has a length between $L$ and $3L$. In the first case at least $2L$ of the strip are left. In the second case the next strip has a length of at least $10\lambda\ge2L$. So the condition holds again for $2L$.
+
+We cover the new piece from $z=-L$ up to the end $z_i$ of the strip, and if $k>k_0$, we cover the older part $0\le t\le t'$ from $z=-L$ to $z=-L/2$. These are at most two rectangles. For $k>k_0$ the last piece before had a length of at least $L/2$, and all of them together have a length $t'$ less than $3(\frac L2+\frac L4+\cdots)=3L$. The steps show that $z_i\le3t_i\le3t'\le9L$. So all sides of the rectangles are between $L/2$ and $12L$. Since $t'$ and $L$ tend to infinity, the whole region is covered.
+
+\lead{The quadrant.} We cover it by growing squares at its corner. For $k=k_0$ we take the square of side $L=2^{k_0}$. For larger $k$ we enlarge the square of side $L/2$ to one of side $L$ by two rectangles, with sides $L/2,L$ and $L/2,L/2$.
+
+\lead{Proof of Theorem 1.} Let $R$ be the set from Lemma~4 for $a=\frac12$, $b=12$ and $J=6$, and let $E=\{2n:n\in R\}$. Let $A$ and $F$ be given, and $G=\{n:2n\in F\}$. Lemma~4 gives a number $k_0$. For this $k_0$ we build the chain from $A$ and divide the rest of the plane as above, into at most $2+2+2$ rectangles for each $k\ge k_0$. After division by 2 these rectangles are tiled by squares with sides in $G$, each used exactly once. So the rest of the plane is tiled by the squares with sides in $F$.\pmark
+
+\references
+\bibentry{1}{F. V. Henle, J. M. Henle, \href{https://doi.org/10.1080/00029890.2008.11920491}{\emph{Squaring the plane}}, Amer.\ Math.\ Monthly 115 (2008), 3--12.}
+\bibentry{2}{A. M. Berkoff, J. M. Henle, A. E. McDonough, A. P. Wesolowski, \href{https://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}, Internat.\ J.\ Comput.\ Geom.\ Appl.\ 21 (2011), 545--558.}
+\bibentry{3}{Sinity, \href{https://hexagonmath.org/2612.06070}{\emph{One square of each size, and other tilings by different squares}}, Hexagon 2612.06070 (2026). The Lean statement of Lemma~2 is \lean{StrongCheck.lemma_2}.}
+
+\provenance{Sinity directed the project. OpenAI Codex agents (GPT-6.3 Astra) found the arguments. Claude (Opus 5.6, Anthropic) wrote the paper and checked the proofs. No human mathematical review is claimed. We searched the web for earlier results on 28 December 2026; the search was not exhaustive.}
+\end{document}

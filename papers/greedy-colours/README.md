@@ -1,5 +1,7 @@
 # Greedy colours of touching squares
 
+> This paper is now part of [*One square of each size*](../one-square-of-each-size/), as Theorems 7 and 8. This page and the PDF stay as they were.
+
 [Paper (PDF)](greedy-colours.pdf)
 
 Place squares of different sizes one at a time, without overlaps, so that each new square touches an earlier one. Give each square the smallest of the colours 1, 2, 3, … that no earlier square next to it has. Henle and Henle asked for the largest colour that can be forced in this way.

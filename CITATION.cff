@@ -7,9 +7,7 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/Sinity/tilings"
 references:
-  - {type: article, title: "One square of each size, and other tilings by different squares", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06070"}
-  - {type: article, title: "The small squares cannot stay together", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06334"}
-  - {type: article, title: "Consecutive squares in disjoint rectangles", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05604"}
-  - {type: article, title: "Every triangle twice", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06327"}
+  - {type: article, title: "One square of each size", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06070"}
+  - {type: article, title: "How different can the triangles of a tiling be?", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/triangles"}
   - {type: article, title: "Odd tiles and the gcd of a perfect squared square", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05700"}
   - {type: article, title: "Odd squares among the even ones", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/odd-squares"}

@@ -12,7 +12,7 @@ A set of odd numbers never gives a tiling of the plane by squares, one of each s
 
 The right order between log *x* and (log *x*)³ is not known.
 
-**These are written proofs. Nothing in this folder is formalized in Lean.** They use Lemma 2 of [One square of each size](../one-square-of-each-size/), which Lean has checked as `StrongCheck.lemma_2` in [`Check/StrongFilling.lean`](../../Check/StrongFilling.lean).
+**These are written proofs. Nothing in this folder is formalized in Lean.** They use Lemma 2 of [One square of each size, version 9](../earlier/one-square-v9/), which Lean has checked as `StrongCheck.lemma_2` in [`Check/StrongFilling.lean`](../../Check/StrongFilling.lean).
 
 To build the paper, run `pdflatex sparse-even-squares.tex` twice in this folder.
 

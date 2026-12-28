@@ -1,5 +1,7 @@
 # Consecutive squares in disjoint rectangles
 
+> This paper is now part of [*One square of each size*](../one-square-of-each-size/), as Theorem 13. This page and the PDF stay as they were.
+
 [Paper, version 4 (PDF)](consecutive-squares.pdf) · [Statement](../../Challenge/ConsecutiveSquares.lean) · [Lean proof](../../ConsecutiveSquares.lean) · [Provenance](formalization.yaml) · [Original question](https://mathoverflow.net/questions/332294) · [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/331009)
 
 [Hexagon 2612.05604](https://hexagonmath.org/2612.05604) · [Diderot](https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&version=2). Since version 2 the paper prints the proof that Lean checks. The first version cited two theorems from the literature that the proof does not need.

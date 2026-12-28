@@ -3,7 +3,6 @@
 % sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
 % Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
 % Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
-% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
 % --- reproducible PDF
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
@@ -133,6 +132,10 @@
 \newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
   \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
   {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
 \newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
   \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
 \newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
@@ -164,24 +167,40 @@
   \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
 \end{tikzpicture}}
 \makeatother
-\hypersetup{pdftitle={Every triangle twice},pdfsubject={Tilings of the plane by equilateral triangles with sides 1, 2, 3, ...},
-  pdfkeywords={equilateral triangles, tilings of the plane, squared squares, Lean}}
+\hypersetup{pdftitle={How different can the triangles of a tiling be?},pdfsubject={Tilings of the plane by triangles with few repeated tiles},pdfkeywords={tilings by triangles, equilateral triangles, noncongruent triangles, inradius, circumradius, harmonic functions, Lean}}
+\field{TILINGS}\shorttitle{How different can the triangles of a tiling be?}\version{Version 1}\paperdate{28 December 2026}
 \newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
-\field{TILINGS}\shorttitle{Every triangle twice}\version{Version 7}\paperdate{24 December 2026}
-\footlinks{\hyperref[sec:2]{The construction}\slashsep\hyperref[sec:4]{Finitely many repeats}\slashsep\hyperref[sec:6]{What is verified}}
+\footlinks{\hyperref[sec:6]{Two fixed radii}\slashsep\hyperref[sec:7]{What is verified}}
+\newcommand{\eps}{\varepsilon}\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\handend}[1]{\flushend{\footnotesize\textcolor{clay}{\sffamily [#1]}}}
 \begin{document}
-\papertitle{Every triangle twice}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
+\papertitle[26]{How different can the triangles of a tiling be?}{Directed by Sinity. Proofs, programs, Lean code and text by AI systems. No human mathematical review.}
 
-The plane can be tiled with exactly one square of each side $1,2,3,\dots$. Henle and Henle proved this in 2008~\cite{1}. For equilateral triangles the same is impossible: in every tiling of the plane by equilateral triangles with
-integer sides, some side occurs at least twice. This follows from theorems of Pach and Tardos~\cite{2} and of Richter and Wirth~\cite{3}. So how many copies are needed? We show that two of each side are enough, and that many sides need only one. But if every side is used and there is a bound on the number of copies, infinitely many sides must be repeated.
+Tile the plane with triangles, and try to use every triangle only once. We study this for two families. In the first the triangles are equilateral and their sides are positive integers. In the second they all have the same inradius and the same circumradius. In both families it is not enough to repeat finitely many triangles. For equilateral triangles we also show how few repetitions suffice.
 
-All our triangles are drawn in one triangular grid, so each of them points up or down.
+\thmbox{THEOREM 1}{The plane can be tiled by equilateral triangles with integer sides in each of the following ways.
+\entry{a}{Every side $1,2,3,\dots$ occurs exactly twice, once pointing up and once pointing down.}
+\entry{b}{A given side $m\ge1$ occurs once, and every other side $1,2,3,\dots$ exactly twice.}
+\entry{c}{Every side $1,2,3,\dots$ occurs once or twice, and for infinitely many $N$ at least $N/69$ of the sides $1,\dots,N$ occur once.}
+\leanend{every_side_twice, any_side_once, positive_upper_density}}
 
-\thmbox{THEOREM 1}{The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs exactly twice, once pointing up and once pointing down.\leanend{every_side_twice}\par\vspace{7pt}\orient{THEOREM 2}\par\nobreak The plane can be tiled by equilateral triangles so that infinitely many of the sides $1,2,3,\dots$ occur exactly once and all others exactly twice.\leanend{infinitely_many_sides_once}}
+\thmbox{THEOREM 2}{Let the plane be tiled by equilateral triangles with integer sides, and let $M$ be a number such that no side is used more than $M$ times.
+\entry{a}{If only finitely many pairs of triangles share a side, then the sides that occur have density zero.}
+\entry{b}{If every side $1,2,3,\dots$ occurs, then infinitely many pairs of triangles share a side. So infinitely many sides are repeated.}
+\leanend{density_zero, infinitely_many_shared_sides, infinitely_many_repeated_sides}}
 
-Theorem~1 takes one line once the squares are known: shear the tiling and cut every square in two (Figure~1). Theorem~2 needs a construction of its own, which places a single large triangle in each step (Figure~2). Section~3 goes further. Any one side can be made to occur once and all others twice (Theorem~3), and the sides that occur once can have positive upper density (Theorem~4). These four theorems have been checked in the proof assistant Lean, and so has Theorem~7 below.
+\thmbox{THEOREM 3}{Let the plane be tiled by triangles that all have the inradius $r$ and the circumradius $R$. Consider the tiles that meet a disc of radius $D$, where $D\to\infty$.
+\entry{a}{If the tiling is edge-to-edge, then at least $\frac13-o(1)$ of these tiles share a side with a congruent tile.}
+\entry{b}{If $r/R\ge381/1000$, then at least $\frac1{96}-o(1)$ of these tiles are congruent to another tile of the tiling, whether it is edge-to-edge or not.}
+\handend{written proof}}
 
-Section~4 answers a question from earlier versions of this paper. If every side $1,2,3,\dots$ is used and no side more than $M$ times, then infinitely many sides are repeated (Theorem~7). So one triangle of each side and finitely many further ones never tile the plane.
+Two triangles \emph{share a side} if a whole side of one is also a whole side of the other. A set of positive integers has \emph{density zero} if the number of its elements up to $N$, divided by $N$, tends to~$0$. A tiling covers the plane, and the interiors of its tiles are disjoint. It is \emph{edge-to-edge} if any two tiles meet in a common side, a common corner or not at all. Reflected copies count as congruent.
+
+\textbf{Once each is impossible.} One triangle of each side $1,2,3,\dots$ and finitely many further ones never tile the plane, by Theorem~2(b). For triangles without any repetition this was known: in every tiling of the plane by equilateral triangles with integer sides some side occurs at least twice. It follows from theorems of Pach and Tardos~\cite{2} and of Richter and Wirth~\cite{3}, which do not ask that every side occur. For squares the answer is different. Henle and Henle proved in 2008 that the plane can be tiled with exactly one square of each side $1,2,3,\dots$~\cite{1}, and Theorem~1 rests on such tilings.
+
+\textbf{Two fixed radii.} Nandakumar asked whether pairwise noncongruent triangles with the same inradius and the same circumradius can tile the plane~\cite{16}. By Theorem~3 they cannot if the tiling is edge-to-edge, or if $r/R\ge381/1000$. The case of other tilings with $r/R<381/1000$ is open. For triangles with the same area and the same perimeter Kupavskii, Pach and Tardos had proved that there is no such tiling~\cite{8}. There two different triangles never share a side. With fixed radii they can.
+
+\textbf{The method.} Theorem~1 takes tilings by squares and shears them. Theorems 2 and~3 count the triangles on the two banks of the segments (Section~4). If full vertices are rare, a segment has three sides on average. In Theorem~2 there are only finitely many shared sides, so all other segments have one triangle on one bank and two on the other, and far out the tiling is built like a triangular lattice. In Theorem~3(b) segments with three sides are rare as well, since they need a triangle with a short side. So almost every tile shares a side, and then there is no room for the triangles at the ends of the shared sides.
 
 \fig{1}{\begin{tikzpicture}[x=0.42mm,y=0.42mm,line join=round]
 \filldraw[draw=white,fill=jade!38,line width=.5pt] (0,62) rectangle ++(50,50);
@@ -285,33 +304,49 @@ Section~4 answers a question from earlier versions of this paper. If every side 
 \end{tikzpicture}}{From squares to triangles. Left: a square of side $112$ made of $21$ different squares~\cite{4}. Right: the same picture after a shear. Every square has become a rhombus, and its short diagonal cuts it into two equilateral triangles of the same side, one pointing up (dark) and one pointing down (light).}
 
 \parttitle{1}{Shear and cut}
+In Sections 1 to~3 all triangles are drawn in one triangular grid, so each of them points up or down.
 We use oblique coordinates. Let $\omega$ be the unit vector at $60^\circ$ to the horizontal unit vector, and let $(u,v)$ stand for the point $u+v\omega$. The linear map that takes the usual square grid to these coordinates turns a square of side $n$ with parallel sides into a rhombus of side $n$ with an angle of $60^\circ$.
 The short diagonal of this rhombus cuts it into two equilateral triangles of side $n$, one pointing up and one pointing down.
 
-\textit{Proof of Theorem 1.}\ Take a tiling of the plane with exactly one square of each side $1,2,3,\dots$~\cite{1}, apply the linear map, and cut every rhombus along its short diagonal. \pmark
+\textit{Proof of Theorem 1(a).}\ Take a tiling of the plane with exactly one square of each side $1,2,3,\dots$~\cite{1}, apply the linear map, and cut every rhombus along its short diagonal. \pmark
 
-Theorem~1 is so close to the theorem of Henle and Henle that it may have been noticed before. The same argument works for every triangle $\Delta$ in place of the equilateral one: some linear map takes the equilateral triangle of side~$1$ to $\Delta$. So the plane can be tiled with one copy of $n\Delta$ and one of $-n\Delta$ for every $n\ge1$. Theorems 2 to 4 carry over in the same way, and Theorem~7 for tilings by translates of the triangles $n\Delta$ and~$-n\Delta$.
+Part~(a) is so close to the theorem of Henle and Henle that it may have been noticed before. The same argument works for every triangle $\Delta$ in place of the equilateral one: some linear map takes the equilateral triangle of side~$1$ to $\Delta$. So the plane can be tiled with one copy of $n\Delta$ and one of $-n\Delta$ for every $n\ge1$. Theorem~1(b), (c) and Theorem~4 carry over in the same way, and Theorem~2 for tilings by translates of the triangles $n\Delta$ and~$-n\Delta$.
+
+\textit{Proof of Theorem 1(b).}\ Take a triangle of side $m$ and prolong each side beyond one of its ends, going around in one direction. The three rays divide the outside into three sectors of $120^\circ$ (Figure~2). Each sector is the image of a quarter-plane under a linear map that takes squares with parallel sides to rhombi with an angle of $120^\circ$, and the short diagonal cuts such a rhombus into two equilateral triangles of the same side.
+
+It remains to tile three quarter-planes at once with exactly one square of each side except~$m$. This is possible by our theorem on prescribed multiplicities \cite[Theorem~10(a)]{5}: finitely many quarter-planes can be tiled so that, in all of them together, the side $n$ is used exactly $f(n)$ times. The condition is that at most $N/(\log N)^{14}$ of the numbers $1,\dots,N$ have $f(n)=0$, for all large~$N$. Here $f(m)=0$ and $f(n)=1$ for all other~$n$. \pmark
+
+\fig{2}{\begin{tikzpicture}[x=1.5mm,y=1.5mm,line join=round]
+\clip (-15,-12) rectangle (25,20);
+\filldraw[draw=white,fill=jade!34,line width=1.4pt] (9.000,0.000)--(89.000,0.000)--(129.000,69.282)--(-35.500,77.076)--(4.500,7.794)--cycle;
+\filldraw[draw=white,fill=clay!30,line width=1.4pt] (4.500,7.794)--(-35.500,77.076)--(-80.000,0.000)--(-40.000,-69.282)--(0.000,0.000)--cycle;
+\filldraw[draw=white,fill=ink!16,line width=1.4pt] (0.000,0.000)--(-40.000,-69.282)--(40.000,-69.282)--(89.000,0.000)--(9.000,0.000)--cycle;
+\filldraw[draw=white,fill=jade,line width=1.4pt] (0.000,0.000)--(9.000,0.000)--(4.500,7.794)--cycle;
+\node[text=white,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (4.500,2.598) {$m$};
+\end{tikzpicture}}{Theorem 1(b). One triangle of side $m$ and three sectors of $120^\circ$, which continue beyond the picture. Each sector is a sheared quarter-plane, tiled by halved squares.}
 
 \parttitle{2}{One large triangle at a time}
-Now we save copies. The idea is to let a tiled triangle grow. In each step we add one new triangle that will never get a partner, and fill the remaining gap with halved squares.
+How can many triangles stay without a partner? One way is to let a tiled triangle grow. In each step we add one new triangle that will never get a partner, and fill the remaining gap with halved squares.
 
-The gap has to be filled with squares that are all different and have not been used before. This is what the following lemma from our paper on squares does.
+\thm{4}{infinitely_many_sides_once} For every large integer $M$ the plane can be tiled by equilateral triangles so that the sides
+\[ M,\ 2M,\ 6M,\ 18M,\ 54M,\ \dots \]
+occur once and all other sides $1,2,3,\dots$ exactly twice.\upr
 
-\stmt{LEMMA 5}\cite[Lemma~2 of version~7]{5} There is a number $L_0$ such that the following holds for all integers $L\ge L_0$. Let $m\le L/4$ be a positive integer and $X$ a finite set of positive integers with $m\notin X$ and
-\begin{equation}\label{room}|X|+130\,L^{0.01}\le L^{0.97}.\end{equation}
-Then two squares of side $L$ can be tiled at once by squares whose sides are all different, also between the two. One of these sides is $m$, no side is in $X$, and all sides are less than $L$. At most $130\,L^{0.01}$ squares are used.\upr
+So infinitely many sides can occur once. Theorem~1(c) gives more of them, by a different construction.
 
 \subsection*{The step}
-Let $T$ be a triangle of side $L$ that points up and is already tiled by triangles. Extend its base by $2L$ to the left, and put on this new part a single triangle of side $2L$ that points up. The two triangles stand side by side in a triangle of side $3L$, as in Figure~2. What is missing is a parallelogram with sides $2L$ and~$L$.
+Let $T$ be a triangle of side $L$ that points up and is already tiled by triangles. Extend its base by $2L$ to the left, and put on this new part a single triangle of side $2L$ that points up. The two triangles stand side by side in a triangle of side $3L$, as in Figure~3. What is missing is a parallelogram with sides $2L$ and~$L$.
 
-This parallelogram consists of two rhombi of side $L$, so it is the image of two squares of side $L$ under a linear map. Let $m$ be the smallest side not used so far. Tile the two squares by Lemma~5, where $X$ consists of all sides used so far. Then cut every rhombus along its short diagonal, which is horizontal here.
+This parallelogram consists of two rhombi of side $L$, so it is the image of two squares of side $L$ under a linear map. Let $m$ be the smallest side not used so far, and let $Y$ consist of $2L$ and all sides used so far. By \cite[Lemma~2]{5} the two squares can be tiled at once by squares whose sides are all different, also between the two, such that one side is $m$ and no side is in $Y$. The new sides are at most $L/4$, and there are at most $80\,L^{0.01}+1$ of them. This works if $L$ is large enough, $m\le L/4$ and
+\begin{equation}\label{room}|Y|+1+80\,L^{0.01}\le L^{0.97}.\end{equation}
+Then cut every rhombus along its short diagonal, which is horizontal here.
 
-Now a triangle of side $3L$ is tiled. The side $2L$ occurs once. Each of the other new sides, among them $m$, occurs twice, once pointing up and once pointing down. No side is used again, since all of them, including $2L$, belong to $X$ from now on.
+Now a triangle of side $3L$ is tiled. The side $2L$ occurs once. Each of the other new sides, among them $m$, occurs twice, once pointing up and once pointing down. No side is used again, since all of them, including $2L$, count as used from now on.
 
 \subsection*{Growing in three directions}
-The step extends $T$ beyond its left side. Turned by $120^\circ$ and by $240^\circ$, it extends a triangle beyond its lower side and beyond its right side. We use the three forms in turn (Figure~3).
+The step extends $T$ beyond its left side. Turned by $120^\circ$ and by $240^\circ$, it extends a triangle beyond its lower side and beyond its right side. We use the three forms in turn (Figure~4).
 
-\fig{2}{\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+\fig{3}{\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
 \filldraw[draw=white,fill=ink!16,line width=.6pt] (73.920,0.000)--(110.880,0.000)--(92.400,32.008)--cycle;
 \filldraw[draw=white,fill=clay!55,line width=.6pt] (0.000,0.000)--(73.920,0.000)--(36.960,64.017)--cycle;
 \filldraw[draw=white,fill=jade!58,line width=.35pt] (47.190,81.735)--(63.690,81.735)--(55.440,96.025)--cycle;
@@ -404,7 +439,7 @@ The step extends $T$ beyond its left side. Turned by $120^\circ$ and by $240^\ci
 \node[text=ink,font=\sffamily\bfseries\fontsize{16.0}{16.0}\selectfont,inner sep=0pt] at (36.960,21.339) {$2L$};
 \end{tikzpicture}}{One step, drawn to scale. The grey triangle $T$ of side $L$ is already tiled. The single new triangle has side $2L$. The gap is filled with $43$ halved squares. This picture is exact for $L=6160$: the upper rhombus comes from the squared square of Figure~1, enlarged $55$ times, and the lower one from a squared square of side $110$, enlarged $56$ times~\cite{4}. All $43$ sides are different, because $55s=56t$ would need $s\ge56$, and the largest square of Figure~1 has side~$50$.}
 
-\fig{3}{\begin{tikzpicture}[x=3.6mm,y=3.6mm,line join=round]
+\fig{4}{\begin{tikzpicture}[x=3.6mm,y=3.6mm,line join=round]
 \filldraw[draw=white,fill=ink!16,line width=.6pt] (0.000,0.000)--(1.000,0.000)--(0.500,0.866)--cycle;
 \filldraw[draw=white,fill=jade!28,line width=.6pt] (-1.000,1.732)--(-0.500,0.866)--(0.000,1.732)--(-0.500,2.598)--cycle;
 \filldraw[draw=white,fill=jade!28,line width=.6pt] (-0.500,0.866)--(0.000,0.000)--(0.500,0.866)--(0.000,1.732)--cycle;
@@ -418,39 +453,18 @@ The step extends $T$ beyond its left side. Turned by $120^\circ$ and by $240^\ci
 \filldraw[draw=white,fill=jade!28,line width=.6pt] (8.500,2.598)--(-0.500,2.598)--(4.000,-5.196)--(13.000,-5.196)--cycle;
 \filldraw[draw=white,fill=clay!55,line width=.6pt] (-0.500,2.598)--(17.500,2.598)--(8.500,18.187)--cycle;
 \node[text=ink,font=\sffamily\bfseries\fontsize{16.0}{16.0}\selectfont,inner sep=0pt] at (8.500,7.794) {$18L$};
-\end{tikzpicture}}{Three steps in a row, to scale. The small grey triangle at the start has side $L$, the whole triangle has side $27L$. The single triangles have sides $2L$, $6L$ and $18L$. Each pair of rhombi is filled as in Figure~2.}
+\end{tikzpicture}}{Three steps in a row, to scale. The small grey triangle at the start has side $L$, the whole triangle has side $27L$. The single triangles have sides $2L$, $6L$ and $18L$. Each pair of rhombi is filled as in Figure~3.}
 
-\textit{Proof of Theorem 2.}\ Let $M$ be a large integer. Start with one triangle of side $M$, which will stay without a partner, and repeat the step in the three directions. Before step $j=0,1,2,\dots$ the tiled triangle has side $L=3^jM$.
+\textit{Proof of Theorem 4.}\ Start with one triangle of side $M$, which will stay without a partner, and repeat the step in the three directions. Before step $j=0,1,2,\dots$ the tiled triangle has side $L=3^jM$.
 
-\emph{The lemma applies in every step.} A step uses at most $130\,L^{0.01}+1$ new sides, so before step $j$ at most $1+131\,j\,L^{0.01}$ sides have been used. Hence the left side of~\eqref{room} is at most $131\,(j+1)\,L^{0.01}$, while $L^{0.96}\ge(3^jM)^{0.96}$ grows much faster than $j+1$. If $M$ is large, \eqref{room} holds for all $j$. The smallest unused side $m$ is at most one more than the number of sides used, so $m\le L/4$ holds as well.
+\emph{The lemma applies in every step.} A step uses at most $80\,L^{0.01}+2$ new sides, so before step $j$ at most $1+82\,j\,L^{0.01}$ sides have been used. Hence the left side of~\eqref{room} is at most $82\,(j+1)\,L^{0.01}+1$, while $L^{0.96}\ge(3^jM)^{0.96}$ grows much faster than $j+1$. If $M$ is large, \eqref{room} holds for all $j$. The smallest unused side $m$ is at most one more than the number of sides used, so $m\le L/4$ holds as well.
 
 \emph{The whole plane is covered.} Three steps in a row move the left side of the triangle outwards by $2L$, the lower side by $6L$ and the right side by $18L$, measured along the grid lines. So every point of the plane is covered from some step on.
 
-\emph{The count.} Each step uses the smallest missing side, so every positive integer is used. The sides that occur once are
-\[ M,\ 2M,\ 6M,\ 18M,\ 54M,\ \dots \]
-There are infinitely many of them, and every other side occurs exactly twice. \pmark
+\emph{The count.} Each step uses the smallest missing side, so every positive integer is used. The sides that occur once are $M$ and the numbers $2\cdot3^jM$. \pmark
 
-\parttitle{3}{How many sides can occur once?}
-In Theorem~3 one side of our choice occurs once, and in Theorem~4 many sides do. Both proofs start from tilings by squares in which some sides are missing.
-
-\thm{3}{any_side_once} For every $m\ge1$ the plane can be tiled by equilateral triangles so that the side $m$ occurs once and every other side $1,2,3,\dots$ exactly twice.\upr
-
-\pf Take a triangle of side $m$ and prolong each side beyond one of its ends, going around in one direction. The three rays divide the outside into three sectors of $120^\circ$ (Figure~4). Each sector is the image of a quarter-plane under a linear map that takes squares with parallel sides to rhombi with an angle of $120^\circ$, and the short diagonal cuts such a rhombus into two equilateral triangles of the same side.
-
-It remains to tile three quarter-planes at once with exactly one square of each side except~$m$. This is possible by our theorem on prescribed multiplicities \cite[Theorem~2(a)]{8}: finitely many quarter-planes can be tiled so that, in all of them together, the side $n$ is used exactly $f(n)$ times. The condition is that at most $\frac12N^{0.97}$ of the numbers $1,\dots,N$ have $f(n)=0$, for all large~$N$. Here $f(m)=0$ and $f(n)=1$ for all other~$n$. \pmark
-
-\fig{4}{\begin{tikzpicture}[x=1.5mm,y=1.5mm,line join=round]
-\clip (-15,-12) rectangle (25,20);
-\filldraw[draw=white,fill=jade!34,line width=1.4pt] (9.000,0.000)--(89.000,0.000)--(129.000,69.282)--(-35.500,77.076)--(4.500,7.794)--cycle;
-\filldraw[draw=white,fill=clay!30,line width=1.4pt] (4.500,7.794)--(-35.500,77.076)--(-80.000,0.000)--(-40.000,-69.282)--(0.000,0.000)--cycle;
-\filldraw[draw=white,fill=ink!16,line width=1.4pt] (0.000,0.000)--(-40.000,-69.282)--(40.000,-69.282)--(89.000,0.000)--(9.000,0.000)--cycle;
-\filldraw[draw=white,fill=jade,line width=1.4pt] (0.000,0.000)--(9.000,0.000)--(4.500,7.794)--cycle;
-\node[text=white,font=\sffamily\bfseries\fontsize{13.0}{13.0}\selectfont,inner sep=0pt] at (4.500,2.598) {$m$};
-\end{tikzpicture}}{Theorem 3. One triangle of side $m$ and three sectors of $120^\circ$, which continue beyond the picture. Each sector is a sheared quarter-plane, tiled by halved squares.}
-
-\thm{4}{positive_upper_density} The plane can be tiled by equilateral triangles so that every side $1,2,3,\dots$ occurs once or twice, and for infinitely many $N$ at least $N/69$ of the sides $1,\dots,N$ occur once.\upr
-
-So the sides that occur once have upper density at least $1/69$. Theorem~4 contains Theorem~2, but the two proofs are different. The idea here is a rhombus made of triangles in which three sides occur only once, and these three are the largest (Figure~5). We place many enlarged copies of it in one tiling of the plane by rhombi.
+\parttitle{3}{Many sides that occur once}
+Now we prove Theorem~1(c). The idea is a rhombus made of triangles in which three sides occur only once, and these three are the largest (Figure~5). We place many enlarged copies of it in one tiling of the plane by rhombi. The small triangles in these copies use up some sides. So the remaining squares must tile the plane without them.
 
 \fig{5}{\begin{tikzpicture}[x=1.3mm,y=1.3mm,line join=round]
 \filldraw[draw=white,fill=clay!55,line width=.6pt] (32.000,0.000)--(65.000,0.000)--(48.500,28.579)--cycle;
@@ -495,16 +509,13 @@ So the sides that occur once have upper density at least $1/69$. Theorem~4 conta
 \filldraw[draw=white,fill=jade!20,line width=.35pt] (35.500,21.651)--(34.500,21.651)--(35.000,20.785)--cycle;
 \end{tikzpicture}}{A rhombus of side $65$ tiled by $21$ triangles, drawn to scale. The sides $32$, $33$ and $65$ occur once. The rest is a sheared copy of the well-known $32\times33$ rectangle made of nine different squares, with every square cut into two triangles. The two triangles of side~$1$ have no label.}
 
-The small triangles in these copies use up some sides. So the remaining squares must tile the plane without them.
+\emph{Squares with missing sides.} Let $Z$ be a set of positive integers such that $|Z\cap[1,N]|\le N/(\log N)^{14}$ for infinitely many $N$. Then the plane can be tiled with exactly one square of each side not in $Z$. This is \cite[Theorem~10(b)]{5}, with $f(n)=0$ for $n\in Z$ and $f(n)=1$ otherwise.
 
-\lem{6}{squares_with_missing_sides}\cite[Theorem~2(b)]{8} Let $Z$ be a set of positive integers such that $|Z\cap[1,N]|\le\frac12N^{0.97}$ for infinitely many $N$. Then the plane can be tiled with exactly one square of each side not in $Z$.\upr
-This is the theorem on multiplicities for the plane, with $f(n)=0$ for $n\in Z$ and $f(n)=1$ otherwise. The proof lets a tiled square board grow. In each step one chooses a much larger $N$ for which the bound holds, surrounds the board by four rectangles of width $N$, puts the smallest unused side not in~$Z$ into one of them, and fills the rest with different squares whose sides are new and not in~$Z$.
-
-\textit{Proof of Theorem 4.}\ \emph{Many copies of the rhombus.} In Figure~5 the sides $32,33,65$ occur once, and the sides in $Q=\{1,4,7,8,9,10,14,15,18\}$ occur twice. Let $A=Q\cup\{32,33,65\}$. We shall use enlarged copies of this rhombus with factors $c$ from a set $C$ of integers prime to
+\emph{Many copies of the rhombus.} In Figure~5 the sides $32,33,65$ occur once, and the sides in $Q=\{1,4,7,8,9,10,14,15,18\}$ occur twice. Let $A=Q\cup\{32,33,65\}$. We shall use enlarged copies of this rhombus with factors $c$ from a set $C$ of integers prime to
 $30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$. The products $ca$ with $c\in C$ and $a\in A$ are all different, because $a$ is the largest divisor of $ca$ composed of these six primes.
 
 \emph{The factors.} Let $W=33\cdot65\cdot30030$, let $y_1=1$ and $y_{j+1}=(Wy_j)^2+1$, and let $C$ consist of the integers prime to $30030$ in the intervals $[y_j,Wy_j]$. The intervals are long, and the gaps between them are much longer. Let $Z$ be the set of all products $ca$ with $c\in C$, $a\in A$ and $a\ne65$. For $N=(Wy_j)^2$ the elements of $Z$ up to $N$ come from factors
-$c\le Wy_j$, because all other factors are at least $y_{j+1}>N$. So $|Z\cap[1,N]|\le11\,Wy_j=11N^{0.5}\le\frac12N^{0.97}$. By Lemma~6 the plane can be tiled with exactly one square of each side not in $Z$.
+$c\le Wy_j$, because all other factors are at least $y_{j+1}>N$. So $|Z\cap[1,N]|\le11\,Wy_j=11\sqrt N$, and this is at most $N/(\log N)^{14}$ for large~$j$. So the plane can be tiled with exactly one square of each side not in $Z$.
 
 \emph{The tiling.} Turn this tiling into a tiling by rhombi, as in Section~1. The sides $65c$ with $c\in C$ are not in $Z$, so each of them belongs to one rhombus. Divide it as in Figure~5, enlarged by the factor $c$. Cut every other rhombus into two triangles.
 
@@ -513,14 +524,25 @@ $c\le Wy_j$, because all other factors are at least $y_{j+1}>N$. So $|Z\cap[1,N]
 
 The constant is not optimized. The proof gives a positive \emph{upper} density only: at the scales $N=(Wy_j)^2$ the sides that occur once are rare.
 
-\parttitle{4}{Finitely many repeats are not enough}
-Theorems 1 to~4 repeat infinitely many sides. We now show that this cannot be avoided. As always, the triangles of a tiling cover the plane, and their interiors are disjoint. Two triangles \emph{share a side} if a whole side of one is also a whole side of the other. Such triangles have equal sides. A set of positive integers has \emph{density zero} if the number of its elements up to $N$, divided by $N$, tends to~$0$.
+\parttitle{4}{Corners and segments}
+Theorems 2 and~3 use the same count. Let the plane be tiled by triangles, finitely many of which meet any disc. At a point that is a corner of some tile, at most one tile contains the point inside a side. If there is one, we call the point a \emph{T-junction}, and the corners there have the sum $180^\circ$. Otherwise it is a \emph{full vertex}, with the sum $360^\circ$.
 
-\stmt{THEOREM 7} Let the plane be tiled by equilateral triangles with integer sides, and let $M$ be a number such that each side is used at most $M$ times, that is, at most $M$ of the triangles have the same side.\\
-(a) If only finitely many pairs of triangles share a side, then the sides that occur have density zero.\leanend{density_zero}
-\noindent (b) If every side $1,2,3,\dots$ occurs, then infinitely many pairs of triangles share a side. So infinitely many sides are repeated.\leanend{infinitely_many_shared_sides, infinitely_many_repeated_sides}
+A \emph{segment} is a maximal connected union of sides on one line with no full vertex inside. Each of its two banks is completely covered by sides of triangles, since a triangle that touches a side from the other bank along a piece of positive length has a side there. Let there be $m$ triangles on one bank and $n$ on the other. The case $m=n=1$ is a shared side.
 
-In particular, one triangle of each side $1,2,3,\dots$ and finitely many further ones never tile the plane. Part~(b) follows from~(a). The last sentence of~(b) needs some bound~$M$: one triangle of each side $2,3,4,\dots$ can be placed in the triangular grid without overlap, and the rest filled with triangles of side~$1$.
+\stmt[clay]{LEMMA 1 (SEGMENTS)} Every T-junction lies inside exactly one segment. A finite segment with $m$ and $n$ triangles on its banks has exactly $m+n-2$ T-junctions inside.\upr
+
+\pf A T-junction lies inside a side of one tile, and this side belongs to one segment. If the point were also inside another segment, on a different line, that line would enter the tile. Now consider the points inside a segment where two neighbouring triangles on one bank meet. There are $(m-1)+(n-1)$ of them, if points of the two banks are counted separately. Two of them never coincide, since the corners there would have the sum $180^\circ$ on each bank and the point would be a full vertex. So each of them lies inside a side of the other bank and is a T-junction, and these are all. \pmark
+
+\textbf{Three sides on average.} Suppose that the tiles have bounded diameters and that their areas are bounded below. Let $N$ tiles meet a disc of radius $D$, and let the disc contain $T$ T-junctions and $V$ full vertices. The sum of all corners is
+\begin{equation}\label{angle}T+2V=N+O(D).\end{equation}
+The segments have $3N+O(D)$ sides, and by the lemma twice their number is $3N-T+O(D)$. So there are $N+V+O(D)$ segments, with $3N$ sides. If $V$ is small, a segment has three sides on average, and every shared side must be balanced by a segment with four or more sides. In Section~6 we use this count directly, in~\eqref{count}. In Section~5 the sides are not bounded, and Euler's formula takes its place, in~\eqref{curv}.
+
+\parttitle{5}{Finitely many repeats are not enough}
+Theorem~1 repeats infinitely many sides. We now prove Theorem~2, which says that this cannot be avoided. Part~(b) follows from~(a). The last sentence of~(b) needs some bound~$M$: one triangle of each side $2,3,4,\dots$ can be placed in the triangular grid without overlap, and the rest filled with triangles of side~$1$.
+
+Near a point that is not a corner, two tiles that share the point are opposite half-planes, so their sides are parallel. Only finitely many tiles meet a bounded region, and the plane without the countably many corners is connected. So all sides have only three directions. We turn the picture so that one of them is horizontal. Then every triangle points up or down.
+
+Figure~6 shows that finitely many shared sides are possible if sides may be missing. In both pictures the sides grow exponentially, and a remark at the end of this section says that this is the general case. The proof has four steps: far out the tiling has the structure of a triangular lattice on a cone or a cylinder; the heights of the horizontal lines form a harmonic function on this lattice; on a cone the heights are values of a polynomial, and there are too many triangles for their sides; on a cylinder the sides lie in few residue classes.
 
 \fig{6}{\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
 \filldraw[draw=ink!70,fill=jade!58,line width=.35pt] (33.825,-13.315)--(35.875,-13.315)--(34.850,-11.540)--cycle;
@@ -582,15 +604,12 @@ In particular, one triangle of each side $1,2,3,\dots$ and finitely many further
 \draw[white,line width=1.1pt] (116.925,-10.392)--(118.925,-6.928);
 \end{tikzpicture}}{Two tilings in which exactly three pairs of triangles share a side (white lines). Left: the spiral with the Padovan numbers $1,1,1,2,2,3,4,5,7,9,\dots$~\cite{9}. Right: a triangle of side~$1$, three of side~$1$ around it, then three of side~$2$, three of side~$4$, and so on.}
 
-Figure~6 shows that finitely many shared sides are possible if sides may be missing. In both pictures the sides grow exponentially, and a remark at the end of this section says that this is the general case. The proof has four steps: far out the tiling has the structure of a triangular lattice on a cone or a cylinder; the heights of the horizontal lines form a harmonic function on this lattice; on a cone the heights are values of a polynomial, and there are too many triangles for their sides; on a cylinder the sides lie in few residue classes.
-
 \subsection*{Step 1. A descent}
-A point that is a corner of some triangle is a corner of exactly six (a \emph{six-vertex}), or it lies inside a side of one triangle and is a corner of three others. In the second case we call the three triangles \emph{flank, middle, flank} in their order around the point, and say that the side of a flank that lies on the long side \emph{continues} there. At a given corner at most one side of a triangle continues.
-A \emph{segment} is a maximal connected union of sides on one line with no six-vertex inside. It has $m$ triangles on one side and $n$ on the other; $m=n=1$ means a shared side.
+All angles are $60^\circ$. So a full vertex is a corner of six triangles, and a T-junction is a corner of three and lies inside a side of a fourth. At a T-junction we call the three triangles \emph{flank, middle, flank} in their order around the point, and say that the side of a flank that lies on the long side \emph{continues} there. At a given corner at most one side of a triangle continues.
 
 Let $P$ be a triangle and $BC$ a side of it with a chosen direction from $B$ to~$C$. We call $(P,BC)$ a \emph{token} if no side of $P$ continues at $B$ and no corner of a triangle lies inside $BC$. The triangle across $BC$ then has a side that starts at $B$ and contains $BC$. Either the two are equal, a shared side, and we call the token \emph{final}; or $BC$ continues at~$C$.
 
-\stmt[clay]{LEMMA 8} From every token that is not final one can pass to a \emph{next} token, so that different tokens have different next tokens and every chain ends in a final token.\upr
+\stmt[clay]{LEMMA 2} From every token that is not final one can pass to a \emph{next} token, so that different tokens have different next tokens and every chain ends in a final token.\upr
 
 \pf Let $A$ be the third corner of $P$. If $CA$ does not continue at $A$, go to the triangle across $CA$ at the corner~$C$. If $CA$ continues at $A$, go to the triangle across $AB$ at the corner~$A$. The side $s$ of $P$ that we cross, $CA$ or $AB$, continues at neither end, and $P$ is a flank at the starting corner. So the new triangle is the middle one there, its side along $s$ lies in $s$, and with the direction away from the starting corner it gives a token. If this token is not final, its side is smaller than $s$, by at least~$1$. So the chain ends.
 
@@ -598,24 +617,28 @@ Conversely, let $B'$ be the start of the new token. The triangle across is $P$, 
 
 A \emph{source} is a token that is not a next token. By the lemma there are at most as many sources as final tokens, and each shared side belongs to at most four final tokens. The end of the proof also shows when $(P',B'C')$ is a source. This is so if the triangle $P$ across is not a flank at $B'$, if the crossed side $B'P_2$ of $P$ continues at an end, or if neither of the two possible old tokens exists.
 
-\lem{9}{lemma_nine} If only finitely many pairs of triangles share a side, then there are finitely many six-vertices, every segment is finite, and all but finitely many segments have $m+n=3$.\upr
+\lem{3}{lemma_nine} If only finitely many pairs of triangles share a side, then there are finitely many full vertices, every segment is finite, and all but finitely many segments have $m+n=3$.\upr
 
 \pf We find a source near every exception. A source is counted for a bounded number of exceptions, because its starting corner or the triangle across is named in the exception.
 
-\emph{A six-vertex $B'$.} On each of its six edges the shorter triangle has a token that starts at $B'$. No triangle is a flank at $B'$, so this is a source.
+\emph{A full vertex $B'$.} On each of its six edges the shorter triangle has a token that starts at $B'$. No triangle is a flank at $B'$, so this is a source.
 
 \emph{A triangle $DEF$ with $D$ and $E$ inside one segment.} At most one of $DF$, $EF$ continues at $F$, say $DF$ does not. The triangle across $DF$ at $D$ is a middle one and has a token that starts at~$D$. Here $P=DEF$ and $P_1=E$. The side $DE$ continues at $E$, so $P$ is a flank there and $FE$ does not continue at~$E$. So neither old token exists.
 
-\emph{A segment $AB$ with $m=n=2$.} Let its inner corners be $D$ and $D'$, in the order $A,D,D',B$. They are different, because there is no six-vertex inside. Let $L$ be the triangle with side $DB$ and $L'$ the one with side $D'B$. If $L'$ is not a flank at $B$, then $(L',BD')$ is a token, and the crossed side $BD$ of $L$ continues at $D$, so it is a source. Otherwise $L$ is not a flank at~$B$. Let $Y$ be the third corner of~$L$. If $DY$ does not continue at $Y$, take the token across $DY$ at~$D$; otherwise $YB$ continues at neither end, and we take the token across $YB$ at~$Y$. In both cases one possible old token would need $DB$ without a corner inside, but $D'$ is there. In the first case the other would need $YB$ to continue at~$B$; in the second it would need that no side of $L$ continues at~$D$. So the token is a source.
+\emph{A segment $AB$ with $m=n=2$.} Let its inner corners be $D$ and $D'$, in the order $A,D,D',B$. They are different, because there is no full vertex inside. Let $L$ be the triangle with side $DB$ and $L'$ the one with side $D'B$. If $L'$ is not a flank at $B$, then $(L',BD')$ is a token, and the crossed side $BD$ of $L$ continues at $D$, so it is a source. Otherwise $L$ is not a flank at~$B$. Let $Y$ be the third corner of~$L$. If $DY$ does not continue at $Y$, take the token across $DY$ at~$D$; otherwise $YB$ continues at neither end, and we take the token across $YB$ at~$Y$. In both cases one possible old token would need $DB$ without a corner inside, but $D'$ is there. In the first case the other would need $YB$ to continue at~$B$; in the second it would need that no side of $L$ continues at~$D$. So the token is a source.
 
 A segment with $m+n\ge4$ is of the last kind or contains at least $m+n-4$ triangles of the kind before, at least one. An infinite segment contains infinitely many. \pmark
 
 From now on we assume that only finitely many pairs share a side.
 
 \subsection*{Step 2. The lattice}
-The graph in this step and the harmonic height on it are not new. Kenyon~\cite[Section~4]{13} describes them for finite tilings of polygons by trapezoids with horizontal parallel sides, where a triangle counts as a trapezoid. What we add is the shape of the graph far out in our infinite tilings (Lemma~10) and the counts in Steps 3 and~4.
+The graph in this step and the harmonic height on it are not new. Kenyon~\cite[Section~4]{13} describes them for finite tilings of polygons by trapezoids with horizontal parallel sides, where a triangle counts as a trapezoid. What we add is the shape of the graph far out in our infinite tilings (Lemma~4) and the counts in Steps 3 and~4.
 
-Join horizontal segments that meet in a six-vertex, and contract each of the resulting horizontal lines to a point, a \emph{node}. Draw each triangle as an arc from the node of its horizontal side to the node that contains its opposite corner. This gives a planar graph~$G$ (Figure~7). A horizontal line with $m+n$ triangles on it also contains $m+n$ opposite corners, so its node has degree $2(m+n)$. The faces of $G$ correspond to the other segments; a segment with $m$ and $n$ triangles gives a face with $m+n$ arcs.
+Join horizontal segments that meet in a full vertex, and contract each of the resulting horizontal lines to a point, a \emph{node}. Draw each triangle as an arc from the node of its horizontal side to the node that contains its opposite corner. This gives a planar graph~$G$ (Figure~7). A horizontal line with $m+n$ triangles on it also contains $m+n$ opposite corners, so its node has degree $2(m+n)$. The faces of $G$ correspond to the other segments; a segment with $m$ and $n$ triangles gives a face with $m+n$ arcs.
+
+Give each triangular face the shape of an equilateral triangle of side~$1$. By Lemma~3, outside a bounded region all faces are triangles and six of them meet at each node, with arcs alternately going out and coming in. So $G$ is there a piece of the flat triangular lattice, with arcs in three directions at $120^\circ$ to each other. We call them $\epsilon_0,\epsilon_1,\epsilon_2$ and write points of the lattice as complex numbers, so that $\epsilon_j=e^{2\pi ij/3}$. We give an angle of $60^\circ$ to every corner of every face. Then Euler's formula shows that a large loop turns by $60k$ degrees, where
+\begin{equation}\label{curv}k=6-\sum 2\,(3-m-n),\end{equation}
+summed over all nodes and faces: a node is short of $360^\circ$ by $6-2(m+n)$ units of $60^\circ$, and a face with $m+n$ corners counts for $2(3-m-n)$ units. So $k$ is even. Only shared sides give positive terms, two each. (For a horizontal line with full vertices $m$ and $n$ are the numbers on the whole line.) This is an infinite form of the count by Euler's formula in~\cite[Lemma ``necessary'']{10}, which goes back to Tutte~\cite{7}.
 
 \fig{7}{\begin{tikzpicture}[x=8.5mm,y=8.5mm,line join=round,>={Stealth[length=2mm]}]
 \filldraw[draw=white,fill=jade!28,line width=.8pt] (0,0)--(5,0)--(2.5,4.330)--cycle;
@@ -637,11 +660,7 @@ Join horizontal segments that meet in a six-vertex, and contract each of the res
 \end{scope}
 \end{tikzpicture}}{A horizontal segment with one triangle above it and two below. These three give the arcs that go out (green). Three further triangles have their opposite corners on the segment and give the arcs that come in (brown). Right: the node in~$G$.}
 
-Give each triangular face the shape of an equilateral triangle of side~$1$. By Lemma~9, outside a bounded region all faces are triangles and six of them meet at each node, with arcs alternately going out and coming in. So $G$ is there a piece of the flat triangular lattice, with arcs in three directions at $120^\circ$ to each other. We call them $\epsilon_0,\epsilon_1,\epsilon_2$ and write points of the lattice as complex numbers, so that $\epsilon_j=e^{2\pi ij/3}$. We give an angle of $60^\circ$ to every corner of every face. Then Euler's formula shows that a large loop turns by $60k$ degrees, where
-\begin{equation}\label{curv}k=6-\sum 2\,(3-m-n),\end{equation}
-summed over all nodes and faces: a node is short of $360^\circ$ by $6-2(m+n)$ units of $60^\circ$, and a face with $m+n$ corners counts for $2(3-m-n)$ units. So $k$ is even. Only shared sides give positive terms, two each. (For a horizontal line with six-vertices $m$ and $n$ are the numbers on the whole line.) This is an infinite form of the count by Euler's formula in~\cite[Lemma ``necessary'']{10}, which goes back to Tutte~\cite{7}.
-
-\stmt[clay]{LEMMA 10} Outside a bounded region, $G$ is a cone with angle $60k$ degrees, $k\ge2$, or a half-cylinder, $k=0$. If $k$ is divisible by~$6$, the cone may be cut along a ray and glued with a shift.\upr
+\stmt[clay]{LEMMA 4} Outside a bounded region, $G$ is a cone with angle $60k$ degrees, $k\ge2$, or a half-cylinder, $k=0$. If $k$ is divisible by~$6$, the cone may be cut along a ray and glued with a shift.\upr
 
 \pf Let $E$ be the flat part, with compact boundary. Unroll its universal cover into the plane. Going once around $E$ becomes a motion $g$ of the plane.
 
@@ -662,7 +681,7 @@ Let $k=0$. Then $y$ is a function on one half of $\Lambda/\mathbb Zu$, where $\L
 \begin{equation}\label{char}\chi_0\lambda^\alpha+\chi_1\lambda^\beta+\chi_2\lambda^\gamma=3 .\end{equation}
 Here $\alpha,\beta,\gamma$ are the $\mathbb Z$-components of $\epsilon_0,\epsilon_1,\epsilon_2$, not all zero, with sum~$0$, and $\chi_0,\chi_1,\chi_2$ are roots of unity, the values of a character of $T$, with $\chi_0\chi_1\chi_2=1$. If $|\lambda|=1$, all three terms must be~$1$; then the character of $\Lambda$ given by $\lambda$ and $\chi_0,\chi_1,\chi_2$ is trivial, and $\lambda=1$. This root of the trivial component is double, since $\alpha+\beta+\gamma=0$ and $\alpha^2+\beta^2+\gamma^2>0$.
 
-\stmt[clay]{LEMMA 11} All other roots of the equations~\eqref{char} are simple.\upr
+\stmt[clay]{LEMMA 5} All other roots of the equations~\eqref{char} are simple.\upr
 
 \pf Let $X,Y,Z$ be the three terms at a multiple root. Then $X+Y+Z=3$, $\alpha X+\beta Y+\gamma Z=0$ and $XYZ=1$. With $d_1=\beta-\gamma$, $d_2=\gamma-\alpha$, $d_3=\alpha-\beta$ the first two give $(X,Y,Z)=(1,1,1)+s\,(d_1,d_2,d_3)$, and the third becomes
 \[ s^2\Bigl(s\,d_1d_2d_3-\tfrac12\bigl(d_1^2+d_2^2+d_3^2\bigr)\Bigr)=0. \]
@@ -673,12 +692,12 @@ So along each line $p,p+v,p+2v,\dots$ the numbers $a_j$ are, from some place on,
 
 Make each equation~\eqref{char} a polynomial with non-zero constant term. The product over all characters of $T$ has integer coefficients, by Galois theory. Let $F$ be the product of its different irreducible factors; $x-1$ is one of them. All $I$ sequences satisfy the recurrence of $F$. By Chebotarev's theorem there are infinitely many odd primes $q$ that do not divide the first and the last coefficient of $F$ and modulo which $F$ splits into different linear factors. Modulo such a prime every solution of the recurrence is a combination of sequences $\sigma^n$ with $\sigma\not\equiv0$, so it has a period that divides $q-1$.
 
-Take $t$ such primes, with product~$m$. Modulo $m$ the period divides the least common multiple of the even numbers $q_i-1$, which is at most $m/2^{t-1}$. So, up to finitely many, the sides lie in at most $2I\,m/2^{t-1}$ residue classes modulo~$m$; the factor $2$ is for the sign of $a_j$. Their density is at most $4I/2^t$ for every~$t$, so it is zero. This proves Theorem~7(a) for $k=0$, without the bound~$M$.
+Take $t$ such primes, with product~$m$. Modulo $m$ the period divides the least common multiple of the even numbers $q_i-1$, which is at most $m/2^{t-1}$. So, up to finitely many, the sides lie in at most $2I\,m/2^{t-1}$ residue classes modulo~$m$; the factor $2$ is for the sign of $a_j$. Their density is at most $4I/2^t$ for every~$t$, so it is zero. This proves Theorem~2(a) for $k=0$, without the bound~$M$.
 
 \subsection*{Step 4. The cones}
 Let $k\ge2$. We show that this contradicts the bound $M$. Let $r$ be the distance from the apex in $G$, and let the origin of the plane be a point of the bounded part. $C$ and $c$ stand for positive constants that may change from line to line and do not depend on~$r$. Let $R^+(r)$ be the largest distance from the origin of a point in a triangle within distance $r$ in~$G$, and $R^-(r)$ the smallest one for triangles beyond~$r$. There are at least $cr^2$ and at most $Cr^2$ triangles between $r$ and $4r$.
 
-\stmt[clay]{LEMMA 12} $R^-(4r)\le C\,R^+(r)$ and $R^+(r)\le C\,R^-(2r)$ for all large~$r$.\upr
+\stmt[clay]{LEMMA 6} $R^-(4r)\le C\,R^+(r)$ and $R^+(r)\le C\,R^-(2r)$ for all large~$r$.\upr
 
 \pf Consider a ring in the plane whose radii have the quotient $e^\ell$. For a triangle $\Delta$ let $w(\Delta)$ be the variation of the logarithm of the distance from the origin on the part of $\Delta$ in the ring. Let the points of this part have distances from $\rho_1$ to $\rho_2$. Then $\Delta$ has at least the side $\rho_2-\rho_1$. Shrink $\Delta$ to the side $\frac12(\rho_2-\rho_1)$ towards one of its points at distance $\frac12(\rho_1+\rho_2)$; this smaller triangle lies in $\Delta$ and in the ring. If $w<1$, then $\rho_2<e\rho_1$, and the integral of $|x|^{-2}$ over the smaller triangle is at least $cw^2$. As the triangles are disjoint, $\sum w^2\le C\ell+C$ for those with $w<1$. Now divide the ring from the inside into rings of quotient $\sqrt e$; a thinner last one is not counted. By the same argument at most $C$ disjoint triangles cross one of them. A triangle with $w\ge1$ crosses at least $w/2$ of them, so $\sum w\le C\ell+C$ for these triangles.
 
@@ -688,7 +707,7 @@ For the second let the radii be $R^-(2r)$ and $R^+(r)$. The triangles within dis
 
 So $R^+(2r)\le C\,R^+(r)$. In particular $|y|$ grows at most like a power of~$r$.
 
-\stmt[clay]{LEMMA 13} Let $h$ be harmonic in a disc of radius $\rho$ in $\Lambda$ about $p$, with $|h|\le H$. Then $|h(p+\epsilon_j)-h(p)|\le CH/\rho$.\upr
+\stmt[clay]{LEMMA 7} Let $h$ be harmonic in a disc of radius $\rho$ in $\Lambda$ about $p$, with $|h|\le H$. Then $|h(p+\epsilon_j)-h(p)|\le CH/\rho$.\upr
 
 \pf Consider the random walk that in each step chooses $j\in\{0,1,2\}$ and then stays or moves by $\epsilon_j$, with probability $\frac12$ each. By~\eqref{harm}, $h$ is a martingale along it. Let $q_n$ be the distribution after $n$ steps from~$0$. If the direction $j$ was chosen $n_j$ times, the walk is at $\sum b_j\epsilon_j$, where $b_0,b_1,b_2$ are independent and $b_j$ is the number of heads in $n_j$ tosses of a coin. So $z$ is the image of $(b_0,b_1,b_2)$ under a linear map, and moving $z$ by $\epsilon_j$ corresponds to raising $b_j$ by~$1$. The sum of $|P(b_j=i)-P(b_j=i-1)|$ over all $i$ is twice the largest probability, so at most $2/\sqrt{n_j}$. Given $b_2$, the point $z$ determines $b_0$ and $b_1$, so its probability is at most $1/\sqrt{n_0n_1}$. Except with exponentially small probability all $n_j$ are at least $n/4$. So for every fixed $e\in\Lambda$
 \begin{equation}\label{shift}\sum_z|q_n(z+e)-q_n(z)|\le C|e|/\sqrt n,\qquad q_n(z)\le C/n .\end{equation}
@@ -696,9 +715,9 @@ So $R^+(2r)\le C\,R^+(r)$. In particular $|y|$ grows at most like a power of~$r$
 Let $V$ be the difference between the largest and the smallest value of $h$ in a disc of radius $\rho$. Let $n=\delta\rho^2$. The walk from a point near the centre leaves the disc within $n$ steps with probability at most $\frac18$, if $\delta$ is small. So by~\eqref{shift} the values of $h$ at two points with distance at most $\tau\rho$ from the centre differ by at most $\frac12V$, if $\tau$ is small and $\rho$ is large.
 Now let $g(p)=h(p+\epsilon_j)-h(p)$, which is harmonic too, and let $d$ be the distance from the edge of the disc. Let $d|g|$ be largest at $p_0$, and put $d_0=d(p_0)$, $g_0=|g(p_0)|$. In the disc of radius $d_0/2$ about $p_0$ we have $|g|\le2g_0$. If $d_0$ is bounded by a constant, then $d_0g_0\le CH$ is clear. Otherwise, after three steps of the previous argument, $g$ has a fixed sign and $|g|\ge g_0/2$ in the disc of radius $\tau^3d_0/2$. Adding $g$ along the direction $\epsilon_j$ in this disc gives $cd_0g_0\le2H$, and this is the claim. \pmark
 
-\stmt[clay]{LEMMA 14} Outside a bounded region $y$ is a polynomial: $y(z)=\operatorname{Re}(\kappa z^n)+O(|z|^{n-1})$ with $\kappa\ne0$, where $z$ is the position in the unrolled cone, with the apex at~$0$. Here $n=6/k$. So $k=2$ and $n=3$, or $k=6$ and $n=1$.\upr
+\stmt[clay]{LEMMA 8} Outside a bounded region $y$ is a polynomial: $y(z)=\operatorname{Re}(\kappa z^n)+O(|z|^{n-1})$ with $\kappa\ne0$, where $z$ is the position in the unrolled cone, with the apex at~$0$. Here $n=6/k$. So $k=2$ and $n=3$, or $k=6$ and $n=1$.\upr
 
-\pf \emph{A polynomial.} By Lemma~12 there is a number $D$ such that $|y|\le Cr^D$ at distance~$r$. We apply Lemma~13 $m$ times, in smaller and smaller discs about a node at distance $r$. It shows that every difference of order $m$ of $y$ is at most $Cr^{D-m}$ there. For $m>D$ this tends to~$0$. But the numbers $a_j$ are integers, so $2/\sqrt3$ times such a difference is an integer. So all differences of order $m$ vanish from some distance on. Hence $y$ is a polynomial of degree less than $m$ on every lattice parallelogram there with more than $m$ nodes on each side. Neighbouring parallelograms overlap in enough nodes to fix it, so $y$ is one polynomial in $z$ on the far part of the unrolled cone. It is not constant, because $a_j\ne0$. Let $n\ge1$ be its degree. By~\eqref{harm} its part of highest degree is harmonic in the usual sense, so it is $\operatorname{Re}(\kappa z^n)$ with $\kappa\ne0$. It does not change when we go once around the cone, that is, when $z$ turns by $60k$ degrees. (If the cone is glued with a shift, $z$ also moves by a bounded amount. This does not change the part of highest degree.) So $kn$ is divisible by~$6$.
+\pf \emph{A polynomial.} By Lemma~6 there is a number $D$ such that $|y|\le Cr^D$ at distance~$r$. We apply Lemma~7 $m$ times, in smaller and smaller discs about a node at distance $r$. It shows that every difference of order $m$ of $y$ is at most $Cr^{D-m}$ there. For $m>D$ this tends to~$0$. But the numbers $a_j$ are integers, so $2/\sqrt3$ times such a difference is an integer. So all differences of order $m$ vanish from some distance on. Hence $y$ is a polynomial of degree less than $m$ on every lattice parallelogram there with more than $m$ nodes on each side. Neighbouring parallelograms overlap in enough nodes to fix it, so $y$ is one polynomial in $z$ on the far part of the unrolled cone. It is not constant, because $a_j\ne0$. Let $n\ge1$ be its degree. By~\eqref{harm} its part of highest degree is harmonic in the usual sense, so it is $\operatorname{Re}(\kappa z^n)$ with $\kappa\ne0$. It does not change when we go once around the cone, that is, when $z$ turns by $60k$ degrees. (If the cone is glued with a shift, $z$ also moves by a bounded amount. This does not change the part of highest degree.) So $kn$ is divisible by~$6$.
 
 \emph{Positions.} Let $\bar X(p)$ be the mean of $X(p,0),X(p,1),X(p,2)$. The differences of $a_j$ between neighbouring nodes are $O(|p|^{n-2})$, so by~\eqref{cr}
 \[ \bar X(p+\epsilon_j)-\bar X(p)=\tfrac12\bigl(a_{j+1}(p)-a_{j+2}(p)\bigr)+O(|p|^{n-2}). \]
@@ -712,69 +731,132 @@ They are disjoint and lie in the disc above, so $kn\le6$. Hence $kn=6$. As $k$ i
 
 \emph{The case $k=6$.} Here $y$ has degree~$1$, so the sides are bounded. But there are infinitely many triangles, and each side is used at most $M$ times. This is a contradiction.
 
-\emph{The case $k=2$.} The cone of $120^\circ$ is the plane modulo a rotation. So $y$ and the $a_j$ become functions on $\Lambda$ outside a bounded set, and by Lemma~14
+\emph{The case $k=2$.} The cone of $120^\circ$ is the plane modulo a rotation. So $y$ and the $a_j$ become functions on $\Lambda$ outside a bounded set, and by Lemma~8
 \[ a_0(z)=\operatorname{Re}(\kappa'z^2)+(\text{linear terms})+O(1),\qquad \kappa'\ne0. \]
 The arcs of direction $\epsilon_0$ in $\Lambda$ correspond to the arcs of all three directions on the cone, so to different triangles. For a small constant $\eta$ consider the $z$ with $\sqrt N/\eta\le|z|\le\eta N$ and $|\operatorname{Re}(\kappa'z^2)|\le N/2$. For large $N$ all of them satisfy $|a_0(z)|\le N$. They fill strips along two lines, and at distance $|z|$ these have a width of order $N/|z|\ge1/\eta$. So there are at least
 \[ c\int_{\sqrt N/\eta}^{\eta N}\frac N{\varrho}\,d\varrho\ \ge\ c\,N\log N \]
-such lattice points. But the integers $1,\dots,N$ can be sides of at most $MN$ triangles. This is a contradiction, and Theorem~7 is proved. \pmark
+such lattice points. But the integers $1,\dots,N$ can be sides of at most $MN$ triangles. This is a contradiction, and Theorem~2 is proved. \pmark
 
-\lead{Without the bound $M$.}Steps 1 and~2 and Lemmas 12 to~14 do not use~$M$. So if only finitely many pairs of triangles share a side, then $k=0$, or $k=6$ and at most three different sides occur outside a bounded region, or $k=2$ and the sides are given far out by polynomials of degree~$2$. We do not know whether the last case occurs. This remark has a written proof and is not in Lean.
+\lead{Without the bound $M$.}Steps 1 and~2 and Lemmas 6 to~8 do not use~$M$. So if only finitely many pairs of triangles share a side, then $k=0$, or $k=6$ and at most three different sides occur outside a bounded region, or $k=2$ and the sides are given far out by polynomials of degree~$2$. We do not know whether the last case occurs. This remark has a written proof and is not in Lean.
 
 \lead{Remark: a sharper bound.}In case~(a) at most $C\log N$ of the sides $1,\dots,N$ occur, with a constant $C$ that depends on the tiling. This needs a deep theorem. Divide each of the $I$ sequences into finitely many subsequences, so that in each of them no quotient of two different $\lambda_i$ is a root of unity. If no $|\lambda_i|>1$ is left in a subsequence, then all $\lambda_i\ne1$ have $|\lambda_i|<1$, so its integers are finally constant, against the bound~$M$. Otherwise $|a_j|\ge\mu^n$ for some $\mu>1$ and all large $n$. This growth theorem follows from work of Evertse~\cite{11}, and of van der Poorten and Schlickewei; a complete proof is in the appendix of~\cite{12}. There the $\lambda_i$ have to be algebraic integers; by a lemma of Fatou this is always so for a sequence of integers, if only the $\lambda_i$ that really occur are counted. The growth theorem gives no way to compute~$C$.
 
-\lead{The two examples.}In Figure~6 the sum in~\eqref{curv} has three terms equal to $2$, and all others vanish. So $k=0$. For the spiral $u$ is $2\epsilon_1-\epsilon_0$, a vector of length $\sqrt7$, and for the second tiling it is $2\epsilon_1+\epsilon_0$, of length~$\sqrt3$. By~\eqref{curv} every tiling as in Theorem~7(a) has at least three pairs of triangles that share a side. We do not know which other vectors $u$ occur.
+\lead{The two examples.}In Figure~6 the sum in~\eqref{curv} has three terms equal to $2$, and all others vanish. So $k=0$. For the spiral $u$ is $2\epsilon_1-\epsilon_0$, a vector of length $\sqrt7$, and for the second tiling it is $2\epsilon_1+\epsilon_0$, of length~$\sqrt3$. By~\eqref{curv} every tiling as in Theorem~2(a) has at least three pairs of triangles that share a side. We do not know which other vectors $u$ occur.
 
-\textbf{Status.} Theorem~7 and Lemma~9 are proved in Lean (Section~6). Lemmas 8 and 10 to~14 are printed as steps of the written proof. The Lean proof has its own versions of some of them and does not need Lemma~10. Lemma~14 is new in version~7 of this paper. It replaces a longer argument, and another AI system has checked it.
 
-\parttitle{5}{Open questions and earlier work}
-\textbf{Why once each is impossible.} Pach and Tardos \cite[Corollary~4]{2} proved that no tiling of the plane by equilateral triangles of pairwise different sizes has sides bounded from below by a positive constant. Integer sides are at least~$1$. Their Theorem~3 says more: if the sides are bounded from below and no two triangles share a side, then at most three different sides occur.
-Richter and Wirth~\cite{3} found such results independently, probably slightly earlier~\cite{2}. Scherer~\cite{6} had shown before that such a tiling by triangles of different sizes has no smallest tile.
+\parttitle{6}{Two fixed radii}
+Now all triangles have the inradius $r$ and the circumradius $R$. Put $q=r/R$. In this section angles are in degrees and $D$ is the radius of a large disc. We call a tile \emph{repeated} if it is congruent to another tile of the tiling, and \emph{single} otherwise.
 
-\textbf{Finite tilings.} Tutte~\cite{7} studied dissections of an equilateral triangle into equilateral triangles. He proved that the parts cannot all have different sides.
+\subsection*{What a side tells us}
+For the angles $A,B,C$ of a tile put $u=\sin(A/2)$. Then
+\begin{equation}\label{half}
+ q=4\sin\tfrac A2\sin\tfrac B2\sin\tfrac C2=2u\bigl(\cos\tfrac{B-C}2-u\bigr)\le2u(1-u).
+\end{equation}
+So one angle determines $|B-C|$ and hence, with $R$, the triangle up to congruence. The side opposite $A$ has length $2R\sin A$. So if two tiles have a side of the same length, then the angles opposite these sides are equal, and the tiles are congruent, or their sum is~$180^\circ$.
 
-\textbf{Harmonic functions.} That the sides of the triangles are differences of a harmonic function was used in~\cite{2} and~\cite{3}. Kenyon~\cite{13} showed in general how finite tilings by trapezoids correspond to harmonic functions on planar Markov chains, and he treats equilateral triangles as a special case. For these he refers to Brooks, Smith, Stone and Tutte~\cite{15}. The graph~$G$ of Section~4, the harmonic height and the relation between energy and area are in his paper. It does not treat infinite tilings or count repeated sides. For infinite planar Markov chains it announces a joint paper with Benjamini, Peres and Schramm, which we could not find. The segments of our tilings are far out like those of a T-graph of Kenyon and Sheffield~\cite{14}: each of them has its two ends inside other segments.
+We call two tiles \emph{partners} if they share a side and are not congruent. Their angles opposite the common side are $A\ne180^\circ-A$. Partners form a convex quadrilateral: these two corners, the \emph{apices}, lie on opposite sides of the common side, and the angles at its two ends have the sum~$180^\circ$. The common side is one diagonal of the quadrilateral, and the other one joins the apices.
 
-\textbf{Questions.} How many of the sides $1,\dots,N$ must be repeated, if all sides are used and none more than $M$ times? Theorem~7 only says that their number tends to infinity. In Theorem~4 at least $N/69$ of them are not repeated, but only for infinitely many~$N$; we do not know whether the sides that occur once can have positive lower density. And what happens without the bound~$M$? Is there a tiling by triangles with integer sides and finitely many shared sides that has the structure of a cone of $120^\circ$ in Section~4? By Lemma~14 this is the only cone on which infinitely many different sides are possible.
+\emph{Counting in a disc.} Let $N$ tiles meet the disc of radius $D$. The diameters of the tiles are at most $2R$ and their areas at least $\pi r^2$. So $N$ is of order $D^2$, and only $O(D)$ tiles meet a strip of fixed width along the circle. All estimates are for a fixed tiling and $D\to\infty$. An error of $O(D)$ is $o(N)$.
 
-In a few web searches we found no earlier tiling of the plane by equilateral triangles that uses each integer side a prescribed number of times. We also found no earlier result on tilings with finitely many shared sides. Such a search cannot prove that there is none.
+\emph{Proof of Theorem 3(a).} In an edge-to-edge tiling every side is shared. So there are $\frac32N+O(D)$ pairs of tiles that share a side in the disc. If the two are partners, one of them has an obtuse angle opposite the common side, and a tile has at most one obtuse angle. So at most $N$ of the pairs are partners, and at least $\frac12N-O(D)$ pairs consist of congruent tiles. Each tile belongs to at most three pairs. So at least $\frac13N-O(D)$ tiles share a side with a congruent tile. \pmark
 
-\parttitle{6}{What is verified}
-Lean~4 with Mathlib has checked Theorems 1 to~4 and~7 and Lemmas 6 and~9 completely. This includes the tilings by squares that they use. In \lean{Check/Triangles.lean} and \lean{Check/TriangleRepeats.lean} the plane is the plane of complex numbers and a triangle is the convex hull of its three corners. The statements say that the triangles cover the plane and that the interiors of any two of them are disjoint. Lemma~6 is stated for unit squares of the grid: each of them lies in exactly one of the squares.
+\subsection*{Charging long sides}
+From now on let $q\ge381/1000$. We need four numerical inequalities:
+\begin{equation}\label{num}
+\begin{gathered}
+2u(1-u)<\tfrac{381}{1000}\ \text{ for } u=\sin14.8^\circ \text{ and } u=\sin49^\circ,\\
+2\sin29.6^\circ>\sin81^\circ,\qquad 4\sin15^\circ\sin40.5^\circ\sin34.5^\circ<\tfrac{381}{1000}.
+\end{gathered}
+\end{equation}
+The program \lean{angles.py} proves them with rational bounds. By the first line and~\eqref{half} all angles lie strictly between $29.6^\circ$ and $98^\circ$. So all sides are longer than $2R\sin29.6^\circ$.
+
+\emph{Charge} the common side of two partners in both tiles. If a segment has one side on one bank and two sides on the other, charge the single side.
+
+\stmt[clay]{LEMMA 9} (a) A charged side is opposite an angle above $81^\circ$, and in a tile with a partner this angle lies between $82^\circ$ and $98^\circ$. Every tile has at most one charge. (b) A tile with a side of length at most $R$ has no charge, and it has only one such side.\upr
+
+\pf (a) For partners the two angles have the sum $180^\circ$ and are below $98^\circ$. A single side opposite two others has at least the length $2\cdot2R\sin29.6^\circ>2R\sin81^\circ$. Two charges in one tile would give angles with a sum above $2\cdot81^\circ+29.6^\circ>180^\circ$.
+
+(b) A side of length at most $R$ is opposite an angle $B\le30^\circ$, since no angle is $150^\circ$ or more. Two such angles would leave at least $120^\circ$ for the third. Suppose that the tile also has a charge, opposite the angle $A>81^\circ$. Keep $B$ fixed and lower $A$ to $81^\circ$. As $(180^\circ-B)/2<81^\circ$, the angles $A$ and $C$ come closer together, and the product of the three sines in~\eqref{half} grows. With $A=81^\circ$ fixed, it also grows if $B$ rises to $30^\circ$. So $q\le4\sin15^\circ\sin40.5^\circ\sin34.5^\circ$, against~\eqref{num}. \pmark
+
+\subsection*{Counting along lines}
+We may choose $D$ so that the circle avoids all corners and is not tangent to a line that contains a side, since a small change of $D$ changes all counts only by $O(D)$. Let $T$ and $V$ be the numbers of T-junctions and full vertices in the disc, as in Section~4. Cut all segments off at the circle. This concerns only $O(D)$ segments, also if there are infinite ones, because at the cut there is a tile that meets the circle. Let $F$ be the number of uncut segments with two sides and $G$ the number of those with three. There are $3N+O(D)$ sides. By Lemma~1 a segment with $s$ sides has $s-2$ T-junctions inside, and $s-2\ge s/2$ for $s\ge4$. A segment that is cut off loses at most a constant. So
+\begin{equation}\label{count}
+ T\ \ge\ \tfrac32N-F-\tfrac12G-O(D),\qquad\text{and by~\eqref{angle}}\qquad 2F+G\ \ge\ N+4V-O(D).
+\end{equation}
+Let $E$ be the number of repeated tiles that meet the disc. Of the $F$ shared sides at most $\frac32E$ belong to congruent tiles. Let $F'$ be the number of the others, which belong to partners. Then $2F'+G$ is the number of charges, up to $O(D)$. By Lemma~9 it is at most $N$, and if $U$ tiles have no charge,
+\begin{equation}\label{free}U\ =\ N-2F'-G+O(D)\ \le\ 3E-4V+O(D).\end{equation}
+In a segment with three sides the two sides on one bank have together at most the length $2R$ of the third. So one of them is at most $R$, and by Lemma~9 its tile has no charge and no other such side. Hence $G\le U+O(D)$.
+
+\subsection*{Two diagonals in the same place}
+Call a tile \emph{good} if it is single and has a partner. A tile that is not good is repeated, or has no charge, or is charged in a segment with three sides. So there are at most
+\[ E+U+G+O(D)\ \le\ E+2U+O(D)\ \le\ 7E+O(D) \]
+of them. Call a T-junction \emph{good} if all tiles with a corner there are good. By~\eqref{angle} and~\eqref{free} there are at least $N-2V-O(D)\ge N-\frac32E-O(D)$ T-junctions, and at least
+\[ J\ \ge\ N-\tfrac32E-21E-O(D)\ =\ N-\tfrac{45}2E-O(D) \]
+good ones. A good tile has exactly one partner, since it has only one charge. So its three corners are one apex and one corner at each end of the common side.
+
+\emph{At a good T-junction there is an end of a common side.} Otherwise all corners there are apices. By Lemma~9 they are exactly two, with the sum $180^\circ$. Let $t$ and $t'$ be their tiles. The partner of $t$ has the same apex angle as $t'$ and is congruent to it. As $t'$ is single, it is the partner of $t$. But partners have their apices at different points.
+
+\emph{Almost always there is exactly one end and one apex.} The common sides have $2F'\le N+O(D)$ ends. Each of the $J$ good T-junctions has at least one of them, so at least
+\[ 2J-N-O(D)\ \ge\ N-45E-O(D) \]
+good T-junctions have exactly one. We call these \emph{simple}. The two corners at the end of a common side have a sum below $180^\circ$, because the quadrilateral is convex. All other corners at a simple T-junction are apices. There is at least one of them, and there are not two, since $2\cdot29.6^\circ+2\cdot82^\circ>180^\circ$.
+
+\emph{A pair with two simple ends.} At most $2F'-(N-45E)+O(D)\le45E+O(D)$ ends of common sides are not simple T-junctions. By~\eqref{free} and $G\le U$ there are $F'\ge\frac12N-3E-O(D)$ common sides. If $E\le\bigl(\frac1{96}-\eps\bigr)N$ for a fixed $\eps>0$ and a large $D$, then $F'>45E+O(D)$, and some common side has two simple ends $P_1,P_2$. Let $t_1,t_2$ be the tiles that have their apices there. At $P_i$ the apex angle of $t_i$ is $180^\circ$ minus the angle of the quadrilateral of our two partners. The angles of the quadrilateral at $P_1$ and $P_2$ have the sum $180^\circ$, so the apex angles of $t_1$ and $t_2$ have the sum $180^\circ$ too. The tiles $t_1,t_2$ are different, because a good tile has one apex. As before, $t_2$ is therefore the partner of~$t_1$.
+
+So $t_1$ and $t_2$ form a convex quadrilateral whose apices are $P_1$ and $P_2$. Its second diagonal is the common side we started with. All points of this side, except the ends and the point where the two diagonals cross, lie in the interior of $t_1$ or~$t_2$. But they lie on the boundary of the two partners that share the side, and so some interior points of these tiles are interior points of $t_1$ or $t_2$. This is a contradiction, and it proves Theorem~3(b). \pmark
+
+In particular, only finitely many repeated tiles are impossible, in both parts of the theorem. The constants $\frac1{96}$ and $\frac{381}{1000}$ are what this count gives; we did not try to improve them. For smaller $r/R$ a tile with a short side can have a charge, and the count breaks down.
+
+\parttitle{7}{What is verified}
+Lean~4 with Mathlib has checked Theorems 1 and~2, the main statement of Theorem~4 and Lemma~3 completely. This includes the tilings by squares that they use. In \lean{Check/Triangles.lean} and \lean{Check/TriangleRepeats.lean} the plane is the plane of complex numbers and a triangle is the convex hull of its three corners. The statements say that the triangles cover the plane and that the interiors of any two of them are disjoint. In the statements on Theorem~2 and Lemma~3 every triangle points up or down, at any real position. Section~5 shows that this is no restriction; this step is not in Lean. The theorem on squares with missing sides is stated for unit squares of the grid: each of them lies in exactly one of the squares.
 \begin{leantable}
-\lean{every_side_twice}&Theorem 1\\
-\lean{infinitely_many_sides_once}&Theorem 2\\
-\lean{any_side_once}&Theorem 3\\
-\lean{positive_upper_density}&Theorem 4\\
-\lean{squares_with_missing_sides}&Lemma 6\\
+\lean{every_side_twice}&Theorem 1(a)\\
+\lean{any_side_once}&Theorem 1(b)\\
+\lean{positive_upper_density}&Theorem 1(c)\\
+\lean{infinitely_many_sides_once}&Theorem 4, in part\\
+\lean{squares_with_missing_sides}&Section 3\\
 \lean{equilateral}&equilateral triangles\\
-\lean{density_zero}&Theorem 7(a)\\
-\lean{infinitely_many_shared_sides}&Theorem 7(b)\\
-\lean{infinitely_many_repeated_sides}&Theorem 7(b), end\\
-\lean{lemma_nine}&Lemma 9\\
+\lean{density_zero}&Theorem 2(a)\\
+\lean{infinitely_many_shared_sides}&Theorem 2(b)\\
+\lean{infinitely_many_repeated_sides}&Theorem 2(b), end\\
+\lean{lemma_nine}&Lemma 3\\
 \end{leantable}
 All ten depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\textbf{Where the formal proof differs.} For Theorem~1 it starts from the tiling by squares in~\cite{5} and not from that of Henle and Henle. For Theorem~2 it is the construction of Section~2, but the induction runs over groups of three steps. The list $M,2M,6M,\dots$ of the sides that occur once is not part of the Lean statement, which only says that there are infinitely many. Theorems 3 and~4 follow the proofs printed here.
+\textbf{Where the formal proof differs.} For Theorem~1(a) it starts from the tiling by squares in~\cite{5} and not from that of Henle and Henle. For Theorem~4 it is the construction of Section~2, but the induction runs over groups of three steps, and it uses an older form of the lemma on two squares, with $130\,L^{0.01}$ in place of $80\,L^{0.01}$. The list $M,2M,6M,\dots$ of the sides that occur once is not part of the Lean statement, which only says that there are infinitely many. In \lean{squares_with_missing_sides} the condition on $Z$ is $|Z\cap[1,N]|\le\frac12N^{0.97}$ for infinitely many $N$. Theorem~1(b) and~(c) follow the proofs printed here.
 
-The proof of Theorem~7 has the four steps of Section~4, with these differences. Lemma~9 is stated for triangles: apart from finitely many, all their sides lie in segments with $m+n=3$. In place of Lemma~10 Lean shows only that the tiling contains a cylinder or a half-plane of the lattice, and it excludes the half-plane. The logarithm in Lemma~12 is replaced by counting grid points in rings. As in Lemma~14 the heights are polynomials, because integers that tend to~$0$ vanish. For degree at least~$4$ Lean does not compare areas. It takes four directions in which the heights tend to $-\infty$, $+\infty$, $-\infty$, $+\infty$. Low triangles along the first and the third direction form a barrier, and the triangles between them would have to cross it or overlap others. For degree at most~$3$ it counts triangles with small sides, as we do.
+The proof of Theorem~2 has the four steps of Section~5, with these differences. Lemma~3 is stated for triangles: apart from finitely many, all their sides lie in segments with $m+n=3$. In place of Lemma~4 Lean shows only that the tiling contains a cylinder or a half-plane of the lattice, and it excludes the half-plane. The logarithm in Lemma~6 is replaced by counting grid points in rings. As in Lemma~8 the heights are polynomials, because integers that tend to~$0$ vanish. For degree at least~$4$ Lean does not compare areas. It takes four directions in which the heights tend to $-\infty$, $+\infty$, $-\infty$, $+\infty$. Low triangles along the first and the third direction form a barrier, and the triangles between them would have to cross it or overlap others. For degree at most~$3$ it counts triangles with small sides, as we do.
 
-\textbf{Not in Lean.} That the sides $1,2,3,\dots$ cannot all occur exactly once follows from Theorem~7(b) with $M=1$. The stronger theorems of~\cite{2} and~\cite{3}, where some sides may be missing, are only quoted. Lemmas 10 and~14 as they are stated, the last three remarks in Section~4 and the remark in Section~1 on triangles of other shapes are not in Lean either.
+\textbf{Not in Lean.} Theorem~3 and Section~6 have a written proof. Lemmas with a brown label are not in Lean as they are printed. This concerns Lemma~1, Lemma~9 and the steps in the proof of Theorem~2, Lemmas 2 and 4 to~8; the Lean proof has its own versions of some of these. The last three remarks in Section~5 and the remark in Section~1 on triangles of other shapes are not in Lean either. That the sides $1,2,3,\dots$ cannot all occur exactly once follows from Theorem~2(b) with $M=1$. The stronger theorems of~\cite{2} and~\cite{3}, where some sides may be missing, are only quoted.
 
-\textbf{How to reproduce it.} The Lean files and this paper are at \href{https://github.com/Sinity/tilings}{github.com/Sinity/tilings}, together with those of~\cite{5}. The two files in \lean{Check} print the axioms. The files of the same names in \lean{Challenge} repeat the statements without proofs, for Comparator; their \texttt{sorry} warnings are expected. The README has the commands and lists further checks. A short program, \lean{papers/triangles/figures.py}, draws Figures 1 to~5 and checks Figures 1 and~2 and the rectangle in Figure~5 in exact arithmetic.
+\textbf{How to reproduce it.} The Lean files are at \href{https://github.com/Sinity/tilings}{github.com/Sinity/tilings}, together with those of~\cite{5}. The two files in \lean{Check} print the axioms. Three short programs come with this paper. \lean{figures.py} draws Figures 1 to~5 and checks Figures 1 and~3 and the rectangle in Figure~5 in exact arithmetic. \lean{angles.py} proves the inequalities~\eqref{num}. \lean{check.py} recomputes the count in Section~3 and the constants in Sections 2 and~6, and it checks the two tilings of Figure~6 and the roots in Lemma~5 in small cases.
 
-\textbf{Sources.} We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{15} only from~\cite{13}.
+\parttitle{8}{Questions and earlier work}
+\textbf{How many sides must be repeated?} Suppose that all sides $1,2,3,\dots$ are used and none more than $M$ times. Theorem~2 only says that the number of repeated sides up to $N$ tends to infinity. In Theorem~1(c) at least $N/69$ of them are not repeated, but only for infinitely many~$N$; we do not know whether the sides that occur once can have positive lower density.
 
-\textbf{Changes in version 7.} Theorem~7 and Lemma~9 are now proved in Lean. Step~4 of the written proof is shorter: Lemma~14 now says that the heights on a cone are given by a polynomial, and which cones are possible. The README lists the changes in earlier versions.
+\textbf{Without the bound $M$.} Is there a tiling by triangles with integer sides and finitely many shared sides that has the structure of a cone of $120^\circ$ in Section~5? By Lemma~8 this is the only cone on which infinitely many different sides are possible.
 
-\setlength{\bibwidth}{2.1em}\references
-\bibentry{1}{Frederick V. Henle and James M. Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
+\textbf{Small inradius.} Can pairwise noncongruent triangles with the same radii $r,R$ tile the plane if $r/R<381/1000$ and T-junctions are allowed? In an edge-to-edge tiling, can the share of tiles that have a congruent neighbour be as small as $\frac13$?
+
+\textbf{Equilateral triangles of different sizes.} Pach and Tardos \cite[Corollary~4]{2} proved that no tiling of the plane by equilateral triangles of pairwise different sizes has sides bounded from below by a positive constant. Integer sides are at least~$1$. Their Theorem~3 says more: if the sides are bounded from below and no two triangles share a side, then at most three different sides occur.
+Richter and Wirth~\cite{3} found such results independently, probably slightly earlier~\cite{2}. Scherer~\cite{6} had shown before that such a tiling by triangles of different sizes has no smallest tile. Tutte~\cite{7} studied dissections of an equilateral triangle into equilateral triangles. He proved that the parts cannot all have different sides.
+
+\textbf{Hexagons and triangles.} Panzone~\cite{17} proved in 2016 that the plane can be tiled with exactly one equilateral triangle and exactly one regular hexagon of each side $1,2,3,\dots$. If every hexagon is cut into six triangles, every side occurs exactly seven times. In Theorem~1(a) it occurs twice.
+
+\textbf{Harmonic functions.} That the sides of the triangles are differences of a harmonic function was used in~\cite{2} and~\cite{3}. Kenyon~\cite{13} showed in general how finite tilings by trapezoids correspond to harmonic functions on planar Markov chains, and he treats equilateral triangles as a special case. For these he refers to Brooks, Smith, Stone and Tutte~\cite{15}. The graph~$G$ of Section~5, the harmonic height and the relation between energy and area are in his paper. It does not treat infinite tilings or count repeated sides. For infinite planar Markov chains it announces a joint paper with Benjamini, Peres and Schramm, which we could not find. The segments of our tilings are far out like those of a T-graph of Kenyon and Sheffield~\cite{14}: each of them has its two ends inside other segments.
+
+\textbf{Searches.} In a few web searches we found no earlier tiling of the plane by equilateral triangles in which every integer side occurs and none more than twice, no earlier result on tilings with finitely many shared sides, and no answer to the question about two fixed radii. We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{15} only from~\cite{13}.
+
+\textbf{What this paper replaces.} It contains \emph{Every triangle twice}, version~7, \href{https://hexagonmath.org/2612.06327}{Hexagon 2612.06327}, and \emph{Two fixed radii in a triangular tiling}. The old papers stay available. New here: Theorem~3 counts the repeated tiles, and Lemma~1 serves both parts.
+
+\references\setlength{\bibwidth}{2.1em}
+\bibentry{1}{F.\,V.~Henle and J.\,M.~Henle. \href{\hh}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12.}
 \bibentry{2}{J\'anos Pach and G\'abor Tardos. \href{https://arxiv.org/abs/1805.08840}{\emph{Tiling the plane with equilateral triangles}}. arXiv:1805.08840.}
 \bibentry{3}{Christian Richter and Melchior Wirth. \href{https://arxiv.org/abs/1711.08903}{\emph{Tilings of convex sets by mutually incongruent equilateral triangles contain arbitrarily small tiles}}. Discrete Comput.\ Geom.\ \textbf{63} (2020), 169--181.}
-\bibentry{4}{Stuart Anderson. \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}. squaring.net. A.\,J.\,W.~Duijvestijn found the square of side $112$: \emph{Simple perfect squared square of lowest order}, J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243.}
-\bibentry{5}{Sinity. \href{https://github.com/Sinity/tilings}{\emph{One square of each size, and other tilings by different squares}}. \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026), with Lean proof.}
+\bibentry{4}{Stuart Anderson. \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}. squaring.net. The square of side $112$: A.\,J.\,W.~Duijvestijn, J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243.}
+\bibentry{5}{Sinity. \href{https://github.com/Sinity/tilings}{\emph{One square of each size}}. Version~10. \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070} (2026), with Lean proof.}
 \bibentry{6}{Karl Scherer. \emph{The impossibility of a tesselation of the plane into equilateral triangles whose sidelengths are mutually different, one of them being minimal}. Elem.\ Math.\ \textbf{38} (1983), 1--4.}
 \bibentry{7}{W.\,T.~Tutte. \emph{The dissection of equilateral triangles into equilateral triangles}. Proc.\ Cambridge Philos.\ Soc.\ \textbf{44} (1948), 463--482.}
-\bibentry{8}{Sinity. \href{https://github.com/Sinity/tilings}{\emph{More tilings by different squares}}. \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348} (2026), with Lean proof.}
+\bibentry{8}{Andrey Kupavskii, J\'anos Pach and G\'abor Tardos. \href{https://arxiv.org/abs/1711.04504}{\emph{Tilings with noncongruent triangles}}. European J.\ Combin.\ \textbf{73} (2018), 72--80.}
 \bibentry{9}{Ian Stewart. \href{https://doi.org/10.1038/scientificamerican0696-102}{\emph{Tales of a neglected number}}. Scientific American \textbf{274}, no.~6 (June 1996), 102--103.}
 \bibentry{10}{Christian Richter. \href{https://arxiv.org/abs/1903.10431}{\emph{Tilings of convex polygons by equilateral triangles of many different sizes}}. Discrete Math.\ \textbf{343} (2020). arXiv:1903.10431.}
 \bibentry{11}{Jan-Hendrik Evertse. \emph{On sums of $S$-units and linear recurrences}. Compositio Math.\ \textbf{53} (1984), 225--244.}
@@ -782,5 +864,7 @@ The proof of Theorem~7 has the four steps of Section~4, with these differences. 
 \bibentry{13}{Richard Kenyon. \href{https://doi.org/10.1007/BF02780322}{\emph{Tilings and discrete Dirichlet problems}}. Israel J.\ Math.\ \textbf{105} (1998), 61--84.}
 \bibentry{14}{Richard W.~Kenyon and Scott Sheffield. \href{https://arxiv.org/abs/math/0310195}{\emph{Dimers, tilings and trees}}. J.~Combin.\ Theory Ser.~B \textbf{92} (2004), 295--317.}
 \bibentry{15}{R.\,L.~Brooks, C.\,A.\,B.~Smith, A.\,H.~Stone and W.\,T.~Tutte. \emph{Leaky electricity and triangulated triangles}. Philips Research Reports \textbf{30} (1975), 205--219.}
-\provenance{Sinity selected and directed this research project. AI systems found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review is claimed.}
+\bibentry{16}{R.~Nandakumar. \href{https://mathoverflow.net/questions/423942}{\emph{Tiling with triangles of same circumradius and inradius}}. MathOverflow, 2022.}
+\bibentry{17}{Pablo A.~Panzone. \href{https://doi.org/10.4169/amer.math.monthly.123.6.583}{\emph{Tiling the plane with different hexagons and triangles}}. Amer.\ Math.\ Monthly \textbf{123} (2016), 583--591.}
+\provenance{Sinity selected and directed this research. AI systems, Anthropic Claude and OpenAI Codex, found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review and no claim of priority.}
 \end{document}

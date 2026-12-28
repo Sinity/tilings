@@ -1,0 +1,652 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={Odd squares among the even ones},pdfsubject={Tilings of the plane and of rectangles by different squares with prescribed odd sides},pdfkeywords={squaring the plane, perfect squared rectangles, tilings by squares, parity}}
+\field{TILINGS BY DIFFERENT SQUARES}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{Odd squares among the even ones}
+\footlinks{\hyperref[sec:14]{What Lean has checked}\slashsep\hyperref[sec:15]{Open questions}}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\ceil}[1]{\lceil#1\rceil}\newcommand{\eps}{\varepsilon}
+\begin{document}
+\papertitle[28]{Odd squares\\among the even ones}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
+
+The plane can be tiled by squares of sides $1,2,3,\dots$, one of each. This was shown by Henle and Henle~\cite{1}, and doubling gives a tiling by one square of each even side. The odd sides alone do not suffice~\cite{2}. Which sets of odd squares fit among the even ones?
+
+A set $S$ of positive integers \emph{tiles the plane} if the plane can be covered by squares with sides in $S$, exactly one of each side, whose interiors are disjoint. The sides of all squares are parallel to the axes, and the squares need not meet edge to edge. For a set $A$ of positive odd numbers we ask whether
+\[ A\cup\{2,4,6,8,\dots\} \]
+tiles the plane. If it does, we say that $A$ \emph{fits}.
+
+\thmbox{THEOREM 1}{Let $A$ be a set of $k$ positive odd numbers, $0\le k\le\infty$.
+\entry{a}{If $k\in\{0,1,3,\infty\}$, then $A$ fits.}
+\entry{b}{If $k\ge2$ is even, then $A$ can only fit if it is the disjoint union of two sets with the same sum. In particular no set of two odd numbers fits. Conversely, for every even $k\ge4$ almost all sets that satisfy this condition fit: their share among all such sets of $k$ odd numbers up to $N$ tends to $1$ as $N\to\infty$.}
+\entry{c}{If $k=2j+1\ge5$, then $A$ fits if at least $j-1$ of its elements are greater than a constant $C_k$. So all sets of five odd numbers fit, with at most finitely many exceptions.}
+\entry{d}{For every $k\ne2$ some set of $k$ odd numbers fits.}}
+
+Berkoff, Henle, McDonough and Wesolowski~\cite{3} proved that two odd squares are impossible, even if not all even squares are used. They found sets of even numbers that tile the plane together with one odd number or with 3, 5 and~11. They asked whether any three odd numbers will do, whether one odd number fits with all even numbers, and they conjectured that $k$ odd squares are possible for all $k\ne2$. Parts (a) and (d) confirm all this. The case $k=3$ has been checked in Lean. The rest of Theorem~1 is a written proof that uses two theorems checked in Lean.
+
+For four numbers the condition in (b) is one of two equations, and we can say more.
+
+\wthm{2} Let $a<b<c<d$ be odd.
+\entry{a}{If $\{a,b,c,d\}$ fits, then $d=b+c-a$ or $d=a+b+c$, and in the second case}
+\begin{equation}\label{wall} 6(a+b)\le(c-a+1)(c-a+2). \end{equation}
+\entry{b}{If one of the two equations holds and the rectangle $\frac{a+b}2\times\frac{c-a}2$ can be tiled by different squares with integer sides, then $\{a,b,c,d\}$ fits.}
+\entry{c}{Up to $N$ there are $N^3/72+O(N^2)$ quadruples that satisfy one of the equations. The number of those that do not fit is of the order $N^2$.}\upr
+
+For example $\{1,3,5,7\}$ and $\{1,3,5,9\}$ fit, since the rectangle in (b) is a square. But $\{3,5,7,15\}$ does not fit.
+
+For infinite sets $A$ far fewer even squares are enough, and the same ones serve for all $A$. Let $\log$ be the natural logarithm, and let $\log^*x$ be the number of times that one has to take it, starting with $x$, to get a number that is at most~1.
+
+\wthm{3} There are a set $E$ of positive even integers and a constant $C$ with
+\[ |E\cap[1,x]|=O\bigl((\log x)^3\,C^{\log^*x}\bigr)\qquad(x\ge3) \]
+such that the following holds. Let $A$ be a set of positive odd integers which is infinite or has at most one element, and let $F$ be a set of positive even integers that contains all elements of $E$ except finitely many. Then $A\cup F$ tiles the plane.\upr
+
+So $E$ has fewer than $(\log x)^{3+\varepsilon}$ elements up to $x$, for every $\varepsilon>0$ and large $x$. About $\log x$ elements are necessary:
+
+\wthm{4} Let $E=\{e_1<e_2<\cdots\}$ be a set of positive even integers such that $A\cup E$ tiles the plane for every infinite set $A$ of positive odd integers. Then $E$ is infinite, and there is a constant $K$ with
+\[ e_{n+1}\le e_1+e_2+\dots+e_n+K\qquad(n\ge1). \]
+Consequently $|E\cap[1,x]|\ge\log_2x-K'$ with a constant $K'$.\upr
+
+In a finite rectangle three odd squares behave differently. Call $(a,b,c)$ \emph{realizable} if some rectangle can be tiled by finitely many different squares whose odd sides are exactly $a$, $b$ and~$c$. An example is $(1,129,131)$, from a dissection found by Bouwkamp~\cite{5}. So the claim in~\cite[Lemma~6]{4} that a rectangle never has exactly three odd tiles is not correct; this was noted in~\cite{6}.
+
+\stmt{THEOREM 5}Let $a<b<c$ be odd.
+\entry{a}{The triple $(a,b,c)$ is realizable if and only if the two rectangles}
+\begin{equation}\label{two} \frac{b-a}2\times\frac{c+a}2,\qquad\frac{c-a}2\times\frac{b+a}2 \end{equation}
+can be tiled by squares with integer sides so that no side is used twice, neither in one rectangle nor in both. If it is realizable, then $(b-a)^2\ge2c$.
+\entry{b}{There is a constant $C$ such that $(a,b,c)$ is realizable whenever $(b-a)^2\ge Cc$.}
+\entry{c}{For odd $c$ the number of triples with largest number $c$ that are not realizable is of the order $c^{3/2}$, and at least $\floor{c/16}\floor{\sqrt c/4}$. Among all triples of odd numbers up to $N$, the share of those that are not realizable is of the order $N^{-1/2}$.}
+\par\noindent{\footnotesize\color{muted}(a) and the lower bound in (c): Lean, \lean{reduction}, \lean{necessary}, \lean{many_exceptions}. (b) and the upper bound in (c): written proof.}\par\addvspace{5pt}
+
+So $(a,a+2,c)$ is never realizable. The condition $(b-a)^2\ge2c$ is not sufficient: it holds for $(1,7,9)$, but \eqref{two} asks for a $3\times5$ rectangle, whose area 15 is more than $1+4+9$. Theorems 2(c) and 5(b) rest on a statement about tilings without any prescribed sides.
+
+\wthm{6} There are $s_0$ and $\eps>0$ such that any two rectangles with integer sides $s_i\le T_i$ and
+\[ s_0\le s_i,\qquad T_i\le\eps s_i^2\qquad(i=1,2) \]
+can be tiled by squares with integer sides so that no side is used twice, neither in one rectangle nor in both. The two rectangles may be equal.\upr
+
+The order $s^2$ is best possible, even for one rectangle, because its area is at most $1^2+2^2+\dots+s^2$.
+
+\lead{Plan.} In the plane we place the odd squares in one bounded cluster or, for infinite $A$, in one chain. What remains is divided into quadrants and into rectangles, which are filled by two known theorems on tilings with different squares (Section~1). Sections 2 to 5 treat one or three, an even number, four, and an odd number of odd squares. Sections 6 to 8 are about sparse sets of even squares. Section~9 deals with rectangles. Theorem~6 is proved in Sections 10 to~13.
+
+\parttitle{1}{Tools}
+We use two results from~\cite{7}, both proved in Lean.
+
+\lead{Filling Lemma} (\cite{7}, Lean \lean{StrongCheck.lemma_2}).\enspace\emph{There is a constant $C_0$ such that for all large $n$ the following holds. Let $R_1,\dots,R_p$ be rectangles with integer sides between $n/4$ and $4n$, and $X$ a finite set of integers with
+\begin{equation}\label{budget} |X|+C_0\,p\log^8n\le\frac n{C_0\log^{13}n}. \end{equation}
+Then the rectangles can be tiled by squares with integer sides so that no side is used twice, neither in one rectangle nor in two, and no side is in $X$. Each rectangle needs at most $C_0\log^8n$ squares, and all sides are between $n/(C_0\log^4n)$ and $n/2$.}
+
+\lead{Quadrant Theorem} (\cite{7}, Lean \lean{MoreTilingsCheck.theorem_M_finitely_many}).\enspace\emph{Let $G$ be a set of positive integers that, for all large $N$, contains all numbers up to $N$ with at most $N/(\log N)^{14}$ exceptions. Then for every $r\ge1$ one can tile $r$ quadrants together by one square of each side in $G$.}
+
+If a rectangle has a side $d\ge n$ that is too long for the Filling Lemma, we cut this side into $\floor{d/n}$ integer parts that differ by at most~1. They lie in $[n,2n]$. We call this \emph{cutting at $n$}.
+
+\lead{Halving.} To fill a rectangle with even sides, or a quadrant, by even squares we use coordinates with origin at a corner, divide all lengths by 2 and apply the tools. The same works for every region bounded by horizontal and vertical segments and rays if the differences between its corners are even. Different regions may have different origins. So we need not ask that all corners of the tiling lie on one lattice of even numbers.
+
+\lead{Notched quadrants.} For positive integers $w,h$ consider the points with $u,v\ge0$ and $u\ge w$ or $v\ge h$. This is a quadrant from which a rectangle of width $w$ and height $h$ has been removed at the corner. Put a square on top of the missing rectangle, of side $w$, or to the right of it, of side $h$. Together with the missing rectangle it forms a larger rectangle. Continue in turns above and to the right. The squares tile the notched quadrant. Their sides are $w,\,w+h,\,2w+h,\dots$ if we start above, and $h,\,w+h,\,w+2h,\dots$ if we start on the right: from the third on, each is the sum of the two before it. So there are only $O(\log N)$ sides up to~$N$. If $w$ and $h$ are even, all sides are even.
+
+\parttitle{2}{None, one or three odd squares}
+\lead{None or one.} Let $A=\{a\}$. Extend each side of a square of side $a$ beyond one of its endpoints, in cyclic order. The rest of the plane is divided into four quadrants. By the Quadrant Theorem with $G=\{1,2,3,\dots\}$ and $r=4$, after halving, one square of each even side fills them. For $A=\varnothing$ we use four quadrants with a common corner.
+
+\lead{Some set with $k\ge4$ elements.} The $32\times33$ rectangle in Section~9 is tiled by nine squares, four of which have an odd side. Attach a square to a longer side of the rectangle, and again to the new rectangle, and so on. The new sides are $33,65,98,163,261,424,\dots$, and two of any three successive ones are odd. So for every $k\ge4$ there is a rectangle that is tiled by different squares, exactly $k$ of them odd; such rectangles were found in~\cite{4}. Around it there are four quadrants, and by the Quadrant Theorem the remaining even squares fill them. This proves Theorem~1(d), given (a).
+
+\lead{Three.} Let $a<b<c$ be odd. Place the three squares with lower left corners
+\[ a\text{ at }(-a,\,c-a),\qquad c\text{ at }(0,0),\qquad b\text{ at }(c,0). \]
+The rest of the plane consists of two quadrants, $x\le-a$, $y\ge c-a$ and $x\ge c+b$, $y\le b$, and of two notched quadrants.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}l@{\hspace{7mm}}l@{\hspace{7mm}}l@{\hspace{7mm}}l@{}}
+\toprule
+\textsf{\textbf{Region}} & \textsf{\textbf{$(u,v)$}} & \textsf{\textbf{$w$}} & \textsf{\textbf{$h$}}\\
+\midrule
+$X$ & $(x+a,\;y-b)$ & $c+a$ & $c-b$\\
+$Y$ & $(c+b-x,\;c-a-y)$ & $c+b$ & $c-a$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\fig{1}{\begin{tikzpicture}[x=2.6mm,y=2.6mm]
+\begin{scope}\clip (-13,-9) rectangle (25,19);
+\fill[sea] (-13,8) rectangle (-3,19);\fill[sea] (16,-9) rectangle (25,5);
+\fill[amber] (-3,11) rectangle (25,19);\fill[amber] (11,5) rectangle (25,19);
+\fill[warm] (-13,-9) rectangle (16,0);\fill[warm] (-13,-9) rectangle (0,8);
+\draw[thinrule,line width=.6pt] (-3,8)--(-3,19) (-13,8)--(-3,8) (16,5)--(25,5) (16,-9)--(16,5);
+\end{scope}
+\fill[ink] (0,0) rectangle (11,11);\fill[jade] (11,0) rectangle (16,5);\fill[clay] (-3,8) rectangle (0,11);
+\node[text=white] at (5.5,5.5) {$c$};\node[text=white] at (13.5,2.5) {$b$};\node[text=white] at (-1.5,9.5) {$a$};
+\node at (10,15.2) {$X$};\node at (-7,-4.5) {$Y$};
+\end{tikzpicture}}{The three odd squares for $\{3,5,11\}$, the notched quadrants $X$ and $Y$, and two quadrants.}
+
+Tile $X$ and $Y$ as in Section~1. We write $\mathsf L$ if we start with the longer side $w$ of the missing rectangle and $\mathsf S$ if we start with $h$. Let $x_1<x_2<\dots$ and $y_1<y_2<\dots$ be the sides for $X$ and for $Y$. We must choose the starts so that no number occurs in both sequences. If
+\begin{equation}\label{alt} x_i<y_j<x_{i+1}<y_{j+1}<x_{i+2}, \end{equation}
+then the two sequences alternate from there on. Indeed the differences $y_{j+n}-x_{i+n}$ satisfy the same recurrence as the sequences and are positive for $n=0,1$, hence always, and the same is true for $x_{i+1+n}-y_{j+n}$. The following choices work.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}l@{\hspace{5mm}}c@{\hspace{5mm}}l@{}}
+\toprule
+\textsf{\textbf{Condition}} & \textsf{\textbf{Starts for $X$, $Y$}} & \textsf{\textbf{Increasing order; the bar shows where \eqref{alt} begins}}\\
+\midrule
+$c+3a<2b$ & $\mathsf{L,L}$ & $x_1\,|\,x_2\,y_1\,x_3\,y_2\,x_4$\\
+$c+3a=2b$ & $\mathsf{S,S}$ & $x_1\,y_1\,x_2\,|\,x_3\,y_2\,x_4\,y_3\,x_5$\\
+$c+3a>2b$, $b>2a$ & $\mathsf{L,S}$ & $y_1\,x_1\,|\,x_2\,y_2\,x_3\,y_3\,x_4$\\
+$c+3a>2b$, $b<2a$, $c+a<2b$ & $\mathsf{L,L}$ & $x_1\,x_2\,y_1\,y_2\,|\,x_3\,y_3\,x_4\,y_4\,x_5$\\
+$c+3a>2b$, $b<2a$, $c+a=2b$ & $\mathsf{S,S}$ & $x_1\,y_1\,x_2\,x_3\,y_2\,y_3\,|\,x_4\,y_4\,x_5\,y_5\,x_6$\\
+$c+3a>2b$, $b<2a$, $c+a>2b$ & $\mathsf{L,L}$ & $|\,x_1\,y_1\,x_2\,y_2\,x_3$\\
+\bottomrule
+\end{tabular}\end{center}
+The case $b=2a$ does not occur, because $b$ is odd. Each comparison in the table is a linear inequality in $a,b,c$. For example, in the first row $x_2=2c+a-b$, $y_1=c+b$ and $x_3=3c+2a-b$, so $y_1-x_2=2b-a-c>0$ and $x_3-y_1=2(c+a-b)>0$. It does matter which start we take: for $\{1,5,7\}$ the starts $\mathsf{L,L}$ give $x_3=y_2=18$.
+
+The sides used so far, divided by 2, form a set with $O(\log N)$ members up to $N$. We apply the Quadrant Theorem to its complement $G$ and double. This fills the two remaining quadrants, and $\{a,b,c\}$ fits.\pmark
+
+\parttitle{3}{An even number of odd squares}
+Here we prove Theorem~1(b).
+
+\lead{Residues at infinity.} Let the plane be tiled by different squares with integer sides, exactly $k$ of them odd, where $1\le k<\infty$. The corners may have any real coordinates. Since the sides are different, only finitely many squares meet a given bounded set. We ignore the countably many horizontal lines that contain a horizontal edge, and in the same way for vertical lines.
+
+Far to the right on the horizontal line at height $y$ there are only even squares. So the vertical edges that this line meets there all have the same $x$-coordinate modulo 2. We call this residue $r(y)\in\mathbb R/2\mathbb Z$, and we define $l(y)$ in the same way far to the left.
+
+\emph{As $y$ grows, $r$ changes at most once, and if it changes at height $h$, then some ray $\{(x,h):x\ge x_0\}$ consists of edges of the tiling.} To see this, let $x_0$ be to the right of all odd squares, and follow the vertical line at some $x>x_0$ upwards. The square around the point $(x,y)$ is even, and its right edge has the residue $r(y)$. So $r$ is constant along each square that the line meets, and it can only change at the height of a horizontal edge on the line. This is true for every $x>x_0$, but the heights at which $r$ changes do not depend on $x$. So each of them is the height of a ray of edges. Two such rays would bound a half-strip. All squares in it have sides at most its width, so there are finitely many of them, a contradiction.
+
+The same is true for $l$ and rays to the left, and for the residues $b(x)$ and $t(x)$ of the horizontal edges far below and far above on the vertical line at $x$. Let $m(y)$ be the number of odd squares that the horizontal line at height $y$ meets, and $n(x)$ the same for vertical lines. Then
+\[ r-l\equiv m,\qquad t-b\equiv n\pmod2. \]
+Now $m=0$ far up and far down. So if $m$ is odd somewhere, then $l$ and $r$ change exactly once each, at different heights $h_l$ and $h_r$, and $m$ is odd exactly between these heights. The same holds for $n$, $b$ and~$t$.
+
+\lead{Equal sums.} Suppose that both $m$ and $n$ are odd somewhere. Far to the left and far to the right $b=t$. In between $b$ and $t$ change once each and differ by~1 between these changes. So the common value of $b$ and $t$ on the far left differs by 1 from the one on the far right. On the far left it is the residue of $h_l$, because there is a ray of edges at this height, and on the far right it is the residue of $h_r$. Hence $h_l-h_r$ is an odd integer.
+
+Consider the graph whose vertices are real numbers and in which each odd square gives one edge, from the height of its lower side to the height of its upper side. A vertex has odd degree exactly if the parity of $m$ changes there. So the vertices of odd degree are $h_l$ and $h_r$. We add an edge between these two. Now all degrees are even, and each component has a closed trail that uses every edge once. Along such a trail the heights change by odd integers whose sum is 0, so the trail has an even number of edges. In total $k+1$ is even.
+
+Let $k$ be even. Then one of $m$ and $n$, say $m$, has only even values, and in the graph without the additional edge all degrees are even. Closed trails through its components give signs with
+\[ \sum_{a\in A}\pm a=0. \]
+This proves the first part of Theorem~1(b), even if only some of the even squares are used.
+
+\lead{A robust converse.} We show: \emph{For every even $k\ge4$ and $\delta>0$ there is $N_0$ such that the following holds for $N\ge N_0$. Let $A$ consist of $k$ odd numbers up to $N$, any two of which differ by at least $\delta N$. If $A$ is the disjoint union of two sets with the same sum $H$, then $A$ fits.}
+
+\emph{Blocks.} Let $B\subset A$ have $2m+1$ elements with sum $S$. Let $P_0,\dots,P_m$ be the $m+1$ largest and $V_1,\dots,V_m$ the others. We put the squares on top of each other in the order $P_0,V_1,P_1,\dots,V_m,P_m$, so that $V_i$ has the same right edge as $P_{i-1}$ and the same left edge as $P_i$. From one $P$ to the next, the left edge moves to the right by $P_{i-1}-V_i$ and the right edge by $P_i-V_i$. So all these squares lie in a rectangle of height $S$ and width $\sum P_i-\sum V_i$, both odd. The uncovered part consists of $2m$ rectangles: on the left of each pair $V_i,P_i$ and on the right of each pair $P_{i-1},V_i$. Their sides are even, at least $\delta N$ and at most $kN$. We call this rectangle the \emph{block} of $B$. If $B$ has one element, its block is the square itself.
+
+\emph{Two parts with an odd number of elements.} We put their blocks side by side and obtain a rectangle of height $H$. The rest of the plane consists of four quadrants.
+
+\emph{Two parts with an even number of elements.} We remove the smallest number from each part. Let $a<b$ be the two removed numbers, let $D$ be the width of the block of the rest of the part of $a$, which has height $H-a$, and $E$ that of the other block, of height $H-b$. We place from left to right the first block, $b$, $a$ and the second block, so that each touches the next, with their lower edges at the heights $0,0,b-a,b-a$. The upper edges are at the heights $H-a,b,b,H-a$. This leaves a gap of width $a+b$ and height $H-a-b$ above the squares $b$ and $a$. Its sides are even and at least $\delta N$, since $H\ge2a+\delta N$ and $H\ge2b+\delta N$. After it has been filled, the figure has a straight upper edge, and its lower edge is at the height 0 up to $x=R$ and then at the height $J$, where $R=D+b$ and $J=b-a$ are even. The rest of the plane consists of three quadrants and a notched quadrant below the figure, with $w=R$ and $h=J$. We tile the latter as in Section~1, starting with~$R$.
+
+\emph{Filling.} After halving, the gaps are at most $2k$ rectangles with sides between $\delta N/2$ and $kN$. We cut them at $n=\floor{\delta N/2}$. The number of pieces is bounded in terms of $k$ and $\delta$. Let $X$ contain the halves of all sides up to $2kN$ in the notched quadrant. There are $O(\log(kN))$ of them, so \eqref{budget} holds for large $N$, and the Filling Lemma tiles all gaps with different sides that are not in $X$. The remaining even squares fill the three or four quadrants by the Quadrant Theorem. So $A$ fits.
+
+\lead{Almost all.} For even $k\ge4$ there are at least $c_kN^{k-1}$ sets of $k$ odd numbers up to $N$ that split into two parts with equal sums, with a constant $c_k>0$. Those that contain two numbers at a distance less than $\delta N$ are at most $O_k(\delta N^{k-1})$: choose these two, then all others but one, and the last one is determined up to finitely many choices. Since $\delta$ was arbitrary, the share of the sets that do not fit tends to~0. This completes the proof of Theorem~1(b).\pmark
+
+\parttitle{4}{Four odd squares}
+We prove Theorem 2. For $a<b<c<d$ the only equations of the form $\pm a\pm b\pm c\pm d=0$ that can hold are, up to the sign, $a+d=b+c$ and $d=a+b+c$. So the first part of (a) follows from Theorem~1(b).
+
+\lead{Placements.} In both cases we put $d$ at $(0,0)$ and the others to its right.
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l@{\hspace{4mm}}l@{\hspace{4mm}}l@{\hspace{4mm}}l@{}}
+\toprule
+ & \textsf{\textbf{Lower left corners}} & \textsf{\textbf{Gap}} & \textsf{\textbf{Lower edge}}\\
+\midrule
+$d=b+c-a$ & $b\,(d,0)$, $a\,(d+b,b-a)$, $c\,(d+a+b,b-a)$ & $(a+b)\times(c-a)$ & $R=d+b$, $J=b-a$\\
+$d=a+b+c$ & $c\,(d,0)$, $a\,(d+c-a,c)$, $b\,(d+c-a,a+c)$ & $(c-a)\times(a+b)$ & $R=d+c$, $J=a+c$\\
+\bottomrule
+\end{tabular}\end{center}
+The upper left corner of the gap is $(d,d)$. When it is filled, the figure has its upper edge at the height $d$ throughout, and its lower edge is at the height 0 up to $x=R$ and at $J$ after that. As in Section~3 the rest of the plane consists of three quadrants and a notched quadrant with $w=R$ and $h=J$, which we tile starting with $R$. The gap is filled by doubling a tiling of the rectangle in Theorem~2(b). Its squares have sides at most $c-a<R$. So no side has been used twice, and the remaining even squares fill the three quadrants. This proves (b).
+
+\fig{2}{\begin{tikzpicture}[x=3.1mm,y=3.1mm]
+\fill[ink] (0,0) rectangle (7,7);\fill[jade] (7,0) rectangle (10,3);\fill[clay] (10,2) rectangle (11,3);\fill[jade] (11,2) rectangle (16,7);
+\fill[sea] (7,3) rectangle (11,7);\draw[jade] (7,3) rectangle (11,7);
+\node[text=white] at (3.5,3.5) {7};\node[text=white] at (8.5,1.5) {3};\node[text=white] at (13.5,4.5) {5};\node at (9,5) {4};\node at (10.5,1.1) {\small 1};
+\begin{scope}[xshift=70mm]
+\fill[ink] (0,0) rectangle (9,9);\fill[jade] (9,0) rectangle (14,5);\fill[clay] (13,5) rectangle (14,6);\fill[jade] (13,6) rectangle (16,9);
+\fill[sea] (9,5) rectangle (13,9);\draw[jade] (9,5) rectangle (13,9);
+\node[text=white] at (4.5,4.5) {9};\node[text=white] at (11.5,2.5) {5};\node[text=white] at (14.5,7.5) {3};\node at (11,7) {4};\node at (14.8,5.4) {\small 1};
+\end{scope}
+\end{tikzpicture}}{The two placements for $\{1,3,5,7\}$ and $\{1,3,5,9\}$. One even square fills the gap.}
+
+\lead{A narrow space.} Let $d=a+b+c$, and suppose that $\{a,b,c,d\}$ together with some even squares tiles the plane. We use the notation of Section~3 and may assume that $m$ is always even. The only equation $\sum\pm a_i=0$ that contains $d$ is $d=a+b+c$, so one closed trail passes through all four edges, down along $d$ and up along the three others. Hence $a,b,c$ lie at successive heights and fill exactly the heights of the square~$d$. Let $(0,0)$ be the lower right corner of $d$, so that $d$ covers $-d\le x\le0$, $0\le y\le d$. Every row through $d$ meets exactly one of the other three. So these lie to the left or to the right of $d$, and $n=1$ for $-d<x<0$.
+
+They are all on the same side. Since $n$ is odd somewhere, $b$ and $t$ change at $x$-coordinates $x_1<x_2$, and $n$ is odd exactly between them. In the graph for the $x$-axis we add an edge between $x_1$ and $x_2$. In each component the odd squares give an even number of edges: this is clear from the lengths if the component does not contain the new edge, and then it follows for the last one, because $k=4$ is even. So $x_2-x_1$ is an even integer. The common value of $l$ and $r$ far down is the residue of the downward ray, at $x_1$ or $x_2$, and far up it is that of the upward ray, at the other point. So these values are equal. Since $l$ and $r$ change at most once, they are constant, and $l=r$ everywhere. On a row that meets $d$ and a square to the right of it, $l\equiv-d\equiv1$. On a row that meets $d$ and a square to the left of it, $r\equiv0$. So only one of the two cases occurs. We may assume that $a$, $b$ and $c$ lie to the right of~$d$.
+
+Then $x_1=-d$, and $q=x_2$ is odd and positive. On the row through one of the three squares there are only even squares between $d$ and it. So its left edge is at an even $x\ge0$ and its right edge at an odd~$x$. Let $\beta,\alpha,\gamma$ be the sides of the three squares from bottom to top. Their lower edges are at the heights $0$, $\beta$, $\beta+\alpha$, that is, at an even, an odd and an even height. For $0<x<q$ we have $b=0$ and $t=1$ as on the columns through $d$. Going up along such a column we meet odd squares whose lower edges are alternately even and odd, beginning with an even one. So the column meets
+\[ \beta,\quad\gamma\quad\text{or}\quad\beta,\alpha,\gamma. \]
+For $x>q$ we have $b=t$, constant, and a column meets either none of the three or one fixed pair, which is $\beta,\alpha$ or $\alpha,\gamma$.
+
+\emph{Next to $d$.} Just to the right of $x=0$ the column cannot meet all three. For then they would all begin at $x=0$. The first of them to end leaves two others, so it ends at $q$, and beyond $q$ the remaining two would have to end together, which is impossible because their sides are different. So the column meets only $\beta$ or only $\gamma$. After a reflection it is $\beta$, and $\beta$ begins at $0$.
+
+If $\beta$ ended before any other square begins, it would end at $q$, and $\alpha,\gamma$ would begin and end together beyond $q$, which is impossible. So another square begins at some $t>0$ while $\beta$ continues. Since $t$ is even, $t\ne q$, and the column just after $t$ meets all three squares. Hence $\alpha$ and $\gamma$ both begin at $t$, and they do not end together. Consider the first right edge after~$t$. If only $\gamma$ ends there, the fixed pair $\beta,\alpha$ remains, and these two end together. If only $\beta$ ended there, the pair $\alpha,\gamma$ would have to end together, which is impossible. If only $\alpha$ ended there, the column would meet $\beta$ and $\gamma$, which is excluded. If $\beta$ and $\gamma$ ended there together, the column would meet only $\alpha$, which is excluded too. So in all cases $\beta$ and $\alpha$ end together, and
+\[ 0<t=\beta-\alpha\le c-a. \]
+
+Now consider the open rectangle $0<x<t$, $\beta<y<d$. On its left is the square $d$ and on its right are $\alpha$ and $\gamma$, along its whole height. It contains no part of an odd square. So each square that meets it is even and has a side at most $t$. Comparing areas we get
+\[ t(a+b)\le t(\alpha+\gamma)\le\sum_{i=1}^{t/2}(2i)^2=\frac{t(t+1)(t+2)}6. \]
+Since $t\le c-a$, this gives~\eqref{wall}.
+
+\lead{Counting.} In the variables $a$, $b-a$, $c-b$ the largest number is $a+2(b-a)+(c-b)$ in the first case and $3a+2(b-a)+(c-b)$ in the second. The first variable is odd and the others are even. The volumes of the two simplices $\{\dots\le N\}$ are $N^3/12$ and $N^3/36$. So up to $O(N^2)$ there are $N^3/96+N^3/288=N^3/72$ quadruples. The two equations exclude each other.
+
+By Theorem~6 and part (b) there is a constant $C$ such that a quadruple fits if $a+b$ and $c-a$ are at least $C\sqrt N$. There are $O(\sqrt N\cdot\sqrt N\cdot N)$ quadruples with $a+b<C\sqrt N$ and $O(N\cdot\sqrt N\cdot\sqrt N)$ with $c-a<C\sqrt N$, since $d$ is determined by the others. On the other hand, let $N/6\le a\le N/5$ and let $b-a$ and $c-b$ be positive, even and at most $\sqrt N/10$. For large $N$ then $d=a+b+c\le N$, and \eqref{wall} does not hold. This gives a constant times $N^2$ quadruples that do not fit.\pmark
+
+\parttitle{5}{Chains, and an odd number of odd squares}
+\lead{Chains.} Let $s_1,u_1,s_2,u_2,\dots$ be different odd numbers such that $u_i$ is greater than $s_i$ and $s_{i+1}$. The sequence is infinite or ends with some $s_{j+1}$. We place squares with these sides from left to right, each touching the one before with a vertical edge. The lower left corner of $s_1$ is the origin. The lower edges of $s_i$ and $u_i$ are at the same height, and the upper edges of $u_i$ and $s_{i+1}$ are at the same height. Let $(A_i,B_i)$ be the lower left corner of $s_i$, and $X_i=A_i+s_i$, $T_i=B_i+s_i$. Then
+\begin{equation}\label{chain} A_{i+1}=X_i+u_i,\qquad T_{i+1}=B_i+u_i,\qquad B_{i+1}=B_i+u_i-s_{i+1}. \end{equation}
+The numbers $A_i$, $B_i$ and $T_i$ increase. The rest of the plane consists of the quadrant $x\le0$, $y\le T_1$, of an upper region $U$ and a lower region $L$. If the chain is finite, there is also the quadrant $x\ge X_{j+1}$, $y\ge B_{j+1}$. The region $U$ lies above the height $T_1$ for $x\le X_1$ and above $T_{i+1}$ for $X_i\le x\le X_{i+1}$. The region $L$ lies below the height $B_i$ for $A_i\le x\le A_{i+1}$ and, if the chain is finite, below $B_{j+1}$ for all $x\ge A_{j+1}$.
+
+\fig{3}{\begin{tikzpicture}[x=1.05mm,y=1.05mm]
+\begin{scope}\clip (-22,-14) rectangle (88,60);
+\fill[sea] (-22,3) rectangle (88,60);
+\fill[amber] (-22,-14) rectangle (0,3);
+\fill[warm] (0,-14) rectangle (17,0);\fill[warm] (17,-14) rectangle (88,10);\fill[warm] (61,-14) rectangle (88,44);
+\draw[thinrule,line width=.6pt] (-22,3)--(0,3) (0,-14)--(0,0) (17,-14)--(17,10) (61,-14)--(61,44) (-22,14)--(3,14) (-22,50)--(21,50);
+\end{scope}
+\fill[clay] (0,0) rectangle (3,3);\fill[ink] (3,0) rectangle (17,14);\fill[clay] (17,10) rectangle (21,14);\fill[ink] (21,10) rectangle (61,50);\fill[clay] (61,45) rectangle (66,50);
+\fill[warm] (61,43) rectangle (88,45);\fill[warm] (66,44) rectangle (88,45);
+\node[text=white] at (10,7) {$u_1$};\node[text=white] at (41,30) {$u_2$};
+\node at (-3,1) {\small$s_1$};\node at (24.5,8) {\small$s_2$};\node at (69.5,48) {\small$s_3$};
+\node at (-11,8.5) {$U_1$};\node at (-2,32) {$U_2$};\node at (8.5,-7) {$L_1$};\node at (39,-3) {$L_2$};\node at (75,15) {$L_3$};
+\end{tikzpicture}}{The beginning of a chain, not to scale. For infinite chains (Section~7) the region $U$ is divided into horizontal strips $U_i$ and $L$ into vertical strips $L_i$. On the lower left is the quadrant.}
+
+The differences between the corners of $U$ are even, and so are those between the corners of $L$. We take $(X_1,T_1)$ as origin for $U$ and $(0,0)$ for $L$, and divide by~2. Now follow the lower boundary of $U$ and the upper boundary of $L$ from left to right. They consist of horizontal \emph{runs} and vertical \emph{rises}. The boundary of $U$ begins with an infinite run, and then rises and runs with the lengths
+\[ h_i=\frac{u_i-s_i}2,\qquad w_i=\frac{u_i+s_{i+1}}2\qquad(i\ge1) \]
+follow in turn. The boundary of $L$ has for $i\ge1$ runs and rises with the lengths
+\[ l_i=\frac{s_i+u_i}2,\qquad g_i=\frac{u_i-s_{i+1}}2, \]
+and ends with an infinite run if the chain is finite.
+
+\lead{Proof of Theorem 1(c).} Let $k=2j+1\ge5$, and let $M$ be a large integer that depends only on~$k$. Let $u_1<\dots<u_j$ be the $j$ largest elements of $A$ and $s_1,\dots,s_{j+1}$ the others. We assume that $j-1$ elements of $A$ are at least $16M$, so $u_2\ge16M$. We order the others so that $s_1>s_2$, and form the chain.
+
+\emph{Step 1. A small first corner.} If $u_1\ge2M$, we omit this step. Otherwise put $a=s_2$, $b=s_1$, $c=u_1$. The first rise and the first run of $U$ have the lengths $(c-b)/2$ and $(c+a)/2$, and the first rise and the first run of $L$ have the lengths $(c-a)/2$ and $(c+b)/2$. We enlarge both corners by squares. In $U$ we put a square to the left of the rise, with the rise as its side, or a square on top of the run, with the run as its side. In both cases one of the two lengths is replaced by the sum of both. In the second case the next rise becomes shorter by the side of the square. In $L$ we put a square below the run or to the right of the rise, and in the latter case the next run becomes shorter. Doing this in turns is exactly the construction in Section~2 for the notched quadrants $X$ and $Y$, with half the lengths. So we can choose the starts such that no side occurs twice, neither at one corner nor at both.
+
+At each corner we stop as soon as rise and run are both at least~$M$. Let $x_1<x_2<\cdots$ be the sides of the squares at this corner, continued as if we never stopped. After $i\ge1$ squares the two lengths are $x_i$ and $x_{i+1}$. At the beginning they are less than $2M$. So $x_1<2M$ and $x_2<4M$, and if we do not stop at once, then $x_{i-1}<M$ for the last $i\ge2$, hence $x_i<3M$ and $x_{i+1}<4M$. So at the end both lengths are in $[M,4M]$, and the next rise of $U$ and the next run of $L$ have become shorter by less than $4M$. They were at least $u_2/2-M$, so they are still positive, and $l_2$ is still at least $u_2/4$.
+
+\emph{Step 2. Rectangles at all scales.} For $\Lambda=M,2M,4M,\dots$ we cover larger and larger parts of $U$ and $L$. We use coordinates $(x,z)$ in halved lengths. The origin is the foot of the first rise for $U$, and the left end of the boundary for~$L$.
+
+In $U$ let $W_\Lambda$ be the total length of all runs $w_i$ with $u_i<4\Lambda$. These are the first few runs, since the $u_i$ increase. We cover the part of $U$ with $-\Lambda\le x\le W_\Lambda$ and $z\le4k\Lambda$. The rises below it have a total length of at most $4M+\sum u_i/2\le(2j+4)\Lambda$, so each of these columns of $U$ has a height of at least $\Lambda$. For $\Lambda>M$ the new part consists of a strip $-\Lambda\le x\le-\Lambda/2$, a rectangle on top of the old part, and one column for each run with $2\Lambda\le u_i<4\Lambda$. The width of such a column is $w_i\in[\Lambda,4\Lambda]$. For $\Lambda=M$ it consists of the strip $-M\le x\le0$ and the columns with $u_i<4M$, whose widths are also in $[M,4M]$.
+
+In $L$ let $a_i=l_1+\dots+l_i$ be the place of the $i$th rise. We have $a_1\ge M$ and
+\[ l_i\ge\frac{a_i}{4k}. \]
+This is clear for $i=1$. For $i\ge2$ the earlier runs are at most $u_i$ and $l_i\ge u_i/4$, so $a_i\le4i\,l_i$. The height of the boundary at $x$ is at most $4x$, because each rise is at most four times the run before it. Choose an integer $r_\Lambda\in[\Lambda,\frac54\Lambda]$ whose distance to every $a_i$ is at least $\Lambda/(10k)$. It exists since these conditions exclude at most $\Lambda/10+j$ integers. We cover the part of $L$ with $0\le x\le r_\Lambda$ and $z\ge-\Lambda$. For $\Lambda>M$ the new part consists of the rectangle $0\le x\le r_{\Lambda/2}$, $-\Lambda\le z\le-\Lambda/2$ and of columns over $r_{\Lambda/2}\le x\le r_\Lambda$, which we separate at the rises. The width of a column is at least $\Lambda/(20k)$: this is clear at both ends by the choice of $r_{\Lambda/2}$ and $r_\Lambda$, and between two rises it is $l_i\ge a_i/(4k)\ge\Lambda/(8k)$. For $\Lambda=M$ we have columns over $0\le x\le r_M$ with the same bounds. The heights of the columns are between $\Lambda$ and $6\Lambda$.
+
+So for each $\Lambda$ we have at most $2k$ rectangles, their sides are between $\Lambda/(20k)$ and $4k\Lambda$, and together they cover $U$ and $L$.
+
+\emph{Step 3. Filling.} For $\Lambda=M,2M,\dots$ we cut the rectangles at $n=\floor{\Lambda/(20k)}$ and apply the Filling Lemma, where $X$ is the set of all sides used before, for both regions. The number of pieces is bounded in terms of $k$. In Step~1 we used $O(\log M)$ squares, so by induction $|X|=O_k(\log^9\Lambda)$, and \eqref{budget} holds for all $\Lambda\ge M$ if $M$ is large. The sides for the scale $\Lambda$ are at least $\sqrt\Lambda$. So the set of all sides used in $U$ and $L$ has $O((\log N)^9)$ members up to $N$ for large~$N$. By the Quadrant Theorem one square of each other side fills the two quadrants. After doubling, $A$ together with all even numbers tiles the plane.
+
+All sets of five odd numbers that contain a number greater than $16M$ are covered by this. Only finitely many others exist.\pmark
+
+For $k=2j+1$ the sets of $k$ odd numbers up to $N$ that may not fit have at least $j+3$ elements below a constant. So there are only $O_k(N^{j-2})$ of them. We do not know any set with an odd number of elements that does not fit.
+
+\parttitle{6}{One finite set for all rectangles of about the same size}
+We say that a finite set $D$ of positive integers \emph{serves} a rectangle if the rectangle can be tiled by squares with sides in $D$, with no side used twice; not all sides need to be used.
+
+\stmt{LEMMA 1}There are constants $N_1$ and $C$ such that for every integer $N\ge N_1$ and every set $X$ of at most $\sqrt N$ positive integers there is a set $D$ with
+\[ |D|\le(\log N)^2\,C^{\log^*N},\qquad D\subset[\sqrt N,3N],\qquad D\cap X=\varnothing, \]
+which serves every rectangle whose sides are integers between $N$ and $(2+\frac1{\log N})N$.\upr
+
+It is essential that $D$ does not depend on the rectangle. We write $\lambda=\log N$ and prove the lemma in several steps.
+
+\lead{A first bound.} We construct such a set with $|D|\le C_1\lambda^{10}$. Let $b=\floor{N/(8\lambda)}$. We write a side of the rectangle as $qb+s$ with $0\le s<b$. Then $8\lambda-1<q\le30\lambda$ for large $N$. We write $s$ as a sum of different powers of 2; there are at most $2\lambda$ of them, so we can add them to different ones of the $q$ parts $b$. So every side is the sum of some members of one fixed list, which consists of $\ceil{30\lambda}$ times the number $b$ and of the numbers $b+2^i$ with $2^i<b$, once each. Take all rectangles whose width and height are members of this list, one for each pair of places in the list. These are $O(\lambda^2)$ rectangles with sides between $b$ and $2b$. For large $N$ the Filling Lemma with $n=b$ tiles all of them at the same time, without the sides in~$X$. Let $D$ be the set of all sides that are used. A given rectangle is divided into rectangles from this collection by choosing rows and columns. The bounds for $D$ follow from the lemma.
+
+\lead{The moduli.} Now we improve the bound. Let $P=\ceil{\lambda^{10}}$ and $T=N/\lambda^3$. For large $N$ we find numbers $m_1,\dots,m_r$ in $[P,2P^3]$, any two of them coprime, whose product $M$ lies in $(T/2,T]$, and such that
+\begin{equation}\label{moduli} \parbox{.8\linewidth}{\centering if we leave out at most two of the factors, then the product of the others divides no $x\in X$ with $x\le3N$.} \end{equation}
+By Chebyshev there are at least $c_1P^2/\log P$ primes in $[P,P^2]$, with a constant $c_1>0$. We consider sets of $s=\floor{0.9\,\lambda/(2\log P)}$ of these primes. Their number is at least
+\[ \Bigl(\frac{c_1P^2}{s\log P}\Bigr)^s=N^{0.855+o(1)}, \]
+since $\log s=(\frac1{10}+o(1))\log P$. Let $x\le3N$. At most $u=\log(3N)/\log P$ of the primes divide $x$. If the product of a set divides $x$ after leaving out at most two of the primes, then the set consists of divisors of $x$ and at most two other primes. There are at most $2^u(1+P^2)^2=N^{o(1)}$ such sets. Since $|X|\le N^{1/2}$, some set avoids this for all $x\in X$. Its product is at most $P^{2s}\le N^{0.9}$. We add more primes from the interval, one after the other, until the product is at least $T/(2P^3)$ for the first time. It is then at most $T/(2P)$. This takes $O(\lambda/\log P)$ primes, far fewer than there are. At last we add the largest power of 2 for which the product stays at most $T$. This power lies in $[P,2P^3]$, and \eqref{moduli} holds because of the primes that we chose first. The number of factors is $r=O(\lambda/\log\lambda)$; for large $N$ we have $2\le r\le\lambda$.
+
+\lead{The cuts.} Let $W$ be the width of a rectangle, $N\le W\le(2+\frac1\lambda)N$. For each $i$ consider the integers that are congruent to $W$ modulo $m_i$ and to 0 modulo all other $m_j$. They form a residue class modulo $M$. Let $w_i$ be the largest of them that is at most $W/r$. The sum of the $w_i$ is congruent to $W$ modulo each $m_i$, so $W-\sum w_i$ is a multiple of $M$. It is at least 0 and less than $rM$. So we can add $M$ to some of the $w_i$, at most once to each, and obtain
+\[ W=w_1+\dots+w_r,\qquad\Bigl|w_i-\frac Wr\Bigr|\le M. \]
+In the same way we divide the height into $h_1,\dots,h_r$. The cell with sides $w_i$ and $h_j$ has sides divisible by $M/m_i$ and by $M/m_j$. So both are divisible by $d_{ij}$, where
+\[ d_{ij}=\frac M{m_im_j}\quad(i\ne j),\qquad d_{ii}=\frac M{m_i}. \]
+We divide the cell by $d_{ij}$. Then its sides are integers between $n_{ij}$ and $(2+1/\log n_{ij})\,n_{ij}$, where
+\[ n_{ij}=\Bigl\lfloor\frac{N/r-M}{d_{ij}}\Bigr\rfloor. \]
+To see this, note that $N/M\in[\lambda^3,2\lambda^3)$ and $M/d_{ij}\in[P,4P^6]$. Hence $\lambda^{11}\le n_{ij}\le\lambda^{65}$ for large $N$. The upper end of the range of the sides, divided by $n_{ij}$, is at most
+\[ \frac{2+\frac1\lambda+\frac{rM}N}{1-\frac{rM}N-\frac{rd_{ij}}N}=2+\frac1\lambda+O(\lambda^{-2})\le2+\frac1{65\log\lambda}\le2+\frac1{\log n_{ij}}. \]
+
+\lead{The recursion.} The numbers $n_{ij}$ and $d_{ij}$ depend only on $N$ and the moduli, not on the rectangle. We go through the $r^2$ pairs $(i,j)$ in some order. For each pair we take a set $D_{ij}$ as in Lemma~1 for the number $n_{ij}$ in place of $N$. The forbidden numbers are all $y$ for which $d_{ij}y$ is in one of the sets $d_{i'j'}D_{i'j'}$ that we already have. Then $D=\bigcup d_{ij}D_{ij}$ serves every rectangle in question: divide it into cells and tile the cell $(i,j)$ with sides from $d_{ij}D_{ij}$. No side occurs twice, because these sets are disjoint.
+
+We check the conditions. By induction we may assume the first bound for all smaller numbers, $|D_{ij}|\le C_1(\log n_{ij})^{10}\le C_1(65\log\lambda)^{10}$. So all these sets together have at most $\lambda^2\,C_1(65\log\lambda)^{10}$ elements. For large $N$ this is less than $\sqrt{\lambda^{11}}\le\sqrt{n_{ij}}$, so the forbidden sets are small enough, and it is less than $C_1\lambda^{10}$, so the first bound also holds for $D$. The elements of $D$ are at most $3d_{ij}n_{ij}\le3N$ and multiples of some $d_{ij}$. By \eqref{moduli} they are not in $X$. They are at least $d_{ij}\ge M/(4P^6)\ge\sqrt N$.
+
+\lead{The size.} We use the recursion for $N\ge N_2$ with a suitable constant $N_2$, and the first bound for $N_1\le N<N_2$; here $N_2$ is so large that always $n_{ij}\ge N_1$. Let $\varphi(N)$ be the largest value of $|D|/(\log N)^2$ for the sets $D$ constructed for $N$, over all $X$. For $N\ge N_2$
+\[ \varphi(N)\le\frac{r^2(65\log\lambda)^2}{\lambda^2}\,\max_{i,j}\varphi(n_{ij})\le C_2\max_{i,j}\varphi(n_{ij}), \]
+since $r=O(\lambda/\log\lambda)$. One step replaces $N$ by a number that is at most $(\log N)^{65}$. Two steps lead to a number that is at most $(65\log\log N)^{65}\le\log N$, if $N$ is large. So there are at most $2\log^*N+O(1)$ steps, and $\varphi(N)\le C^{\log^*N}$ with a suitable constant $C$. This proves Lemma~1.\pmark
+
+\parttitle{7}{One set for all scales}
+Let $0<\alpha<\beta$ be real numbers and $J\ge1$ an integer. Consider a sequence of finite collections of rectangles, one for each $\kappa\ge\kappa_0$. The collection for $\kappa$ contains between one and $J$ rectangles, with integer sides between $\alpha2^\kappa$ and $\beta2^\kappa$.
+
+\stmt{LEMMA 2}There is a set $R$ of positive integers, which depends only on $\alpha$, $\beta$ and $J$, with $|R\cap[1,x]|=O((\log x)^3C^{\log^*x})$, such that the following holds. Let $G$ be a set of positive integers that contains all elements of $R$ except finitely many. Then for all sufficiently large $\kappa_0$ and all collections as above, all the rectangles can be tiled by squares so that each side in $G$ is used exactly once in all, and no other side is used.\upr
+
+\pf Suppose we want to place a square of side $m\le\kappa$ in one of the rectangles for $\kappa$. We put it in the middle; the distances to opposite edges differ by at most 1. We prolong each side of the square in one direction, in cyclic order, to the edge of the rectangle. This leaves four rectangles, and for large $\kappa$ their sides are between $\alpha2^\kappa/4$ and $\beta2^\kappa$. So with or without such a square we have at most $J+3$ rectangles with sides in this range. Cutting them at $N=\floor{\alpha2^\kappa/8}$ gives at most $g$ rectangles with sides in $[N,2N]$, where $g$ depends only on $\alpha$, $\beta$ and $J$.
+
+For each $\kappa\ge\kappa_1$, with $\kappa_1$ sufficiently large, we take $g$ sets from Lemma~1 with this $N$, one for each place in a list of $g$ rectangles. As the set $X$ we use the union of all sets that we took before, for smaller $\kappa$ and for the same $\kappa$. By the first bound it has $O(\kappa^{11})$ elements, which is less than $\sqrt N$ if $\kappa_1$ is large. So all these sets are disjoint. Let $R$ be their union. The sets for $\kappa$ have only elements that are at least $\sqrt N$, and we may assume that $\sqrt N>\kappa$. So only $O(\log x)$ values of $\kappa$ contribute to $R\cap[1,x]$, and each contributes $O((\log x)^2C^{\log^*x})$ elements, after an increase of $C$.
+
+Let $G$ be given. We choose $\kappa_0\ge\kappa_1$ so large that $G$ contains all elements of the sets for $\kappa\ge\kappa_0$. For $\kappa=\kappa_0,\kappa_0+1,\dots$ let $m=\kappa-\kappa_0+1$. If $m\in G$ and $m$ has not been used, we place a square of side $m$ in one of the rectangles for $\kappa$. Then we tile what is left, with the sets for $\kappa$. The number $m\le\kappa$ is not in one of the sets for $\kappa$ or for a larger number, so no side is used twice. All sides are in $G$. Every $m\in G$ has been used at the latest for $\kappa=\kappa_0+m-1$.\pmark
+
+The squares that are placed first are necessary because in general most elements of $R$ are not used for the filling, and $G$ may contain other numbers.
+
+\lead{A chain with rapid growth.} Let $A$ be infinite, and let $\kappa_0$ be given. We arrange all elements of $A$ in a chain as in Section~5. Let $s_1$ and $s_2$ be the two smallest elements, and let $u_1$ be greater than $100s_1$, $100s_2$ and $100\cdot2^{\kappa_0}$. For $i\ge2$ let $s_{i+1}$ be the smallest element that has not been used, and let $u_i$ be an unused element greater than $100s_i$, $100s_{i+1}$ and $100u_{i-1}$. In this way every element of $A$ is used. The numbers $A_i$, $B_i$ and $T_i$ tend to infinity.
+
+We divide $U$ into the horizontal strips $T_i\le y\le T_{i+1}$, $x\le X_i$ and $L$ into the vertical strips $A_i\le x\le A_{i+1}$, $y\le B_i$. In both cases, after halving, the region has the form
+\begin{equation}\label{stairs} t_i\le t\le t_{i+1},\quad z\le z_i\qquad(i\ge1),\qquad t_1=z_1=0. \end{equation}
+The lengths $t_{i+1}-t_i$ and the steps $z_{i+1}-z_i$ are $h_i$ and $w_i$ for $U$, and $l_i$ and $g_i$ for~$L$. So each step is at most 3 times the length with the same $i$, each length is at least 10 times the one before, and the first length is greater than $10\cdot2^{\kappa_0}$.
+
+\lead{Rectangles in a staircase.} For $\kappa=\kappa_0,\kappa_0+1,\dots$ let $\Lambda=2^\kappa$. Suppose that before the step $\kappa$ we have covered the part of the region \eqref{stairs} with $0\le t\le t'$ and $z\ge-\Lambda/2$, with $t'=0$ for $\kappa=\kappa_0$. Let $\rho$ be the distance from $t'$ to the end of the strip in which we are; if $t'$ is the end of a strip, we are in the next one. We always have $\rho\ge\Lambda$. We take the next piece of this strip, of length $\Lambda$ if $\rho\ge3\Lambda$, and of length $\rho$ otherwise. So the piece has a length between $\Lambda$ and $3\Lambda$. In the first case at least $2\Lambda$ of the strip are left. In the second case the next strip has a length of at least $10\rho\ge2\Lambda$. So the condition holds again for $2\Lambda$.
+
+We cover the new piece from $z=-\Lambda$ up to the end $z_i$ of the strip, and if $\kappa>\kappa_0$, we cover the older part $0\le t\le t'$ from $z=-\Lambda$ to $z=-\Lambda/2$. These are at most two rectangles. For $\kappa>\kappa_0$ the last piece before had a length of at least $\Lambda/2$, and all of them together have a length $t'$ less than $3(\frac\Lambda2+\frac\Lambda4+\cdots)=3\Lambda$. The steps show that $z_i\le3t_i\le3t'\le9\Lambda$. So all sides of the rectangles are between $\Lambda/2$ and $12\Lambda$. Since $t'$ and $\Lambda$ tend to infinity, the whole region is covered.
+
+\lead{Quadrants.} We cover a quadrant by growing squares at its corner. For $\kappa=\kappa_0$ we take the square of side $\Lambda=2^{\kappa_0}$. For larger $\kappa$ we enlarge the square of side $\Lambda/2$ to one of side $\Lambda$ by two rectangles, with sides $\Lambda/2,\Lambda$ and $\Lambda/2,\Lambda/2$.
+
+\lead{Proof of Theorem 3.} Let $R$ be the set from Lemma~2 for $\alpha=\frac12$, $\beta=12$ and $J=8$, and let $E=\{2n:n\in R\}$. Let $A$ and $F$ be given, and $G=\{n:2n\in F\}$. Lemma~2 gives a number $\kappa_0$. If $A$ is infinite, we build the chain from $A$ for this $\kappa_0$ and divide the rest of the plane as above. After halving we have at most $2+2+2$ rectangles for each $\kappa\ge\kappa_0$, two for each staircase and two for the quadrant. If $A$ has at most one element, the rest of the plane consists of four quadrants as in Section~2, and we have at most $4\cdot2$ rectangles for each~$\kappa$. In both cases Lemma~2 tiles them by squares with sides in $G$, each used exactly once. So the rest of the plane is tiled by the squares with sides in~$F$.\pmark
+
+With $F=\{2,4,6,\dots\}$ this shows that every infinite set $A$ fits, which completes the proof of Theorem~1.
+
+\parttitle{8}{Logarithmically many even squares are necessary}
+We prove Theorem 4.
+
+\lead{Rectangles with rapidly growing odd sides.} Let $b_1<b_2<\dots<b_m$ with $m\ge2$ be odd numbers, $c=b_m$ and $H=b_1+\dots+b_{m-1}$, and let $c>(2H)^3$. We show that no rectangle can be tiled by finitely many different squares with integer sides whose odd sides are exactly $b_1,\dots,b_m$. Suppose there is one, of width $W$ and height $V$. Lines parallel to the sides show that $W$, $V$ and the distances of all corners from the edges are integers.
+
+Let $m$ be even. The area is even, so we may assume that $W$ is even. Then each row of unit cells meets an even number of odd squares. So each of the $c$ rows that meet the square $c$ meets another odd square, and $c\le H$, a contradiction.
+
+Let $m$ be odd. Then $W$ and $V$ are odd, so each row and each column meets an odd square. Hence $c\le W,V\le c+H$. Every other square lies entirely to the left, to the right, above or below $c$, and has a side at most $H$. There are other squares, so $W>c$ or $V>c$, and the area that $c$ leaves free is at least $c$. But it is at most $1^2+2^2+\dots+H^2\le H^3$, a contradiction.
+
+\lead{Gaps.} We call two squares of a tiling neighbours if their edges have a segment of positive length in common.
+
+\stmt{LEMMA 3}Let $P$ be a finite nonempty set of squares of a tiling of the plane by different squares with integer sides, and let $T$ be the sum of their sides. If every square that is not in $P$ has a side greater than $T$, then every connected component of $P$ fills a rectangle.\upr
+
+\pf Let $C$ be a component and $B$ the smallest rectangle that contains it. The projections of $C$ to the axes are intervals, so the sides of $B$ are at most $T$. Enlarge $B$ on all sides by a small amount to $B'$, so that the sides of $B'$ are still smaller than those of all squares outside $P$. Let $Q$ be a neighbour of a square of $C$ that is not in $C$. Then $Q$ is not in $P$, and it meets the interior of $B'$. In each projection $Q$ is longer than $B'$, so it contains an end of the projection of $B'$. Hence $Q$ contains a corner of $B'$ in its interior, if $B'$ is chosen suitably. So there are at most four such $Q$.
+
+On the other hand, some square of $C$ has an edge on the left edge of $B$, and it has a neighbour across this edge, which lies outside $B$. The same holds for the other three edges of $B$. These four neighbours are different: each of them lies on the outer side of its edge and meets a segment inside this edge. So they are all the squares $Q$, and all of them lie outside $B$. If $C$ did not fill $B$, we could go from $C$ inside $B$ to a point that is not covered by $C$, avoiding all corners. This is possible because only finitely many squares meet $B$. Where we leave $C$ for the first time we would find a square $Q$ that meets the interior of $B$, a contradiction.\pmark
+
+If all corners are integer points, Lemma~3 has been checked in Lean (\lean{Tiler28.sideGap}), and so has a consequence: if there are infinitely many such gaps, then every bounded region is contained in one of these rectangles (\lean{Tiler28.exhaustion}).
+
+\lead{The gap must be strict.} It is not enough that the other sides are at least $T$. Put a square of side 2 and one of side 3 side by side on a horizontal line. They do not fill a rectangle. In general, let two columns of widths $l<m$ and heights $p<q$ stand side by side on one line, with $q-p<l$; at first $l=p=2$ and $m=q=3$. Put a square of side $l+m$ below both columns, squares of sides $p+l+m$ and $q+l+m$ to the left and to the right, with the same new base line, and on top of the two enlarged columns squares that are as wide as these. The new widths are $l'=2l+m+p$ and $m'=l+2m+q$, and the new heights are $p'=l+m+p+l'$ and $q'=l+m+q+m'$. Then $0<q'-p'=2(q-p)+(m-l)<l+m<l'$, so we can go on, and the new sides satisfy $l+m<p+l+m<q+l+m<l'<m'$. In the limit the squares of sides $2,3,5,7,8,9,11,20,\dots$ tile the plane. All sides other than 2 and 3 are at least $5=2+3$, but the squares 2 and 3 do not fill a rectangle.
+
+\lead{Proof of Theorem 4.} Let $S_n=e_1+\dots+e_n$. Suppose that $e_{n+1}-S_n$ is not bounded from above, or that $E$ is finite; in the second case we put $e_{n+1}=\infty$ for $n=|E|$. We choose odd numbers $a_1<a_2<\cdots$ and indices $n_1\le n_2\le\cdots$ in turn. After $a_1,\dots,a_i$ choose $n_i$ with $e_{n_i+1}-S_{n_i}>a_1+\dots+a_i$; if $E$ is infinite, choose $n_i\ge i$. Then choose $a_{i+1}$ greater than $S_{n_i}+a_1+\dots+a_i$ and greater than $(2(a_1+\dots+a_i))^3$.
+
+Suppose that the squares with sides in $E\cup\{a_1,a_2,\dots\}$ tile the plane. Let $P_i$ consist of the squares $e_1,\dots,e_{n_i}$ and $a_1,\dots,a_i$. By our choice every other square has a side greater than the sum of the sides in $P_i$. There is a finite chain of neighbours from $a_1$ to $a_2$, and it lies in $P_i$ for all large $i$. So one component of $P_i$ contains $a_1$ and $a_2$. By Lemma~3 it fills a rectangle. Its odd sides are at least two of the numbers $a_1,\dots,a_i$, and the largest of them is greater than $(2H)^3$, where $H$ is the sum of the others. This contradicts the first step.
+
+So $E$ is infinite and $e_{n+1}\le S_n+K$. It follows that $S_{n+1}+K\le2(S_n+K)$, hence $e_n\le S_n\le2^n(S_1+K)$, and this gives the last claim.\pmark
+
+\parttitle{9}{Rectangles with three odd tiles}
+We prove Theorem~5, except that we use Theorem~6. Let a rectangle be tiled by different squares whose odd sides are exactly $a<b<c$.
+
+\lead{Parity.} All squares have sides parallel to those of the rectangle, and all corners are integer points if one corner of the rectangle is the origin: a line parallel to a side that avoids all corners crosses squares whose sides add up to the length of the rectangle, and the same holds on every part of the line up to an edge. The area is $\equiv3\pmod4$, so both dimensions $W,H$ are odd. Hence each unit column, and each unit row, meets an odd number of odd squares, so one or three. There cannot be a column and a row that both meet three, because their common cell would lie in all three squares. If no column and no row met three, then $W=H=a+b+c$ and the area would be $\equiv1\pmod4$. So we may assume that some column meets all three odd squares, and that every row meets exactly one.
+
+\lead{Position of the odd squares.} The projections of the three squares to the horizontal axis have a common interval $[l,r]$. No column meets exactly two of them, so at least two projections begin at $l$: otherwise just left of $l$ there would be exactly two. In the same way at least two end at $r$. All three cannot begin at the same place and two of them end at the same place, since the sides are different. So exactly one projection is $[l,r]$; it is the shortest and belongs to $a$. The other two extend from it to different sides. They reach the ends of the rectangle, since every column meets an odd square. After a reflection the projections are $[0,b]$ for $b$, $[b-a,b]$ for $a$ and $[b-a,b-a+c]$ for $c$.
+
+Vertically the three squares follow one another without gap. In a column that meets only $b$, the even squares below $b$ show that its lower edge has even height; the same holds for $c$. But the second of three odd heights begins at an odd height. So the second square is $a$, and after a reflection the order from below is $b,a,c$. Then $W=b+c-a$, $H=a+b+c$, and what remains are the two rectangles
+\[ [0,b-a]\times[b,H],\qquad[b,W]\times[0,b+a], \]
+with sizes $(b-a)\times(c+a)$ and $(c-a)\times(b+a)$. No square meets both, because $a$ is between them.
+
+\lead{Halving.} In each of these rectangles all squares are even and all corners have even distances from the edges, again by parallel lines. So we can divide all lengths by 2, which gives tilings of \eqref{two} with different sides. Conversely, from tilings of \eqref{two} we get back a tiling with the odd squares $a,b,c$ by doubling. This proves the first part of (a).
+
+\lead{The area.} Let $k=(b-a)/2$. The first rectangle of \eqref{two} has different squares of sides at most $k$, so
+\begin{equation}\label{area} \frac{k(c+a)}2\le\sum_{j=1}^kj^2=\frac{k(k+1)(2k+1)}6,\qquad\text{that is}\quad3(c+a)\le(k+1)(2k+1). \end{equation}
+For $k=1$ and $k=2$ the right side is 6 and 15, and \eqref{area} is false since $c+a\ge(a+2k+2)+a\ge2k+4$. For $k\ge3$ it gives $3c<2k^2+3k+1\le6k^2$, so $2c\le4k^2=(b-a)^2$.\pmark
+
+\lead{Example.} For $(1,129,131)$ the rectangles \eqref{two} are $64\times66$ and $65\times65$. For the second take one square. For the first double the following tiling of a $32\times33$ rectangle, given by lower left corners and sides:
+\[ \begin{gathered}(0,0;18)\ \ (18,0;14)\ \ (18,14;4)\ \ (22,14;10)\ \ (0,18;15)\\ (15,18;7)\ \ (22,24;1)\ \ (23,24;9)\ \ (15,25;8).\end{gathered} \]
+The result is Bouwkamp's $259\times261$ rectangle.
+
+\lead{Many exceptions.} Let $a=2i+1$ and $b=a+2(j+1)$ with $0\le i<\floor{c/16}$ and $0\le j<\floor{\sqrt c/4}$. Then $b<c$ and $(b-a)^2\le c/4<2c$, so $(a,b,c)$ is not realizable. Different pairs $(i,j)$ give different triples. This is the lower bound in (c).
+
+\lead{Few exceptions.} Let $k=(b-a)/2$. In both rectangles \eqref{two} the shorter side is at least $k$ and the longer side at most $c$. If $(b-a)^2\ge Cc$ with $C=4\max(s_0^2,1/\eps)$, then $k\ge s_0$ and $c\le\eps k^2$, so Theorem~6 applies to them, and $(a,b,c)$ is realizable. This proves (b). For given $c$ and $a$ at most $\sqrt{Cc}$ values of $b$ remain. This gives the upper bound for the number of exceptions, and we have seen the lower bound. Summation over the odd $c\le N$ gives the order $N^{5/2}$ for the exceptions, and there are of the order $N^3$ triples.\pmark
+
+\parttitle{10}{Filling a long rectangle: one step}
+Sections 10 to 13 prove Theorem~6. The difficulty is the length. If $T$ is of the order $s^2$, an $s\times T$ rectangle needs of the order $s$ different squares with sides of the order $s$. We cut the rectangle into two strips and fill each strip by a process that advances two columns at a time. The line between the columns moves in a way that is ruled by doubling modulo an integer. So a fixed collection of small tilings, enlarged by many factors, gives linearly many steps, and arithmetic shows that no side is repeated.
+
+Now fix $\tau$ with $0<\tau<1$. Consider a vertical strip of width $w=DKM$, where $K\ge1001$ is odd, $K$ divides $D$, and $M$ is variable. Let $A$ and $B$ be the integers nearest to $0.48K$ and $0.52K$. The \emph{state} of the process is an integer $z$ with $0\le z<M$. The state before it is $z_-$ and the state after it is $z_+$, where
+\[ 2z_-=z+eM,\qquad z_+=2z-dM,\qquad d,e\in\{0,1\}. \]
+So the states follow a cycle of doubling modulo $M$. The \emph{centre} is $A$ and $B$ in turn. If the centre at $z$ is $U$, then it is the other one, $V$, at $z_-$ and at $z_+$. Let
+\[ x=D(UM+z),\qquad x_\pm=D(VM+z_\pm),\qquad\beta=\frac{5U-4V-e+2d}K. \]
+A direct calculation gives
+\begin{equation}\label{centre} 5x-2x_--2x_+=\beta w. \end{equation}
+Rounding changes $\beta$ by at most $6.5/K$ from $0.32$ or $0.68$, so $\beta$ and $1-\beta$ lie in $[0.29,0.71]$. In the same way $x$ and $w-x$ lie in $[0.47w,0.53w]$, and $|x_+-x|$ and $|x-x_-|$ lie in $[0.03w,0.05w]$.
+
+\lead{The step.} Suppose that the strip is filled up to the height $L$ on the left of the line $x$ and up to the height $R$ on the right of it, and that $L-R=2(x-x_-)$. Put a rectangle of size $x\times(1-\beta)x$ on the left column and one of size $(w-x)\times\beta(w-x)$ on the right column. Their sides are integers since $K$ divides $D$. By \eqref{centre} the difference of the heights is now
+\[ 2(x-x_-)+(1-\beta)x-\beta(w-x)=2(x-x_-)+x-\beta w=2(x_+-x). \]
+If this is positive, put a rectangle of width $x_+-x$ and height $2(x_+-x)$ on the right column, next to the line. If it is negative, put one of width $x-x_+$ and height $2(x-x_+)$ on the left column, next to the line. After this the two columns meet at the line $x_+$, and their heights again differ as supposed, with $x_+$ and $x$ in place of $x$ and $x_-$. The third rectangle does not change the larger height. So in each step the larger height grows by at least $w/10$ and at most $w$.
+
+\fig{4}{\begin{tikzpicture}[x=2.1mm,y=1.35mm]
+\fill[paper] (0,0) rectangle (19.2,14);\fill[paper] (19.2,0) rectangle (40,10.8);
+\draw[thinrule] (19.2,0)--(19.2,14) (0,14)--(19.2,14)--(19.2,10.8)--(40,10.8);
+\fill[sea] (0,14) rectangle (19.2,27);\draw[jade] (0,14) rectangle (19.2,27);
+\fill[sea] (19.2,10.8) rectangle (40,23.8);\draw[jade] (19.2,10.8) rectangle (40,23.8);
+\fill[warm] (19.2,23.8) rectangle (20.8,27);\draw[clay] (19.2,23.8) rectangle (20.8,27);
+\draw[ink] (0,0)--(0,31) (40,0)--(40,31);
+\node at (9.6,20.5) {\small$x\times(1-\beta)x$};\node at (29.6,17.3) {\small$(w-x)\times\beta(w-x)$};
+\node at (9.6,6) {\small$L$};\node at (29.6,5) {\small$R$};\node at (19.2,-3) {\small$x$};
+\draw[clay,densely dashed] (20.8,27)--(20.8,31);\node[text=clay] at (22,33) {\small$x_+$};
+\end{tikzpicture}}{One step. The dividing line moves from $x$ to $x_+$. The third rectangle, twice as high as wide, evens out the heights next to the line.}
+
+\parttitle{11}{No side twice in a strip}
+A \emph{type} consists of $U$, $e$, $d$ and one of the three rectangles of a step. There are 24 types. For each we choose one tiling of a small rectangle, its \emph{template}, of width $D$ and height $(1-\beta)D$, $\beta D$ or $2D$. The rectangles of the step are the templates enlarged by the factors
+\begin{equation}\label{factors} y=UM+z,\qquad y=(K-U)M-z,\qquad y=|(V-U-d)M+z|. \end{equation}
+All these factors satisfy $y\equiv\pm z\pmod M$. For a fixed type, $y$ determines $z$, and any two factors have a ratio less than 2, because $0.53/0.47<2$ and $0.05/0.03<2$.
+
+\lead{Choice of $D$ and of the templates.} Let an even number $J>0$ be given. Choose an odd $K\ge1001$ coprime to $J$, and then $D=K(1+iJ)$ with a sufficiently large integer $i$. So $D$ is odd and coprime to $J$. Cut the 24 template rectangles at $n=\floor{\tau D/10}$; the number of pieces is bounded in terms of $\tau$. Tile the templates one after another by the Filling Lemma. Each time let $X$ consist of all integers up to $D$ of the form $2^it$, where $t$ is a side already used and $i$ is any integer, also a negative one. Then $|X|$ is $O(\log^9D)$, so \eqref{budget} holds if $D$ is large. As a result
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] in each template all sides $t$ are different, with $1\le t\le\tau D$;
+\item[--] the ratio of two sides from templates of different types is never a power of 2, and in particular not 1.
+\end{itemize}
+Now choose a prime $h$ so large that $Q=2^h-1$ satisfies
+\[ Q>D(1+2^{h/2}),\qquad\gcd(Q,J)=1. \]
+The second condition holds for all large primes $h$: if an odd prime $\ell$ divides $J$ and $2^h-1$, then the order of 2 modulo $\ell$ is greater than 1 and divides $h$, so it is $h$. From now on $D$, $K$, $Q$ and the templates are fixed. We require that $Q$ divides $M$, and we use only states $z$ that are congruent modulo $Q$ to one of the $h$ different powers $1,2,\dots,2^{h-1}$. Doubling modulo $M$ preserves this property.
+
+\stmt{LEMMA 4}If in a strip every state is used at most once, then all squares in the rectangles of its steps have different sides.\upr
+\pf Suppose that $t_1y_1=t_2y_2$, where $t_i$ is a side in a template and $y_i$ a factor. Modulo $Q$ both factors are $\pm$ powers of 2, which are invertible, so $t_1\equiv\pm2^jt_2\pmod Q$ with $0\le j<h$. If $j>h/2$, multiply by $2^{h-j}$ and use $2^h\equiv1$; then $t_1$ and $t_2$ change places and the exponent is less than $h/2$. So we may assume $j\le h/2$. Then $|t_1\mp2^jt_2|\le D(1+2^{h/2})<Q$, hence $t_1=\pm2^jt_2$, and the sign is $+$. So $t_1/t_2$ is a power of 2, and both sides belong to the same type. Now $y_2=2^jy_1$, and the ratio of the factors is less than 2, so $j=0$, $t_1=t_2$ and $y_1=y_2$. Then the states are equal too, and it is the same square.\pmark
+
+The width $Dy$ of each rectangle is at least $0.03w$ and at most $0.53w$. So all sides lie in $[\mu w,\tau w]$ with $\mu=0.03/D$.
+
+\parttitle{12}{One rectangle, except for a few holes}
+Let $G=DKQ$. Use Section~11 twice with the same $\tau$: first with $J=2$, which gives $D_1,K_1,Q_1,G_1,\mu_1$, then with $J=2G_1$, which gives $D_2,\dots,\mu_2$. So $G_1$ and $G_2$ are odd and coprime. Choose a constant $\lambda$ with $0<\lambda<\min(0.05,\mu_1/10)$.
+
+\stmt{LEMMA 5}There are constants $\nu,\gamma,\rho',\eps'>0$, depending only on $\tau$, such that for all sufficiently large $s$ and all $T$ with $s\le T\le\eps's^2$ the $s\times T$ rectangle can be cut into $O(s^{3/4})$ rectangles with sides in $[\gamma s,5s]$, called \emph{holes}, and squares with different sides in $[\nu s,\tau s]$.\upr
+\pf \emph{The strips.} We cut the width $s$ into two strips of widths $w_1+w_2=s$ with $\lambda s\le w_2\le2\lambda s$. Then $w_2<\mu_1w_1$, so the sides in the second strip are smaller than those in the first. All sides are at least $\nu s$ with $\nu=\min(\mu_1/2,\lambda\mu_2)$.
+
+Let $p_1,p_2$ be two different fixed odd primes that do not divide $G_1G_2$, and let $P_i$ be the least power of $p_i$ with $P_i\ge s^{1/4}$. We require that $G_iP_i$ divides $w_i$, and also that
+\[ (w_1,w_2)\equiv(3,2)\pmod4\ \text{ if }s\equiv1\pmod4,\qquad(w_1,w_2)\equiv(1,s-1)\pmod4\ \text{ otherwise.} \]
+In both cases the residues add up to $s$ and neither is 0. These are conditions for $w_2$ modulo the pairwise coprime numbers $G_1P_1$, $G_2P_2$ and 4. By the Chinese remainder theorem they have a solution in every interval of length $4G_1G_2P_1P_2=O(s^{1/2})$, so for large $s$ there is one with $\lambda s\le w_2\le2\lambda s$.
+
+\emph{Long cycles.} Consider one strip and leave out the index. Then $M=w/(DK)$ is divisible by $Q$ and by $P$, and it is not divisible by 4. Besides the condition modulo $Q$ we require of a state $z$ that $g=\gcd(2,M)$ divides $z$ and that $p$ does not. Doubling permutes the multiples of $g$ modulo $M$, since $M/g$ is odd, so it permutes the allowed states. Their number is
+\[ M\cdot\frac hQ\cdot\Bigl(1-\frac1p\Bigr)\cdot\frac1g\;\ge\;\rho s \]
+with a constant $\rho>0$, since $g$, $Q$, $p$ are pairwise coprime divisors of $M$.
+
+Let $l$ be the length of a cycle of allowed states. Then $(2^l-1)z\equiv0\pmod M$, so $P$ divides $2^l-1$, because $p$ does not divide $z$. Let $r$ be the order of 2 modulo $p$ and $p^v$ the exact power of $p$ in $2^r-1$. Then $l=rj$, and the exact power of $p$ in $2^{rj}-1$ is $p^v$ times that in $j$. So $l\ge rP/p^v$, which is at least a constant times $s^{1/4}$. Hence there are only $O(s^{3/4})$ cycles.
+
+\emph{Filling up to the height $T$.} We fill each strip separately. Let $F$ be the height that is still to be filled above the current base line; at the beginning $F=T\ge w$. If $F<5w$, the rest of the strip is one hole. Otherwise take a cycle that has not been used. Two holes of widths $x$ and $w-x$ at the base bring the columns to heights that differ by $2|x-x_-|$ as the step requires, the lower one to $w$. The larger height is then at most $1.1w$. Now carry out steps until the larger height is at least $F-2w$ or the cycle is used up. In the first case the larger height is at most $F-w$, and two holes up to the height $F$ finish the strip. In the second case two holes up to the larger height plus $w$ give a new horizontal base line, and more than $w$ remains above it. Continue with a new cycle. The holes at the base and at the top have heights between $w$ and $3w$.
+
+The cycles suffice: if all were used up, there would have been at least $\rho s$ steps, each of which raises the larger height by at least $w/10\ge\lambda s/10$. The total would be at least $\rho\lambda s^2/10$, which is more than $T$ if $\eps'<\rho\lambda/10$. Each cycle gives at most four holes, and each strip at most one more. Their sides are between $0.4\lambda s$ and $5s$. Within a strip every state is used once, so by Lemma~4 all sides are different.\pmark
+
+\parttitle{13}{Two rectangles}
+\emph{Proof of Theorem 6.} Let $k\le m$ be the shorter sides of the two rectangles. Apply Lemma~5 to the rectangle with shorter side $m$ with $\tau=\frac12$, and let $\nu_m$ be its constant $\nu$. Then apply Lemma~5 to the other with $\tau=\nu_m/2$. The constants for both are fixed before the rectangles are given. The squares found so far have sides at least $\nu_mm$ in the first case and at most $\nu_mk/2$ in the second, so no side occurs twice. Let $\eta>0$ be a constant smaller than $\nu$ and $\gamma$ in both cases. It remains to fill the holes.
+
+\lead{If $m\le k^{1.01}$,} cut all holes at $n=\floor{\eta k}$. The number of pieces is
+\[ O\bigl(k^{0.75}+m^{0.75}(m/k)^2\bigr)=O(k^{0.7775}). \]
+So \eqref{budget} holds with $X=\varnothing$ for large $k$, and the Filling Lemma fills all pieces together. The new sides are at most $n/2$, which is less than all sides found before.
+
+\lead{If $m>k^{1.01}$,} fill the holes of each rectangle separately, with $n=\floor{\eta k}$ and with $n=\floor{\eta m}$. Now each has $O(k^{0.75})$ or $O(m^{0.75})$ pieces, and \eqref{budget} holds with $X=\varnothing$. Within one rectangle the new sides are again smaller than those found before. All sides in the rectangle with shorter side $k$ are at most $k$. In the other rectangle the sides from Lemma~5 are at least $\nu_mm$, and those from the Filling Lemma are at least a constant times $m/\log^4m$. Both are greater than $k<m^{1/1.01}$ for large~$k$.
+
+So for all sufficiently large $k$ no side is used twice, and Theorem~6 is proved.\pmark
+
+\parttitle{14}{What Lean has checked}
+Lean 4 has checked the following statements with the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The names without a prefix belong to \lean{ThreeOddTiles}. The file \lean{Check/ThreeOddTiles.lean} in \cite{8} defines everything from scratch; reading it is enough to know what these names say.
+
+\begin{scopetable}{Lean names}{In this paper}
+\lean{plane} & Theorem 1(a) for $k=3$\\
+\lean{reduction}, \lean{necessary}, \lean{example_} & Theorem 5(a), inequality \eqref{area}, and the triple $(1,129,131)$\\
+\lean{many_exceptions} & the lower bound in Theorem 5(c)\\
+\lean{few_exceptions} & Theorem 6 implies Theorem 5(b) and the upper bound for each odd $c$ in (c)\\
+\lean{StrongCheck.lemma_2} & the Filling Lemma\\
+\lean{MoreTilingsCheck.theorem_M_finitely_many} & the Quadrant Theorem\\
+\lean{Tiler28.sideGap}, \lean{Tiler28.exhaustion} & Lemma 3 and its consequence, if all corners are integer points\\
+\end{scopetable}
+
+In \lean{reduction} a tiling of a rectangle is a tiling of its unit cells by squares of cells. That every tiling of a rectangle by squares with integer sides has this form is the first remark in Section~9; it is not in Lean. Everything else in this paper is a written proof: Theorem~1 except for $k=3$, Theorems 2 to~4, Theorem~6, and Lemmas 1, 2, 4 and~5. The cases $k=0$ and $k=1$ of Theorem~1(a) follow directly from the Quadrant Theorem.
+
+The program \lean{check.py} tests the finite constructions on many examples with exact arithmetic: the starts for the notched quadrants, the blocks and placements in Sections 3 and~4, the chain, the enlarged corners and the rectangles at all scales in Section~5, the columns in Section~8, the dissection in Section~9 and the steps in Section~10.
+
+\parttitle{15}{Open questions}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] Is there any set with an odd number of elements that does not fit?
+\item[--] Which sets of four numbers fit? For $\{a,b,c,a+b+c\}$ the condition \eqref{wall} is necessary and the rectangle in Theorem~2(b) is sufficient. We know no obstruction for $\{a,b,c,b+c-a\}$.
+\item[--] What is the smallest order of a set $E$ as in Theorem~3 between $\log x$ and $(\log x)^3$?
+\item[--] Is \eqref{area}, with finitely many exceptions or with small corrections, also sufficient for a triple to be realizable?
+\item[--] Which sets of more than three odd numbers can be the odd sides of a rectangle?
+\end{itemize}
+
+\references
+\bibentry{1}{F. V. Henle, J. M. Henle, \href{https://doi.org/10.1080/00029890.2008.11920491}{\emph{Squaring the plane}}, Amer.\ Math.\ Monthly 115 (2008), 3--12.}
+\bibentry{2}{F. V. Henle, J. M. Henle, \href{https://www.squaring.net/sq/stp/113.pdf}{\emph{Squaring and not squaring one or more planes}}, Online J.\ Anal.\ Comb.\ 10 (2015).}
+\bibentry{3}{A. M. Berkoff, J. M. Henle, A. E. McDonough, A. P. Wesolowski, \href{https://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}, Internat.\ J.\ Comput.\ Geom.\ Appl.\ 21 (2011), 545--558. Two odd squares: Proposition~1. One and three: Propositions 2 and~3. The questions and the conjecture are in Section~5.}
+\bibentry{4}{B. Sadeghi Bigham, M. Davoodi Monfared, S. Mazaheri, J. Kheyrabadi, \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}, Mathematics 12 (2024), 1027. Rectangles with exactly $k\ge4$ odd tiles: Lemmas 7 and~8.}
+\bibentry{5}{C. J. Bouwkamp, \href{https://dwc.knaw.nl/DL/publications/PU00018294.pdf}{\emph{On the dissection of rectangles into squares, II}}, Proc.\ Kon.\ Ned.\ Akad.\ Wetensch.\ 50 (1947), 58--71.}
+\bibentry{6}{Sinity, \href{https://hexagonmath.org/2612.05700}{\emph{Odd tiles and the gcd of a perfect squared square}}, Hexagon 2612.05700 (2026).}
+\bibentry{7}{Sinity, \href{https://hexagonmath.org/2612.06070}{\emph{One square of each size, and other tilings by different squares}}, Hexagon 2612.06070 (2026).}
+\bibentry{8}{Sinity, \href{https://github.com/Sinity/tilings}{\emph{tilings}}, Lean development for Lean and Mathlib 4.37.1 (2026).}
+
+\provenance{Sinity directed the project. OpenAI Codex agents found most of the arguments and wrote most of the Lean proofs. Anthropic Claude completed the Lean proofs and wrote the two papers that this one replaces, \emph{Three odd tiles} and \emph{A sparse supply of even squares}. It then merged them, checked and rewrote unpublished arguments for finite sets of odd squares, and wrote the program. No human mathematical review is claimed. We searched the web for earlier results on 28 December 2026; the search was not exhaustive.}
+\end{document}

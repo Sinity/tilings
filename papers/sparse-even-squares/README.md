@@ -1,5 +1,7 @@
 # A sparse supply of even squares
 
+> This paper is now part of [*Odd squares among the even ones*](../odd-squares/). This page and the PDF stay as they were.
+
 [Paper (PDF)](sparse-even-squares.pdf)
 
 A set of odd numbers never gives a tiling of the plane by squares, one of each side. How many even squares must be added, if we do not know in advance which odd squares have to be used?

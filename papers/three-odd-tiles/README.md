@@ -1,5 +1,7 @@
 # Three odd tiles
 
+> This paper is now part of [*Odd squares among the even ones*](../odd-squares/), which treats any number of odd squares. This page and the PDF stay as they were.
+
 [Paper (PDF)](three-odd-tiles.pdf) · [Statements with proofs](../../Check/ThreeOddTiles.lean) · [Statements only](../../Challenge/ThreeOddTiles.lean) · [Provenance](formalization.yaml)
 
 Take three different odd numbers. Can the plane be tiled by different squares, of which exactly three have an odd side, namely these three? Berkoff, Henle, McDonough and Wesolowski found such a tiling for 3, 5 and 11 and [asked in 2011](https://www.squaring.net/sq/stp/IJCGApaper.pdf#page=13) whether any three odd numbers will do. They will. In a finite rectangle the answer is different, and we determine up to constant factors how often it is no.

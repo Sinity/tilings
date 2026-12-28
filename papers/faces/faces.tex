@@ -1,0 +1,76 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Where a lattice triangulation loses faces},pdfauthor={Sinity}}
+\title{Where a lattice triangulation loses faces}
+\author{Sinity}
+\date{Expository note \quad 28 December 2026}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+A unimodular triangulation maximizes every face count. We give a direct box proof for the question of Yromed on dilated simplices. A single lattice point of minimum height in an open box identifies all dimensions with strict inequality and gives simultaneous lower bounds on the deficits.
+\end{abstract}
+
+\section{The comparison}
+Let $P$ be an $n$-dimensional lattice polytope. For a straight lattice triangulation $T$ of $P$ put
+$F_T(y)=\sum_{k=0}^n f_k(T)y^{k+1}$, counting all nonempty faces, including those on the boundary. Vertices may be any lattice points of $P$. Write
+\[
+ F^*(y)=\left.\sum_{r\ge1}|rP\cap\mathbb Z^n|\,t^r\right|_{t=y/(1+y)}.
+\]
+This is the Ehrhart $f^*$-polynomial in the convention with the first coefficient at degree one. Indeed $y^{k+1}$ corresponds to the sequence $\binom{r-1}k$ for $r\ge1$.
+
+For a nonempty face $S$ write $s=|S|$ for its number of vertices. Consider all lattice points of the open box
+\[
+ B(S)=\left\{\sum_{v\in S}\lambda_v(v,1):0<\lambda_v<1\right\}.
+\]
+If any exist over all the faces, let $a$ be their least last coordinate (height).
+
+\medskip\noindent\textbf{Theorem.}
+If there are no such points, $T$ is unimodular and $F_T=F^*$. Otherwise $1\le a\le\lfloor(n+1)/2\rfloor$ and
+\[
+ [y^{k+1}](F^*-F_T)
+ \begin{cases}
+ =0 & 0\le k<a-1,\\
+ \displaystyle\ge\binom{n+1-a}{k+1-a} & a-1\le k\le n.
+ \end{cases}
+\]
+Thus when a unimodular triangulation exists, its counts are simultaneous maxima. This answers \href{https://mathoverflow.net/questions/492446}{MathOverflow 492446} for every positive dilate of the standard simplex.
+
+\paragraph{Context.}
+The comparison is an application of the Betke--McMullen decomposition (see \href{https://matthbeck.github.io/papers/ccd.pdf#page=204}{Beck and Robins, Theorem 10.4}). Compare also \href{https://arxiv.org/abs/1202.2652}{Breuer, Theorems 1 and 2} on the nonnegative $f^*$-coefficients of open simplices and complexes. We derive the needed identity directly to keep track of strictness.
+
+\newpage
+\section{A point and its cofaces}
+Every lattice point at positive height $r$ in the cone over $P$ lies over the relative interior of a unique face $R$ of $T$. Express it in the independent columns $(v,1)$ for $v\in R$. Split each positive coefficient uniquely into a nonnegative integer and a remainder in $(0,1]$. Thus an integer coefficient leaves remainder one. The remainder vector is integral after summation against the columns.
+
+If all remainders are one, summing over the integer parts contributes $t^{|R|}/(1-t)^{|R|}=y^{|R|}$. Otherwise the vertices with remainder below one form a nonempty face $S\subseteq R$. Removing the other columns leaves a lattice point $b\in B(S)$ of height $j$. Conversely each such point, coface and choice of integer parts gives one point of the cone. Its contribution after summing the integer parts is
+\[
+ \frac{t^{j+|R|-s}}{(1-t)^{|R|}}
+ =y^j(1+y)^{s-j}y^{|R|-s}.
+\]
+Consequently
+\[
+ F^*-F_T=\sum_{S\ne\varnothing}\ \sum_{b\in B(S)\cap\mathbb Z^{n+1}}
+ y^{j(b)}(1+y)^{s-j(b)}\sum_{R\supseteq S}y^{|R|-s}.
+\]
+All coefficients are nonnegative. Complementing the coefficients of $b$ in $S$ gives a point of height $s-j(b)$, proving the upper bound on $a$. Fix a point of height $a$ and any maximal simplex containing its face. Just the cofaces within that simplex supply a factor $(1+y)^{n+1-s}$. This gives the asserted bound. No term starts earlier.
+
+The columns of each maximal simplex have absolute determinant equal to its normalized volume. If they form a lattice basis, no subset has an open box point. Conversely a determinant greater than one gives a nonzero lattice representative in the parallelepiped with coefficients in $[0,1)$. Its positive support gives an open box point. This proves the theorem.
+
+\paragraph{Dilated simplices.}
+Partial sums of the coordinates send $m\Delta^n$ unimodularly to $0\le z_1\le\cdots\le z_n\le m$. Order the fractional coordinates in each unit cube. These simplices fit across cube walls, and each ordering wall $z_i=z_{i+1}$ is a union of faces. Successive vertex differences in a chain give a permuted standard basis. Thus the region has a unimodular triangulation. Counting by slack and expanding $t^r$ gives its counts
+\[
+ f_k^u(m)=\sum_{r=1}^{k+1}(-1)^{k+1-r}\binom{k}{r-1}\binom{mr+n}n.
+\]
+For the uncut triangle $2\Delta^2$ the three edge midpoints each contribute $y(1+y)^2$. The counts increase from $(3,3,1)$ to $(6,9,4)$.
+
+\smallskip\noindent{\small AI systems prepared and checked this exposition under Sinity's direction. No human peer review or priority claim.}
+\end{document}

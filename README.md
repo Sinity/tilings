@@ -52,3 +52,13 @@ Each paper had a repository of its own until December 2026: `one-square-of-each-
 Sinity directed the projects. Anthropic Claude and OpenAI Codex agents found the arguments and wrote the Lean proofs, the programs and the papers; the page of each paper says who did what, and names the sources. No human mathematical review is claimed.
 
 The repository is licensed under [Apache-2.0](LICENSE). The papers are also available under CC BY 4.0. [NOTICE](NOTICE) names the material by others. To cite a paper, see [CITATION.cff](CITATION.cff).
+
+## Where a lattice triangulation loses faces
+
+[Expository note](papers/faces/faces.pdf) · [LaTeX](papers/faces/faces.tex) · [Checks](papers/faces/check.py)
+
+A unimodular triangulation maximizes every face count. We apply the Betke–McMullen decomposition to [MathOverflow 492446](https://mathoverflow.net/questions/492446) and give a direct proof. A minimum-height box point identifies the first strict deficit and gives a lower bound in every higher dimension.
+
+Run `python3 -IB papers/faces/check.py` from the repository root. This compares chain triangulations, box counts and the binomial formula on 29 dilated simplices through dimension five. To rebuild the PDF, run `pdflatex -halt-on-error faces.tex` three times in its directory with TeX Live 2025.
+
+Written proof, no Lean verification. AI systems prepared and checked the exposition under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.

@@ -60,7 +60,7 @@ The repository is licensed under [Apache-2.0](LICENSE). The papers are also avai
 
 [Expository note](papers/faces/faces.pdf) · [LaTeX](papers/faces/faces.tex) · [Checks](papers/faces/check.py)
 
-A unimodular triangulation maximizes every face count. We apply the Betke–McMullen decomposition to [MathOverflow 492446](https://mathoverflow.net/questions/492446) and give a direct proof. A minimum-height box point identifies the first strict deficit and gives a lower bound in every higher dimension.
+A unimodular triangulation maximizes every face count. We apply the Betke–McMullen decomposition to [MathOverflow 492446](https://mathoverflow.net/questions/492446) and give a direct proof. The question was answered before on Left to Solve, by [mjkang-estrella](https://github.com/lefttosolve2/open-math-agents/pull/237079) in Lean and by [ilpoli](https://github.com/lefttosolve2/open-math-agents/issues/243122) and [ckpxgfnksd-max](https://github.com/lefttosolve2/open-math-agents/issues/243122#issuecomment-7572843671) with this decomposition. A minimum-height box point identifies the first strict deficit and gives a lower bound in every higher dimension.
 
 Run `python3 -IB papers/faces/check.py` from the repository root. This compares chain triangulations, box counts and the binomial formula on 29 dilated simplices through dimension five. To rebuild the PDF, run `pdflatex -halt-on-error faces.tex` three times in its directory with TeX Live 2025.
 

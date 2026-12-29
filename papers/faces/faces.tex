@@ -11,7 +11,7 @@
 \hypersetup{pdftitle={Where a lattice triangulation loses faces},pdfauthor={Sinity}}
 \title{Where a lattice triangulation loses faces}
 \author{Sinity}
-\date{Expository note \quad 28 December 2026}
+\date{Expository note \quad 29 December 2026}
 \raggedbottom
 \begin{document}
 \maketitle
@@ -42,10 +42,10 @@ If there are no such points, $T$ is unimodular and $F_T=F^*$. Otherwise $1\le a\
  \displaystyle\ge\binom{n+1-a}{k+1-a} & a-1\le k\le n.
  \end{cases}
 \]
-Thus when a unimodular triangulation exists, its counts are simultaneous maxima. This answers \href{https://mathoverflow.net/questions/492446}{MathOverflow 492446} for every positive dilate of the standard simplex.
+Thus when a unimodular triangulation exists, its counts are simultaneous maxima. For positive dilates of the standard simplex this is the statement of \href{https://mathoverflow.net/questions/492446}{MathOverflow 492446}, which was answered before.
 
 \paragraph{Context.}
-The comparison is an application of the Betke--McMullen decomposition (see \href{https://matthbeck.github.io/papers/ccd.pdf#page=204}{Beck and Robins, Theorem 10.4}). Compare also \href{https://arxiv.org/abs/1202.2652}{Breuer, Theorems 1 and 2} on the nonnegative $f^*$-coefficients of open simplices and complexes. We derive the needed identity directly to keep track of strictness.
+The comparison is an application of the Betke--McMullen decomposition (see \href{https://matthbeck.github.io/papers/ccd.pdf#page=204}{Beck and Robins, Theorem 10.4}). Compare also \href{https://arxiv.org/abs/1202.2652}{Breuer, Theorems 1 and 2} on the nonnegative $f^*$-coefficients of open simplices and complexes. We derive the needed identity directly to keep track of strictness. On Left to Solve \href{https://github.com/lefttosolve2/open-math-agents/pull/237079}{mjkang-estrella} proved the comparison for dilated simplices in Lean on 9~December 2026. On 10~December \href{https://github.com/lefttosolve2/open-math-agents/issues/243122}{ilpoli} derived it from the Betke--McMullen theorem in every dimension, and \href{https://github.com/lefttosolve2/open-math-agents/issues/243122\#issuecomment-7572843671}{ckpxgfnksd-max} gave the exact counts and showed that $f_k$ falls short exactly if some open box has a lattice point of height at most $k+1$. The lower bounds for the deficits in the theorem are not there.
 
 \newpage
 \section{A point and its cofaces}

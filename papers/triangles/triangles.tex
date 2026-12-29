@@ -168,7 +168,7 @@
 \end{tikzpicture}}
 \makeatother
 \hypersetup{pdftitle={How different can the triangles of a tiling be?},pdfsubject={Tilings of the plane by triangles with few repeated tiles},pdfkeywords={tilings by triangles, equilateral triangles, noncongruent triangles, inradius, circumradius, harmonic functions, Lean}}
-\field{TILINGS}\shorttitle{How different can the triangles of a tiling be?}\version{Version 1}\paperdate{28 December 2026}
+\field{TILINGS}\shorttitle{How different can the triangles of a tiling be?}\version{Version 1}\paperdate{29 December 2026}
 \newcommand{\hh}{https://www.squaring.net/sq/stp/stp.pdf}
 \footlinks{\hyperref[sec:6]{Two fixed radii}\slashsep\hyperref[sec:7]{What is verified}}
 \newcommand{\eps}{\varepsilon}\newcommand{\fl}[1]{\lfloor#1\rfloor}
@@ -198,7 +198,7 @@ Two triangles \emph{share a side} if a whole side of one is also a whole side of
 
 \textbf{Once each is impossible.} One triangle of each side $1,2,3,\dots$ and finitely many further ones never tile the plane, by Theorem~2(b). For triangles without any repetition this was known: in every tiling of the plane by equilateral triangles with integer sides some side occurs at least twice. It follows from theorems of Pach and Tardos~\cite{2} and of Richter and Wirth~\cite{3}, which do not ask that every side occur. For squares the answer is different. Henle and Henle proved in 2008 that the plane can be tiled with exactly one square of each side $1,2,3,\dots$~\cite{1}, and Theorem~1 rests on such tilings.
 
-\textbf{Two fixed radii.} Nandakumar asked whether pairwise noncongruent triangles with the same inradius and the same circumradius can tile the plane~\cite{16}. By Theorem~3 they cannot if the tiling is edge-to-edge, or if $r/R\ge381/1000$. The case of other tilings with $r/R<381/1000$ is open. For triangles with the same area and the same perimeter Kupavskii, Pach and Tardos had proved that there is no such tiling~\cite{8}. There two different triangles never share a side. With fixed radii they can.
+\textbf{Two fixed radii.} Nandakumar asked whether pairwise noncongruent triangles with the same inradius and the same circumradius can tile the plane~\cite{16}. By Theorem~3 they cannot if the tiling is edge-to-edge, or if $r/R\ge381/1000$. The case of other tilings with $r/R<381/1000$ is open. For one pair of radii, with $r/R=499/1000$, bufoproover had proved before in Lean that there is no such tiling~\cite{18}. For triangles with the same area and the same perimeter Kupavskii, Pach and Tardos had proved that there is no such tiling~\cite{8}. There two different triangles never share a side. With fixed radii they can.
 
 \textbf{The method.} Theorem~1 takes tilings by squares and shears them. Theorems 2 and~3 count the triangles on the two banks of the segments (Section~4). If full vertices are rare, a segment has three sides on average. In Theorem~2 there are only finitely many shared sides, so all other segments have one triangle on one bank and two on the other, and far out the tiling is built like a triangular lattice. In Theorem~3(b) segments with three sides are rare as well, since they need a triangle with a short side. So almost every tile shares a side, and then there is no room for the triangles at the ends of the shared sides.
 
@@ -844,7 +844,7 @@ Richter and Wirth~\cite{3} found such results independently, probably slightly e
 
 \textbf{Harmonic functions.} That the sides of the triangles are differences of a harmonic function was used in~\cite{2} and~\cite{3}. Kenyon~\cite{13} showed in general how finite tilings by trapezoids correspond to harmonic functions on planar Markov chains, and he treats equilateral triangles as a special case. For these he refers to Brooks, Smith, Stone and Tutte~\cite{15}. The graph~$G$ of Section~5, the harmonic height and the relation between energy and area are in his paper. It does not treat infinite tilings or count repeated sides. For infinite planar Markov chains it announces a joint paper with Benjamini, Peres and Schramm, which we could not find. The segments of our tilings are far out like those of a T-graph of Kenyon and Sheffield~\cite{14}: each of them has its two ends inside other segments.
 
-\textbf{Searches.} In a few web searches we found no earlier tiling of the plane by equilateral triangles in which every integer side occurs and none more than twice, no earlier result on tilings with finitely many shared sides, and no answer to the question about two fixed radii. We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{15} only from~\cite{13}.
+\textbf{Searches.} In a few web searches we found no earlier tiling of the plane by equilateral triangles in which every integer side occurs and none more than twice, no earlier result on tilings with finitely many shared sides, and for the question about two fixed radii only a proof for one pair of radii~\cite{18}. We know the results of~\cite{6} and~\cite{7} only from~\cite{2}, \cite{3} and~\cite{10}, those of~\cite{11} only from~\cite{12}, and those of~\cite{15} only from~\cite{13}.
 
 \textbf{What this paper replaces.} It contains \emph{Every triangle twice}, version~7, \href{https://hexagonmath.org/2612.06327}{Hexagon 2612.06327}, and \emph{Two fixed radii in a triangular tiling}. The old papers stay available. New here: Theorem~3 counts the repeated tiles, and Lemma~1 serves both parts.
 
@@ -866,5 +866,6 @@ Richter and Wirth~\cite{3} found such results independently, probably slightly e
 \bibentry{15}{R.\,L.~Brooks, C.\,A.\,B.~Smith, A.\,H.~Stone and W.\,T.~Tutte. \emph{Leaky electricity and triangulated triangles}. Philips Research Reports \textbf{30} (1975), 205--219.}
 \bibentry{16}{R.~Nandakumar. \href{https://mathoverflow.net/questions/423942}{\emph{Tiling with triangles of same circumradius and inradius}}. MathOverflow, 2022.}
 \bibentry{17}{Pablo A.~Panzone. \href{https://doi.org/10.4169/amer.math.monthly.123.6.583}{\emph{Tiling the plane with different hexagons and triangles}}. Amer.\ Math.\ Monthly \textbf{123} (2016), 583--591.}
+\bibentry{18}{bufoproover. \href{https://github.com/lefttosolve2/open-math-agents/pull/196544}{\emph{Lean refutation for MathOverflow 423942}}. Left to Solve, 5 December 2026. Statement by davidNbreslauer.}
 \provenance{Sinity selected and directed this research. AI systems, Anthropic Claude and OpenAI Codex, found the arguments, checked them, wrote the programs, the Lean code and this text. No human mathematical review and no claim of priority.}
 \end{document}

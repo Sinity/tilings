@@ -2,7 +2,7 @@
 
 Sinity · 28 December 2026 · [Paper](stacks.pdf) · [Source](stacks.tex) · [Constructions](stacks.txt)
 
-The conjectured values in [OEIS A350417](https://oeis.org/A350417), contributed by Antoine Beaulieu and Pontus von Brömssen, are all optimal. Each size is available once, full support is required and filled rows stay in place. The proof combines a narrower-strip induction with exhaustive search.
+The conjectured values in [OEIS A350417](https://oeis.org/A350417), contributed by Antoine Beaulieu and Pontus von Brömssen, are all optimal. [Air-crypto](https://github.com/lefttosolve2/open-math-agents/issues/170089#issuecomment-7314878571) had confirmed this before, on 1 December 2026, by another exhaustive search, and [Vioano](https://github.com/lefttosolve2/open-math-agents/issues/170089#issuecomment-7327395311) added the widths 62 and 63. Each size is available once, full support is required and filled rows stay in place. The proof combines a narrower-strip induction with exhaustive search.
 
 From this directory run
 

@@ -166,10 +166,10 @@
 \makeatother
 \hypersetup{pdftitle={Stacking distinct squares in strips of width 1 through 61}}
 \shorttitle{Stacking distinct squares}
-\field{COMBINATORICS}\version{Research preprint}\paperdate{28 December 2026}
+\field{COMBINATORICS}\version{Research preprint}\paperdate{29 December 2026}
 \begin{document}
 \papertitle[25]{Stacking distinct squares in strips\\of width 1 through 61}{AI systems developed the proof, code and text under Sinity's direction.}
-{\small\lead{Abstract.} How many complete rows can we build with one square of each size, leaving no voids or overhangs? We prove all 61 proposed values in OEIS A350417 by exhaustive search. The key exclusion comes from solving the same problem on a narrower strip between two walls. The walls need extend only as high as the rows we still need to fill.\par}
+{\small\lead{Abstract.} How many complete rows can we build with one square of each size, leaving no voids or overhangs? We prove all 61 proposed values in OEIS A350417 by exhaustive search. Air-crypto had confirmed them before by another such search. The key exclusion comes from solving the same problem on a narrower strip between two walls. The walls need extend only as high as the rows we still need to fill.\par}
 
 \parttitle{1}{The problem and the answer}
 
@@ -237,6 +237,8 @@ Only strictly smaller widths enter the second test. After placing $s<w$, the rem
 At each width in increasing order we first seek the tabulated height. Upon reaching it we raise the target by one and search again from that very prefix before proceeding to its siblings. Earlier exclusions remain valid for the higher target. A previous, smaller target retained in a calling frame can only weaken its wall bounds. Each placement consumes a side, and the target rises at most once before success or a counterexample. Induction on the unused inventory proves exhaustiveness, and induction on width justifies the table lookups.
 
 Run \textsf{python3 -IB stacks.py} beside the source. The driver compiles \textsf{stack.cc}, replays each construction independently on a vector and checks widths through 17 with a slower recursion omitting the area and missing-side improvements. The largest mask shift is 61. Heights and areas are bounded by $\sum_{s=1}^{61}s$ and $\sum_{s=1}^{61}s^2$, respectively. The run takes 71,408,581 search calls, including 13,609,852 at width 61. All 61 searches finish with a construction and an exclusion of the next height. A timeout, a call limit or any discrepancy fails the check.
+
+\lead{Earlier work.} On Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/issues/170089\#issuecomment-7314878571}{Air-crypto} confirmed all 61 values on 1~December 2026 by an exhaustive search of 5,210,490,205 states, with lower bounds checked in Lean, and \href{https://github.com/lefttosolve2/open-math-agents/issues/170089\#issuecomment-7327395311}{Vioano} added $A(62)=209$ and $A(63)=225$. Our search came later. The exclusion by narrower strips makes it shorter.
 
 \provenance{Computer-assisted proof. The code, constructions and LaTeX source accompany this paper. No Lean verification, human peer review or priority claim.}
 \end{document}

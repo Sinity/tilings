@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the paper you use. All of them are listed under references."
-title: "Tilings by squares and triangles: papers and Lean proofs"
+title: "Tilings by squares, triangles and tesseract nets: papers and Lean proofs"
 type: software
 authors:
   - name: "Sinity"
@@ -12,3 +12,4 @@ references:
   - {type: article, title: "Odd tiles and the gcd of a perfect squared square", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05700"}
   - {type: article, title: "Odd squares among the even ones", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/odd-squares"}
   - {type: article, title: "Tiling a torus with few squares, and long detours in the minimum spanning tree", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/squares-and-detours"}
+  - {type: article, title: "How many blocks can we make from the tesseract nets?", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/tesseract-nets"}

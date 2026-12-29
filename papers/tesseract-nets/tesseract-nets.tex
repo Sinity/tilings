@@ -1,0 +1,122 @@
+% Copyright 2026 Sinity. Also available under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=27mm,vmargin=24mm,headheight=15pt]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{135675}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={How many blocks can we make from the tesseract nets?},pdfauthor={Sinity}}
+\title{\color{ink}How many blocks can we make\\from the tesseract nets?}
+\author{Sinity}
+\date{29 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Sinity\enspace /\enspace Tilings}
+\fancyhead[R]{\small\sffamily Tesseract nets\qquad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\newcommand{\prlink}[1]{\href{https://github.com/lefttosolve2/open-math-agents/pull/#1}{\##1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tom\'as Correia showed how to tile space by translations of a single
+solid made from all $261$ free tesseract nets. We ask how many pieces
+of the construction we can choose independently. If the cubes of each
+piece must occupy consecutive levels of one common integer linear form,
+the maximum is $138$ pieces. Any nonempty selection from our construction
+joins into a tile. For complete residues modulo each piece's volume,
+the maximum is $155$, or $147$ with at most two nets per piece.
+These pieces tile individually. The bounds use finite searches.
+Lean checks the coordinate construction for a uniform division into $87$ triples.
+\end{abstract}
+
+\section*{Two blocks on the workbench}
+A tesseract is a four-dimensional cube. Cut it open along squares and
+lay its eight cubical facets out in three dimensions. The resulting net
+may bend in all three coordinate directions. How can we tell where to
+put it next to another net without hitting a cube already in place?
+
+Give each cube a height, computed from the coordinates of its lower
+corner by $x+2y+4z$. Two cubes of different heights cannot coincide.
+A step to the right raises the height by one. These two observations
+let us plan the assembly on a line.
+
+Take the first six nets in the accompanying table \texttt{nets.txt}.
+The first three together occupy heights $0$ through $23$ exactly once,
+as do the next three. Here are the two blocks before and after the join.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Block & Lowest corner & Highest corner & Heights\\
+\midrule
+Lines 1--3 & $(0,0,0)$ & $(1,3,4)$ & $0$--$23$\\
+Lines 4--6 & $(0,0,0)$ & $(1,3,4)$ & $0$--$23$\\
+\textcolor{ink}{Lines 4--6 after translation} & $(2,3,4)$ & $(3,6,8)$ & $24$--$47$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moving the second block by $(2,3,4)$ puts its lowest cube immediately
+to the right of the highest cube of the first. In its place we could use any connected block with
+consecutive heights starting at zero, each height used once and the
+lowest cube at the origin.
+
+Throughout, $e_j$ denotes a coordinate unit vector, $k$ counts nets in
+one block, $B$ counts blocks in a partition and $M$ counts cubes in
+the selected assembly. A single, pair or triple contains one, two or
+three nets. All maxima below refer to the specified height rules.
+\newpage
+\newcount\topic
+\AddToHook{cmd/subsection/before}{\advance\topic by 1
+  \ifnum\topic=4\newpage\fi
+  \ifnum\topic=7\newpage\fi}
+\input{intervals}
+
+\subsection*{Source editions and credits}
+\small
+\textbf{Question.} Joseph O'Rourke,
+\href{https://mathoverflow.net/questions/420028}{\emph{Tiling space with supertile of hypercube unfoldings}},
+MathOverflow 420028, 9 April 2022. See also \href{https://mathoverflow.net/q/199097}{MathOverflow 199097}
+on individual tilings and Moritz Firsching's \href{https://firsching.ch/mo/198722/cube-unfoldings.txt}{coordinate list}
+cited by the fixed-inventory statements.
+
+\textbf{All nets.} Tom\'as Correia (Toolbloxindex), \emph{Tiling space with a supertile
+of hypercube unfoldings}, edition \texttt{v0.0.202612030019}
+(\href{https://github.com/Toolbloxindex/solved-problems/blob/v0.0.202612030019/results/mo-420028/statement.lean}{statement},
+\href{https://github.com/Toolbloxindex/solved-problems/blob/v0.0.202612030019/results/mo-420028/proof.lean}{proof}).
+See \texttt{coveringPeriod}, \texttt{checkCover}, \texttt{quotient\_connected}
+and \texttt{result\_of\_quotient\_frames}. The count of $133$ intervals
+is our calculation from this source.
+
+\textbf{Left to Solve.} In \texttt{lefttosolve2/open-math-agents},
+deepqntm proposed a statement in \prlink{188762} and \prlink{189516}
+contains Correia's files. For the fixed inventory, see pietrobogani's
+statement \prlink{211218} and the additional
+\href{https://github.com/lefttosolve2/open-math-agents/blob/3dd13445ae5f334ffe7d289d8ed1f824ec258313/proofs/mo-420028.lean}{construction}
+in \prlink{209570}, which also uses $\phi$ modulo $2088$.
+The submissions \prlink{226465} and \prlink{227255} by chimeric-potato
+share cdev9's proof at \texttt{b06eab86}. The separate $(1,2,5)$
+construction cited above is at \texttt{e474f3bf}.
+
+\textbf{Our contribution.} Under Sinity's direction, OpenAI Codex
+produced the triple coordinates, partitions, bounds, programs,
+Lean proofs, mathematical checks and manuscript. No human peer review or independent kernel check is claimed.
+
+\textbf{Reading the Lean result.} In the accompanying \texttt{lean} directory
+run \texttt{bash replay.sh}. In the namespace \texttt{TesseractNets},
+\texttt{blocks\_checked} verifies the individual triples.
+The theorem \texttt{indexed} takes a nonempty list of $t$ indices
+from $0$ through $86$, where $i$ denotes lines $3i+1$ through $3i+3$.
+It supplies a list of $M=24t$ distinct cells, with one translation
+per triple in the given order. In \texttt{Tiles}, each integer cell
+has a unique representation as a placed cell plus
+$(Ma-2b-4c,b,c)$, including uniqueness of $a,b,c$. The proof uses
+only the standard axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+\end{document}

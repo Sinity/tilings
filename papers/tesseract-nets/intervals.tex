@@ -1,0 +1,305 @@
+% Insert for a tilings manuscript. Uses amsmath, amssymb, booktabs, hyperref.
+\section{Interchangeable blocks of tesseract nets}
+\label{sec:tesseract-blocks}
+
+Joseph O'Rourke asked whether one copy of each of the $261$ free nets of
+the tesseract can be glued into a single tile of three-space. We use whole square faces for gluing and allow either hand of each net.
+Under these conventions the answer is yes. Tom\'as Correia's construction uses just translations of the
+finished tile. Its key is the integer height
+\[
+                 \phi(x,y,z)=x+2y+4z
+\]
+taken modulo $2088$. We ask how far one can break up the inventory
+and still assemble a tile from \emph{any nonempty selection of whole
+blocks}. For example, one can make $87$ triples, keep whichever triples
+one likes and join them in any order. If the blocks may vary in size,
+the sharp count for the interval construction below is $138$.
+
+\subsection*{The rule for joining blocks}
+
+Represent a closed grid cube by its lower corner in $\mathbb Z^3$.
+A free net is an unfolding up to congruence, including reflection.
+Within an assembly we may choose either hand of each net. All contacts
+used for connectivity are whole square faces, and cube interiors must
+be disjoint. We require neither a ball nor a continuous folding motion.
+
+Fix one integer linear form $h$ for the entire inventory. An
+\emph{interval block} of $k$ nets is a face-connected placement of
+them on which $h$ takes $8k$ consecutive integer values, once each.
+The partition is of the $261$ distinct types, with no repetitions.
+The choice of signed permutation of the axes and translation for each
+net is free. Once a block is made, we move it as a unit.
+
+\medskip
+\noindent\textbf{Theorem (intervals).}
+With $h=\phi$ there is a partition into $87$ interval blocks of size
+three. There is also a partition into $138$ interval blocks.
+Over \emph{all} common integer forms and all block sizes, $138$ is
+the maximum. Only signed permutations of $(1,2,4)$ attain it.
+
+The least possible largest block has size three. If sizes are limited
+to three, at least four triples are needed. Under this limit the
+possible counts of singles, pairs and triples at $138$ blocks are exactly
+\[
+            (19,115,4),\qquad (20,113,5),\qquad (21,111,6).
+\]
+The uniform partition and all three examples work with $h=\phi$.
+Choose any nonempty subcollection in any order. Translations suffice both to join the chosen
+blocks and to tile $\mathbb R^3$ with the assembly.
+\medskip
+
+Here is why intervals work. For $\phi$, translate each block along the first axis to make its least height zero. If the current heights are $0,\ldots,m-1$, let $p$ have
+height $m-1$ and let $q$ have height zero in the next block. Translate
+the latter by $p+e_1-q$. The two cubes meet across a face and the new
+heights begin at $m$, since $\phi(e_1)=1$. No overlap is possible.
+
+For a total of $r$ nets put $M=8r$. The assembled tile has one cube in
+each residue class of $\phi$ modulo $M$. Its translations by
+\[
+ L_M=\ker(\phi\bmod M)=\{(Ma-2b-4c,b,c):a,b,c\in\mathbb Z\}
+\]
+tile space. Indeed, each integer corner has a unique representative in
+the tile modulo $L_M$, so the translated half-open cubes partition
+space. Closing the cubes preserves coverage. Any overlap of tile interiors
+would contain a point off the grid planes, contradicting uniqueness.
+
+The $87$ triples allow $2^{87}-1$ nonempty selections, with $M=24t$
+for $t$ triples and $M=2088$ for all of them. Each of our three $138$-block
+partitions gives $2^{138}-1$ inventories. Every net count from $1$ to
+$261$ occurs, since the singles give a whole interval of sums starting
+at zero and further summands are at most three. We do not prescribe
+which individual nets occur. With extra copies even repeated blocks work.
+
+\subsection*{Reading the intervals in Correia's construction}
+
+In \href{https://www.tomdco.com/research/v0.0.202612030019/mo-420028}%
+{Correia's solution} of 3 December 2026, the statement concerns the
+whole inventory. The data give more. In the
+\href{https://github.com/Toolbloxindex/solved-problems/blob/v0.0.202612030019/results/mo-420028/proof.lean}%
+{archived proof}, \texttt{checkCover} uses owner $8i+j$ for facet $j$
+of net $i$, starting at zero. The table of poses gives the actual heights
+$0,\ldots,2087$ even before reduction. Read the owner table from the
+beginning and cut after each prefix whose length equals eight times
+the number of different net indices seen. Exactly there, every net
+encountered so far is complete. Successive cuts give $9$ singles,
+$120$ pairs and $4$ triples, hence $133$ intervals. The short check
+\texttt{compare.py} reproduces this calculation.
+
+Correia lifts from a connected quotient by adjusting placements in the
+kernel. The lifting argument below makes each interval connected in
+its own right. Thus even the possibility of stopping at size
+three is implicit in the earlier data. Our questions concern the uniform
+partition and sharp bounds. We make no priority claim.
+
+\subsection*{Checking the inventory}
+
+A net places the eight cubical facets with disjoint interiors, joined
+along a connected set of hinges. The two placements at a hinge agree
+pointwise on the original common square. Choose a spanning tree of the
+hinges. After fixing the first cube, the next cube at each hinge must
+lie across its square from its parent. This determines the placement
+and propagates the integer grid.
+
+Use a frame $(N,E_1,E_2,E_3)$ of signed coordinate vectors in four-space,
+with $N$ the facet normal and the other entries corresponding to the
+three grid directions. A step $s e_j$ in the net, $s=\pm1$, changes
+\[
+                  (N,E_j)\longmapsto (sE_j,-sN)
+\]
+and fixes the other directions. This is the quarter-turn at the ridge.
+For a unit tesseract centred at the origin the two facet centres are
+$N/2$ and $sE_j/2$, and the square has centre $(N+sE_j)/2$.
+
+Conversely, unfold any spanning tree on the eight normals, where
+two normals are adjacent if their axes differ. On any simple path, after
+a step $s e_j$ the slot $E_j$ stores $-sN$ until axis $j$ is used again.
+A step of sign $-s$ would revisit the previous normal $N$. Thus each
+axis has constant sign along the path whenever used. The rule inverts when the step is reversed, so this applies also across branches. Tree distance
+equals grid $\ell_1$ distance. There are no overlaps or extra face
+contacts. Every net uses all three grid axes, since an unused frame slot
+would keep its axis from ever appearing as a normal.
+
+Root at $+e_4$ with the other axes in order. For each of the other
+seven vertices try its six possible parents and keep a trial exactly when
+every vertex can be reached from the root along child edges. The $6^7$ trials
+give $82\,944$ labelled trees and $10\,368$ sets of corners up to
+translation. Taking orbits under the $48$ signed permutations gives
+$261$ free nets. Indeed an isometry between two such solids sends each
+exposed extreme square into the finite union of grid planes containing
+the target boundary. Its plane must coincide with one of them, since
+finitely many lines cannot cover a square. Using all three directions
+forces a signed permutation and an integral translation. Reflecting a
+cube changes its lower corner from $x$ to $-x-1$ on the reflected axis.
+The common shift disappears on normalization.
+
+\subsection*{From one-dimensional patterns to blocks}
+
+Line $i$ of \texttt{nets.txt} lists eight integer corners. The verifier
+removes the entire orbit of each line from the $10\,368$ sets, requiring
+it to be present in full and nothing to remain at the end. Consecutive
+groups of three lines already give the $87$ connected blocks, each
+with heights $0,\ldots,23$. For instance the owners of those heights in
+the first group (labelled $A,B,C$), in order, are
+\[
+             \mathtt{AAAAAAAB\ ABBBBBCB\ CCCBCCCC}.
+\]
+
+
+For each net project its $48$ images by $h$, rejecting collisions.
+Subtract the minimum to obtain its \emph{patterns}. A block of $k$ nets
+requires a partition of $0,\ldots,8k-1$ by translates of one pattern
+per net. Try each unused net and pattern at the first gap. Recurse
+whenever all eight levels fit and are vacant. This is exhaustive since
+the net covering the first gap must begin there.
+
+For example, reorienting lines $1$ and $31$ for $\phi$ gives patterns
+\[
+          \{0,1,2,3,4,5,7,8\},\qquad \{0,3,4,5,6,7,8,9\}.
+\]
+The first gap is $6$. Shifting the second pattern by $6$ fills this
+gap and all the remaining levels through $15$.
+
+For $h(e_1)=1$ this test suffices. Put the corner of least height in the first
+oriented net at the origin. Process the remaining nets by increasing least level. If one begins at level $m$, translate
+its corner of least height to the corner at level $m-1$ plus $e_1$. This realizes
+the pattern with a face contact. For other forms we use only necessity.
+
+In \texttt{blocks.txt}, spaces or line breaks separate blocks and commas
+separate line numbers, counted from one. The verifier finds covers,
+lifts them and checks the placements. Two local changes in
+\texttt{check\_optima} give the other two counts in the theorem.
+
+\subsection*{Why the interval bounds are sharp}
+
+Line 2 contains a cube and all six neighbours, so the absolute
+coefficients are positive and distinct. Order them as $a<b<c$.
+If $c\ge8$, no net can be a single, since every net uses all axes.
+Thus $B$, the number of blocks, is at most $130$. Moreover $15$ nets
+contain a straight run of three cubes in each direction. Their heights
+span at least $2c\ge16$ steps, excluding pairs and forcing at least
+five triples if sizes are limited to three.
+
+Of the $\binom{7}{3}=35$ choices with $c\le7$, only $26$ give every
+net at least one pattern. Let $S$ consist of the nets admitting
+$0,\ldots,7$, and $D$ of those outside $S$ with no partner by the
+pattern test. To find pairs, take each pattern in $0,\ldots,15$ and
+look up its complement with the minimum subtracted, requiring a different
+net. The table lists all surviving forms with $s=|S|\ge14$.
+\[
+\begin{array}{c r r l}
+\toprule
+(a,b,c)&s&d=|D|&\text{Lines in }D\text{ when }d<10\\
+\midrule
+(1,2,4)&21&4&2,5,8,56\\
+(1,2,5)&15&6&2,24,33,56,147,171\\
+(1,3,5)&17&18&\\
+(2,3,4)&15&4&77,83,104,113\\
+\bottomrule
+\end{array}
+\]
+The other survivors have $d\ge10$. With sizes at most three, this
+forces at least four triples. For $d<10$, omit line $171$ if present.
+No two remaining members of $D$ can share a triple, as the pattern test
+checks by trying every other net as the third. This again forces at
+least four triples.
+
+If $u$ singles are used and $E$ sums $k-2$ over blocks of size $k\ge3$,
+each such block contains at most $k\le3(k-2)$ members of $D$. Hence
+\[
+           2B=261+u-E\le261+s-\lceil d/3\rceil .
+\]
+This gives $B\le137$ except at $(1,2,4)$.
+
+For that form give weight two to each member of $S$, zero to lines
+$2,5,8,44,68$ (all outside $S$) and one to the remaining $235$ lines.
+A block of weight below two could use only those five lines and at
+most one weight-one net. Pool the patterns of the latter as options
+for a sixth entry. The test fails on all $2^6-1$ nonempty subsets of
+these six entries. Thus $2B\le 2\cdot21+235=277$, so $B\le138$.
+At $B=138$ with sizes at most three, the triple count is $u-15$.
+At least four triples and at most $21$ singles leave just the three
+counts claimed.
+
+\subsection*{If only the residues matter}
+
+Keep face connectivity and a common $h$, but require only that each
+block of $k$ nets cover the residues modulo $8k$ once each. Such a
+\emph{cyclic block} tiles by translations in the corresponding kernel.
+Its heights may have gaps, so the interval joining rule need no longer work.
+
+\medskip
+\noindent\textbf{Theorem (residues).}
+The largest number of cyclic blocks is $155$. With sizes limited to
+singles and pairs it is $147$, and a partition into singles alone is
+impossible.
+\medskip
+
+The two witnesses, in the same format as \texttt{blocks.txt}, are
+\[
+\begin{array}{l c r r r}
+\toprule
+\text{File}&(a,b,c)&\text{Singles}&\text{Pairs}&\text{Triples}\\
+\midrule
+\texttt{cyclic.txt}&(1,2,10)&50&104&1\\
+\texttt{pairs.txt}&(1,2,4)&33&114&0\\
+\bottomrule
+\end{array}
+\]
+Reduce the eight levels modulo the block volume, rejecting collisions.
+Try each occupied residue as zero and take least nonnegative representatives.
+This lists every pattern relative to its least occupied representative.
+Apply the first-gap test. To lift, anchor each net at its least
+representative $m$. Put the first anchor at the origin and each subsequent
+one at the point representing $m-1$ plus $e_1$. Earlier nets cover
+all smaller representatives and both forms take value one on $e_1$.
+
+Lines $7$ and $14$ are singles in \texttt{pairs.txt}, yet the pattern test
+finds no orientations and translations covering all residues of $\phi$
+modulo $16$ with the two together.
+
+For the upper bound, a coefficient zero modulo eight prevents every
+single. Otherwise signs and permutations reduce the coefficients modulo
+eight to a multiset of three elements of $\{1,2,3,4\}$. Testing the
+$20$ multisets for injectivity modulo eight gives at most $50$ possible
+singles. Thus $2B\le261+50$, as required.
+
+If only singles and pairs are allowed, the centre and six neighbours
+in line 2 must have distinct residues modulo $16$, even if the net is
+used singly. Hence the absolute representatives modulo $16$ are three
+distinct members of $\{1,\ldots,7\}$. Of the $35$ choices, $20$ permit
+more than $33$ singles modulo eight. For each of those $20$, at least
+one net admits neither a single nor a pair. This is the same complement
+lookup as above, now using all choices of zero modulo $16$. Consequently
+$2B\le261+33$ in any such partition. This proves both bounds.
+
+\subsection*{Sources and verification}
+
+\href{https://mathoverflow.net/questions/420028}{Joseph O'Rourke,
+MathOverflow 420028} (2022, \href{https://creativecommons.org/licenses/by-sa/4.0/}%
+{CC BY-SA 4.0}, question paraphrased) credits Elsa Bieger and Heather
+Robertson for the cube analogue. For enumeration see Peter Turney,
+\href{https://unfolding.apperceptual.com/}{\emph{Unfolding the Tesseract}},
+and \href{https://mathoverflow.net/q/198722}{MathOverflow 198722}.
+Moritz Firsching treated
+\href{https://mathoverflow.net/a/392828}{tilings by the individual nets}.
+Three Left to Solve constructions use the same list of $261$ free types
+attributed to Firsching. One uses $\phi$ modulo $2088$ (see below). In
+\href{https://github.com/lefttosolve2/open-math-agents/pull/227255}{PR 227255},
+\href{https://github.com/lefttosolve2/open-math-agents/blob/b06eab86ac3d80ad67acc6a0c85af9bf723e5923/proofs/mo-420028.lean}{cdev9}
+uses $(x-3z\bmod 9,y\bmod 232)$. A
+\href{https://github.com/lefttosolve2/open-math-agents/blob/e474f3bf88efd86f04d7024ae97cf17d6c7e711f/proofs/mo-420028.lean}%
+{separate proof} uses $x+2y+5z$ modulo $2088$ on
+\href{https://github.com/lefttosolve2/open-math-agents/blob/e474f3bf88efd86f04d7024ae97cf17d6c7e711f/statements/mo-420028.lean}%
+{that inventory}. All three use translations of the finished tile.
+
+Run \texttt{python3 -IB verify.py} beside the four text files for the
+enumeration, placements and finite exclusions. Feed the archived
+\texttt{proof.lean} to \texttt{compare.py} for table arithmetic only.
+We did not replay the external proofs.
+
+Lean 4.37.1 verifies the $87$ coordinate triples, including row connectivity
+and connected interval coverage. For every nonempty list of them, allowing
+repetitions, it proves connected assembly by translations without repeated
+cells and unique lattice coverage of $\mathbb Z^3$. Literal agreement
+with the file was checked separately. Classification, real geometry,
+other partitions and sharp bounds use written proofs and finite checks.

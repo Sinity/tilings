@@ -11,3 +11,4 @@ references:
   - {type: article, title: "How different can the triangles of a tiling be?", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/triangles"}
   - {type: article, title: "Odd tiles and the gcd of a perfect squared square", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05700"}
   - {type: article, title: "Odd squares among the even ones", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/odd-squares"}
+  - {type: article, title: "Tiling a torus with few squares, and long detours in the minimum spanning tree", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/tilings/tree/main/papers/squares-and-detours"}

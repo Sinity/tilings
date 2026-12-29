@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% merged-paper.sty: sinity-paper with numbered sections, amsthm statements and a standard bibliography. 2026-12-28.
+% inline.py in this directory makes one self-contained .tex file.
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+
+\let\openbox\relax\usepackage{amsthm}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=1pt,leftmargin=2em}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+\let\@version\@empty\let\@flinks\@empty
+% --- sections
+\setcounter{secnumdepth}{2}
+\renewcommand{\@seccntformat}[1]{\textcolor{jade}{\csname the#1\endcsname}\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-18pt plus -4pt minus -2pt}{4pt}%
+  {\color{ink}\fontsize{17}{21}\selectfont\bfseries}}
+\renewcommand{\paragraph}[1]{\lead{#1}\ignorespaces}
+\numberwithin{equation}{section}
+% --- statements
+\newtheoremstyle{sinityplain}{9pt plus 2pt}{6pt plus 1pt}{\itshape}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\newtheoremstyle{sinityremark}{7pt plus 1pt}{5pt plus 1pt}{}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\theoremstyle{sinityplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{sinityremark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{jade}{$\blacksquare$}}
+% --- abstract, status tags
+\renewenvironment{abstract}{\par\small\lead{Abstract.}}{\par\normalsize\vspace{4pt}}
+\newcommand{\status}[1]{\textcolor{clay}{\sffamily\small#1}}
+% --- Lean names may break after an underscore
+\newcommand{\lean@break}[1]{\ifx#1\relax\else#1\ifnum`#1=95 \discretionary{}{}{}\fi\ifnum`#1=46 \discretionary{}{}{}\fi\expandafter\lean@break\fi}
+\renewcommand{\lean}[1]{\leavevmode{\ttfamily\small\expandafter\lean@break\detokenize{#1}\relax}}
+% --- standard citations and bibliography
+\DeclareRobustCommand\cite{\@ifnextchar[{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+\renewenvironment{thebibliography}[1]{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak\small
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep
+  \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\sfcode`\.\@m}{\endlist}
+\makeatother
+\field{GEOMETRY}\shorttitle{Few squares on a torus, long detours in a tree}\paperdate{29 December 2026}
+\hypersetup{pdftitle={Tiling a torus with few squares, and long detours in the minimum spanning tree},pdfsubject={Two questions from MathOverflow in discrete and stochastic geometry: periodic tilings of the plane by few squares, and tree distances between Delaunay neighbours in the minimum spanning tree of random points},pdfkeywords={tiling, flat torus, squared rectangle, sums of squares, minimum spanning tree, Delaunay graph, Gabriel graph, continuum percolation, heavy tails}}
+\DeclareMathOperator{\E}{E}
+\renewcommand{\P}{\operatorname{P}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\papertitle[24]{Tiling a torus with few squares, and long detours in the minimum spanning tree}{AI systems developed the proofs, programs and text under Sinity's direction.}
+\begin{abstract}
+This paper treats two questions from MathOverflow in geometry. Every positive integer $n$ is a sum of at most four squares, but in general four squares with integer sides and total area $n$ do not tile a flat torus, and no bounded number does: the areas $n\le N$ that admit such a tiling with at most $K$ squares number only $O_K(N/\sqrt{\log N})$. The first areas that need more than four and more than five squares are $46$ and $143$, and $O(\log n)$ squares always suffice. We also determine which three or four real numbers are the sides of such a tiling. In the minimum spanning tree of many random points in $\R^d$, $d\ge2$, the largest number of tree edges between a typical point and one of its Delaunay neighbours has a tail at least $c/(m\log m)$, so already its mean is infinite. The same holds for every spanning tree of the Delaunay graph. In the plane the least number of edges on a path between two neighbours whose edges are all shorter than their distance has an infinite second moment. Some of the simplest cases were proved earlier in Lean on Left to Solve, and each section says which.
+\end{abstract}
+
+\section{Overview}
+Sections~\ref{s} and~\ref{d} treat one question each and can be read independently.
+
+\paragraph{Squares.} Bacher~\cite{MOs} asked whether four or fewer squares with integer sides and total area $n$ always tile some flat torus, and whether at least a bounded number of squares suffices. Theorem~\ref{s:relations} shows that the sides of squares that tile a torus satisfy many linear relations with coefficients $-1$, $0$ and $1$. This gives Theorem~\ref{s:density}, so both answers are negative, and Proposition~\ref{s:small}, which describes the sides of three and four squares. A Lean proof on Left to Solve~\cite{Ls} shows that a bounded test decides whether given squares tile a torus, and that $46$ needs more than four squares.
+
+\paragraph{Detours.} kaleidoscop~\cite{MOd} asked whether the number of edges of the minimum spanning tree between two Delaunay neighbours has a finite moment of order greater than two, in particular in the plane, and was mainly interested in a smaller quantity, the least number of edges on a path between the two points whose edges are all shorter than their distance. Theorem~\ref{d:lower} shows that already the first moment of the first quantity is infinite, for every spanning tree of the Delaunay graph. For the minimum spanning tree this lower bound was proved earlier in Lean~\cite{Ld}. In the plane Theorem~\ref{d:plane} shows that the second quantity has an infinite second moment, while the first has a finite moment of some positive order.
+
+\section{Tiling a torus with few squares}\label{s}
+Every positive integer $n$ is a sum of at most four squares. Roland Bacher asked~\cite{MOs} whether one can always choose four or fewer squares with integer sides and total area $n$ that form a fundamental domain of a periodic tiling of the plane, and whether at least a bounded number of squares suffices.
+
+\subsection{Relations between the sides}
+Squares whose translates by a lattice $\Lambda$ tile the plane once are the same as squares that tile the torus $\R^2/\Lambda$. Two squares of a tiling with a common boundary segment are parallel, and any two squares are joined by a chain of such neighbours. So all squares are parallel, and we take their sides horizontal and vertical.
+
+\begin{theorem}\label{s:relations}
+Let squares with sides $l_1,\ldots,l_k$ tile a flat torus. There is a linear space $V\subset\R^k$ of dimension at most two that contains $(l_1,\ldots,l_k)$, is defined by linear equations with coefficients $-1,0,1$, and has the following property. Every vector in $V$ with positive entries consists of the sides of $k$ squares that tile some flat torus.
+\end{theorem}
+\begin{proof}
+The horizontal sides form a disjoint union of maximal horizontal segments and closed horizontal lines. We call them the \emph{levels}. Cut the union of the vertical sides at all points where it crosses the interior of a level. The pieces are the \emph{walls}. Each level is filled from above by the bottom sides of some squares and from below by the top sides of some squares. So the sum of the sides of the squares above it equals the sum for the squares below it. In the same way the sums for the squares on the left and on the right of each wall agree. Let $V$ be the space of all solutions $f\in\R^k$ of these equations. A square contributes at most once to each sum, so the coefficients are $-1$, $0$ or $1$.
+
+Let $f\in V$ have positive entries. Take squares with sides $f_i$. Glue them along each level and each wall in the old order. This is possible since the sums agree. For a closed line we also fix the rotation by letting one chosen corner above it coincide with one chosen corner below it. We check that no singular point arises. Every corner of an old square lies in the interior of a level and at an end of a wall, or in the interior of a wall and at an end of a level. Indeed the interiors of levels and walls are disjoint. If a level ends at a point $p$, then there is no horizontal side beyond $p$, so a vertical side passes through $p$. In the new surface two consecutive squares above a level still share the beginning of the wall between them. So the angle above each interior point of a level is $\pi$, the angle below it is $\pi$, and the same holds for walls and at the ends. The new surface $T_f$ is therefore closed and flat, and parallel transport preserves the horizontal direction. It is a torus tiled by the squares.
+
+The position of a corner on a level or a wall is a partial sum of the $f_i$. So the two period vectors of $T_f$ that belong to a fixed basis of the homology depend linearly on $f$. Let $\Phi$ be this linear map from $V$ to the real $2\times2$ matrices. As $f$ varies over the convex cone of positive vectors in $V$, the torus varies continuously, so its area is $\varepsilon\det\Phi(f)$ with a constant sign $\varepsilon$. Hence
+\[
+ f_1^2+\cdots+f_k^2=\varepsilon\det\Phi(f)
+\]
+on this open cone in $V$, and then on $V$. The left side is positive definite. The determinant is a quadratic form of signature $(2,2)$ on the $2\times2$ matrices. So $\Phi$ is injective and its image has dimension at most two.
+\end{proof}
+
+If the entries of $f$ are integers, the proof gives a torus $\R^2/\Lambda$ with $\Lambda\subset\Z^2$ and all corners in $\Z^2$. For given $k$ only finitely many spaces $V$ occur, since there are finitely many systems of equations with coefficients $-1,0,1$. The description of square tilings by electrical networks goes back to Brooks, Smith, Stone and Tutte~\cite{BSST}. For regular periodic tilings the dimension two also follows from Dutour Sikiri\'c~\cite[Theorem 3]{DS}, where the relevant harmonic vectors are identified with the homology of a torus. Dissections of tori into squares are also the subject of Chapman~\cite{Ch}.
+
+\paragraph{Two rectangles.} A $p\times q$ rectangle and an $r\times s$ rectangle standing side by side form a fundamental domain for the lattice generated by $(p,s)$ and $(-r,q)$. For $p=q$ and $r=s$ this is the Pythagorean tiling. So squares tile a torus if they can be divided into two groups that form rectangles.
+
+\begin{proposition}\label{s:small}
+Three squares tile a torus if and only if two of the sides are equal or one side is the sum of the other two. Four squares tile a torus if and only if the sides are, for some $a,b>0$ and in some order,
+\begin{gather*}
+ a,b,b,b;\qquad a,a,b,b;\qquad a,b,b,2b;\qquad a,b,b,a{+}b;\qquad a,b,b,a{+}2b;\\
+ a,b,a{+}b,a{+}b;\qquad a,b,a{+}b,a{+}2b;\qquad b{-}a,b,b,b{+}a\quad(a<b).
+\end{gather*}
+\end{proposition}
+\begin{proof}
+In all cases the squares can be divided into two groups that form rectangles. For example, squares with sides $b$ and $c$ on top of one with side $b+c$ give two columns of sizes $b\times(2b+c)$ and $c\times(b+2c)$. For $a,\,b,\,a+b,\,a+2b$ put $a$ and $b$ on top of $a+b$ and place $a+2b$ next to it. The columns have sizes $(a+3b)\times(a+2b)$ and $a\times(2a+b)$. The other cases are similar, and the program lists all rectangles.
+
+Conversely, by Theorem~\ref{s:relations} the sides satisfy $k-2$ independent relations with coefficients $-1,0,1$. For $k=3$ a relation with a positive solution says that two sides are equal or one is the sum of the others. For $k=4$ there are $362$ planes defined by two such relations. A plane that contains a positive vector contains one with integer entries at most $4$, since the boundary rays of its positive part are spanned by vectors whose entries are $2\times2$ minors. There are $115$ planes of this kind. Of these, $79$ belong to the eight families. An exhaustive search over all lattices shows that each of the other $36$ contains an integer vector with entries between $1$ and $6$ that does not tile a torus. By Theorem~\ref{s:relations} these planes do not occur as $V$. If $V$ has dimension one, it is spanned by a positive integer vector with entries at most $4$, and the same search shows that it belongs to one of the families if it tiles.
+\end{proof}
+
+\subsection{Integer squares of total area \texorpdfstring{$n$}{n}}
+Let $s(n)$ be the least number of squares with integer sides that tile some flat torus of area $n$.
+
+\begin{theorem}\label{s:density}
+For each $K$ the number of $n\le N$ with $s(n)\le K$ is $O_K(N/\sqrt{\log N})$. In particular $s$ is unbounded. On the other hand $s(n)=O(\log n)$.
+\end{theorem}
+\begin{proof}
+Let $k\le K$ integer squares tile a torus of area $n$, and let $V$ be the space in Theorem~\ref{s:relations}. The sides form a vector in the lattice $V\cap\Z^k$ of rank at most two. So $n$ is a value of the restriction of $x_1^2+\cdots+x_k^2$ to this lattice, which is a positive definite integral quadratic form in at most two variables. Only finitely many forms occur for given $K$. By Bernays~\cite{Be} each binary form of this kind represents $O(N/\sqrt{\log N})$ integers up to $N$. That the density is zero is elementary: if $p$ is a prime that does not divide the discriminant $D$, and $D$ is not a square modulo $p$, then $p\mid n$ implies $p^2\mid n$ for all values $n$ of the form, and the sum of $1/p$ over these primes diverges.
+
+For the upper bound let $n\ge16$, $c=\lfloor\sqrt n/2\rfloor$, and let $b$ be the integer with $c\le b<2c$ and $b\equiv n\pmod c$. Then $n=(c+1)b+cd$ with an integer $d$, and $c\le d\le 9c$ since $4c^2\le n<4(c+1)^2$. The rectangles $(c+1)\times b$ and $c\times d$ have bounded ratios of sides. So each can be tiled with $O(\log n)$ integer squares by Kenyon's theorem~\cite{Ke}. Two rectangles form a fundamental domain.
+\end{proof}
+
+By Proposition~\ref{s:small} at most four integer squares tile a torus of area $n$ if and only if $n$ has one of the following forms with integers $a,b>0$, where the last one requires $a<b$:
+\begin{gather*}
+ a^2,\quad a^2+b^2,\quad a^2+2b^2,\quad 2(a^2+ab+b^2),\quad a^2+3b^2,\quad 2a^2+2b^2,\quad a^2+6b^2,\\
+ 2a^2+2ab+3b^2,\quad 2a^2+4ab+6b^2,\quad 3a^2+4ab+3b^2,\quad 3a^2+6ab+6b^2,\quad 2a^2+4b^2 .
+\end{gather*}
+None of them takes the value $46$, which one checks by hand. All smaller integers occur. The next exceptions are $69,71,77,94,95$. The first $n$ with $s(n)>K$ for $K=1,2,3,4,5$ are $2,3,7,46,143$.
+
+\paragraph{Decision.} The question also asks how to decide the existence of a tiling for given real sides. There are always finitely many combinatorial types. Theorem~\ref{s:relations} adds a simple necessary condition, namely that the sides span a space of dimension at most two over the rationals. For three or four squares Proposition~\ref{s:small} is a complete criterion with constructions.
+
+\paragraph{Verification.} The program \texttt{few-squares.py} uses integer and rational arithmetic only. It searches all lattices of index $n$ for tilings, which confirms the values of $s(n)$ for $n\le143$, and carries out the finite check in Proposition~\ref{s:small}. The values are confirmed independently with the quadratic forms above for up to four squares.
+
+\paragraph{Earlier work.} On Left to Solve, julianibarz proved in Lean that a bounded test decides for every $k$ whether $k$ squares with given sides tile a flat torus, and that no four or fewer squares with integer sides and total area $46$ do~\cite{Ls}. The density bound, the area $143$, the bound $O(\log n)$ and the description of the sides of three and four squares are not there.
+
+\section{Long detours in the minimum spanning tree}\label{d}
+\subsection{Statements}
+Let $X$ be a finite or locally finite set of points in $\R^d$, $d\ge2$, with distinct distances and in general position. Its \emph{Delaunay graph} joins $x$ and $y$ if some open ball without points of $X$ has $x$ and $y$ on its boundary. An edge $xy$ is a \emph{Gabriel edge} if the closed ball with diameter $xy$ contains no other point of $X$. All edges of the minimum spanning tree are Gabriel edges, since a further point $w$ in this ball gives the shorter edges $xw$ and $wy$. The path in the minimum spanning tree between two points $x$ and $y$ minimizes the longest edge among all paths from $x$ to $y$.
+
+For a spanning tree $T$ of the Delaunay graph let $\delta(x)$ be the largest number of edges on a path of $T$ between $x$ and a Delaunay neighbour of $x$. For a pair $xy$ let $\kappa(xy)$ be the least number of edges on a path from $x$ to $y$ in which all edges are shorter than $|x-y|$, and let $\kappa(xy)=1$ if there is no such path. Let $\kappa(x)$ be the largest $\kappa(xy)$ over all Delaunay neighbours $y$ of $x$. For the minimum spanning tree $\kappa(x)\le\delta(x)$. The question~\cite{MOd} asks for a bound on $\delta$, or at least on $\kappa$, for a typical point, and hopes for a finite moment of order $2+\varepsilon$.
+
+\begin{theorem}\label{d:lower}
+For each $d\ge2$ there is $c>0$ such that the following holds for $2\le m\le c(N/\log N)^{1/d}$. Let $X$ consist of $N$ independent uniform points in the unit cube, and let $T$ be any spanning tree of the Delaunay graph, which may depend on $X$. Then the expected number of points $x$ with $\delta(x)\ge m$ is at least $cN/(m\log m)$.
+\end{theorem}
+
+For the minimum spanning tree this says $\P(\delta(X_1)\ge m)\ge c/(m\log m)$. So $\E\delta(X_1)\ge c'\log\log N$, and $\E\delta(X_1)^p$ grows at least like $N^{(p-1)/d}$ up to logarithms for each $p>1$.
+
+In the plane let $X$ be a Poisson process of intensity one together with the origin. Let $\delta_N$ and $\kappa_N$ be the values of $\delta(0)$ and $\kappa(0)$ for the minimum spanning tree of the points of $X$ in the square of side $2\sqrt N$ around the origin.
+
+\begin{theorem}\label{d:plane}
+Let $d=2$.
+\begin{enumerate}
+\item[(a)] There are $C,\eta>0$ with $\P(\delta_N\ge m)\le Cm^{-\eta}$ for all $N,m\ge1$. Almost surely $\delta_N$ is eventually equal to a finite limit $\delta$.
+\item[(b)] $\P(\delta\ge m)\ge c/(m\log m)$ for all $m\ge2$. In particular $\E\delta=\infty$.
+\item[(c)] Almost surely $\kappa_N$ is eventually equal to a finite limit $\kappa$, and $\E\kappa^2=\infty$. So $\E\kappa_N^2\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Related work.} Aldous~\cite{Al} proved for the Poisson process in the plane that in every invariant tree network the length $D$ of the route between two points at distance at most $r$ satisfies $\P(D>t)\ge\beta r/t$ for large $r$ and all $t\ge r$. This continues a theorem of Benjamini, Lyons, Peres and Schramm~\cite{BLPS} for invariant spanning trees of the square lattice. Our proof of Theorem~\ref{d:lower} also uses the centre of a tree. A lower bound for the average stretch of arbitrary spanning trees of grids is due to Alon, Karp, Peleg and West~\cite{AKPW}. Alexander~\cite{Ax} showed that the minimal spanning forest of the Poisson process in the plane is a single tree. We did not find $\kappa$ in the literature.
+
+\subsection{Many long paths in every tree}
+We prove Theorem~\ref{d:lower}. Rescale the cube to side $N^{1/d}$, so that the density is one. Constants $c,C>0$ depend only on $d$ and may change. Let $\ell$ be large, and let $s=4(\log\ell)^{1/d}$ and $t=4\sqrt d\,s$. Let $B$ be a cube of side $\ell$, and suppose that the cube $B'$ of side $2\ell$ with the same centre is contained in the large cube. Divide $B'$ into cells with sides between $s/2$ and $s$ so that $B$ consists of $K^d$ cells. A cell is empty with probability at most $\exp(-(s/2)^d)\le\ell^{-2^d}$. So with probability at least $1/2$ no cell of $B'$ is empty. We assume this.
+
+\paragraph{Short edges.} Let $xy$ be a Delaunay edge such that $x\in B'$ has distance at least $t/2$ from the boundary of $B'$. Then $|x-y|<t$. Otherwise the empty ball contains a ball of radius $t/2=2\sqrt d\,s$ with $x$ on its boundary. Its centre lies in $B'$, and it contains the cell of the centre, a contradiction.
+
+\paragraph{Two colours.} Choose a point of $X$ in each cell of $B$. There is a point $z\in X$ such that each component of $T-z$ contains at most half of the chosen points. We divide the components into two classes with at least $(K^d-1)/3$ chosen points each. If one component has that many, it forms a class. Otherwise we collect components until this number is reached. The two classes define a colour for every point of $X$ except $z$. We give each cell of $B$ the colour of its chosen point, and an arbitrary colour if this point is $z$.
+
+\paragraph{Lines.} Let $\eta=1/(15d)$. Choose two cells of $B$ independently at random and move from the first to the second by changing the coordinates one after the other. This uses one line of cells in each direction, and each of these lines is uniformly distributed among the $K^{d-1}$ lines in its direction. The two cells have different colours with probability at least $2/5$ if $K$ is large. At most $3\eta K^{d-1}$ lines in a given direction contain a cell at distance less than $\eta\ell$ from $z$. So with probability at least $2/5-3\eta d=1/5$ some line avoids these cells and has two adjacent cells of different colours. Hence $B$ contains at least $cK^{d-1}$ pairs of adjacent cells of different colours at distance at least $\eta\ell$ from $z$.
+
+\paragraph{Neighbours.} Let $p$ and $q$ be the chosen points in such a pair of cells. Then $|p-q|\le\sqrt{d+3}\,s\le t/2$. The segment $pq$ meets the Voronoi cells of points $p=x_0,x_1,\ldots,x_k=q$ in this order, where consecutive points are Delaunay neighbours. If $a$ is a point of the segment in the cell of $x_i$, then $|x_i-p|\le|x_i-a|+|a-p|\le|q-a|+|a-p|=|p-q|$. So the points $x_i$ are different from $z$, and there are neighbours $x=x_i$ and $y=x_{i+1}$ of different colours. The path of $T$ from $x$ to $y$ passes through $z$, and $|x-z|\ge\eta\ell-t/2\ge\eta\ell/2$. Up to the distance $\eta\ell/2$ from $x$ all steps of this path are shorter than $t$. So the path has at least
+\[
+ m=\frac{\eta\ell}{2t}\ge\frac{c\,\ell}{(\log\ell)^{1/d}}
+\]
+edges. A point $x$ arises from at most $C$ pairs of cells. So at least $cK^{d-1}\ge c\,\ell^{d-1}(\log\ell)^{-(d-1)/d}$ points $x$ at distance at most $t/2$ from $B$ satisfy $\delta(x)\ge m$.
+
+\paragraph{Conclusion.} There are at least $cN\ell^{-d}$ cubes $B$ for which the cubes $B'$ are disjoint. So the expected number of points with $\delta(x)\ge m$ is at least $cN\ell^{-1}(\log\ell)^{-(d-1)/d}$. Since $\ell\le Cm(\log m)^{1/d}$, this is at least $cN/(m\log m)$. For small $m$ we decrease $c$.\qed
+
+The proof applies without change to the infinite Poisson process in $\R^d$ if $T$ is a tree of Delaunay edges that contains all points and depends on the process in a translation invariant way. The point $z$ is then found in the finite subtree spanned by the chosen points. By stationarity we get $\P(\delta(0)\ge m)\ge c/(m\log m)$ for the origin as a typical point. This proves Theorem~\ref{d:plane}(b) once we know the limit in (a).
+
+\subsection{Circuits in the plane}
+Let $r$ be the critical distance for the Poisson process $X$ in the plane, and let $O$ be the union of the closed discs of radius $r/2$ around the points of $X$. Two points of $X$ are in the same component of $O$ if and only if they are joined by a path with edges of length at most $r$. Let $V$ be the complement of $O$. We use two facts about this critical set, see Alexander~\cite{RSW} and Ahlberg, Tassion and Teixeira~\cite[Theorem 1.1]{ATT}. Almost surely neither $O$ nor $V$ has an unbounded component. The probabilities that $O$ or $V$ crosses a rectangle of size $3R\times R$ in the long direction are bounded below by a positive constant for all $R\ge1$.
+
+The following remarks connect curves in $O$ with edges.
+\begin{enumerate}
+\item[(i)] A closed curve in $O$ can be deformed in $O$ to a closed polygon with vertices in $X$ and edges of length at most $r$. For this let $x_1,\ldots,x_n$ be the centres of discs that cover the curve in this order.
+\item[(ii)] Let $|x-y|\le r$, and let $w\in X$ be a further point in the closed disc with diameter $xy$. Then $xw$ and $wy$ are shorter than $xy$, and the triangle $xwy$ is contained in $O$. Indeed, consider the distance to the nearest vertex on the triangle. On each side it is at most $r/2$, and an interior maximum would be the circumcentre, which is not an interior point since the angle at $w$ is at least $\pi/2$.
+\end{enumerate}
+
+\paragraph{Proof of (a).} By the second fact and the Harris inequality there is $c_1>0$ such that for all $R\ge1$ the set $O$ contains with probability at least $c_1$ a closed curve in $[-3R,3R]^2\setminus[-R,R]^2$ around the inner square. The same holds for $V$. For $R=4^i$ with $i\ge i_0$ these events are independent for different $i$. Let $R$ be large, and consider the scales $4^i$ between $\sqrt R$ and $R/3$. With probability at least $1-CR^{-c}$ there are three of them, in increasing order, with closed curves $\nu_0\subset V$, $\gamma\subset O$ and $\nu\subset V$. With probability at least $1-Ce^{-cR}$ all Delaunay neighbours of the origin have distance less than $\sqrt R$. Now let $R\le\sqrt N$, and let $y$ be a neighbour of the origin. We claim that the path $\pi$ between $0$ and $y$ in the minimum spanning tree lies inside $\nu$.
+
+If $|y|\le r$, then all edges of $\pi$ have length at most $r$. So $\pi$ is contained in $O$ and stays inside $\nu_0$. Let $|y|>r$. By (i) and repeated use of (ii) we replace $\gamma$ by a closed polygon $\gamma'$ of Gabriel edges of length at most $r$. The deformation takes place in one component of $O$, between $\nu_0$ and $\nu$. So $\gamma'$ has a nonzero winding number about the points inside $\nu_0$, and winding number zero about the points outside $\nu$. Suppose that $\pi$ leaves the interior of $\nu$. Then it meets $\gamma'$. Gabriel edges are edges of the planar Delaunay graph, so $\pi$ and $\gamma'$ have a common vertex. Let $u$ and $v$ be the first and the last vertex of $\pi$ on $\gamma'$. The parts of $\pi$ before $u$ and after $v$ do not leave the interior of $\nu$. The points $u$ and $v$ are joined by $\gamma'$, whose edges have length at most $r$. So the edges of $\pi$ between $u$ and $v$ also have length at most $r$. This part lies in the component of $O$ that contains $\gamma'$, hence inside $\nu$. This contradiction proves the claim.
+
+So $\delta_N$ is at most the number of points in $[-R,R]^2$, which exceeds $8R^2$ with probability at most $e^{-cR^2}$. This gives (a) for $m\le cN$. For $cN\le m\le16N$ we use the bound for $cN$, and for larger $m$ the number of points is less than $m$ except with probability $e^{-cm}$. For the limit note that an edge that is not in the minimum spanning tree for one square does not appear for larger squares. Almost surely the paths to the finitely many neighbours of the origin stay in a fixed square. So they are eventually constant.\qed
+
+By (a) and stationarity the limits of the trees in growing squares form an infinite tree that joins all points of $X$. This proves (b).
+
+\paragraph{Proof of (c).} The Delaunay neighbours of the origin are eventually constant. A path that realizes $\kappa(0y)$ is contained in all large squares, and if there is no path with shorter edges in the plane, then there is none in a square. So $\kappa_N$ is eventually equal to $\kappa(0)<\infty$, and $\E\kappa_N^2\to\infty$ follows from $\E\kappa^2=\infty$ by Fatou's lemma. The same holds for $\kappa(X_1)$ if $X$ consists of $N$ independent uniform points in a square. Indeed, for each $j$ the event that $\kappa(0y)\ge j$ for some neighbour $y$ for which there is a path with shorter edges is an increasing limit of events that depend only on the points in a bounded region, and the points around $X_1$ converge locally to the Poisson process.
+
+Let $q\in\R^2$ and $h>0$. By the first fact there are a simple closed curve $\nu\subset V$ around the disc of radius $h$ about $q$ and a closed curve in $O$ around $\nu$. By (i) we get a closed polygon $\gamma$ with vertices in $X$ and edges of length at most $r$ that has nonzero winding number about all points on or inside $\nu$. Let $\Omega$ be the component of $O$ that contains $\gamma$. It is bounded, and it lies outside $\nu$. Let $\mathcal E$ be the finite set of pairs of points of $X\cap\Omega$ at distance at most $r$. For $e=xy\in\mathcal E$ for which there is a path with shorter edges, let $P_e$ be such a path with $\kappa(e)$ edges, and let $Z_e$ be the closed polygon formed by $e$ and $P_e$. It is contained in $\Omega$.
+
+\emph{There is a Gabriel edge $e\in\mathcal E$ for which $Z_e$ has a nonzero winding number about $q$.} The winding number about $q$ is additive on the integral $1$-cycles formed by edges in $\mathcal E$. Among all cycles with nonzero winding number about $q$ choose a cycle $\zeta$ whose longest edge $e=xy$ is as short as possible. Such cycles exist because of $\gamma$. Let $a\ne0$ be the coefficient of $e$ in $\zeta$. The boundary of the chain $\zeta-ae$ is a nonzero multiple of $x-y$. So $x$ and $y$ are joined by a path in the support of this chain, that is, by edges shorter than $e$. Hence $P_e$ exists. If $e$ is not a Gabriel edge, then (ii) gives a point $w$ such that $xw$ and $wy$ are shorter than $e$ and the triangle $xwy$ is contained in $\Omega$. This triangle does not contain $q$, so we could replace $e$ in $\zeta$ by $xw$ and $wy$, a contradiction. If the winding number of $Z_e$ about $q$ is zero, then we could subtract a multiple of $Z_e$ from $\zeta$ and remove $e$ in this way, a contradiction.
+
+Since $Z_e\subset\Omega$ does not meet $\nu$ or its interior, the winding number is the same nonzero number about all points inside $\nu$. So the convex hull of $Z_e$ contains the disc of radius $h$ about $q$. The polygon $Z_e$ has $\kappa(e)+1$ edges of length at most $r$, so its diameter is at most $r(\kappa(e)+1)/2$. For an endpoint $x$ of $e$ we obtain
+\begin{equation}\label{d:far}
+ \kappa(x)+1\ge\frac2r\max\bigl(2h,|x-q|\bigr).
+\end{equation}
+
+Fix $h$. For each $q\in\Z^2$ let $x(q)$ be the point $x\in X$ closest to $q$ that satisfies~(\ref{d:far}). The probability that $x(q)$ lies in $u+[0,1)^2$ depends only on $u-q$ for $u\in\Z^2$. So the expected number of $q\in\Z^2$ with $x(q)\in[0,1)^2$ is
+\[
+ \sum_{q\in\Z^2}\P\bigl(x(q)\in[0,1)^2\bigr)=\sum_{u\in\Z^2}\P\bigl(x(0)\in u+[0,1)^2\bigr)=1 .
+\]
+Each point $x=x(q)$ has $\kappa(x)+1\ge4h/r$ and distance at most $r(\kappa(x)+1)/2$ from $q$. So it is chosen by at most $C(\kappa(x)+1)^2$ points $q$. By the Campbell formula
+\[
+ 1\le C\,\E\bigl[(\kappa+1)^2;\ \kappa+1\ge4h/r\bigr]
+\]
+with a constant $C$ that does not depend on $h$. If $\E\kappa^2$ were finite, then the right side would tend to zero as $h\to\infty$.\qed
+
+\paragraph{The torus in all dimensions.} For $N$ independent uniform points on the flat torus $\R^d/\Z^d$ there is a direct argument without percolation, which gives $\E\kappa(X_1)^p\to\infty$ for all $p>d\ge2$. Let $e$ be the edge whose length is the smallest $\varrho$ such that the edges of length at most $\varrho$ contain a closed walk that is not null-homologous. As above, $e$ is a Gabriel edge, $P_e$ exists, and $Z_e$ is not null-homologous. So $Z_e$ has length at least $1$ and $\kappa(e)+1\ge1/\varrho$. With high probability every cube of side $C(\log N/N)^{1/d}$ contains a point, and then $\varrho\le C'(\log N/N)^{1/d}$. So at least one of the $N$ points has $\kappa(x)\ge c(N/\log N)^{1/d}$, and $\E\kappa(X_1)^p\ge cN^{-1}(N/\log N)^{p/d}$.
+
+\paragraph{Simulation.} The table shows the proportion of points $x$ with $\delta(x)\ge m$ and with $\kappa(x)\ge m$ in one sample of uniform points in a square.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$m$&8&16&32&64&128&256&512&1024\\\midrule
+$\delta$, $N=100\,000$&.6311&.4485&.3020&.1967&.1254&.0749&.0429&.0194\\
+$\kappa$, $N=20\,000$&.1099&.0374&.0118&.0032&.0009&.0001&&\\\bottomrule
+\end{tabular}
+\end{center}
+The decay is roughly $m^{-0.65}$ for $\delta$ and $m^{-1.7}$ for $\kappa$. We do not know the exact exponents. The program \texttt{detours.py} produces the table and tests the reduction of cycles in the proof of (c) on small examples. The proofs do not use it.
+
+\paragraph{Earlier work.} On Left to Solve, lozeio proved in Lean, for the minimum spanning tree, a lower bound of order $\sum_{j\le J}1/j$ for the mean of $\delta$ at $N$ points and, for a stationary model, a tail bound $\P(\delta>2^n)\ge c_d\,2^{-n}/(n+1)$ and an infinite mean~\cite{Ld}. This is the content of Theorem~\ref{d:lower} for the minimum spanning tree, which Theorem~\ref{d:lower} states for every spanning tree of the Delaunay graph. The results on $\kappa$ and the finite moment of $\delta$ in the plane are not there.
+
+\section{What is verified}
+All proofs in this paper are written proofs. They are not formalized in Lean. The programs in the directory \texttt{programs} test the statements on finite cases and compute the quoted values. Two statements in Section~\ref{s} rest on exhaustive searches by \texttt{few-squares.py}: the values of $s(n)$ for $n\le143$, in particular that $143$ is the first area that needs more than five squares, and the finite check of the planes in the proof of Proposition~\ref{s:small}. That $46$ needs more than four squares also follows from Proposition~\ref{s:small}, with a check of the quadratic forms by hand. The table in Section~\ref{d} is a simulation, and no proof depends on it.
+\begin{itemize}
+\item \texttt{few-squares.py} searches all lattices of index $n\le143$ for tilings in integer arithmetic, confirms these values for up to four squares with the quadratic forms of Section~\ref{s}, and checks the planes of Proposition~\ref{s:small}. It needs only the standard library.
+\item \texttt{detours.py} computes the table of Section~\ref{d} and tests the reduction of cycles in the proof of Theorem~\ref{d:plane}(c) on small examples. It needs NumPy.
+\end{itemize}
+
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 and 29 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{ATT} D.~Ahlberg, V.~Tassion and A.~Teixeira, \href{https://arxiv.org/abs/1605.05926}{Sharpness of the phase transition for continuum percolation in $\mathbb R^2$}, Probab.\ Theory Related Fields 172 (2018), 525--581.
+\bibitem{Al} D.~J.~Aldous, \href{https://arxiv.org/abs/2103.00669}{Route lengths in invariant spatial tree networks}, arXiv:2103.00669.
+\bibitem{Ax} K.~S.~Alexander, \href{https://doi.org/10.1214/aop/1176988378}{Percolation and minimal spanning forests in infinite graphs}, Ann.\ Probab.\ 23 (1995), 87--104.
+\bibitem{RSW} K.~S.~Alexander, \href{https://doi.org/10.1214/aoap/1034968140}{The RSW theorem for continuum percolation and the CLT for Euclidean minimal spanning trees}, Ann.\ Appl.\ Probab.\ 6 (1996), 466--494.
+\bibitem{AKPW} N.~Alon, R.~M.~Karp, D.~Peleg and D.~West, \href{https://doi.org/10.1137/S0097539792224474}{A graph-theoretic game and its application to the $k$-server problem}, SIAM J.~Comput.\ 24 (1995), 78--100.
+\bibitem{MOs} R.~Bacher, \href{https://mathoverflow.net/questions/133946}{Periodic tilings of the plane with fundamental domain given by $k$ squares of prescribed size}, MathOverflow 133946 (2013), and his comment 345180.
+\bibitem{BLPS} I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \href{https://doi.org/10.1214/aop/1008956321}{Uniform spanning forests}, Ann.\ Probab.\ 29 (2001), 1--65.
+\bibitem{Be} P.~Bernays, \emph{\"Uber die Darstellung von positiven, ganzen Zahlen durch die primitiven, bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante}, Dissertation, G\"ottingen, 1912.
+\bibitem{BSST} R.~L.~Brooks, C.~A.~B.~Smith, A.~H.~Stone and W.~T.~Tutte, \href{https://doi.org/10.1215/S0012-7094-40-00718-9}{The dissection of rectangles into squares}, Duke Math.\ J.\ 7 (1940), 312--340.
+\bibitem{DS} M.~Dutour Sikiri\'c, \href{https://arxiv.org/abs/1101.0223}{Plane square tilings}, arXiv:1101.0223.
+\bibitem{Ch} S.~J.~Chapman, \href{https://doi.org/10.1215/S0012-7094-93-07217-1}{The dissection of rectangles, cylinders, tori, and M\"obius bands into squares}, Duke Math.\ J.\ 72 (1993), 467--485.
+\bibitem{Ls} julianibarz, \href{https://lefttosolve.com/p/mo-133946}{Lean proof for MathOverflow 133946}, Left to Solve, 5 December 2026.
+\bibitem{MOd} kaleidoscop, \href{https://mathoverflow.net/questions/128602}{Graph distance of close points within the minimum spanning tree}, MathOverflow 128602 (2013).
+\bibitem{Ke} R.~Kenyon, \href{https://arxiv.org/abs/math/9411215}{Tiling a rectangle with the fewest squares}, J.~Combin.\ Theory Ser.~A 76 (1996), 272--291.
+\bibitem{Ld} lozeio, \href{https://lefttosolve.com/p/mo-128602}{Lean proof for MathOverflow 128602}, Left to Solve, 5 December 2026.
+\end{thebibliography}
+\end{document}
